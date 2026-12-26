@@ -1,0 +1,26 @@
+{
+  "name": "越南江山不動產｜精選公寓地圖",
+  "short_name": "越南江山",
+  "description": "越南江山不動產（Giang Son Property）精選公寓地圖、匯率換算、房價與租金投報試算、越南買房稅費與法規指南。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#262F56",
+  "theme_color": "#262F56",
+  "lang": "zh-Hant",
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

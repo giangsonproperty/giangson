@@ -1,0 +1,1197 @@
+/**
+ * 越南江山不動產 — 核心互動應用程式 (app.js)
+ */
+(function () {
+  'use strict';
+
+  const DATA = window.GS_DATA;
+  const I18N = window.GS_I18N;
+  const CURRENCIES = [
+    { code: 'VND', flag: '🇻🇳', decimals: 0 },
+    { code: 'TWD', flag: '🇹🇼', decimals: 0 },
+    { code: 'CNY', flag: '🇨🇳', decimals: 0 },
+    { code: 'USD', flag: '🇺🇸', decimals: 0 },
+    { code: 'HKD', flag: '🇭🇰', decimals: 0 }
+  ];
+
+  // 應用程式狀態
+  const state = {
+    lang: localStorage.getItem('gs_lang') || 'tw',
+    activeTab: 'map',
+    search: '',
+    cityId: 'all',
+    status: 'all',
+    district: 'all',
+    userLoc: null,
+    mapTheme: localStorage.getItem('gs_map_theme') || 'dark',
+    mobileListOpen: false,
+    selectedProjectId: null,
+
+    // 匯率狀態（以 1 USD 為基準）
+    rates: Object.assign({}, DATA.fallbackRatesPerUsd),
+    rateSource: 'fallback', // 'live' | 'fallback' | 'custom'
+    baseUsdAmount: 3000000000 / DATA.fallbackRatesPerUsd.VND, // 預設顯示 30 億越盾
+
+    // 燈箱狀態
+    lightboxImages: [],
+    lightboxIndex: 0,
+
+    // PWA 安裝事件
+    deferredPrompt: null
+  };
+
+  // Leaflet 物件
+  let map = null;
+  let tileLayer = null;
+  let markersLayer = null;
+  let officeMarker = null;
+  const projectMarkers = new Map();
+
+  // DOM 輔助
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function t(path, vars) {
+    const dict = I18N[state.lang] || I18N.tw;
+    const val = path.split('.').reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), dict);
+    if (typeof val !== 'string') return val;
+    if (!vars) return val;
+    return val.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
+  }
+
+  function Ltext(obj) {
+    if (!obj) return '';
+    if (typeof obj === 'string') return obj;
+    return obj[state.lang] || obj.tw || obj.en || '';
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.hidden = true;
+    }, 2800);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(successMsg);
+    } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  // Grab 一鍵叫車深層連結（優先開啟 Grab App，未安裝自動導向官網下載）
+  function buildGrabUrl(lat, lng, title) {
+    const deepLink = `grab://open?screenType=BOOKING&dropOffLatitude=${lat}&dropOffLongitude=${lng}&dropOffTitle=${encodeURIComponent(title)}`;
+    return `https://grab.onelink.me/2695613898?af_force_deeplink=true&af_web_dp=${encodeURIComponent('https://www.grab.com/vn/download/')}&af_dp=${encodeURIComponent(deepLink)}`;
+  }
+
+  // 兩點直線距離（公里）
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLng = ((lng2 - lng1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function formatVndShort(vnd) {
+    const b = vnd / 1e8; // 億
+    if (state.lang === 'en') {
+      const bn = vnd / 1e9;
+      return `${bn.toFixed(2)}B VND`;
+    }
+    const unit = state.lang === 'cn' ? '亿' : '億';
+    return `${Number(b.toFixed(2))} ${unit} VND`;
+  }
+
+  // =========================================================================
+  // 1. 初始化與語系套用
+  // =========================================================================
+  function init() {
+    loadSavedRates();
+    bindNavigation();
+    bindLanguageSwitcher();
+    bindMapControls();
+    bindModalAndLightbox();
+    bindRateEvents();
+    bindRoiEvents();
+    bindContactEvents();
+    initPwaInstall();
+
+    applyLanguage();
+    try {
+      initMap();
+    } catch (e) {
+      console.warn('Map init skipped:', e);
+    }
+    fetchLiveRates(false);
+
+    // 淡出啟動畫面
+    setTimeout(() => {
+      $('#splash').classList.add('done');
+    }, 350);
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = state.lang === 'en' ? 'en' : state.lang === 'cn' ? 'zh-Hans' : 'zh-Hant';
+    document.title = t('appTitle');
+
+    $('#brand-name').textContent = Ltext(DATA.brand.name);
+    $('#brand-tagline').textContent = Ltext(DATA.brand.tagline);
+
+    // 語系按鈕狀態
+    $$('.lang-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.lang === state.lang);
+    });
+
+    // 所有靜態 data-i18n 元素
+    $$('[data-i18n]').forEach((el) => {
+      const val = t(el.dataset.i18n);
+      if (typeof val === 'string') el.textContent = val;
+    });
+
+    $('#search-input').placeholder = t('map.searchPlaceholder');
+    updateMapThemeButton();
+    updateMobileToggleButton();
+
+    renderCityChips();
+    renderStatusChips();
+    renderDistrictChips();
+    renderProjectsAndMarkers();
+    renderRateSection();
+    renderRoiProjectPresets();
+    calculateRoi();
+    renderGuideSection();
+    renderContactDynamic();
+
+    if (state.selectedProjectId && !$('#project-modal').hidden) {
+      openProjectModal(state.selectedProjectId);
+    }
+  }
+
+  function bindLanguageSwitcher() {
+    $$('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        localStorage.setItem('gs_lang', state.lang);
+        applyLanguage();
+      });
+    });
+  }
+
+  // =========================================================================
+  // 2. 分頁導覽切換
+  // =========================================================================
+  function bindNavigation() {
+    const switchTab = (tabName) => {
+      state.activeTab = tabName;
+      $$('.view').forEach((v) => {
+        const isTarget = v.id === `view-${tabName}`;
+        v.hidden = !isTarget;
+        v.classList.toggle('active', isTarget);
+      });
+      $$('.nav-pill, .tab-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      if (tabName === 'map' && map) {
+        setTimeout(() => map.invalidateSize(), 60);
+      }
+      if (tabName === 'roi') {
+        calculateRoi();
+      }
+    };
+
+    $$('.nav-pill, .tab-item').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    $('#brand-home').addEventListener('click', () => switchTab('map'));
+
+    window._gsSwitchTab = switchTab;
+  }
+
+  // =========================================================================
+  // 3. 互動公寓地圖（Leaflet + CARTO Dark/Light）
+  // =========================================================================
+  function initMap() {
+    if (typeof L === 'undefined') {
+      const mapEl = $('#map');
+      if (mapEl) {
+        mapEl.innerHTML = '<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:#b4bdd6;"><div><div style="font-size:2rem;margin-bottom:8px;">🗺️</div><div>地圖圖磚載入中，請確認網路連線或透過正式網址開啟。</div></div></div>';
+      }
+      return;
+    }
+    const defaultCity = DATA.cities[0]; // 預設胡志明市
+    map = L.map('map', {
+      center: defaultCity.center,
+      zoom: defaultCity.zoom,
+      zoomControl: true
+    });
+    map.zoomControl.setPosition('bottomleft');
+
+    applyMapTiles();
+    markersLayer = L.layerGroup().addTo(map);
+    renderOfficeMarker();
+    renderProjectsAndMarkers();
+
+    // 讓地圖初始自動完整框住所有建案與辦公室（留出足夠邊距避免標籤貼邊）
+    const pts = [[DATA.brand.office.lat, DATA.brand.office.lng]];
+    DATA.projects.forEach((p) => pts.push([p.lat, p.lng]));
+    if (pts.length > 1) {
+      map.fitBounds(pts, { paddingTopLeft: [65, 90], paddingBottomRight: [95, 165], maxZoom: 13 });
+    }
+  }
+
+  function applyMapTiles() {
+    if (!map) return;
+    if (tileLayer) map.removeLayer(tileLayer);
+
+    const isDark = state.mapTheme === 'dark';
+    const mapEl = $('#map');
+    if (mapEl) mapEl.classList.toggle('map-theme-dark', isDark);
+
+    tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap',
+      maxZoom: 19
+    }).addTo(map);
+    updateMapThemeButton();
+  }
+
+  function updateMapThemeButton() {
+    const isDark = state.mapTheme === 'dark';
+    $('#map-theme-ico').textContent = isDark ? '☀️' : '🌙';
+    $('#map-theme-label').textContent = isDark ? t('map.mapThemeLight') : t('map.mapThemeDark');
+  }
+
+  function renderOfficeMarker() {
+    if (!map) return;
+    if (officeMarker) map.removeLayer(officeMarker);
+    const off = DATA.brand.office;
+    const icon = L.divIcon({
+      className: 'gs-pin-wrap',
+      html: `<div class="gs-pin office-pin">🏢 ${t('map.office')}</div>`,
+      iconSize: [0, 0]
+    });
+    const grabUrl = buildGrabUrl(off.lat, off.lng, 'Citilight Tower - Giang Son Property');
+    officeMarker = L.marker([off.lat, off.lng], { icon })
+      .addTo(map)
+      .bindPopup(`
+        <div class="popup-card">
+          <h4>🏢 ${t('map.officePopupTitle')}</h4>
+          <p>${Ltext(off.address)}<br>${t('map.officePopupSub')}</p>
+          <div class="popup-actions">
+            <a class="popup-btn" href="${off.mapsUrl}" target="_blank" rel="noopener">🧭 ${t('map.btnNavigate')}</a>
+            <a class="popup-btn popup-btn-alt" href="${grabUrl}" target="_blank" rel="noopener">🚗 ${t('map.btnGrab')}</a>
+          </div>
+        </div>
+      `);
+  }
+
+  function getFilteredProjects() {
+    const q = state.search.trim().toLowerCase();
+    let list = DATA.projects.filter((p) => {
+      if (state.cityId !== 'all' && p.cityId !== state.cityId) return false;
+      if (state.status !== 'all' && p.status !== state.status) return false;
+      if (state.district !== 'all' && Ltext(p.district) !== state.district) return false;
+      if (q) {
+        const hay = [
+          p.name.tw, p.name.cn, p.name.en,
+          p.developer,
+          p.district.tw, p.district.cn, p.district.en,
+          p.locationText.tw, p.locationText.en,
+          p.unitTypes.tw, p.unitTypes.en,
+          ...(p.tags.tw || []), ...(p.tags.cn || []), ...(p.tags.en || [])
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (state.userLoc) {
+      list = list.map((p) => ({
+        ...p,
+        _distKm: haversineKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng)
+      })).sort((a, b) => a._distKm - b._distKm);
+    }
+    return list;
+  }
+
+  function renderCityChips() {
+    const container = $('#city-chips');
+    const total = DATA.projects.length;
+    let html = `<button type="button" class="chip ${state.cityId === 'all' ? 'active' : ''}" data-city="all">${t('map.allCities')} <span class="chip-count">${total}</span></button>`;
+    DATA.cities.forEach((c) => {
+      const count = DATA.projects.filter((p) => p.cityId === c.id).length;
+      html += `<button type="button" class="chip ${state.cityId === c.id ? 'active' : ''}" data-city="${c.id}">${Ltext(c.name)} <span class="chip-count">${count}</span></button>`;
+    });
+    container.innerHTML = html;
+
+    container.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.cityId = btn.dataset.city;
+        state.district = 'all';
+        renderCityChips();
+        renderDistrictChips();
+        renderProjectsAndMarkers();
+        if (state.cityId !== 'all' && map) {
+          const city = DATA.cities.find((c) => c.id === state.cityId);
+          if (city) map.flyTo(city.center, city.zoom, { duration: 0.7 });
+        }
+      });
+    });
+  }
+
+  function renderStatusChips() {
+    const container = $('#status-chips');
+    const statuses = ['all', 'presale', 'construction', 'ready'];
+    container.innerHTML = statuses.map((s) =>
+      `<button type="button" class="chip ${state.status === s ? 'active' : ''}" data-status="${s}">${t(`status.${s}`)}</button>`
+    ).join('');
+
+    container.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.status = btn.dataset.status;
+        renderStatusChips();
+        renderProjectsAndMarkers();
+      });
+    });
+  }
+
+  function renderDistrictChips() {
+    const container = $('#district-chips');
+    const pool = state.cityId === 'all' ? DATA.projects : DATA.projects.filter((p) => p.cityId === state.cityId);
+    const districts = Array.from(new Set(pool.map((p) => Ltext(p.district)).filter(Boolean)));
+
+    if (districts.length === 0) {
+      container.hidden = true;
+      return;
+    }
+    container.hidden = false;
+    let html = `<button type="button" class="chip ${state.district === 'all' ? 'active' : ''}" data-dist="all">${t('map.allDistricts')}</button>`;
+    districts.forEach((d) => {
+      html += `<button type="button" class="chip ${state.district === d ? 'active' : ''}" data-dist="${d}">${d}</button>`;
+    });
+    container.innerHTML = html;
+
+    container.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.district = btn.dataset.dist;
+        renderDistrictChips();
+        renderProjectsAndMarkers();
+      });
+    });
+  }
+
+  function renderProjectsAndMarkers() {
+    const list = getFilteredProjects();
+    const listEl = $('#project-list');
+    const hasFilter = state.search.trim() !== '' || state.cityId !== 'all' || state.status !== 'all' || state.district !== 'all';
+
+    $('#project-count').textContent = t('map.projectsCount', { n: list.length });
+    $('#reset-filters-btn').hidden = !hasFilter;
+
+    // 重繪清單
+    if (list.length === 0) {
+      const subText = state.cityId !== 'all' && state.search === '' ? t('map.cityEmptyTip') : t('map.noResultsSub');
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-ico">🏙️</div>
+          <h4>${t('map.noResults')}</h4>
+          <p>${subText}</p>
+          <a href="${DATA.brand.lineUrl}" target="_blank" rel="noopener" class="btn-outline" style="margin-bottom:8px;">💬 ${t('map.btnLine')}</a>
+        </div>
+      `;
+    } else {
+      listEl.innerHTML = list.map((p) => {
+        const cover = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
+        const statusLabel = t(`status.${p.status}`);
+        const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
+        const tags = (p.tags[state.lang] || p.tags.tw || []).slice(0, 3);
+
+        return `
+          <button type="button" class="project-card ${state.selectedProjectId === p.id ? 'active' : ''}" data-id="${p.id}">
+            <div class="project-card-media">
+              <img src="${cover}" alt="${Ltext(p.name)}" loading="lazy">
+              <div class="card-badges">
+                <span class="badge badge-${p.status}">${statusLabel}</span>
+                <span class="badge badge-dist">${Ltext(p.district)}</span>
+                ${distBadge}
+              </div>
+              <div class="card-price-ribbon">
+                <span class="card-price-main">${formatVndShort(p.unitPriceVnd)} / ㎡</span>
+                <span class="card-price-sub">${p.areaRangeText}</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-card-title">${Ltext(p.name)}</h3>
+              <div class="project-card-dev">
+                <span>${p.developer}</span>
+                <span>${Ltext(p.handover)}</span>
+              </div>
+              <div class="project-card-specs">
+                ${tags.map((tag) => `<span class="spec-pill">${tag}</span>`).join('')}
+              </div>
+              <div class="card-footer-row">
+                <span>${Ltext(p.unitTypes)}</span>
+                <span class="card-detail-cta">${t('map.detailBtn')} ›</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.project-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const pid = card.dataset.id;
+          focusProjectOnMap(pid);
+          openProjectModal(pid);
+        });
+      });
+    }
+
+    // 重繪地圖地標
+    if (markersLayer) {
+      markersLayer.clearLayers();
+      projectMarkers.clear();
+      renderOfficeMarker();
+
+      list.forEach((p) => {
+        const icon = L.divIcon({
+          className: 'gs-pin-wrap',
+          html: `<div class="gs-pin ${state.selectedProjectId === p.id ? 'active' : ''}">🏢 ${Ltext(p.name).split('–')[0].trim()}</div>`,
+          iconSize: [0, 0]
+        });
+        const marker = L.marker([p.lat, p.lng], { icon }).addTo(markersLayer);
+        marker.on('click', () => {
+          focusProjectOnMap(p.id);
+          openProjectModal(p.id);
+        });
+        projectMarkers.set(p.id, marker);
+      });
+    }
+
+    // 更新手機版底部快速預覽卡
+    const peekEl = $('#mobile-peek');
+    if (peekEl) {
+      const target = list.find((item) => item.id === state.selectedProjectId) || list[0];
+      if (!target) {
+        peekEl.hidden = true;
+      } else {
+        const cover = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
+        peekEl.hidden = false;
+        peekEl.innerHTML = `
+          <img src="${cover}" alt="${Ltext(target.name)}">
+          <div class="mobile-peek-info">
+            <div class="mobile-peek-title">${Ltext(target.name)}</div>
+            <div class="mobile-peek-sub">${Ltext(target.district)} ・ ${target.developer}</div>
+            <div class="mobile-peek-price">${formatVndShort(target.unitPriceVnd)} / ㎡</div>
+          </div>
+          <span class="mobile-peek-go">${t('map.detailBtn')} ›</span>
+        `;
+        peekEl.onclick = () => openProjectModal(target.id);
+      }
+    }
+  }
+
+  function focusProjectOnMap(projectId) {
+    state.selectedProjectId = projectId;
+    const p = DATA.projects.find((item) => item.id === projectId);
+    if (p && map) {
+      map.flyTo([p.lat, p.lng], 14, { duration: 0.65 });
+    }
+    $$('.project-card').forEach((c) => c.classList.toggle('active', c.dataset.id === projectId));
+  }
+
+  function updateMobileToggleButton() {
+    $('#mobile-toggle-ico').textContent = state.mobileListOpen ? '🗺️' : '📋';
+    $('#mobile-toggle-label').textContent = state.mobileListOpen ? t('map.viewMap') : t('map.viewList');
+    $('#view-map').classList.toggle('mobile-list-open', state.mobileListOpen);
+  }
+
+  function bindMapControls() {
+    const searchInput = $('#search-input');
+    const clearBtn = $('#search-clear');
+
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value;
+      clearBtn.hidden = !state.search;
+      renderProjectsAndMarkers();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      state.search = '';
+      searchInput.value = '';
+      clearBtn.hidden = true;
+      renderProjectsAndMarkers();
+    });
+
+    $('#reset-filters-btn').addEventListener('click', () => {
+      state.search = '';
+      state.cityId = 'all';
+      state.status = 'all';
+      state.district = 'all';
+      searchInput.value = '';
+      clearBtn.hidden = true;
+      renderCityChips();
+      renderStatusChips();
+      renderDistrictChips();
+      renderProjectsAndMarkers();
+    });
+
+    $('#btn-office').addEventListener('click', () => {
+      state.mobileListOpen = false;
+      updateMobileToggleButton();
+      const off = DATA.brand.office;
+      if (map) {
+        map.flyTo([off.lat, off.lng], 15, { duration: 0.7 });
+        setTimeout(() => {
+          if (officeMarker) officeMarker.openPopup();
+        }, 720);
+      }
+    });
+
+    $('#btn-nearest').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showToast(t('map.locationDenied'));
+        return;
+      }
+      showToast(t('map.locating'));
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          renderProjectsAndMarkers();
+          const sorted = getFilteredProjects();
+          if (sorted.length > 0) {
+            showToast(t('map.nearestDone', { name: Ltext(sorted[0].name) }));
+            focusProjectOnMap(sorted[0].id);
+          }
+        },
+        () => showToast(t('map.locationDenied')),
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+
+    $('#btn-map-theme').addEventListener('click', () => {
+      state.mapTheme = state.mapTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('gs_map_theme', state.mapTheme);
+      applyMapTiles();
+    });
+
+    $('#btn-mobile-toggle').addEventListener('click', () => {
+      state.mobileListOpen = !state.mobileListOpen;
+      updateMobileToggleButton();
+    });
+  }
+
+  // =========================================================================
+  // 4. 建案詳情彈窗與圖片全螢幕燈箱
+  // =========================================================================
+  function openProjectModal(projectId) {
+    const p = DATA.projects.find((item) => item.id === projectId);
+    if (!p) return;
+    state.selectedProjectId = projectId;
+
+    const images = p.images || [];
+    const activeImg = images[0] || { src: './assets/icons/og-cover.jpg', caption: { tw: '' } };
+    const grabUrl = buildGrabUrl(p.lat, p.lng, Ltext(p.name));
+
+    // 以目前匯率換算參考最低總價
+    const usdMin = p.totalPriceMinVnd / state.rates.VND;
+    const approxText = state.lang === 'en'
+      ? t('map.approxConvert', {
+          twd: ((usdMin * state.rates.TWD) / 1e6).toFixed(2),
+          usd: Math.round(usdMin / 1000).toLocaleString()
+        })
+      : t('map.approxConvert', {
+          twd: Math.round((usdMin * state.rates.TWD) / 10000).toLocaleString(),
+          usd: (usdMin / 10000).toFixed(1)
+        });
+
+    const tags = p.tags[state.lang] || p.tags.tw || [];
+
+    $('#modal-body').innerHTML = `
+      <div class="modal-hero">
+        <img id="modal-main-img" class="modal-hero-img" src="${activeImg.src}" alt="${Ltext(p.name)}">
+        <div class="modal-hero-caption">
+          <span id="modal-main-caption">${Ltext(activeImg.caption)}</span>
+          <span class="zoom-pill">🔍 ${t('map.gallery').split('（')[0]}</span>
+        </div>
+      </div>
+
+      ${images.length > 1 ? `
+        <div class="thumb-strip" id="modal-thumbs">
+          ${images.map((img, idx) => `
+            <button type="button" class="thumb-item ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+              <img src="${img.src}" alt="${Ltext(img.caption)}">
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <div class="modal-content">
+        <div class="modal-title-row">
+          <span class="badge badge-${p.status}">${t(`status.${p.status}`)}</span>
+          <h2>${Ltext(p.name)}</h2>
+        </div>
+        <div class="modal-subtitle">${p.developer} ・ ${Ltext(p.locationText)}</div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <small>${t('map.pricePerSqm')}</small>
+            <strong>${Ltext(p.pricePerSqmText)}</strong>
+          </div>
+          <div class="kpi-card">
+            <small>${t('map.totalPrice')}</small>
+            <strong>${Ltext(p.totalPriceRangeText)}</strong>
+          </div>
+          <div class="kpi-card">
+            <small>${t('map.area')}</small>
+            <strong>${p.areaRangeText}</strong>
+          </div>
+          <div class="kpi-card">
+            <small>${t('map.handover')}</small>
+            <strong>${Ltext(p.handover)}</strong>
+          </div>
+        </div>
+        <p class="fx-approx">≈ ${approxText}</p>
+
+        <div class="modal-actions-grid">
+          <a href="${DATA.brand.lineUrl}" target="_blank" rel="noopener" class="btn-line-primary">
+            <span>💬</span><span>${t('map.btnLine')}</span>
+          </a>
+          <button type="button" id="modal-copy-inq" class="btn-outline">
+            <span>📋</span><span>${t('map.btnCopyInquiry')}</span>
+          </button>
+          <a href="${p.mapsUrl}" target="_blank" rel="noopener" class="btn-outline">
+            <span>🧭</span><span>${t('map.btnNavigate')}</span>
+          </a>
+          <a href="${grabUrl}" target="_blank" rel="noopener" class="btn-grab">
+            <span>🚗</span><span>${t('map.btnGrab')}</span>
+          </a>
+        </div>
+        <button type="button" id="modal-to-roi" class="btn-gold-full" style="margin-bottom: 18px;">
+          <span>🧮</span><span>${t('map.btnCalc')}</span>
+        </button>
+
+        <div class="spec-table">
+          <div class="spec-row"><span>${t('map.developer')}</span><div>${p.developer}</div></div>
+          <div class="spec-row"><span>${t('map.district')}</span><div>${Ltext(p.locationText)}</div></div>
+          <div class="spec-row"><span>${t('map.unitTypes')}</span><div>${Ltext(p.unitTypes)}</div></div>
+          <div class="spec-row"><span>${t('map.ownership')}</span><div>${Ltext(p.ownership)}</div></div>
+          <div class="spec-row"><span>${t('map.scale')}</span><div>${Ltext(p.scale)}</div></div>
+        </div>
+
+        <div class="modal-section">
+          <h4>${t('map.highlights')}</h4>
+          <div class="project-card-specs">
+            ${tags.map((tag) => `<span class="spec-pill">${tag}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4>${t('map.intro')}</h4>
+          <p>${Ltext(p.summary)}</p>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>${t('map.disclaimerTitle')}</strong>
+          ${Ltext(p.disclaimer)}
+        </div>
+      </div>
+    `;
+
+    let currentImgIdx = 0;
+    const mainImg = $('#modal-main-img');
+    const mainCap = $('#modal-main-caption');
+
+    mainImg.addEventListener('click', () => openLightbox(images, currentImgIdx));
+
+    $$('#modal-thumbs .thumb-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentImgIdx = Number(btn.dataset.idx);
+        const target = images[currentImgIdx];
+        mainImg.src = target.src;
+        mainCap.textContent = Ltext(target.caption);
+        $$('#modal-thumbs .thumb-item').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    $('#modal-copy-inq').addEventListener('click', () => {
+      const msg = t('map.inquiryTemplate', { name: Ltext(p.name) });
+      copyText(msg, t('map.copiedInquiry'));
+    });
+
+    $('#modal-to-roi').addEventListener('click', () => {
+      applyProjectToRoi(p);
+      closeProjectModal();
+      window._gsSwitchTab('roi');
+    });
+
+    $('#project-modal').hidden = false;
+  }
+
+  function closeProjectModal() {
+    $('#project-modal').hidden = true;
+  }
+
+  function openLightbox(images, startIdx) {
+    if (!images || images.length === 0) return;
+    state.lightboxImages = images;
+    state.lightboxIndex = startIdx;
+    renderLightboxFrame();
+    $('#lightbox').hidden = false;
+  }
+
+  function renderLightboxFrame() {
+    const img = state.lightboxImages[state.lightboxIndex];
+    if (!img) return;
+    $('#lb-img').src = img.src;
+    $('#lb-caption').textContent = `${state.lightboxIndex + 1} / ${state.lightboxImages.length}　${Ltext(img.caption)}`;
+  }
+
+  function bindModalAndLightbox() {
+    $('#modal-close').addEventListener('click', closeProjectModal);
+    $('#project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+
+    $('#lb-close').addEventListener('click', () => { $('#lightbox').hidden = true; });
+    $('#lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') $('#lightbox').hidden = true;
+    });
+    $('#lb-prev').addEventListener('click', () => {
+      state.lightboxIndex = (state.lightboxIndex - 1 + state.lightboxImages.length) % state.lightboxImages.length;
+      renderLightboxFrame();
+    });
+    $('#lb-next').addEventListener('click', () => {
+      state.lightboxIndex = (state.lightboxIndex + 1) % state.lightboxImages.length;
+      renderLightboxFrame();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!$('#lightbox').hidden) $('#lightbox').hidden = true;
+        else if (!$('#project-modal').hidden) closeProjectModal();
+      } else if (!$('#lightbox').hidden) {
+        if (e.key === 'ArrowLeft') $('#lb-prev').click();
+        if (e.key === 'ArrowRight') $('#lb-next').click();
+      }
+    });
+  }
+
+  // =========================================================================
+  // 5. 跨國買房匯率換算（自動抓取即時匯率 + 離線快取 + 自訂微調）
+  // =========================================================================
+  function loadSavedRates() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('gs_rates_v1') || 'null');
+      if (saved && saved.rates && saved.rates.VND) {
+        state.rates = Object.assign({}, DATA.fallbackRatesPerUsd, saved.rates);
+        state.rateSource = saved.source || 'fallback';
+      }
+    } catch (_) {}
+  }
+
+  function saveRates() {
+    try {
+      localStorage.setItem('gs_rates_v1', JSON.stringify({
+        rates: state.rates,
+        source: state.rateSource,
+        updatedAt: Date.now()
+      }));
+    } catch (_) {}
+  }
+
+  function fetchLiveRates(forceToast) {
+    if (state.rateSource === 'custom' && !forceToast) return;
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then((res) => res.json())
+      .then((json) => {
+        if (json && json.result === 'success' && json.rates && json.rates.VND) {
+          CURRENCIES.forEach((c) => {
+            if (json.rates[c.code]) state.rates[c.code] = json.rates[c.code];
+          });
+          state.rateSource = 'live';
+          saveRates();
+          renderRateSection();
+          calculateRoi();
+          if (forceToast) showToast(t('rate.liveBadge'));
+        }
+      })
+      .catch(() => {
+        if (forceToast) showToast(t('rate.fallbackBadge'));
+      });
+  }
+
+  function formatReadableUnit(code, amount) {
+    if (!isFinite(amount) || amount <= 0) return '';
+    if (code === 'VND') {
+      if (state.lang === 'en') {
+        return t('rate.readableVnd', { n: (amount / 1e9).toFixed(2) });
+      }
+      return t('rate.readableVnd', { n: (amount / 1e8).toFixed(2) });
+    }
+    if (state.lang !== 'en' && amount >= 10000) {
+      return `${t('rate.readableWan', { n: (amount / 10000).toFixed(1) })} ${t(`rate.currencies.${code}.name`)}`;
+    }
+    return '';
+  }
+
+  function renderRateSection() {
+    const badgeKey =
+      state.rateSource === 'live' ? 'rate.liveBadge' :
+      state.rateSource === 'custom' ? 'rate.customBadge' : 'rate.fallbackBadge';
+    $('#rate-status-badge').textContent = t(badgeKey);
+
+    // 快捷房產金額按鈕
+    const presets = t('rate.presetLabels') || [];
+    $('#rate-presets').innerHTML = presets.map((p, idx) =>
+      `<button type="button" class="preset-btn" data-pidx="${idx}">${p.label}</button>`
+    ).join('');
+    $$('#rate-presets .preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = presets[Number(btn.dataset.pidx)];
+        state.baseUsdAmount = p.val / state.rates[p.code];
+        syncCurrencyInputs(null);
+      });
+    });
+
+    // 自訂匯率欄位
+    $('#custom-rate-inputs').innerHTML = CURRENCIES.filter((c) => c.code !== 'USD').map((c) => `
+      <div class="custom-rate-item">
+        <label>${c.flag} ${c.code}</label>
+        <input type="number" step="any" data-rate-code="${c.code}" value="${Number(state.rates[c.code].toFixed(2))}">
+      </div>
+    `).join('');
+    $$('#custom-rate-inputs input').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        const v = parseFloat(inp.value);
+        if (v > 0) {
+          state.rates[inp.dataset.rateCode] = v;
+          state.rateSource = 'custom';
+          saveRates();
+          $('#rate-status-badge').textContent = t('rate.customBadge');
+          syncCurrencyInputs(null);
+          calculateRoi();
+        }
+      });
+    });
+
+    // 五大幣別輸入卡
+    $('#currency-list').innerHTML = CURRENCIES.map((c) => {
+      const info = t(`rate.currencies.${c.code}`);
+      const val = state.baseUsdAmount * state.rates[c.code];
+      return `
+        <div class="currency-card">
+          <div class="curr-code">
+            <span class="curr-flag">${c.flag}</span>
+            <div>
+              <strong>${c.code}</strong>
+              <small>${info.name}</small>
+            </div>
+          </div>
+          <div class="curr-input-wrap">
+            <input class="curr-input" type="text" inputmode="decimal" data-curr="${c.code}" value="${Math.round(val).toLocaleString('en-US')}">
+            <div class="curr-readable" data-readable="${c.code}">${formatReadableUnit(c.code, val)}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    $$('.curr-input').forEach((inp) => {
+      inp.addEventListener('focus', () => {
+        const raw = inp.value.replace(/,/g, '');
+        inp.value = raw;
+        inp.select();
+      });
+      inp.addEventListener('blur', () => {
+        const num = parseFloat(inp.value.replace(/,/g, ''));
+        if (isFinite(num)) inp.value = Math.round(num).toLocaleString('en-US');
+      });
+      inp.addEventListener('input', () => {
+        const clean = parseFloat(inp.value.replace(/,/g, ''));
+        if (!isFinite(clean) || clean < 0) return;
+        const code = inp.dataset.curr;
+        state.baseUsdAmount = clean / state.rates[code];
+        syncCurrencyInputs(code);
+      });
+    });
+  }
+
+  function syncCurrencyInputs(skipCode) {
+    CURRENCIES.forEach((c) => {
+      const val = state.baseUsdAmount * state.rates[c.code];
+      const inp = document.querySelector(`.curr-input[data-curr="${c.code}"]`);
+      const readable = document.querySelector(`[data-readable="${c.code}"]`);
+      if (inp && c.code !== skipCode) {
+        inp.value = Math.round(val).toLocaleString('en-US');
+      }
+      if (readable) {
+        readable.textContent = formatReadableUnit(c.code, val);
+      }
+    });
+  }
+
+  function bindRateEvents() {
+    $('#btn-refresh-rate').addEventListener('click', () => {
+      state.rateSource = 'fallback';
+      fetchLiveRates(true);
+    });
+    $('#btn-toggle-custom-rate').addEventListener('click', () => {
+      $('#custom-rate-panel').hidden = !$('#custom-rate-panel').hidden;
+    });
+    $('#btn-reset-rates').addEventListener('click', () => {
+      state.rates = Object.assign({}, DATA.fallbackRatesPerUsd);
+      state.rateSource = 'fallback';
+      saveRates();
+      renderRateSection();
+      fetchLiveRates(true);
+    });
+  }
+
+  // =========================================================================
+  // 6. 房價／租金投報（ROI）試算器
+  // =========================================================================
+  function renderRoiProjectPresets() {
+    const container = $('#roi-project-presets');
+    container.innerHTML = DATA.projects.map((p) =>
+      `<button type="button" class="chip" data-roi-pid="${p.id}">🏢 ${Ltext(p.name)}</button>`
+    ).join('');
+    container.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = DATA.projects.find((item) => item.id === btn.dataset.roiPid);
+        if (p) applyProjectToRoi(p);
+      });
+    });
+  }
+
+  function applyProjectToRoi(p) {
+    const area = p.defaultCalcAreaSqm || 70;
+    const estPriceBillion = Number(((p.unitPriceVnd * area) / 1e8).toFixed(1));
+    const estRentMillion = Math.round((p.defaultCalcRentVnd || 28000000) / 1e6);
+
+    $('#roi-price').value = estPriceBillion;
+    $('#roi-price-range').value = Math.min(200, Math.max(15, estPriceBillion));
+    $('#roi-area').value = area;
+    $('#roi-rent').value = estRentMillion;
+    calculateRoi();
+    showToast(`${Ltext(p.name)}`);
+  }
+
+  function calculateRoi() {
+    const priceBillion = parseFloat($('#roi-price').value) || 0; // 億越盾
+    const totalVnd = priceBillion * 1e8;
+    const areaSqm = parseFloat($('#roi-area').value) || 1;
+    const monthlyRentMillion = parseFloat($('#roi-rent').value) || 0;
+    const monthlyRentVnd = monthlyRentMillion * 1e6;
+    const downPct = Math.min(100, Math.max(0, parseFloat($('#roi-down').value) || 0));
+    const expensePct = Math.min(90, Math.max(0, parseFloat($('#roi-expense').value) || 0));
+    const loanRate = Math.max(0, parseFloat($('#roi-rate').value) || 0);
+    const loanYears = Math.max(1, parseFloat($('#roi-years').value) || 20);
+
+    // 匯率換算參考
+    const totalUsd = totalVnd / state.rates.VND;
+    const totalTwdWan = (totalUsd * state.rates.TWD) / 10000;
+    const totalCnyWan = (totalUsd * state.rates.CNY) / 10000;
+    const wanChar = state.lang === 'cn' ? '万' : '萬';
+    const pingChar = state.lang === 'en' ? 'ping' : '坪';
+    const moChar = state.lang === 'en' ? 'mo' : '月';
+    $('#roi-price-fx').textContent = state.lang === 'en'
+      ? `≈ US$ ${Math.round(totalUsd).toLocaleString()} | NT$ ${(totalTwdWan / 100).toFixed(2)}M | ¥ ${(totalCnyWan / 100).toFixed(2)}M`
+      : `≈ NT$ ${Math.round(totalTwdWan).toLocaleString()} ${wanChar} ｜ ¥ ${Math.round(totalCnyWan).toLocaleString()} ${wanChar} ｜ US$ ${Math.round(totalUsd).toLocaleString()}`;
+
+    const annualGrossVnd = monthlyRentVnd * 12;
+    const annualNetVnd = annualGrossVnd * (1 - expensePct / 100);
+
+    const grossYield = totalVnd > 0 ? (annualGrossVnd / totalVnd) * 100 : 0;
+    const netYield = totalVnd > 0 ? (annualNetVnd / totalVnd) * 100 : 0;
+    const payback = annualNetVnd > 0 ? totalVnd / annualNetVnd : 0;
+
+    // 單價（每平米 & 每坪，1 坪 = 3.305785 ㎡）
+    const pricePerSqmVnd = totalVnd / areaSqm;
+    const pricePerPingTwdWan = ((pricePerSqmVnd * 3.305785) / state.rates.VND) * state.rates.TWD / 10000;
+
+    // 自備款與貸款月付金
+    const downVnd = totalVnd * (downPct / 100);
+    const loanVnd = Math.max(0, totalVnd - downVnd);
+    let monthlyMortgageVnd = 0;
+    if (loanVnd > 0 && loanRate > 0) {
+      const r = loanRate / 100 / 12;
+      const n = loanYears * 12;
+      monthlyMortgageVnd = (loanVnd * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    } else if (loanVnd > 0 && loanRate === 0) {
+      monthlyMortgageVnd = loanVnd / (loanYears * 12);
+    }
+
+    const monthlyNetCashflowVnd = (annualNetVnd / 12) - monthlyMortgageVnd;
+
+    // 更新畫面
+    $('#res-gross-yield').textContent = `${grossYield.toFixed(2)}%`;
+    $('#res-net-yield').textContent = `${netYield.toFixed(2)}%`;
+
+    const annualNetTwdWan = ((annualNetVnd / state.rates.VND) * state.rates.TWD) / 10000;
+    const annualNetUsd = annualNetVnd / state.rates.VND;
+    $('#res-annual-net').textContent = state.lang === 'en'
+      ? `${(annualNetVnd / 1e9).toFixed(2)}B VND (≈ $${Math.round(annualNetUsd).toLocaleString()})`
+      : `${(annualNetVnd / 1e8).toFixed(2)} ${t('roi.billionVnd')}（≈ NT$${annualNetTwdWan.toFixed(1)}${wanChar} / $${Math.round(annualNetUsd).toLocaleString()}）`;
+    $('#res-payback').textContent = payback > 0 ? `${payback.toFixed(1)} ${t('roi.yearsUnit')}` : '-';
+    $('#res-unit-sqm').textContent = `${Math.round(pricePerSqmVnd / 1e6).toLocaleString()} ${t('roi.millionVnd')} / ㎡`;
+    $('#res-unit-ping').textContent = state.lang === 'en'
+      ? `≈ NT$ ${Math.round(pricePerPingTwdWan * 10000).toLocaleString()} / ${pingChar}`
+      : `≈ NT$ ${pricePerPingTwdWan.toFixed(1)} ${t('roi.wanTwd')} / ${pingChar}`;
+
+    const downTwdWan = ((downVnd / state.rates.VND) * state.rates.TWD) / 10000;
+    const downUsd = downVnd / state.rates.VND;
+    $('#res-down-amt').textContent = state.lang === 'en'
+      ? `${(downVnd / 1e9).toFixed(2)}B VND (≈ $${Math.round(downUsd).toLocaleString()})`
+      : `${(downVnd / 1e8).toFixed(2)} ${t('roi.billionVnd')}（≈ NT$${Math.round(downTwdWan).toLocaleString()}${wanChar}）`;
+
+    $('#res-mortgage').textContent = loanVnd <= 0
+      ? t('roi.noLoan')
+      : `${(monthlyMortgageVnd / 1e6).toFixed(1)} ${t('roi.millionVnd')} / ${moChar}`;
+
+    const cfTwd = ((monthlyNetCashflowVnd / state.rates.VND) * state.rates.TWD);
+    const cfUsd = monthlyNetCashflowVnd / state.rates.VND;
+    const cfSign = monthlyNetCashflowVnd >= 0 ? '+' : '';
+    $('#res-cashflow').textContent = state.lang === 'en'
+      ? `${cfSign}${(monthlyNetCashflowVnd / 1e6).toFixed(1)}M VND (≈ ${cfSign}$${Math.round(cfUsd).toLocaleString()})`
+      : `${cfSign}${(monthlyNetCashflowVnd / 1e6).toFixed(1)} ${t('roi.millionVnd')}（≈ NT$${cfSign}${Math.round(cfTwd).toLocaleString()}）`;
+  }
+
+  function bindRoiEvents() {
+    const priceInput = $('#roi-price');
+    const priceRange = $('#roi-price-range');
+
+    priceInput.addEventListener('input', () => {
+      priceRange.value = Math.min(200, Math.max(15, parseFloat(priceInput.value) || 15));
+      calculateRoi();
+    });
+    priceRange.addEventListener('input', () => {
+      priceInput.value = priceRange.value;
+      calculateRoi();
+    });
+
+    ['#roi-area', '#roi-rent', '#roi-down', '#roi-expense', '#roi-rate', '#roi-years'].forEach((id) => {
+      $(id).addEventListener('input', calculateRoi);
+    });
+  }
+
+  // =========================================================================
+  // 7. 買房須知／稅費與法規指南
+  // =========================================================================
+  function renderGuideSection() {
+    // 最新建案動態
+    $('#updates-list').innerHTML = DATA.updates.map((u) => `
+      <article class="update-card">
+        <div class="update-meta">
+          <span class="badge badge-presale">${Ltext(u.badge)}</span>
+          <span style="font-size:0.78rem;color:var(--text-muted);">${u.date}</span>
+        </div>
+        <h4>${Ltext(u.title)}</h4>
+        <p>${Ltext(u.desc)}</p>
+        ${u.projectId ? `<button type="button" class="btn-outline-sm" data-goto-project="${u.projectId}">🗺️ ${t('guide.viewProject')}</button>` : ''}
+      </article>
+    `).join('');
+
+    $$('[data-goto-project]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.gotoProject;
+        window._gsSwitchTab('map');
+        setTimeout(() => {
+          focusProjectOnMap(pid);
+          openProjectModal(pid);
+        }, 120);
+      });
+    });
+
+    // 外國人買房核心攻略手風琴
+    const items = t('guide.items') || [];
+    $('#guide-accordion').innerHTML = items.map((item, idx) => `
+      <details class="accordion-item" ${idx === 0 ? 'open' : ''}>
+        <summary><span>${item.icon} ${item.title}</span></summary>
+        <div class="accordion-body">
+          <ul>
+            ${item.bullets.map((b) => `<li>${b}</li>`).join('')}
+          </ul>
+        </div>
+      </details>
+    `).join('');
+  }
+
+  // =========================================================================
+  // 8. 聯絡我們與 PWA 手機桌面設定
+  // =========================================================================
+  function renderContactDynamic() {
+    const off = DATA.brand.office;
+    $('#contact-office-addr').textContent = Ltext(off.address);
+    $('#contact-office-nav').href = off.mapsUrl;
+    $('#contact-office-grab').href = buildGrabUrl(off.lat, off.lng, 'Citilight Tower - Giang Son Property');
+
+    const iosSteps = t('contact.iosSteps') || [];
+    const androidSteps = t('contact.androidSteps') || [];
+    $('#ios-steps').innerHTML = iosSteps.map((s) => `<li>${s}</li>`).join('');
+    $('#android-steps').innerHTML = androidSteps.map((s) => `<li>${s}</li>`).join('');
+  }
+
+  function bindContactEvents() {
+    $('#btn-copy-line').addEventListener('click', () => {
+      copyText(DATA.brand.lineId, t('contact.copiedLineId'));
+    });
+
+    $('#btn-copy-share').addEventListener('click', () => {
+      const base = window.location.origin + window.location.pathname;
+      const shareUrl = `${base}?openExternalBrowser=1`;
+      copyText(shareUrl, t('contact.copiedShare'));
+    });
+  }
+
+  function initPwaInstall() {
+    // 註冊 Service Worker（僅在 http/https 環境，如 GitHub Pages）
+    if ('serviceWorker' in navigator && /^https?:/.test(window.location.protocol)) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredPrompt = e;
+      $('#btn-pwa-install').hidden = false;
+    });
+
+    $('#btn-pwa-install').addEventListener('click', async () => {
+      if (!state.deferredPrompt) return;
+      state.deferredPrompt.prompt();
+      await state.deferredPrompt.userChoice;
+      state.deferredPrompt = null;
+      $('#btn-pwa-install').hidden = true;
+    });
+  }
+
+  // 啟動
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

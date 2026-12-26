@@ -1,0 +1,4166 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>越南江山不動產｜精選公寓地圖與置產工具</title>
+  <meta name="description" content="越南江山不動產（Giang Son Property）精選公寓地圖、跨國買房匯率換算、房價與租金投報試算、越南買房稅費與法規指南。">
+
+  <!-- Open Graph / LINE 分享預覽 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="越南江山不動產｜精選公寓地圖與置產工具">
+  <meta property="og:description" content="精選公寓建案地圖、一鍵導航與 Grab 叫車、匯率換算、租金投報試算與越南置產攻略。">
+  <meta property="og:image" content="./assets/icons/og-cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- PWA 手機桌面圖示與全螢幕設定 -->
+  <meta name="theme-color" content="#262F56">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="越南江山">
+
+  <!-- 字體與免費開源地圖引擎 Leaflet -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <style>
+/* ==========================================================================
+   越南江山不動產 (GIANG SON PROPERTY) — 深海軍藍 × 香檳金 精品深色主題
+   Logo 主色取樣：#262F56（海軍藍）× #DFC57B / #C5A052（金屬金）
+   ========================================================================== */
+
+:root {
+  --navy-950: #0c1222;
+  --navy-900: #131b33;
+  --navy-850: #1a2342;
+  --navy-800: #262f56; /* 與品牌 Logo 底色完全一致 */
+  --navy-700: #313d6e;
+
+  --gold-300: #f0dfa2;
+  --gold-400: #dfc57b;
+  --gold-500: #c5a052;
+  --gold-600: #9d7a34;
+  --gold-grad: linear-gradient(135deg, #ebd797 0%, #c8a253 55%, #b38a3d 100%);
+
+  --text-main: #f5f3ec;
+  --text-sub: #b4bdd6;
+  --text-muted: #8490b3;
+
+  --border: rgba(223, 197, 123, 0.2);
+  --border-strong: rgba(223, 197, 123, 0.45);
+  --surface-glass: rgba(19, 27, 51, 0.88);
+  --shadow-lg: 0 18px 46px rgba(5, 9, 20, 0.55);
+
+  --green-line: #06c755;
+  --green-grab: #00b14f;
+  --emerald: #34d399;
+
+  --topbar-h: 64px;
+  --tabbar-h: 64px;
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif TC", "Cinzel", Georgia, serif;
+
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--navy-950);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+@supports (-webkit-touch-callout: none) {
+  html, body { height: -webkit-fill-available; }
+}
+
+[hidden] { display: none !important; }
+button { font: inherit; color: inherit; cursor: pointer; border: none; background: none; }
+a { color: inherit; text-decoration: none; }
+input { font: inherit; color: inherit; }
+
+/* ---------- 啟動畫面 ---------- */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: radial-gradient(circle at 50% 38%, #2e3968 0%, #262f56 45%, #121a30 100%);
+  display: grid;
+  place-items: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease;
+}
+.splash.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-inner {
+  text-align: center;
+  padding: 24px;
+}
+.splash-inner img {
+  border-radius: 22px;
+  border: 2px solid var(--border-strong);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  margin-bottom: 14px;
+}
+.splash-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-300);
+}
+.splash-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--text-sub);
+  margin-top: 4px;
+}
+.splash-loader {
+  width: 140px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  margin: 18px auto 0;
+  overflow: hidden;
+}
+.splash-loader span {
+  display: block;
+  width: 55%;
+  height: 100%;
+  background: var(--gold-grad);
+  animation: splashMove 1s ease-in-out infinite alternate;
+}
+@keyframes splashMove {
+  from { transform: translateX(-20%); }
+  to { transform: translateX(110%); }
+}
+
+/* ---------- 頂部導覽列 ---------- */
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 900;
+  height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-inline: 16px;
+  background: linear-gradient(180deg, #262f56 0%, #1b2444 100%);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 4px 20px rgba(5, 9, 20, 0.35);
+}
+
+.topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+.topbar-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--border-strong);
+  object-fit: cover;
+  flex: none;
+  background: var(--navy-800);
+}
+.topbar-titles {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.topbar-titles h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--gold-300);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.topbar-titles small {
+  font-size: 0.72rem;
+  color: var(--text-sub);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.desktop-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text-sub);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+.nav-pill:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-main);
+}
+.nav-pill.active {
+  background: rgba(223, 197, 123, 0.16);
+  border-color: var(--border-strong);
+  color: var(--gold-300);
+  font-weight: 700;
+}
+
+.lang-switch {
+  display: inline-flex;
+  background: rgba(12, 18, 34, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  flex: none;
+}
+.lang-btn {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-sub);
+  transition: all 0.18s ease;
+}
+.lang-btn.active {
+  background: var(--gold-grad);
+  color: #131a31;
+}
+
+/* ---------- 主工作區 ---------- */
+.workspace {
+  position: fixed;
+  top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.view {
+  width: 100%;
+  height: 100%;
+}
+.view-scroll {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: radial-gradient(circle at 80% 0%, rgba(38, 47, 86, 0.45) 0%, var(--navy-950) 55%);
+}
+
+.page-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 18px 48px;
+}
+
+.page-head {
+  margin-bottom: 18px;
+}
+.page-head h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  color: var(--gold-300);
+  letter-spacing: 0.04em;
+}
+.page-head p {
+  margin: 0;
+  color: var(--text-sub);
+  font-size: 0.92rem;
+}
+
+.panel-card {
+  background: linear-gradient(160deg, rgba(31, 41, 77, 0.92), rgba(20, 27, 50, 0.96));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 16px;
+  box-shadow: 0 10px 28px rgba(4, 8, 18, 0.35);
+}
+.panel-label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--gold-400);
+  margin-bottom: 10px;
+  display: block;
+}
+.panel-desc {
+  margin: 0 0 14px;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+.gold-heading {
+  margin: 0 0 12px;
+  font-size: 1.08rem;
+  color: var(--gold-300);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.section-subtitle {
+  margin: 22px 0 12px;
+  font-size: 1rem;
+  color: var(--gold-400);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-subtitle::before {
+  content: "";
+  width: 4px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--gold-grad);
+}
+
+/* ---------- 分頁 1：公寓地圖 ---------- */
+.view-map {
+  display: grid;
+  grid-template-columns: 410px minmax(0, 1fr);
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  background: var(--navy-900);
+  border-right: 1px solid var(--border);
+  z-index: 20;
+}
+
+.filter-header {
+  padding: 14px 16px 10px;
+  background: linear-gradient(180deg, #1b2444 0%, #141c36 100%);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  gap: 10px;
+}
+
+.search-box {
+  position: relative;
+}
+.search-ico {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 17px;
+  height: 17px;
+  color: var(--gold-400);
+  pointer-events: none;
+}
+#search-input {
+  width: 100%;
+  height: 42px;
+  padding: 0 36px 0 38px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(12, 18, 34, 0.72);
+  color: var(--text-main);
+  outline: none;
+  transition: border-color 0.2s;
+}
+#search-input:focus { border-color: var(--gold-400); }
+#search-input::placeholder { color: var(--text-muted); }
+.search-clear {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: var(--text-sub);
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 0.78rem;
+}
+
+.chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--text-sub);
+  background: rgba(12, 18, 34, 0.6);
+  border: 1px solid rgba(180, 189, 214, 0.2);
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+.chip.active {
+  background: var(--gold-grad);
+  color: #131a31;
+  border-color: transparent;
+  font-weight: 700;
+}
+.chip .chip-count {
+  font-size: 0.74rem;
+  opacity: 0.78;
+}
+.chip-row-sm .chip {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+}
+
+.list-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  padding-top: 2px;
+}
+.text-btn {
+  color: var(--gold-400);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 12px 14px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.project-card {
+  background: linear-gradient(155deg, #1d2648 0%, #151d38 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+  width: 100%;
+  padding: 0;
+}
+.project-card:hover,
+.project-card.active {
+  border-color: var(--gold-400);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(5, 9, 20, 0.5);
+}
+.project-card-media {
+  position: relative;
+  height: 160px;
+  background: var(--navy-800);
+  overflow: hidden;
+}
+.project-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+.project-card:hover .project-card-media img {
+  transform: scale(1.04);
+}
+.card-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  gap: 6px;
+}
+.badge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+.badge-presale {
+  background: rgba(223, 197, 123, 0.92);
+  color: #131a31;
+}
+.badge-construction {
+  background: rgba(96, 165, 250, 0.92);
+  color: #0d162c;
+}
+.badge-ready {
+  background: rgba(52, 211, 153, 0.92);
+  color: #0b241d;
+}
+.badge-dist {
+  background: rgba(12, 18, 34, 0.8);
+  color: var(--gold-300);
+  border: 1px solid var(--border);
+}
+.card-price-ribbon {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 22px 12px 9px;
+  background: linear-gradient(180deg, transparent 0%, rgba(12, 18, 34, 0.92) 100%);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.card-price-main {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--gold-300);
+}
+.card-price-sub {
+  font-size: 0.76rem;
+  color: var(--text-sub);
+}
+
+.project-card-body {
+  padding: 12px 14px 14px;
+}
+.project-card-title {
+  margin: 0 0 3px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.project-card-dev {
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  margin-bottom: 8px;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.project-card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.spec-pill {
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(223, 197, 123, 0.1);
+  border: 1px solid rgba(223, 197, 123, 0.22);
+  color: var(--gold-300);
+}
+.card-footer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 9px;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+}
+.card-detail-cta {
+  color: var(--gold-400);
+  font-weight: 700;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 38px 18px;
+  color: var(--text-sub);
+}
+.empty-state .empty-ico {
+  font-size: 2.3rem;
+  margin-bottom: 10px;
+}
+.empty-state h4 {
+  margin: 0 0 6px;
+  color: var(--gold-300);
+}
+.empty-state p {
+  margin: 0 0 14px;
+  font-size: 0.86rem;
+}
+
+/* ---------- 地圖畫布與自訂地標 ---------- */
+.map-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--navy-950);
+}
+.map-canvas {
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: var(--navy-950);
+}
+/* 免費 OpenStreetMap 圖磚搭配深邃海軍藍夜間濾鏡（免 API Key、永不失效） */
+.map-canvas.map-theme-dark .leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(195deg) brightness(86%) contrast(94%) saturate(65%);
+}
+.map-canvas.map-theme-dark .leaflet-control-attribution {
+  background: rgba(12, 18, 34, 0.72);
+  color: var(--text-muted);
+}
+.map-canvas.map-theme-dark .leaflet-control-attribution a {
+  color: var(--gold-400);
+}
+
+.map-float-top {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 500;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.map-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  font-size: 0.82rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 18px rgba(5, 9, 20, 0.45);
+  transition: all 0.2s ease;
+}
+.map-fab:hover {
+  background: var(--navy-800);
+  border-color: var(--gold-300);
+  color: var(--gold-300);
+}
+
+.mobile-view-toggle {
+  display: none;
+}
+.mobile-peek {
+  display: none;
+}
+
+/* Leaflet 自訂精品金標 */
+.gs-pin-wrap {
+  background: transparent;
+  border: none;
+}
+.gs-pin {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #262f56 0%, #171f3b 100%);
+  border: 2px solid var(--gold-400);
+  color: var(--gold-300);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 8px 22px rgba(5, 9, 20, 0.6);
+  transform: translate(-50%, -100%);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.gs-pin::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  border-width: 7px 6px 0 6px;
+  border-style: solid;
+  border-color: var(--gold-400) transparent transparent transparent;
+}
+.gs-pin:hover,
+.gs-pin.active {
+  background: var(--gold-grad);
+  color: #131a31;
+  transform: translate(-50%, -108%) scale(1.06);
+}
+.gs-pin.office-pin {
+  background: #131b33;
+  border-color: #f5f3ec;
+  color: #f5f3ec;
+}
+.gs-pin.office-pin::after {
+  border-color: #f5f3ec transparent transparent transparent;
+}
+
+/* Leaflet Popup 暗金風格 */
+.leaflet-popup-content-wrapper {
+  background: #18213f;
+  color: var(--text-main);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  box-shadow: var(--shadow-lg);
+}
+.leaflet-popup-tip { background: #18213f; }
+.leaflet-container a.leaflet-popup-close-button { color: var(--gold-300); }
+.popup-card { min-width: 210px; font-family: var(--font-sans); }
+.popup-card h4 { margin: 0 0 4px; color: var(--gold-300); font-size: 0.96rem; }
+.popup-card p { margin: 0 0 10px; font-size: 0.82rem; color: var(--text-sub); }
+.popup-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.popup-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--gold-grad);
+  color: #131a31 !important;
+}
+.popup-btn-alt {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-main) !important;
+  border: 1px solid var(--border);
+}
+
+/* ---------- 建案詳情彈窗 Modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(7, 11, 24, 0.76);
+  backdrop-filter: blur(6px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+.modal-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  background: var(--navy-900);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 30;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(12, 18, 34, 0.82);
+  border: 1px solid var(--border-strong);
+  color: var(--gold-300);
+  font-size: 1rem;
+  display: grid;
+  place-items: center;
+}
+.modal-body {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-hero {
+  position: relative;
+  background: #0d1326;
+}
+.modal-hero-img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+.modal-hero-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px 16px 10px;
+  background: linear-gradient(180deg, transparent, rgba(12, 18, 34, 0.92));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-main);
+}
+.zoom-pill {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(223, 197, 123, 0.2);
+  border: 1px solid var(--border-strong);
+  color: var(--gold-300);
+  font-size: 0.74rem;
+  white-space: nowrap;
+}
+
+.thumb-strip {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  overflow-x: auto;
+  background: #10172c;
+  border-bottom: 1px solid var(--border);
+}
+.thumb-item {
+  flex: none;
+  width: 78px;
+  height: 54px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  opacity: 0.65;
+  transition: all 0.18s;
+}
+.thumb-item.active,
+.thumb-item:hover {
+  border-color: var(--gold-400);
+  opacity: 1;
+}
+.thumb-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.modal-content {
+  padding: 18px 20px 26px;
+}
+.modal-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.modal-title-row h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.38rem;
+  color: var(--gold-300);
+}
+.modal-subtitle {
+  color: var(--text-sub);
+  font-size: 0.88rem;
+  margin-bottom: 14px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 10px;
+}
+.kpi-card {
+  background: rgba(38, 47, 86, 0.45);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.kpi-card small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-sub);
+  margin-bottom: 2px;
+}
+.kpi-card strong {
+  font-size: 0.94rem;
+  color: var(--gold-300);
+}
+.fx-approx {
+  font-size: 0.8rem;
+  color: var(--emerald);
+  margin: 0 0 16px;
+}
+
+.modal-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+  margin-bottom: 18px;
+}
+.btn-gold-full,
+.btn-line-primary,
+.btn-grab,
+.btn-outline,
+.btn-navy-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 14px;
+  border-radius: 11px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+.btn-gold-full:hover,
+.btn-line-primary:hover,
+.btn-grab:hover,
+.btn-outline:hover,
+.btn-navy-action:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.btn-gold-full {
+  background: var(--gold-grad);
+  color: #131a31;
+  width: 100%;
+}
+.btn-line-primary {
+  background: linear-gradient(135deg, #06c755 0%, #059e43 100%);
+  color: #ffffff;
+}
+.btn-grab {
+  background: linear-gradient(135deg, #00b14f 0%, #008c3e 100%);
+  color: #ffffff;
+}
+.btn-outline {
+  background: rgba(38, 47, 86, 0.55);
+  border: 1px solid var(--border-strong);
+  color: var(--gold-300);
+}
+.btn-outline-sm {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(38, 47, 86, 0.5);
+  color: var(--gold-300);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.btn-navy-action {
+  background: rgba(38, 47, 86, 0.7);
+  border: 1px solid var(--border);
+  color: var(--text-main);
+  justify-content: flex-start;
+  text-align: left;
+  padding: 13px 15px;
+}
+
+.spec-table {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 18px;
+}
+.spec-row {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  gap: 10px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.88rem;
+}
+.spec-row span { color: var(--text-muted); }
+.spec-row div { color: var(--text-main); }
+
+.modal-section { margin-bottom: 16px; }
+.modal-section h4 {
+  margin: 0 0 8px;
+  font-size: 0.92rem;
+  color: var(--gold-400);
+}
+.modal-section p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-sub);
+}
+
+.disclaimer-box {
+  background: rgba(12, 18, 34, 0.65);
+  border: 1px solid rgba(180, 189, 214, 0.2);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.disclaimer-box strong {
+  display: block;
+  color: var(--text-sub);
+  margin-bottom: 3px;
+}
+
+/* ---------- 圖片燈箱 Lightbox ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: rgba(5, 8, 18, 0.95);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.lb-stage {
+  max-width: 94vw;
+  max-height: 88vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.lb-stage img {
+  max-width: 92vw;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #0d1326;
+}
+.lb-caption {
+  color: var(--gold-300);
+  font-size: 0.9rem;
+  text-align: center;
+}
+.lb-btn {
+  position: fixed;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(38, 47, 86, 0.85);
+  border: 1px solid var(--border-strong);
+  color: var(--gold-300);
+  font-size: 1.4rem;
+  display: grid;
+  place-items: center;
+}
+.lb-close { top: 18px; right: 18px; font-size: 1.1rem; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+
+/* ---------- 分頁 2：匯率換算 ---------- */
+.rate-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+}
+.status-pill {
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  color: var(--emerald);
+}
+.rate-actions { display: flex; gap: 8px; }
+
+.preset-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.preset-btn {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(12, 18, 34, 0.65);
+  border: 1px solid var(--border);
+  color: var(--gold-300);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+.preset-btn:hover {
+  background: var(--gold-grad);
+  color: #131a31;
+}
+
+.custom-rate-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 0.86rem;
+  color: var(--gold-300);
+}
+.custom-rate-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+.custom-rate-item label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+}
+.custom-rate-item input {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(12, 18, 34, 0.75);
+}
+
+.currency-list {
+  display: grid;
+  gap: 10px;
+}
+.currency-card {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(155deg, #1d2648 0%, #151d38 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+}
+.currency-card:focus-within {
+  border-color: var(--gold-400);
+  box-shadow: 0 0 0 2px rgba(223, 197, 123, 0.16);
+}
+.curr-code {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.curr-flag { font-size: 1.5rem; }
+.curr-code strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--gold-300);
+}
+.curr-code small {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-sub);
+}
+.curr-input-wrap { text-align: right; }
+.curr-input {
+  width: 100%;
+  text-align: right;
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+.curr-readable {
+  font-size: 0.78rem;
+  color: var(--gold-400);
+  margin-top: 2px;
+}
+
+/* ---------- 分頁 3：投報試算 ---------- */
+.preset-project-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.preset-project-bar .panel-label { margin-bottom: 0; }
+
+.roi-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 16px;
+}
+.field-group { margin-bottom: 12px; }
+.field-group label {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  margin-bottom: 5px;
+}
+.input-with-unit {
+  display: flex;
+  align-items: center;
+  background: rgba(12, 18, 34, 0.75);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0 12px;
+}
+.input-with-unit:focus-within { border-color: var(--gold-400); }
+.input-with-unit input {
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.input-with-unit span {
+  font-size: 0.78rem;
+  color: var(--gold-400);
+  white-space: nowrap;
+  margin-left: 8px;
+}
+input[type="range"] {
+  width: 100%;
+  margin-top: 8px;
+  accent-color: var(--gold-400);
+}
+.field-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--emerald);
+  margin-top: 4px;
+}
+
+.roi-hero-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.metric-box {
+  background: rgba(12, 18, 34, 0.6);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 12px;
+  text-align: center;
+}
+.metric-label {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--text-sub);
+  margin-bottom: 4px;
+}
+.metric-val {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: var(--gold-300);
+  font-variant-numeric: tabular-nums;
+}
+
+.roi-detail-rows {
+  display: grid;
+  gap: 9px;
+  margin-bottom: 16px;
+}
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.86rem;
+}
+.detail-row span { color: var(--text-sub); }
+.detail-row strong {
+  color: var(--text-main);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 分頁 4：買房須知 ---------- */
+.updates-list {
+  display: grid;
+  gap: 12px;
+}
+.update-card {
+  background: linear-gradient(135deg, rgba(38, 47, 86, 0.85), rgba(20, 27, 50, 0.95));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.update-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.update-card h4 {
+  margin: 0 0 6px;
+  color: var(--gold-300);
+  font-size: 1.04rem;
+}
+.update-card p {
+  margin: 0 0 12px;
+  color: var(--text-sub);
+  font-size: 0.88rem;
+}
+
+.accordion-list {
+  display: grid;
+  gap: 10px;
+}
+.accordion-item {
+  background: linear-gradient(160deg, rgba(28, 37, 68, 0.9), rgba(18, 25, 47, 0.95));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.accordion-item summary {
+  list-style: none;
+  padding: 15px 18px;
+  font-weight: 700;
+  color: var(--gold-300);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.accordion-item summary::-webkit-details-marker { display: none; }
+.accordion-item summary::after {
+  content: "＋";
+  color: var(--gold-400);
+  font-size: 1.1rem;
+  flex: none;
+}
+.accordion-item[open] summary::after { content: "－"; }
+.accordion-body {
+  padding: 0 18px 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.accordion-body ul {
+  margin: 12px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 8px;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+
+/* ---------- 分頁 5：聯絡我們 ---------- */
+.contact-hero-card {
+  background: radial-gradient(circle at 50% 0%, #313d6e 0%, #262f56 42%, #151d38 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 26px 20px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+.contact-hero-logo {
+  width: 150px;
+  max-width: 55%;
+  border-radius: 14px;
+  border: 1.5px solid var(--border-strong);
+  margin-bottom: 12px;
+  box-shadow: 0 10px 26px rgba(5, 9, 20, 0.45);
+}
+.contact-hero-card h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  color: var(--gold-300);
+}
+.contact-hero-card p {
+  margin: 0 auto 18px;
+  max-width: 520px;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+.contact-cta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+  text-align: left;
+}
+.contact-cta-grid .btn-line-primary {
+  justify-content: flex-start;
+  padding: 13px 15px;
+}
+.btn-ico { font-size: 1.4rem; }
+.contact-cta-grid small {
+  display: block;
+  font-weight: 400;
+  opacity: 0.85;
+  font-size: 0.78rem;
+}
+
+.office-addr {
+  margin: 0 0 12px;
+  color: var(--text-main);
+  font-weight: 600;
+}
+.action-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.pwa-steps-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.pwa-step-card {
+  background: rgba(12, 18, 34, 0.55);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+}
+.pwa-step-card h4 {
+  margin: 0 0 8px;
+  font-size: 0.9rem;
+  color: var(--gold-300);
+}
+.pwa-step-card ol {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-sub);
+  font-size: 0.84rem;
+  display: grid;
+  gap: 6px;
+}
+
+.footnote {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin: 14px 0 8px;
+  line-height: 1.6;
+}
+.site-footer {
+  text-align: center;
+  padding: 18px 0 8px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ---------- 手機版底部 Tab Bar ---------- */
+.tabbar {
+  display: none;
+}
+
+/* ---------- Toast ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--tabbar-h) + 18px);
+  transform: translateX(-50%);
+  z-index: 2500;
+  background: #262f56;
+  color: var(--gold-300);
+  border: 1px solid var(--gold-400);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* ==========================================================================
+   RWD 手機與平板響應式設計
+   ========================================================================== */
+@media (max-width: 920px) {
+  :root {
+    --topbar-h: 56px;
+    --tabbar-h: 60px;
+  }
+  .desktop-nav { display: none; }
+  .topbar { padding-inline: 12px; gap: 8px; }
+  .topbar-logo { width: 36px; height: 36px; border-radius: 9px; }
+  .topbar-titles h1 { font-size: 0.96rem; }
+  .topbar-titles small { font-size: 0.68rem; }
+  .lang-btn { padding: 4px 8px; font-size: 0.74rem; }
+
+  .workspace {
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+  }
+
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 950;
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: linear-gradient(180deg, #1b2444 0%, #121a30 100%);
+    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    box-shadow: 0 -6px 24px rgba(5, 9, 20, 0.45);
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-width: 0;
+    padding: 0 2px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    transition: color 0.18s;
+  }
+  .tab-item .tab-ico { font-size: 1.2rem; line-height: 1; }
+  .tab-item.active { color: var(--gold-300); }
+
+  /* 手機地圖頁：預設顯示地圖，可一鍵切換成列表 */
+  .view-map {
+    display: block;
+    position: relative;
+  }
+  .sidebar {
+    position: absolute;
+    inset: 0;
+    z-index: 40;
+    transform: translateY(100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+  }
+  .view-map.mobile-list-open .sidebar {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .view-map.mobile-list-open .mobile-peek {
+    display: none;
+  }
+
+  .mobile-peek {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    bottom: 62px;
+    z-index: 520;
+    padding: 10px 12px;
+    border-radius: 14px;
+    background: rgba(19, 27, 51, 0.94);
+    border: 1px solid var(--border-strong);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px rgba(5, 9, 20, 0.65);
+    cursor: pointer;
+    text-align: left;
+  }
+  .mobile-peek img {
+    width: 62px;
+    height: 62px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex: none;
+    background: var(--navy-800);
+    border: 1px solid var(--border);
+  }
+  .mobile-peek-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .mobile-peek-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--gold-300);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-peek-sub {
+    font-size: 0.76rem;
+    color: var(--text-sub);
+    margin-top: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .mobile-peek-price {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--emerald);
+    margin-top: 2px;
+  }
+  .mobile-peek-go {
+    flex: none;
+    padding: 7px 11px;
+    border-radius: 999px;
+    background: var(--gold-grad);
+    color: #131a31;
+    font-size: 0.76rem;
+    font-weight: 800;
+  }
+
+  .mobile-view-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px) + 12px);
+    transform: translateX(-50%);
+    z-index: 650;
+    padding: 9px 22px;
+    border-radius: 999px;
+    background: var(--gold-grad);
+    color: #131a31;
+    font-weight: 800;
+    font-size: 0.86rem;
+    box-shadow: 0 10px 26px rgba(5, 9, 20, 0.55);
+  }
+
+  .map-float-top {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+  .map-fab {
+    padding: 7px 10px;
+    font-size: 0.75rem;
+  }
+  /* 手機支援雙指縮放，隱藏左下角 +/- 按鈕避免遮擋底部建案預覽卡 */
+  .leaflet-control-zoom {
+    display: none !important;
+  }
+
+  .roi-layout,
+  .pwa-steps-grid,
+  .action-row-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-backdrop { padding: 0; align-items: flex-end; }
+  .modal-sheet {
+    max-height: 92vh;
+    border-radius: 18px 18px 0 0;
+    border-bottom: none;
+  }
+  .modal-hero-img { height: 220px; }
+  .modal-actions-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 480px) {
+  .topbar { padding-inline: 10px; }
+  .topbar-titles h1 { font-size: 0.96rem; }
+  .topbar-titles small { font-size: 0.68rem; }
+  .currency-card { grid-template-columns: 102px minmax(0, 1fr); padding: 11px 12px; }
+  .curr-input { font-size: 1.08rem; }
+  .field-grid-2 { grid-template-columns: 1fr; }
+  .kpi-grid { grid-template-columns: 1fr 1fr; }
+}
+
+</style>
+</head>
+<body>
+  <!-- 啟動畫面 Splash -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <img src="./assets/icons/icon-192.png" alt="越南江山不動產" width="96" height="96">
+      <div class="splash-title">越南江山不動產</div>
+      <div class="splash-sub">GIANG SON PROPERTY INVESTMENT</div>
+      <div class="splash-loader"><span></span></div>
+    </div>
+  </div>
+
+  <!-- 頂部品牌與導覽列 -->
+  <header class="topbar">
+    <div class="topbar-brand" id="brand-home" role="button" tabindex="0">
+      <img src="./assets/icons/icon-192.png" alt="江山不動產 Logo" class="topbar-logo" width="42" height="42">
+      <div class="topbar-titles">
+        <h1 id="brand-name">越南江山不動產</h1>
+        <small id="brand-tagline">越南精選公寓・海外置產顧問</small>
+      </div>
+    </div>
+
+    <!-- 電腦版上方主導覽 -->
+    <nav class="desktop-nav" aria-label="主選單">
+      <button type="button" class="nav-pill active" data-tab="map"><span class="ico">🗺️</span><span data-i18n="tabs.map">公寓地圖</span></button>
+      <button type="button" class="nav-pill" data-tab="rate"><span class="ico">💱</span><span data-i18n="tabs.rate">匯率換算</span></button>
+      <button type="button" class="nav-pill" data-tab="roi"><span class="ico">🧮</span><span data-i18n="tabs.roi">投報試算</span></button>
+      <button type="button" class="nav-pill" data-tab="guide"><span class="ico">📘</span><span data-i18n="tabs.guide">買房須知</span></button>
+      <button type="button" class="nav-pill" data-tab="contact"><span class="ico">💬</span><span data-i18n="tabs.contact">聯絡我們</span></button>
+    </nav>
+
+    <!-- 多語系切換 -->
+    <div class="lang-switch" role="group" aria-label="語言切換">
+      <button type="button" class="lang-btn active" data-lang="tw">繁</button>
+      <button type="button" class="lang-btn" data-lang="cn">简</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <!-- 主內容區域 -->
+  <main class="workspace">
+    <!-- ==================== 分頁 1：公寓地圖 ==================== -->
+    <section id="view-map" class="view view-map active" aria-label="公寓地圖">
+      <aside id="map-sidebar" class="sidebar">
+        <div class="filter-header">
+          <div class="search-box">
+            <svg class="search-ico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="search-input" type="search" autocomplete="off" placeholder="搜尋建案名稱、開發商、區域或特色…">
+            <button id="search-clear" type="button" class="search-clear" hidden aria-label="清除">✕</button>
+          </div>
+
+          <!-- 城市篩選 -->
+          <div id="city-chips" class="chip-row" role="toolbar"></div>
+
+          <!-- 狀態與區域篩選 -->
+          <div id="status-chips" class="chip-row chip-row-sm" role="toolbar"></div>
+          <div id="district-chips" class="chip-row chip-row-sm" role="toolbar" hidden></div>
+
+          <div class="list-meta">
+            <span id="project-count">共 1 個公寓項目</span>
+            <button id="reset-filters-btn" type="button" class="text-btn" hidden>重設篩選</button>
+          </div>
+        </div>
+
+        <div id="project-list" class="project-list"></div>
+      </aside>
+
+      <div class="map-stage">
+        <div id="map" class="map-canvas"></div>
+
+        <!-- 地圖右上角快捷按鈕 -->
+        <div class="map-float-top">
+          <button id="btn-office" type="button" class="map-fab" title="前往辦公室">
+            <span>🏢</span><span data-i18n="map.office">辦公室</span>
+          </button>
+          <button id="btn-nearest" type="button" class="map-fab" title="離我最近">
+            <span>📍</span><span data-i18n="map.nearest">離我最近</span>
+          </button>
+          <button id="btn-map-theme" type="button" class="map-fab" title="切換地圖底圖">
+            <span id="map-theme-ico">☀️</span><span id="map-theme-label">淺色地圖</span>
+          </button>
+        </div>
+
+        <!-- 手機版地圖下方快捷建案預覽條 -->
+        <div id="mobile-peek" class="mobile-peek" hidden></div>
+
+        <!-- 手機版 列表/地圖 切換浮動鍵 -->
+        <button id="btn-mobile-toggle" type="button" class="mobile-view-toggle">
+          <span id="mobile-toggle-ico">📋</span>
+          <span id="mobile-toggle-label">列表</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 2：匯率換算 ==================== -->
+    <section id="view-rate" class="view view-scroll" hidden aria-label="匯率換算">
+      <div class="page-container">
+        <div class="page-head">
+          <h2 data-i18n="rate.title">跨國買房匯率換算</h2>
+          <p data-i18n="rate.subtitle">專為海外置產設計，輸入任一幣別即時換算，再也不用數越南盾幾個零。</p>
+          <div class="rate-status-bar">
+            <span id="rate-status-badge" class="status-pill">使用離線參考匯率</span>
+            <div class="rate-actions">
+              <button id="btn-refresh-rate" type="button" class="btn-outline-sm" data-i18n="rate.refresh">重新更新</button>
+              <button id="btn-toggle-custom-rate" type="button" class="btn-outline-sm" data-i18n="rate.editMode">自訂匯率</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 常用房產金額快選 -->
+        <div class="panel-card">
+          <div class="panel-label" data-i18n="rate.quickPresets">常用房產金額快選</div>
+          <div id="rate-presets" class="preset-grid"></div>
+        </div>
+
+        <!-- 自訂匯率編輯面板（預設收合） -->
+        <div id="custom-rate-panel" class="panel-card custom-rate-panel" hidden>
+          <div class="custom-rate-head">
+            <span>1 USD =</span>
+            <button id="btn-reset-rates" type="button" class="text-btn" data-i18n="rate.resetRate">恢復參考匯率</button>
+          </div>
+          <div id="custom-rate-inputs" class="custom-rate-grid"></div>
+        </div>
+
+        <!-- 五大幣別即時換算卡 -->
+        <div id="currency-list" class="currency-list"></div>
+
+        <p class="footnote" data-i18n="rate.rateNote"></p>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 3：房價／租金投報試算 ==================== -->
+    <section id="view-roi" class="view view-scroll" hidden aria-label="房價與租金投報試算">
+      <div class="page-container">
+        <div class="page-head">
+          <h2 data-i18n="roi.title">房價／租金投報（ROI）試算</h2>
+          <p data-i18n="roi.subtitle">快速估算單價、總價折合台幣／美元、租金毛淨投報率與自備款配置。</p>
+        </div>
+
+        <!-- 套用建案快速按鈕 -->
+        <div class="panel-card preset-project-bar">
+          <span class="panel-label" data-i18n="roi.loadFromProject">套用建案參考值：</span>
+          <div id="roi-project-presets" class="chip-row"></div>
+        </div>
+
+        <div class="roi-layout">
+          <!-- 左側輸入區 -->
+          <div class="panel-card roi-inputs">
+            <div class="field-group">
+              <label for="roi-price" data-i18n="roi.totalPriceBillionVnd">房屋總價（億越南盾）</label>
+              <div class="input-with-unit">
+                <input id="roi-price" type="number" step="0.1" min="0.1" value="77">
+                <span data-i18n="roi.billionVnd">億越盾</span>
+              </div>
+              <input id="roi-price-range" type="range" min="15" max="200" step="0.5" value="77">
+              <div id="roi-price-fx" class="field-hint"></div>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field-group">
+                <label for="roi-area" data-i18n="roi.areaSqm">權狀／參考面積（㎡）</label>
+                <div class="input-with-unit">
+                  <input id="roi-area" type="number" step="0.5" min="10" value="70">
+                  <span>㎡</span>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="roi-rent" data-i18n="roi.monthlyRentMillionVnd">預估月租金（百萬越南盾 / 月）</label>
+                <div class="input-with-unit">
+                  <input id="roi-rent" type="number" step="1" min="0" value="28">
+                  <span data-i18n="roi.millionVnd">百萬越盾</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="field-grid-2">
+              <div class="field-group">
+                <label for="roi-down" data-i18n="roi.downPaymentPct">自備款比例（%）</label>
+                <div class="input-with-unit">
+                  <input id="roi-down" type="number" step="5" min="10" max="100" value="100">
+                  <span>%</span>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="roi-expense" data-i18n="roi.expensePct">年度持有成本與稅費（%）</label>
+                <div class="input-with-unit">
+                  <input id="roi-expense" type="number" step="1" min="0" max="50" value="15">
+                  <span>%</span>
+                </div>
+              </div>
+            </div>
+            <div class="field-hint" data-i18n="roi.expenseHint"></div>
+
+            <div class="field-grid-2" style="margin-top: 12px;">
+              <div class="field-group">
+                <label for="roi-rate" data-i18n="roi.loanRatePct">貸款年利率（%，全現金填 0）</label>
+                <div class="input-with-unit">
+                  <input id="roi-rate" type="number" step="0.25" min="0" max="20" value="0">
+                  <span>%</span>
+                </div>
+              </div>
+              <div class="field-group">
+                <label for="roi-years" data-i18n="roi.loanYears">貸款年限（年）</label>
+                <div class="input-with-unit">
+                  <input id="roi-years" type="number" step="1" min="1" max="40" value="20">
+                  <span data-i18n="roi.yearsUnit">年</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 右側試算結果卡 -->
+          <div class="panel-card roi-results">
+            <h3 class="gold-heading" data-i18n="roi.resultsTitle">試算結果總覽</h3>
+
+            <div class="roi-hero-metrics">
+              <div class="metric-box highlight">
+                <span class="metric-label" data-i18n="roi.grossYield">毛租金投報率</span>
+                <strong id="res-gross-yield" class="metric-val">4.36%</strong>
+              </div>
+              <div class="metric-box highlight">
+                <span class="metric-label" data-i18n="roi.netYield">預估淨投報率</span>
+                <strong id="res-net-yield" class="metric-val">3.71%</strong>
+              </div>
+            </div>
+
+            <div class="roi-detail-rows">
+              <div class="detail-row">
+                <span data-i18n="roi.annualNetIncome">預估年淨租金</span>
+                <strong id="res-annual-net">-</strong>
+              </div>
+              <div class="detail-row">
+                <span data-i18n="roi.paybackYears">預估回本年數</span>
+                <strong id="res-payback">-</strong>
+              </div>
+              <div class="detail-row">
+                <span data-i18n="roi.unitPriceSqm">每平米單價</span>
+                <strong id="res-unit-sqm">-</strong>
+              </div>
+              <div class="detail-row">
+                <span data-i18n="roi.unitPricePing">換算每坪單價</span>
+                <strong id="res-unit-ping">-</strong>
+              </div>
+              <div class="detail-row">
+                <span data-i18n="roi.downPaymentAmt">需準備自備款</span>
+                <strong id="res-down-amt">-</strong>
+              </div>
+              <div class="detail-row">
+                <span data-i18n="roi.monthlyMortgage">預估每月房貸</span>
+                <strong id="res-mortgage">-</strong>
+              </div>
+              <div class="detail-row">
+                <span data-i18n="roi.monthlyNetCashflow">預估每月淨現金流</span>
+                <strong id="res-cashflow">-</strong>
+              </div>
+            </div>
+
+            <div class="roi-cta">
+              <a id="roi-line-link" href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-gold-full">
+                <span>💬</span><span data-i18n="map.btnLine">LINE 預約看房</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <p class="footnote" data-i18n="roi.disclaimer"></p>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 4：買房須知／稅費與法規指南 ==================== -->
+    <section id="view-guide" class="view view-scroll" hidden aria-label="買房須知">
+      <div class="page-container">
+        <div class="page-head">
+          <h2 data-i18n="guide.title">越南買房須知・稅費與法規指南</h2>
+          <p data-i18n="guide.subtitle">為台灣、中國及海外置產客戶整理的實務重點與最新建案動態。</p>
+        </div>
+
+        <h3 class="section-subtitle" data-i18n="guide.newsHeading">最新建案動態</h3>
+        <div id="updates-list" class="updates-list"></div>
+
+        <h3 class="section-subtitle" data-i18n="guide.faqHeading">外國人置產核心攻略</h3>
+        <div id="guide-accordion" class="accordion-list"></div>
+
+        <p class="footnote" data-i18n="guide.legalNote"></p>
+      </div>
+    </section>
+
+    <!-- ==================== 分頁 5：聯絡我們／預約看房 ==================== -->
+    <section id="view-contact" class="view view-scroll" hidden aria-label="聯絡我們">
+      <div class="page-container">
+        <!-- 品牌卡片 -->
+        <div class="contact-hero-card">
+          <img src="./assets/icons/logo.jpg" alt="越南江山不動產 Logo" class="contact-hero-logo">
+          <h2 data-i18n="contact.title">聯絡越南江山不動產</h2>
+          <p data-i18n="contact.subtitle"></p>
+
+          <div class="contact-cta-grid">
+            <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-line-primary">
+              <span class="btn-ico">💬</span>
+              <div>
+                <strong data-i18n="contact.lineBtn">加入 LINE 官方帳號</strong>
+                <small>@gsproperty</small>
+              </div>
+            </a>
+            <button id="btn-copy-line" type="button" class="btn-navy-action">
+              <span class="btn-ico">📋</span>
+              <div>
+                <strong data-i18n="contact.copyLineId">複製 ID：@gsproperty</strong>
+                <small>LINE Official Account</small>
+              </div>
+            </button>
+            <a href="tel:+84359409139" class="btn-navy-action">
+              <span class="btn-ico">📞</span>
+              <div>
+                <strong data-i18n="contact.callBtn">撥打諮詢電話</strong>
+                <small>+84 359 409 139</small>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- 辦公室位置卡片 -->
+        <div class="panel-card">
+          <h3 class="gold-heading" data-i18n="contact.officeTitle">公司辦公室位置</h3>
+          <p id="contact-office-addr" class="office-addr">Citilight Tower・胡志明市第 1 郡</p>
+          <div class="action-row-2">
+            <a id="contact-office-nav" href="https://maps.app.goo.gl/cFdTVjBfBkUTK2Qq6" target="_blank" rel="noopener" class="btn-outline">
+              <span>🧭</span><span data-i18n="contact.navOffice">Google 導航到辦公室</span>
+            </a>
+            <a id="contact-office-grab" href="#" target="_blank" rel="noopener" class="btn-grab">
+              <span>🚗</span><span data-i18n="contact.grabOffice">Grab 叫車到辦公室</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 加入手機桌面教學卡片 -->
+        <div class="panel-card">
+          <h3 class="gold-heading" data-i18n="contact.pwaTitle">將「越南江山」加入手機桌面</h3>
+          <p class="panel-desc" data-i18n="contact.pwaDesc"></p>
+
+          <button id="btn-pwa-install" type="button" class="btn-gold-full" hidden style="margin-bottom: 14px;">
+            <span>📲</span><span data-i18n="contact.pwaInstallBtn">一鍵安裝到手機桌面</span>
+          </button>
+
+          <div class="pwa-steps-grid">
+            <div class="pwa-step-card">
+              <h4 data-i18n="contact.iosStepsTitle">iPhone（Safari）加入方式</h4>
+              <ol id="ios-steps"></ol>
+            </div>
+            <div class="pwa-step-card">
+              <h4 data-i18n="contact.androidStepsTitle">Android（Chrome）加入方式</h4>
+              <ol id="android-steps"></ol>
+            </div>
+          </div>
+        </div>
+
+        <!-- LINE 專用分享連結卡片 -->
+        <div class="panel-card">
+          <h3 class="gold-heading" data-i18n="contact.shareTitle">分享給親友或客戶（LINE 專用連結）</h3>
+          <p class="panel-desc" data-i18n="contact.shareDesc"></p>
+          <button id="btn-copy-share" type="button" class="btn-outline" style="width: 100%; justify-content: center;">
+            <span>🔗</span><span data-i18n="contact.copyShareBtn">複製 LINE 分享連結</span>
+          </button>
+        </div>
+
+        <footer class="site-footer">
+          © 2026 GIANG SON PROPERTY INVESTMENT CO.,LTD ・ 越南江山不動產
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- 手機版底部 5 大功能導覽列 -->
+  <nav class="tabbar" aria-label="手機功能列">
+    <button type="button" class="tab-item active" data-tab="map"><span class="tab-ico">🗺️</span><span data-i18n="tabs.map">公寓地圖</span></button>
+    <button type="button" class="tab-item" data-tab="rate"><span class="tab-ico">💱</span><span data-i18n="tabs.rate">匯率換算</span></button>
+    <button type="button" class="tab-item" data-tab="roi"><span class="tab-ico">🧮</span><span data-i18n="tabs.roi">投報試算</span></button>
+    <button type="button" class="tab-item" data-tab="guide"><span class="tab-ico">📘</span><span data-i18n="tabs.guide">買房須知</span></button>
+    <button type="button" class="tab-item" data-tab="contact"><span class="tab-ico">💬</span><span data-i18n="tabs.contact">聯絡我們</span></button>
+  </nav>
+
+  <!-- 建案詳情彈出視窗 -->
+  <div id="project-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true">
+    <article class="modal-sheet">
+      <button id="modal-close" type="button" class="modal-close" aria-label="關閉">✕</button>
+      <div id="modal-body" class="modal-body"></div>
+    </article>
+  </div>
+
+  <!-- 圖片全螢幕放大檢視（方便看平面圖與總平面圖） -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <button id="lb-close" type="button" class="lb-btn lb-close" aria-label="關閉">✕</button>
+    <button id="lb-prev" type="button" class="lb-btn lb-prev" aria-label="上一張">‹</button>
+    <div class="lb-stage">
+      <img id="lb-img" src="" alt="">
+      <div id="lb-caption" class="lb-caption"></div>
+    </div>
+    <button id="lb-next" type="button" class="lb-btn lb-next" aria-label="下一張">›</button>
+  </div>
+
+  <!-- 底部浮動提示 Toast -->
+  <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+  <!-- 腳本載入 -->
+<script>
+window.__GS_LOGO_FALLBACK = 'data:image/png;base64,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';
+document.addEventListener('error', function(e) {
+  var el = e.target;
+  if (el && el.tagName === 'IMG' && !el.dataset.fbDone) {
+    if ((el.getAttribute('src') || '').indexOf('icons/') !== -1) {
+      el.dataset.fbDone = '1';
+      el.src = window.__GS_LOGO_FALLBACK;
+    }
+  }
+}, true);
+</script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./js/data.js"></script>
+  <script>
+if (!window.GS_DATA) {
+/**
+ * 越南江山不動產 — 中央資料設定檔 (data.js)
+ * =====================================================================
+ * 之後要新增公寓建案、修改辦公室聯絡方式、或更新最新動態，
+ * 只需要修改這個檔案即可，完全不需要改動其他程式碼！
+ * =====================================================================
+ */
+
+window.GS_DATA = {
+  // 1. 品牌與聯絡資訊
+  brand: {
+    name: {
+      tw: '越南江山不動產',
+      cn: '越南江山不动产',
+      en: 'Giang Son Property'
+    },
+    legalName: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
+    shortName: '越南江山',
+    tagline: {
+      tw: '越南精選公寓・海外置產顧問',
+      cn: '越南精选公寓・海外置产顾问',
+      en: 'Premier Property Viet Nam'
+    },
+    lineUrl: 'https://lin.ee/85DWcn0',
+    lineId: '@gsproperty',
+    phoneDisplay: '+84 359 409 139',
+    phoneHref: 'tel:+84359409139',
+    office: {
+      name: {
+        tw: '江山不動產 辦公室（Citilight Tower）',
+        cn: '江山不动产 办公室（Citilight Tower）',
+        en: 'Giang Son Office (Citilight Tower)'
+      },
+      address: {
+        tw: 'Citilight Tower・胡志明市第 1 郡',
+        cn: 'Citilight Tower・胡志明市第 1 郡',
+        en: 'Citilight Tower, District 1, Ho Chi Minh City'
+      },
+      lat: 10.7902778,
+      lng: 106.6947222,
+      mapsUrl: 'https://maps.app.goo.gl/cFdTVjBfBkUTK2Qq6'
+    }
+  },
+
+  // 2. 支援城市清單（日後新增河內、台灣、中國等建案會自動歸類）
+  cities: [
+    {
+      id: 'hcmc',
+      name: { tw: '胡志明市', cn: '胡志明市', en: 'Ho Chi Minh City' },
+      center: [10.7955, 106.732],
+      zoom: 12
+    },
+    {
+      id: 'hanoi',
+      name: { tw: '河內', cn: '河内', en: 'Hanoi' },
+      center: [21.0285, 105.8542],
+      zoom: 12
+    },
+    {
+      id: 'taiwan',
+      name: { tw: '台灣', cn: '台湾', en: 'Taiwan' },
+      center: [25.033, 121.5654],
+      zoom: 11
+    },
+    {
+      id: 'china',
+      name: { tw: '中國', cn: '中国', en: 'China' },
+      center: [31.2304, 121.4737],
+      zoom: 11
+    }
+  ],
+
+  // 3. 公寓建案資料清單（要新增建案時，直接複製一組 { ... } 貼在下面即可）
+  projects: [
+    {
+      id: 'masteri-ct2-global-city',
+      cityId: 'hcmc',
+      status: 'presale', // 可填：'presale'(預售屋) | 'construction'(興建中) | 'ready'(成屋)
+      featured: true,
+      name: {
+        tw: 'Masteri CT2 – The Global City',
+        cn: 'Masteri CT2 – The Global City',
+        en: 'Masteri CT2 – The Global City'
+      },
+      developer: 'Masterise Homes®',
+      district: {
+        tw: '第 2 郡',
+        cn: '第 2 郡',
+        en: 'District 2'
+      },
+      locationText: {
+        tw: '胡志明市・第 2 郡 The Global City',
+        cn: '胡志明市・第 2 郡 The Global City',
+        en: 'The Global City, District 2, HCMC'
+      },
+      lat: 10.800912,
+      lng: 106.770578,
+      mapsUrl: 'https://maps.app.goo.gl/XUgbPh9bEXTH1meP7',
+
+      // 價格與投資參考數值（供顯示與一鍵帶入投報試算）
+      unitPriceVnd: 110000000,           // 每平米單價（越盾）：1.1 億 VND/㎡
+      totalPriceMinVnd: 2890000000,      // 最低總價（越盾）：28.9 億 VND
+      totalPriceMaxVnd: 10680000000,     // 最高總價（越盾）：106.8 億 VND
+      areaMinSqm: 25.4,                  // 最小面積（㎡）
+      areaMaxSqm: 111.6,                 // 最大面積（㎡）
+      defaultCalcAreaSqm: 70,            // 帶入試算時的預設參考面積（㎡）
+      defaultCalcRentVnd: 28000000,      // 帶入試算時的預估參考月租（越盾，僅供試算起點可自行修改）
+
+      // 建案詳細規格
+      handover: {
+        tw: '2029年（以合約為準）',
+        cn: '2029年（以合同为准）',
+        en: '2029 (Subject to SPA)'
+      },
+      ownership: {
+        tw: '長期所有權（適用於越南公民）；外國人適用 50 年。',
+        cn: '长期所有权（适用于越南公民）；外国人适用 50 年。',
+        en: 'Freehold for Vietnamese citizens; 50-year leasehold for foreigners.'
+      },
+      scale: {
+        tw: '兩座 25-26 層高的塔樓，一個 5 層高的裙樓（用於商業、服務和辦公空間），以及兩層地下室。',
+        cn: '两座 25-26 层高的塔楼，一个 5 层高的裙楼（用于商业、服务和办公空间），以及两层地下室。',
+        en: 'Two 25–26 storey residential towers, a 5-storey commercial, service & office podium, and 2 basement levels.'
+      },
+      unitTypes: {
+        tw: '套房 ～ 四房',
+        cn: '套房 ～ 四房',
+        en: 'Studio – 4 Bedroom'
+      },
+      areaRangeText: '25.4㎡ ～ 111.6㎡',
+      pricePerSqmText: {
+        tw: '110,000,000 越南盾 / ㎡',
+        cn: '110,000,000 越南盾 / ㎡',
+        en: '110,000,000 VND / sqm'
+      },
+      totalPriceRangeText: {
+        tw: '2,890,000,000 ～ 10,680,000,000 越南盾',
+        cn: '2,890,000,000 ～ 10,680,000,000 越南盾',
+        en: '2.89B – 10.68B VND'
+      },
+
+      // 亮點特色標籤
+      tags: {
+        tw: ['近未來機場捷運', '國際學校', '有外國人配額', '音樂噴泉湖景', '26項室內外公設'],
+        cn: ['近未来机场捷运', '国际学校', '有外国人配额', '音乐喷泉湖景', '26项室内外公设'],
+        en: ['Near Future Metro', 'International Schools', 'Foreign Quota', 'Musical Fountain View', '26 Amenities']
+      },
+
+      // 簡短介紹
+      summary: {
+        tw: '坐落於胡志明市第 2 郡國際指標大城 The Global City 核心區，由知名品牌開發商 Masterise Homes® 打造。緊鄰亞洲指標音樂噴泉水舞湖景與大型商場規劃，結合 5 層商辦裙樓與 26 項室內外度假級公設（7 項室內＋19 項戶外），並提供外國人購屋配額，兼具自住質感與長期增值潛力。',
+        cn: '坐落于胡志明市第 2 郡国际指标大城 The Global City 核心区，由知名品牌开发商 Masterise Homes® 打造。紧邻亚洲指标音乐喷泉水舞湖景与大型商场规划，结合 5 层商办裙楼与 26 项室内外度假级公设（7 项室内＋19 项户外），并提供外国人购房配额，兼具自住质感与长期增值潜力。',
+        en: 'Located in the heart of The Global City in District 2, Ho Chi Minh City, developed by Masterise Homes®. Overlooking the iconic musical fountain canal and planned mega-mall, featuring a 5-storey commercial podium, 26 indoor & outdoor resort amenities, and foreign buyer quota.'
+      },
+
+      // 圖片清單（支援點擊全螢幕放大檢視）
+      images: [
+        {
+          src: './assets/projects/masteri-ct2/01-fountain-twilight.jpg',
+          caption: {
+            tw: '黃昏音樂噴泉水舞湖景實境示意',
+            cn: '黄昏音乐喷泉水舞湖景实境示意',
+            en: 'Twilight Musical Fountain Lake View'
+          }
+        },
+        {
+          src: './assets/projects/masteri-ct2/02-exterior-render.png',
+          caption: {
+            tw: 'Masteri CT2 雙塔建築外觀透視',
+            cn: 'Masteri CT2 双塔建筑外观透视',
+            en: 'Masteri CT2 Twin Towers Exterior Render'
+          }
+        },
+        {
+          src: './assets/projects/masteri-ct2/03-masterplan.jpg',
+          caption: {
+            tw: 'The Global City 全區總平面分區圖（01 為 CT2 位置）',
+            cn: 'The Global City 全区总平面分区图（01 为 CT2 位置）',
+            en: 'The Global City Master Plan (Zone 01: CT2)'
+          }
+        },
+        {
+          src: './assets/projects/masteri-ct2/04-facilities.jpg',
+          caption: {
+            tw: '公設配置示意：室內 7 項＋戶外 19 項設施',
+            cn: '公设配置示意：室内 7 项＋户外 19 项设施',
+            en: 'Amenities Map: 7 Indoor + 19 Outdoor Facilities'
+          }
+        },
+        {
+          src: './assets/projects/masteri-ct2/05-floorplan-b.jpg',
+          caption: {
+            tw: 'B 棟標準層平面圖（7/8A 至 24 樓・共 27 戶）',
+            cn: 'B 栋标准层平面图（7/8A 至 24 楼・共 27 户）',
+            en: 'Tower B Typical Floor Plan (Floors 7/8A – 24)'
+          }
+        }
+      ],
+
+      // 專屬免責聲明
+      disclaimer: {
+        tw: '圖面與參考面積依 Masterise Homes 公開資料。總面積（GSA）以牆體中心線計算，室內淨面積（NSA）依室內淨空計算。實際格局、面積與銷售狀態以書面資料為準。',
+        cn: '图面与参考面积依 Masterise Homes 公开资料。总面积（GSA）以墙体中心线计算，室内净面积（NSA）依室内净空计算。实际格局、面积与销售状态以书面资料为准。',
+        en: 'Layouts and reference areas are based on public materials from Masterise Homes. Gross Sellable Area (GSA) is measured to wall centerlines; Net Sellable Area (NSA) is measured by interior clear area. Actual floor plans, areas, and availability are subject to written contract documents.'
+      }
+    }
+  ],
+
+  // 4. 最新建案動態／優惠快訊（顯示於「買房指南」上方）
+  updates: [
+    {
+      date: '2026',
+      projectId: 'masteri-ct2-global-city',
+      badge: { tw: '精選預售', cn: '精选预售', en: 'Featured Presale' },
+      title: {
+        tw: 'Masteri CT2 – The Global City 開放外國人配額諮詢',
+        cn: 'Masteri CT2 – The Global City 开放外国人配额咨询',
+        en: 'Masteri CT2 – The Global City Foreign Quota Inquiry Open'
+      },
+      desc: {
+        tw: '胡志明第 2 郡核心大城，參考單價約 1.1 億越盾/㎡，套房至四房多元戶型。歡迎聯繫江山不動產索取最新價目表與樓層圖。',
+        cn: '胡志明第 2 郡核心大城，参考单价约 1.1 亿越盾/㎡，套房至四房多元户型。欢迎联系江山不动产索取最新价目表与楼层图。',
+        en: 'Located in District 2 The Global City, starting around 110M VND/sqm from Studio to 4BR. Contact Giang Son Property for latest pricing & floor plans.'
+      }
+    }
+  ],
+
+  // 5. 內建預設參考匯率（以 1 USD 為基準，開啟網頁時會自動嘗試抓取即時匯率，無網路時自動使用此備用值）
+  fallbackRatesPerUsd: {
+    USD: 1,
+    VND: 25450,
+    TWD: 32.5,
+    CNY: 7.25,
+    HKD: 7.78
+  }
+};
+
+}
+/**
+ * 越南江山不動產 — 多語系介面文案 (i18n.js)
+ * 支援：tw (繁體中文) / cn (簡體中文) / en (English)
+ */
+
+window.GS_I18N = {
+  tw: {
+    appTitle: '越南江山不動產｜精選公寓地圖與置產工具',
+    loading: '載入精選公寓地圖…',
+    tabs: {
+      map: '公寓地圖',
+      rate: '匯率換算',
+      roi: '投報試算',
+      guide: '買房須知',
+      contact: '聯絡我們'
+    },
+    status: {
+      all: '全部狀態',
+      presale: '預售屋',
+      construction: '興建中',
+      ready: '成屋'
+    },
+    map: {
+      searchPlaceholder: '搜尋建案名稱、開發商、區域或特色…',
+      allCities: '全部城市',
+      allDistricts: '全部區域',
+      projectsCount: '共 {n} 個公寓項目',
+      noResults: '找不到符合條件的公寓項目',
+      noResultsSub: '請嘗試清除篩選條件，或直接透過 LINE 詢問未公開物件。',
+      resetFilters: '重設篩選',
+      viewList: '列表',
+      viewMap: '地圖',
+      nearest: '離我最近',
+      office: '辦公室',
+      mapThemeDark: '深色地圖',
+      mapThemeLight: '淺色地圖',
+      locating: '正在定位您的位置…',
+      locationDenied: '無法取得定位權限，請確認手機或瀏覽器已開啟定位。',
+      nearestDone: '已依距離排序，離您最近為：{name}',
+      distanceKm: '距您 {d} km',
+      detailBtn: '查看詳情',
+      pricePerSqm: '參考單價',
+      totalPrice: '參考總價',
+      area: '面積區間',
+      handover: '預計交屋',
+      developer: '開發商',
+      district: '所在區域',
+      unitTypes: '規劃房型',
+      ownership: '產權類型',
+      scale: '項目規模',
+      highlights: '建案特色',
+      intro: '項目介紹',
+      gallery: '建案圖集（點擊可放大檢視）',
+      disclaimerTitle: '免責聲明',
+      approxConvert: '約合 {twd} 萬台幣 ／ {usd} 萬美元起（依目前匯率估算）',
+      btnNavigate: 'Google 導航',
+      btnGrab: 'Grab 叫車',
+      btnCalc: '帶入投報試算',
+      btnLine: 'LINE 預約看房',
+      btnCopyInquiry: '複製詢問訊息',
+      copiedInquiry: '已複製詢問訊息，可直接貼到 LINE 對話框！',
+      inquiryTemplate: '您好，我在越南江山不動產網站看到「{name}」，想了解最新戶型、價目表與看房預約資訊。',
+      officePopupTitle: '江山不動產 辦公室',
+      officePopupSub: '歡迎預約來訪諮詢越南置產與看房安排',
+      cityEmptyTip: '此城市項目陸續建置中，歡迎 LINE 洽詢最新案源'
+    },
+    rate: {
+      title: '跨國買房匯率換算',
+      subtitle: '專為海外置產設計，輸入任一幣別即時換算，再也不用數越南盾幾個零。',
+      liveBadge: '已更新即時參考匯率',
+      fallbackBadge: '使用離線參考匯率',
+      customBadge: '使用自訂匯率',
+      refresh: '重新更新',
+      editMode: '自訂匯率',
+      resetRate: '恢復參考匯率',
+      quickPresets: '常用房產金額快選',
+      presetLabels: [
+        { label: '1 億越盾', code: 'VND', val: 100000000 },
+        { label: '30 億越盾', code: 'VND', val: 3000000000 },
+        { label: '50 億越盾', code: 'VND', val: 5000000000 },
+        { label: '100 億越盾', code: 'VND', val: 10000000000 },
+        { label: '300 萬台幣', code: 'TWD', val: 3000000 },
+        { label: '10 萬美元', code: 'USD', val: 100000 }
+      ],
+      currencies: {
+        VND: { name: '越南盾', symbol: '₫', unitHint: '億越盾' },
+        TWD: { name: '新台幣', symbol: 'NT$', unitHint: '萬台幣' },
+        CNY: { name: '人民幣', symbol: '¥', unitHint: '萬人民幣' },
+        USD: { name: '美元', symbol: 'US$', unitHint: '萬美元' },
+        HKD: { name: '港幣', symbol: 'HK$', unitHint: '萬港幣' }
+      },
+      readableVnd: '約 {n} 億越盾',
+      readableWan: '約 {n} 萬',
+      rateNote: '※ 匯率僅供買房預算估算參考，實際換匯與跨國匯款請以銀行當日牌告為準。'
+    },
+    roi: {
+      title: '房價／租金投報（ROI）試算',
+      subtitle: '快速估算單價、總價折合台幣／美元、租金毛淨投報率與自備款配置。',
+      loadFromProject: '套用建案參考值：',
+      totalPriceBillionVnd: '房屋總價（億越南盾）',
+      areaSqm: '權狀／參考面積（㎡）',
+      monthlyRentMillionVnd: '預估月租金（百萬越南盾 / 月）',
+      downPaymentPct: '自備款比例（%）',
+      expensePct: '年度持有成本與稅費估計（佔年租金 %）',
+      expenseHint: '一般可估 12%～18%（含租賃稅約 10%、空置與雜支）',
+      loanRatePct: '貸款年利率（%，全現金請填 0）',
+      loanYears: '貸款年限（年）',
+      resultsTitle: '試算結果總覽',
+      grossYield: '毛租金投報率',
+      netYield: '預估淨投報率',
+      annualNetIncome: '預估年淨租金',
+      paybackYears: '預估回本年數',
+      unitPriceSqm: '每平米單價',
+      unitPricePing: '換算每坪單價',
+      downPaymentAmt: '需準備自備款',
+      monthlyMortgage: '預估每月房貸',
+      monthlyNetCashflow: '預估每月淨現金流',
+      yearsUnit: '年',
+      billionVnd: '億越盾',
+      millionVnd: '百萬越盾',
+      wanTwd: '萬台幣',
+      usd: '美元',
+      noLoan: '全現金購屋（無貸款）',
+      disclaimer: '※ 本試算工具僅供投資評估參考，未計入增值稅（VAT）、維修基金（2%）、裝潢費及匯率波動，實際收益依市場行情與合約為準。'
+    },
+    guide: {
+      title: '越南買房須知・稅費與法規指南',
+      subtitle: '為台灣、中國及海外置產客戶整理的實務重點與最新建案動態。',
+      newsHeading: '最新建案動態',
+      viewProject: '在地圖中查看',
+      faqHeading: '外國人置產核心攻略',
+      items: [
+        {
+          icon: '🛂',
+          title: '外國人買房資格與 30% 配額規定',
+          bullets: [
+            '資格單純：只要持有效護照合法入境越南（不限商務或旅遊簽證），皆具外國人置產資格。',
+            '外國人配額：每棟住宅公寓大樓，外國人合計可購買上限為該棟總戶數的 30%。',
+            '產權年限：外國人持有產權為 50 年（自核發粉紅書起算），期滿前可依法申請續期；若配偶為越南籍，則可享有與越南公民相同之長期所有權。',
+            '自由處分：持有期間可合法出租、轉售給越南籍或外國買家（轉售給越南人後即恢復長期產權）。'
+          ]
+        },
+        {
+          icon: '📋',
+          title: '預售屋標準購屋流程（5 步驟）',
+          bullets: [
+            '1. 挑選建案與戶型：確認外國人配額、景觀、面積（GSA/NSA）與付款方案。',
+            '2. 預約選戶與訂金：支付訂金鎖定戶號並簽署訂購確認書。',
+            '3. 簽訂買賣合約（SPA）：開發商通知簽署正式買賣合約（通常需支付至總價約 10%～30%）。',
+            '4. 依工程進度分期付款：預售屋可按建商工程期程分期繳款，減輕初期資金壓力（交屋前累計通常不超過 70%）。',
+            '5. 驗屋交屋與辦證：建案完工通知驗屋，繳清尾款與 2% 維修基金後領鑰匙，並排程辦理粉紅書（Pink Book）。'
+          ]
+        },
+        {
+          icon: '💰',
+          title: '越南買房與持有常見稅費一覽',
+          bullets: [
+            '增值稅（VAT）：房價的 10%（購屋時通常已內含或依合約條款列示）。',
+            '大樓維修基金（Sinking Fund）：未稅房價的 2%，於交屋時一次性繳交予管委會專戶。',
+            '產權登記費（契稅）：約房價的 0.5%，辦理粉紅書時繳納。',
+            '出租稅費：年租金超過法規門檻時，綜合增值稅與個人所得稅約為租金收入的 10%。',
+            '未來轉售稅費：轉售合約總價的 2% 個人所得稅（PIT），另加公證手續費。'
+          ]
+        },
+        {
+          icon: '🏦',
+          title: '資金匯款合規與安全提醒',
+          bullets: [
+            '務必透過銀行正式跨國匯款管道，將購屋款項直接匯入開發商指定帳戶，或先匯入本人於越南開設的合法外幣／越盾帳戶。',
+            '完整保留所有銀行匯款水單、買賣合約（SPA）、發票與完稅證明，作為日後租金或售屋款項合法匯出海外的重要憑證。',
+            '切勿使用來路不明的地下換匯管道支付房款，以免影響未來資金匯回權益。'
+          ]
+        }
+      ],
+      legalNote: '※ 以上法規與稅費整理僅供一般置產觀念參考，越南住宅法及施行細則可能隨政策調整，實際交易細節請諮詢越南江山不動產顧問並以正式合約為準。'
+    },
+    contact: {
+      title: '聯絡越南江山不動產',
+      subtitle: '無論是胡志明市最新預售案、二手轉售、租賃代管或實地帶看，歡迎隨時聯繫我們。',
+      lineBtn: '加入 LINE 官方帳號',
+      copyLineId: '複製 ID：@gsproperty',
+      copiedLineId: '已複製 LINE ID：@gsproperty',
+      callBtn: '撥打諮詢電話',
+      officeTitle: '公司辦公室位置',
+      navOffice: 'Google 導航到辦公室',
+      grabOffice: 'Grab 叫車到辦公室',
+      pwaTitle: '將「越南江山」加入手機桌面',
+      pwaDesc: '加入後就像專屬 App，隨時打開查建案、算匯率與投報率！',
+      pwaInstallBtn: '一鍵安裝到手機桌面',
+      iosStepsTitle: 'iPhone（Safari）加入方式',
+      iosSteps: [
+        '使用 Safari 開啟本網站（若從 LINE 點開，請確認已跳轉至 Safari）。',
+        '點擊畫面下方中央的「分享」圖示（方形向上箭頭）。',
+        '往下滑點選「加入主畫面」，再按右上角「新增」即完成！'
+      ],
+      androidStepsTitle: 'Android（Chrome）加入方式',
+      androidSteps: [
+        '使用 Chrome 開啟本網站。',
+        '點選右上角「⋮」選單，選擇「加到主畫面」或「安裝應用程式」。',
+        '點擊「安裝／新增」，桌面就會出現「越南江山」圖示！'
+      ],
+      shareTitle: '分享給親友或客戶（LINE 專用連結）',
+      shareDesc: '此連結已加上外部瀏覽器參數，對方在 LINE 點開會自動跳轉 Safari／Chrome，定位與加入桌面更順暢。',
+      copyShareBtn: '複製 LINE 分享連結',
+      copiedShare: '已複製 LINE 專用分享連結！'
+    }
+  },
+
+  cn: {
+    appTitle: '越南江山不动产｜精选公寓地图与置产工具',
+    loading: '载入精选公寓地图…',
+    tabs: {
+      map: '公寓地图',
+      rate: '汇率换算',
+      roi: '投报试算',
+      guide: '买房须知',
+      contact: '联系我们'
+    },
+    status: {
+      all: '全部状态',
+      presale: '预售屋',
+      construction: '兴建中',
+      ready: '现房'
+    },
+    map: {
+      searchPlaceholder: '搜索楼盘名称、开发商、区域或特色…',
+      allCities: '全部城市',
+      allDistricts: '全部区域',
+      projectsCount: '共 {n} 个公寓项目',
+      noResults: '找不到符合条件的公寓项目',
+      noResultsSub: '请尝试清除筛选条件，或直接通过 LINE 询问未公开房源。',
+      resetFilters: '重置筛选',
+      viewList: '列表',
+      viewMap: '地图',
+      nearest: '离我最近',
+      office: '办公室',
+      mapThemeDark: '深色地图',
+      mapThemeLight: '浅色地图',
+      locating: '正在定位您的位置…',
+      locationDenied: '无法获取定位权限，请确认手机或浏览器已开启定位。',
+      nearestDone: '已按距离排序，离您最近为：{name}',
+      distanceKm: '距您 {d} km',
+      detailBtn: '查看详情',
+      pricePerSqm: '参考单价',
+      totalPrice: '参考总价',
+      area: '面积区间',
+      handover: '预计交房',
+      developer: '开发商',
+      district: '所在区域',
+      unitTypes: '规划户型',
+      ownership: '产权类型',
+      scale: '项目规模',
+      highlights: '楼盘特色',
+      intro: '项目介绍',
+      gallery: '楼盘图集（点击可放大查看）',
+      disclaimerTitle: '免责声明',
+      approxConvert: '约合 {twd} 万台币 ／ {usd} 万美元起（按当前汇率估算）',
+      btnNavigate: 'Google 导航',
+      btnGrab: 'Grab 叫车',
+      btnCalc: '带入投报试算',
+      btnLine: 'LINE 预约看房',
+      btnCopyInquiry: '复制咨询信息',
+      copiedInquiry: '已复制咨询信息，可直接粘贴到 LINE 对话框！',
+      inquiryTemplate: '您好，我在越南江山不动产网站看到“{name}”，想了解最新户型、价目表与看房预约信息。',
+      officePopupTitle: '江山不动产 办公室',
+      officePopupSub: '欢迎预约来访咨询越南置产与看房安排',
+      cityEmptyTip: '此城市项目陆续建置中，欢迎 LINE 洽询最新房源'
+    },
+    rate: {
+      title: '跨国买房汇率换算',
+      subtitle: '专为海外置产设计，输入任一币种即时换算，再也不用数越南盾几个零。',
+      liveBadge: '已更新实时参考汇率',
+      fallbackBadge: '使用离线参考汇率',
+      customBadge: '使用自定义汇率',
+      refresh: '重新更新',
+      editMode: '自定义汇率',
+      resetRate: '恢复参考汇率',
+      quickPresets: '常用房产金额快选',
+      presetLabels: [
+        { label: '1 亿越盾', code: 'VND', val: 100000000 },
+        { label: '30 亿越盾', code: 'VND', val: 3000000000 },
+        { label: '50 亿越盾', code: 'VND', val: 5000000000 },
+        { label: '100 亿越盾', code: 'VND', val: 10000000000 },
+        { label: '100 万人民币', code: 'CNY', val: 1000000 },
+        { label: '10 万美元', code: 'USD', val: 100000 }
+      ],
+      currencies: {
+        VND: { name: '越南盾', symbol: '₫', unitHint: '亿越盾' },
+        TWD: { name: '新台币', symbol: 'NT$', unitHint: '万台币' },
+        CNY: { name: '人民币', symbol: '¥', unitHint: '万人民币' },
+        USD: { name: '美元', symbol: 'US$', unitHint: '万美元' },
+        HKD: { name: '港币', symbol: 'HK$', unitHint: '万港币' }
+      },
+      readableVnd: '约 {n} 亿越盾',
+      readableWan: '约 {n} 万',
+      rateNote: '※ 汇率仅供买房预算估算参考，实际换汇与跨国汇款请以银行当日牌价为准。'
+    },
+    roi: {
+      title: '房价／租金投报（ROI）试算',
+      subtitle: '快速估算单价、总价折合人民币／美元、租金毛净投报率与首付配置。',
+      loadFromProject: '套用楼盘参考值：',
+      totalPriceBillionVnd: '房屋总价（亿越南盾）',
+      areaSqm: '参考面积（㎡）',
+      monthlyRentMillionVnd: '预估月租金（百万越南盾 / 月）',
+      downPaymentPct: '首付比例（%）',
+      expensePct: '年度持有成本与税费估计（占年租金 %）',
+      expenseHint: '一般可估 12%～18%（含租赁税约 10%、空置与杂支）',
+      loanRatePct: '贷款年利率（%，全款请填 0）',
+      loanYears: '贷款年限（年）',
+      resultsTitle: '试算结果总览',
+      grossYield: '毛租金回报率',
+      netYield: '预估净回报率',
+      annualNetIncome: '预估年净租金',
+      paybackYears: '预估回本年数',
+      unitPriceSqm: '每平米单价',
+      unitPricePing: '换算每坪单价',
+      downPaymentAmt: '需准备首付款',
+      monthlyMortgage: '预估每月房贷',
+      monthlyNetCashflow: '预估每月净现金流',
+      yearsUnit: '年',
+      billionVnd: '亿越盾',
+      millionVnd: '百万越盾',
+      wanTwd: '万台币',
+      usd: '美元',
+      noLoan: '全款购房（无贷款）',
+      disclaimer: '※ 本试算工具仅供投资评估参考，未计入增值税（VAT）、维修基金（2%）、装修费及汇率波动，实际收益依市场行情与合同为准。'
+    },
+    guide: {
+      title: '越南买房须知・税费与法规指南',
+      subtitle: '为台湾、中国及海外置产客户整理的实务重点与最新楼盘动态。',
+      newsHeading: '最新楼盘动态',
+      viewProject: '在地图中查看',
+      faqHeading: '外国人置产核心攻略',
+      items: [
+        {
+          icon: '🛂',
+          title: '外国人买房资格与 30% 配额规定',
+          bullets: [
+            '资格单纯：只要持有效护照合法入境越南（不限商务或旅游签证），皆具外国人置产资格。',
+            '外国人配额：每栋住宅公寓大楼，外国人合计可购买上限为该栋总户数的 30%。',
+            '产权年限：外国人持有产权为 50 年（自核发粉红书起算），期满前可依法申请续期；若配偶为越南籍，则可享有与越南公民相同之长期所有权。',
+            '自由处分：持有期间可合法出租、转售给越南籍或外国买家（转售给越南人后即恢复长期产权）。'
+          ]
+        },
+        {
+          icon: '📋',
+          title: '期房标准购房流程（5 步骤）',
+          bullets: [
+            '1. 挑选楼盘与户型：确认外国人配额、景观、面积（GSA/NSA）与付款方案。',
+            '2. 预约选房与定金：支付定金锁定房号并签署认购确认书。',
+            '3. 签订买卖合同（SPA）：开发商通知签署正式买卖合同（通常需支付至总价约 10%～30%）。',
+            '4. 按工程进度分期付款：期房可按开发商工程期程分期缴款，减轻初期资金压力（交房前累计通常不超过 70%）。',
+            '5. 验房交房与办证：楼盘完工通知验房，缴清尾款与 2% 维修基金后领钥匙，并排程办理粉红书（Pink Book）。'
+          ]
+        },
+        {
+          icon: '💰',
+          title: '越南买房与持有常见税费一览',
+          bullets: [
+            '增值税（VAT）：房价的 10%（购房时通常已内含或依合同条款列示）。',
+            '大楼维修基金（Sinking Fund）：未税房价的 2%，于交房时一次性缴交予管委会专户。',
+            '产权登记费（契税）：约房价的 0.5%，办理粉红书时缴纳。',
+            '出租税费：年租金超过法规门槛时，综合增值税与个人所得税约为租金收入的 10%。',
+            '未来转售税费：转售合同总价的 2% 个人所得税（PIT），另加公证手续费。'
+          ]
+        },
+        {
+          icon: '🏦',
+          title: '资金汇款合规与安全提醒',
+          bullets: [
+            '务必通过银行正式跨国汇款渠道，将购房款项直接汇入开发商指定账户，或先汇入本人于越南开设的合法外币／越盾账户。',
+            '完整保留所有银行汇款水单、买卖合同（SPA）、发票与完税证明，作为日后租金或售房款项合法汇出海外的重要凭证。',
+            '切勿使用来路不明的地下换汇渠道支付房款，以免影响未来资金汇回权益。'
+          ]
+        }
+      ],
+      legalNote: '※ 以上法规与税费整理仅供一般置产观念参考，越南住宅法及施行细则可能随政策调整，实际交易细节请咨询越南江山不动产顾问并以正式合同为准。'
+    },
+    contact: {
+      title: '联系越南江山不动产',
+      subtitle: '无论是胡志明市最新期房、二手转售、租赁托管或实地带看，欢迎随时联系我们。',
+      lineBtn: '加入 LINE 官方账号',
+      copyLineId: '复制 ID：@gsproperty',
+      copiedLineId: '已复制 LINE ID：@gsproperty',
+      callBtn: '拨打咨询电话',
+      officeTitle: '公司办公室位置',
+      navOffice: 'Google 导航到办公室',
+      grabOffice: 'Grab 叫车到办公室',
+      pwaTitle: '将“越南江山”加入手机桌面',
+      pwaDesc: '加入后就像专属 App，随时打开查楼盘、算汇率与回报率！',
+      pwaInstallBtn: '一键安装到手机桌面',
+      iosStepsTitle: 'iPhone（Safari）加入方式',
+      iosSteps: [
+        '使用 Safari 打开本网站（若从 LINE 点开，请确认已跳转至 Safari）。',
+        '点击画面下方中央的“分享”图标（方形向上箭头）。',
+        '往下滑点选“添加到主屏幕”，再按右上角“添加”即完成！'
+      ],
+      androidStepsTitle: 'Android（Chrome）加入方式',
+      androidSteps: [
+        '使用 Chrome 打开本网站。',
+        '点选右上角“⋮”菜单，选择“添加到主屏幕”或“安装应用”。',
+        '点击“安装／添加”，桌面就会出现“越南江山”图标！'
+      ],
+      shareTitle: '分享给亲友或客户（LINE 专用链接）',
+      shareDesc: '此链接已加上外部浏览器参数，对方在 LINE 点开会自动跳转 Safari／Chrome，定位与加入桌面更顺畅。',
+      copyShareBtn: '复制 LINE 分享链接',
+      copiedShare: '已复制 LINE 专用分享链接！'
+    }
+  },
+
+  en: {
+    appTitle: 'Giang Son Property | Vietnam Condo Map & Investment Toolkit',
+    loading: 'Loading Premier Condo Map…',
+    tabs: {
+      map: 'Condo Map',
+      rate: 'Currency',
+      roi: 'ROI Calc',
+      guide: 'Buyer Guide',
+      contact: 'Contact'
+    },
+    status: {
+      all: 'All Status',
+      presale: 'Presale',
+      construction: 'Under Construction',
+      ready: 'Ready to Move'
+    },
+    map: {
+      searchPlaceholder: 'Search project, developer, district, or features…',
+      allCities: 'All Cities',
+      allDistricts: 'All Districts',
+      projectsCount: '{n} Condo Project(s)',
+      noResults: 'No matching condo projects found',
+      noResultsSub: 'Try clearing filters or contact us on LINE for off-market units.',
+      resetFilters: 'Reset Filters',
+      viewList: 'List',
+      viewMap: 'Map',
+      nearest: 'Nearest',
+      office: 'Office',
+      mapThemeDark: 'Dark Map',
+      mapThemeLight: 'Light Map',
+      locating: 'Locating your position…',
+      locationDenied: 'Location access denied. Please enable GPS in your browser settings.',
+      nearestDone: 'Sorted by distance. Nearest: {name}',
+      distanceKm: '{d} km away',
+      detailBtn: 'Details',
+      pricePerSqm: 'Ref. Price / sqm',
+      totalPrice: 'Total Price Range',
+      area: 'Unit Size',
+      handover: 'Est. Handover',
+      developer: 'Developer',
+      district: 'District',
+      unitTypes: 'Unit Types',
+      ownership: 'Ownership',
+      scale: 'Project Scale',
+      highlights: 'Key Highlights',
+      intro: 'Overview',
+      gallery: 'Gallery (Tap to zoom)',
+      disclaimerTitle: 'Disclaimer',
+      approxConvert: 'From approx. NT${twd}M / US${usd}k (at current rate)',
+      btnNavigate: 'Google Maps',
+      btnGrab: 'Book Grab',
+      btnCalc: 'Run ROI Calc',
+      btnLine: 'LINE Viewing',
+      btnCopyInquiry: 'Copy Inquiry',
+      copiedInquiry: 'Inquiry message copied! Paste it directly in LINE.',
+      inquiryTemplate: 'Hello Giang Son Property, I am interested in "{name}" and would like the latest floor plans, price list, and viewing schedule.',
+      officePopupTitle: 'Giang Son Property Office',
+      officePopupSub: 'Book an appointment for Vietnam real estate consultation',
+      cityEmptyTip: 'Listings for this city are being added. Contact us on LINE for current options.'
+    },
+    rate: {
+      title: 'Real Estate Currency Converter',
+      subtitle: 'Convert VND, TWD, CNY, USD & HKD instantly—tailored for large property figures.',
+      liveBadge: 'Live Reference Rates',
+      fallbackBadge: 'Offline Reference Rates',
+      customBadge: 'Custom Rates Active',
+      refresh: 'Refresh',
+      editMode: 'Custom Rate',
+      resetRate: 'Reset Rates',
+      quickPresets: 'Quick Property Amounts',
+      presetLabels: [
+        { label: '100M VND', code: 'VND', val: 100000000 },
+        { label: '3B VND', code: 'VND', val: 3000000000 },
+        { label: '5B VND', code: 'VND', val: 5000000000 },
+        { label: '10B VND', code: 'VND', val: 10000000000 },
+        { label: '$100k USD', code: 'USD', val: 100000 },
+        { label: '$300k USD', code: 'USD', val: 300000 }
+      ],
+      currencies: {
+        VND: { name: 'Vietnamese Dong', symbol: '₫', unitHint: 'B VND' },
+        TWD: { name: 'Taiwan Dollar', symbol: 'NT$', unitHint: 'TWD' },
+        CNY: { name: 'Chinese Yuan', symbol: '¥', unitHint: 'CNY' },
+        USD: { name: 'US Dollar', symbol: 'US$', unitHint: 'USD' },
+        HKD: { name: 'Hong Kong Dollar', symbol: 'HK$', unitHint: 'HKD' }
+      },
+      readableVnd: '≈ {n} Billion VND',
+      readableWan: '≈ {n}0k',
+      rateNote: '※ Rates are for budgeting reference only. Actual transfers depend on bank rates.'
+    },
+    roi: {
+      title: 'Property Price & Rental ROI Calculator',
+      subtitle: 'Estimate price per sqm, gross/net rental yield, payback period, and mortgage cashflow.',
+      loadFromProject: 'Load project preset:',
+      totalPriceBillionVnd: 'Total Property Price (Billion VND)',
+      areaSqm: 'Unit Area (sqm)',
+      monthlyRentMillionVnd: 'Est. Monthly Rent (Million VND / mo)',
+      downPaymentPct: 'Down Payment (%)',
+      expensePct: 'Annual Costs & Rental Tax (% of Gross Rent)',
+      expenseHint: 'Typically 12%–18% (incl. ~10% rental tax, vacancy & upkeep)',
+      loanRatePct: 'Mortgage Interest Rate (%, 0 for cash)',
+      loanYears: 'Loan Term (Years)',
+      resultsTitle: 'Investment Summary',
+      grossYield: 'Gross Rental Yield',
+      netYield: 'Est. Net Yield',
+      annualNetIncome: 'Est. Annual Net Rent',
+      paybackYears: 'Est. Payback',
+      unitPriceSqm: 'Price per sqm',
+      unitPricePing: 'Price per Ping',
+      downPaymentAmt: 'Down Payment',
+      monthlyMortgage: 'Est. Monthly Loan',
+      monthlyNetCashflow: 'Est. Monthly Net Cashflow',
+      yearsUnit: 'yrs',
+      billionVnd: 'B VND',
+      millionVnd: 'M VND',
+      wanTwd: '0k TWD',
+      usd: 'USD',
+      noLoan: 'All-Cash Purchase (No Loan)',
+      disclaimer: '※ For investment estimation only. Excludes 10% VAT, 2% sinking fund, furnishing, and FX changes. Subject to market conditions and SPA.'
+    },
+    guide: {
+      title: 'Vietnam Property Buying Guide & Taxes',
+      subtitle: 'Essential rules, taxes, and latest project news for overseas buyers.',
+      newsHeading: 'Latest Project Updates',
+      viewProject: 'View on Map',
+      faqHeading: 'Foreign Buyer Essentials',
+      items: [
+        {
+          icon: '🛂',
+          title: 'Foreign Buyer Eligibility & 30% Quota',
+          bullets: [
+            'Simple eligibility: Any foreign individual legally entering Vietnam with a valid passport can purchase residential apartments.',
+            '30% Quota: Foreign buyers may own up to 30% of the total units within a single condominium building.',
+            'Tenure: Foreign ownership is 50 years (from Pink Book issuance), renewable under Vietnam housing law; foreigners married to Vietnamese citizens may hold freehold.',
+            'Flexibility: Owners may legally lease or resell units to Vietnamese or foreign buyers.'
+          ]
+        },
+        {
+          icon: '📋',
+          title: 'Standard Presale Purchase Steps',
+          bullets: [
+            '1. Select Project & Unit: Verify foreign quota, layout (GSA/NSA), view, and payment schedule.',
+            '2. Booking Deposit: Reserve your preferred unit with a booking deposit.',
+            '3. Sign SPA: Execute the official Sale & Purchase Agreement with the developer (typically 10%–30% paid).',
+            '4. Progressive Installments: Pay in stages aligned with construction milestones (typically capped at 70% before handover).',
+            '5. Handover & Pink Book: Inspect unit upon completion, settle balance + 2% sinking fund, receive keys, and apply for the Pink Book.'
+          ]
+        },
+        {
+          icon: '💰',
+          title: 'Key Taxes & Fees Overview',
+          bullets: [
+            'VAT: 10% Value Added Tax on property price.',
+            'Sinking Fund: 2% of pre-tax price, payable once at handover for building maintenance.',
+            'Registration Fee: ~0.5% upon Pink Book title registration.',
+            'Rental Tax: ~10% combined VAT & PIT on rental income above the statutory threshold.',
+            'Resale Tax: 2% Personal Income Tax (PIT) on resale contract value plus notary fees.'
+          ]
+        },
+        {
+          icon: '🏦',
+          title: 'Remittance & Fund Repatriation Tips',
+          bullets: [
+            'Always remit purchase funds through official bank channels directly to the developer account or your own legal bank account in Vietnam.',
+            'Keep all bank remittance slips, SPA, VAT invoices, and tax receipts to ensure smooth legal repatriation of rental income or resale proceeds.'
+          ]
+        }
+      ],
+      legalNote: '※ For general reference only. Regulations may change; consult Giang Son Property advisors and refer to official legal documents.'
+    },
+    contact: {
+      title: 'Contact Giang Son Property',
+      subtitle: 'Reach out anytime for Ho Chi Minh City presales, resales, leasing management, or private viewings.',
+      lineBtn: 'Add Official LINE',
+      copyLineId: 'Copy ID: @gsproperty',
+      copiedLineId: 'Copied LINE ID: @gsproperty',
+      callBtn: 'Call Advisor',
+      officeTitle: 'Office Location',
+      navOffice: 'Navigate via Google Maps',
+      grabOffice: 'Book Grab to Office',
+      pwaTitle: 'Add "Giang Son" to Home Screen',
+      pwaDesc: 'Use it like a native app anytime for condo maps, FX rates, and ROI calculations.',
+      pwaInstallBtn: 'Install App to Home Screen',
+      iosStepsTitle: 'iPhone (Safari)',
+      iosSteps: [
+        'Open this website in Safari.',
+        'Tap the Share icon at the bottom center.',
+        'Scroll down, tap "Add to Home Screen", then tap "Add".'
+      ],
+      androidStepsTitle: 'Android (Chrome)',
+      androidSteps: [
+        'Open this website in Chrome.',
+        'Tap the "⋮" menu at top right and select "Add to Home screen" or "Install app".',
+        'Confirm to add the "越南江山" icon to your home screen.'
+      ],
+      shareTitle: 'Share via LINE (External Browser Link)',
+      shareDesc: 'Includes ?openExternalBrowser=1 so clients open directly in Safari/Chrome for full GPS & install support.',
+      copyShareBtn: 'Copy LINE Share Link',
+      copiedShare: 'LINE share link copied!'
+    }
+  }
+};
+
+/**
+ * 越南江山不動產 — 核心互動應用程式 (app.js)
+ */
+(function () {
+  'use strict';
+
+  const DATA = window.GS_DATA;
+  const I18N = window.GS_I18N;
+  const CURRENCIES = [
+    { code: 'VND', flag: '🇻🇳', decimals: 0 },
+    { code: 'TWD', flag: '🇹🇼', decimals: 0 },
+    { code: 'CNY', flag: '🇨🇳', decimals: 0 },
+    { code: 'USD', flag: '🇺🇸', decimals: 0 },
+    { code: 'HKD', flag: '🇭🇰', decimals: 0 }
+  ];
+
+  // 應用程式狀態
+  const state = {
+    lang: localStorage.getItem('gs_lang') || 'tw',
+    activeTab: 'map',
+    search: '',
+    cityId: 'all',
+    status: 'all',
+    district: 'all',
+    userLoc: null,
+    mapTheme: localStorage.getItem('gs_map_theme') || 'dark',
+    mobileListOpen: false,
+    selectedProjectId: null,
+
+    // 匯率狀態（以 1 USD 為基準）
+    rates: Object.assign({}, DATA.fallbackRatesPerUsd),
+    rateSource: 'fallback', // 'live' | 'fallback' | 'custom'
+    baseUsdAmount: 3000000000 / DATA.fallbackRatesPerUsd.VND, // 預設顯示 30 億越盾
+
+    // 燈箱狀態
+    lightboxImages: [],
+    lightboxIndex: 0,
+
+    // PWA 安裝事件
+    deferredPrompt: null
+  };
+
+  // Leaflet 物件
+  let map = null;
+  let tileLayer = null;
+  let markersLayer = null;
+  let officeMarker = null;
+  const projectMarkers = new Map();
+
+  // DOM 輔助
+  const $ = (sel) => document.querySelector(sel);
+  const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+  function t(path, vars) {
+    const dict = I18N[state.lang] || I18N.tw;
+    const val = path.split('.').reduce((acc, k) => (acc && acc[k] !== undefined ? acc[k] : undefined), dict);
+    if (typeof val !== 'string') return val;
+    if (!vars) return val;
+    return val.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
+  }
+
+  function Ltext(obj) {
+    if (!obj) return '';
+    if (typeof obj === 'string') return obj;
+    return obj[state.lang] || obj.tw || obj.en || '';
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.hidden = true;
+    }, 2800);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand('copy');
+      showToast(successMsg);
+    } catch (_) {}
+    document.body.removeChild(ta);
+  }
+
+  // Grab 一鍵叫車深層連結（優先開啟 Grab App，未安裝自動導向官網下載）
+  function buildGrabUrl(lat, lng, title) {
+    const deepLink = `grab://open?screenType=BOOKING&dropOffLatitude=${lat}&dropOffLongitude=${lng}&dropOffTitle=${encodeURIComponent(title)}`;
+    return `https://grab.onelink.me/2695613898?af_force_deeplink=true&af_web_dp=${encodeURIComponent('https://www.grab.com/vn/download/')}&af_dp=${encodeURIComponent(deepLink)}`;
+  }
+
+  // 兩點直線距離（公里）
+  function haversineKm(lat1, lng1, lat2, lng2) {
+    const R = 6371;
+    const dLat = ((lat2 - lat1) * Math.PI) / 180;
+    const dLng = ((lng2 - lng1) * Math.PI) / 180;
+    const a =
+      Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos((lat1 * Math.PI) / 180) * Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function formatVndShort(vnd) {
+    const b = vnd / 1e8; // 億
+    if (state.lang === 'en') {
+      const bn = vnd / 1e9;
+      return `${bn.toFixed(2)}B VND`;
+    }
+    const unit = state.lang === 'cn' ? '亿' : '億';
+    return `${Number(b.toFixed(2))} ${unit} VND`;
+  }
+
+  // =========================================================================
+  // 1. 初始化與語系套用
+  // =========================================================================
+  function init() {
+    loadSavedRates();
+    bindNavigation();
+    bindLanguageSwitcher();
+    bindMapControls();
+    bindModalAndLightbox();
+    bindRateEvents();
+    bindRoiEvents();
+    bindContactEvents();
+    initPwaInstall();
+
+    applyLanguage();
+    try {
+      initMap();
+    } catch (e) {
+      console.warn('Map init skipped:', e);
+    }
+    fetchLiveRates(false);
+
+    // 淡出啟動畫面
+    setTimeout(() => {
+      $('#splash').classList.add('done');
+    }, 350);
+  }
+
+  function applyLanguage() {
+    document.documentElement.lang = state.lang === 'en' ? 'en' : state.lang === 'cn' ? 'zh-Hans' : 'zh-Hant';
+    document.title = t('appTitle');
+
+    $('#brand-name').textContent = Ltext(DATA.brand.name);
+    $('#brand-tagline').textContent = Ltext(DATA.brand.tagline);
+
+    // 語系按鈕狀態
+    $$('.lang-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.lang === state.lang);
+    });
+
+    // 所有靜態 data-i18n 元素
+    $$('[data-i18n]').forEach((el) => {
+      const val = t(el.dataset.i18n);
+      if (typeof val === 'string') el.textContent = val;
+    });
+
+    $('#search-input').placeholder = t('map.searchPlaceholder');
+    updateMapThemeButton();
+    updateMobileToggleButton();
+
+    renderCityChips();
+    renderStatusChips();
+    renderDistrictChips();
+    renderProjectsAndMarkers();
+    renderRateSection();
+    renderRoiProjectPresets();
+    calculateRoi();
+    renderGuideSection();
+    renderContactDynamic();
+
+    if (state.selectedProjectId && !$('#project-modal').hidden) {
+      openProjectModal(state.selectedProjectId);
+    }
+  }
+
+  function bindLanguageSwitcher() {
+    $$('.lang-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.lang = btn.dataset.lang;
+        localStorage.setItem('gs_lang', state.lang);
+        applyLanguage();
+      });
+    });
+  }
+
+  // =========================================================================
+  // 2. 分頁導覽切換
+  // =========================================================================
+  function bindNavigation() {
+    const switchTab = (tabName) => {
+      state.activeTab = tabName;
+      $$('.view').forEach((v) => {
+        const isTarget = v.id === `view-${tabName}`;
+        v.hidden = !isTarget;
+        v.classList.toggle('active', isTarget);
+      });
+      $$('.nav-pill, .tab-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      if (tabName === 'map' && map) {
+        setTimeout(() => map.invalidateSize(), 60);
+      }
+      if (tabName === 'roi') {
+        calculateRoi();
+      }
+    };
+
+    $$('.nav-pill, .tab-item').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    $('#brand-home').addEventListener('click', () => switchTab('map'));
+
+    window._gsSwitchTab = switchTab;
+  }
+
+  // =========================================================================
+  // 3. 互動公寓地圖（Leaflet + CARTO Dark/Light）
+  // =========================================================================
+  function initMap() {
+    if (typeof L === 'undefined') {
+      const mapEl = $('#map');
+      if (mapEl) {
+        mapEl.innerHTML = '<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:#b4bdd6;"><div><div style="font-size:2rem;margin-bottom:8px;">🗺️</div><div>地圖圖磚載入中，請確認網路連線或透過正式網址開啟。</div></div></div>';
+      }
+      return;
+    }
+    const defaultCity = DATA.cities[0]; // 預設胡志明市
+    map = L.map('map', {
+      center: defaultCity.center,
+      zoom: defaultCity.zoom,
+      zoomControl: true
+    });
+    map.zoomControl.setPosition('bottomleft');
+
+    applyMapTiles();
+    markersLayer = L.layerGroup().addTo(map);
+    renderOfficeMarker();
+    renderProjectsAndMarkers();
+
+    // 讓地圖初始自動完整框住所有建案與辦公室（留出足夠邊距避免標籤貼邊）
+    const pts = [[DATA.brand.office.lat, DATA.brand.office.lng]];
+    DATA.projects.forEach((p) => pts.push([p.lat, p.lng]));
+    if (pts.length > 1) {
+      map.fitBounds(pts, { paddingTopLeft: [65, 90], paddingBottomRight: [95, 165], maxZoom: 13 });
+    }
+  }
+
+  function applyMapTiles() {
+    if (!map) return;
+    if (tileLayer) map.removeLayer(tileLayer);
+
+    const isDark = state.mapTheme === 'dark';
+    const mapEl = $('#map');
+    if (mapEl) mapEl.classList.toggle('map-theme-dark', isDark);
+
+    tileLayer = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap',
+      maxZoom: 19
+    }).addTo(map);
+    updateMapThemeButton();
+  }
+
+  function updateMapThemeButton() {
+    const isDark = state.mapTheme === 'dark';
+    $('#map-theme-ico').textContent = isDark ? '☀️' : '🌙';
+    $('#map-theme-label').textContent = isDark ? t('map.mapThemeLight') : t('map.mapThemeDark');
+  }
+
+  function renderOfficeMarker() {
+    if (!map) return;
+    if (officeMarker) map.removeLayer(officeMarker);
+    const off = DATA.brand.office;
+    const icon = L.divIcon({
+      className: 'gs-pin-wrap',
+      html: `<div class="gs-pin office-pin">🏢 ${t('map.office')}</div>`,
+      iconSize: [0, 0]
+    });
+    const grabUrl = buildGrabUrl(off.lat, off.lng, 'Citilight Tower - Giang Son Property');
+    officeMarker = L.marker([off.lat, off.lng], { icon })
+      .addTo(map)
+      .bindPopup(`
+        <div class="popup-card">
+          <h4>🏢 ${t('map.officePopupTitle')}</h4>
+          <p>${Ltext(off.address)}<br>${t('map.officePopupSub')}</p>
+          <div class="popup-actions">
+            <a class="popup-btn" href="${off.mapsUrl}" target="_blank" rel="noopener">🧭 ${t('map.btnNavigate')}</a>
+            <a class="popup-btn popup-btn-alt" href="${grabUrl}" target="_blank" rel="noopener">🚗 ${t('map.btnGrab')}</a>
+          </div>
+        </div>
+      `);
+  }
+
+  function getFilteredProjects() {
+    const q = state.search.trim().toLowerCase();
+    let list = DATA.projects.filter((p) => {
+      if (state.cityId !== 'all' && p.cityId !== state.cityId) return false;
+      if (state.status !== 'all' && p.status !== state.status) return false;
+      if (state.district !== 'all' && Ltext(p.district) !== state.district) return false;
+      if (q) {
+        const hay = [
+          p.name.tw, p.name.cn, p.name.en,
+          p.developer,
+          p.district.tw, p.district.cn, p.district.en,
+          p.locationText.tw, p.locationText.en,
+          p.unitTypes.tw, p.unitTypes.en,
+          ...(p.tags.tw || []), ...(p.tags.cn || []), ...(p.tags.en || [])
+        ].join(' ').toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (state.userLoc) {
+      list = list.map((p) => ({
+        ...p,
+        _distKm: haversineKm(state.userLoc.lat, state.userLoc.lng, p.lat, p.lng)
+      })).sort((a, b) => a._distKm - b._distKm);
+    }
+    return list;
+  }
+
+  function renderCityChips() {
+    const container = $('#city-chips');
+    const total = DATA.projects.length;
+    let html = `<button type="button" class="chip ${state.cityId === 'all' ? 'active' : ''}" data-city="all">${t('map.allCities')} <span class="chip-count">${total}</span></button>`;
+    DATA.cities.forEach((c) => {
+      const count = DATA.projects.filter((p) => p.cityId === c.id).length;
+      html += `<button type="button" class="chip ${state.cityId === c.id ? 'active' : ''}" data-city="${c.id}">${Ltext(c.name)} <span class="chip-count">${count}</span></button>`;
+    });
+    container.innerHTML = html;
+
+    container.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.cityId = btn.dataset.city;
+        state.district = 'all';
+        renderCityChips();
+        renderDistrictChips();
+        renderProjectsAndMarkers();
+        if (state.cityId !== 'all' && map) {
+          const city = DATA.cities.find((c) => c.id === state.cityId);
+          if (city) map.flyTo(city.center, city.zoom, { duration: 0.7 });
+        }
+      });
+    });
+  }
+
+  function renderStatusChips() {
+    const container = $('#status-chips');
+    const statuses = ['all', 'presale', 'construction', 'ready'];
+    container.innerHTML = statuses.map((s) =>
+      `<button type="button" class="chip ${state.status === s ? 'active' : ''}" data-status="${s}">${t(`status.${s}`)}</button>`
+    ).join('');
+
+    container.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.status = btn.dataset.status;
+        renderStatusChips();
+        renderProjectsAndMarkers();
+      });
+    });
+  }
+
+  function renderDistrictChips() {
+    const container = $('#district-chips');
+    const pool = state.cityId === 'all' ? DATA.projects : DATA.projects.filter((p) => p.cityId === state.cityId);
+    const districts = Array.from(new Set(pool.map((p) => Ltext(p.district)).filter(Boolean)));
+
+    if (districts.length === 0) {
+      container.hidden = true;
+      return;
+    }
+    container.hidden = false;
+    let html = `<button type="button" class="chip ${state.district === 'all' ? 'active' : ''}" data-dist="all">${t('map.allDistricts')}</button>`;
+    districts.forEach((d) => {
+      html += `<button type="button" class="chip ${state.district === d ? 'active' : ''}" data-dist="${d}">${d}</button>`;
+    });
+    container.innerHTML = html;
+
+    container.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.district = btn.dataset.dist;
+        renderDistrictChips();
+        renderProjectsAndMarkers();
+      });
+    });
+  }
+
+  function renderProjectsAndMarkers() {
+    const list = getFilteredProjects();
+    const listEl = $('#project-list');
+    const hasFilter = state.search.trim() !== '' || state.cityId !== 'all' || state.status !== 'all' || state.district !== 'all';
+
+    $('#project-count').textContent = t('map.projectsCount', { n: list.length });
+    $('#reset-filters-btn').hidden = !hasFilter;
+
+    // 重繪清單
+    if (list.length === 0) {
+      const subText = state.cityId !== 'all' && state.search === '' ? t('map.cityEmptyTip') : t('map.noResultsSub');
+      listEl.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-ico">🏙️</div>
+          <h4>${t('map.noResults')}</h4>
+          <p>${subText}</p>
+          <a href="${DATA.brand.lineUrl}" target="_blank" rel="noopener" class="btn-outline" style="margin-bottom:8px;">💬 ${t('map.btnLine')}</a>
+        </div>
+      `;
+    } else {
+      listEl.innerHTML = list.map((p) => {
+        const cover = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
+        const statusLabel = t(`status.${p.status}`);
+        const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
+        const tags = (p.tags[state.lang] || p.tags.tw || []).slice(0, 3);
+
+        return `
+          <button type="button" class="project-card ${state.selectedProjectId === p.id ? 'active' : ''}" data-id="${p.id}">
+            <div class="project-card-media">
+              <img src="${cover}" alt="${Ltext(p.name)}" loading="lazy">
+              <div class="card-badges">
+                <span class="badge badge-${p.status}">${statusLabel}</span>
+                <span class="badge badge-dist">${Ltext(p.district)}</span>
+                ${distBadge}
+              </div>
+              <div class="card-price-ribbon">
+                <span class="card-price-main">${formatVndShort(p.unitPriceVnd)} / ㎡</span>
+                <span class="card-price-sub">${p.areaRangeText}</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-card-title">${Ltext(p.name)}</h3>
+              <div class="project-card-dev">
+                <span>${p.developer}</span>
+                <span>${Ltext(p.handover)}</span>
+              </div>
+              <div class="project-card-specs">
+                ${tags.map((tag) => `<span class="spec-pill">${tag}</span>`).join('')}
+              </div>
+              <div class="card-footer-row">
+                <span>${Ltext(p.unitTypes)}</span>
+                <span class="card-detail-cta">${t('map.detailBtn')} ›</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.project-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const pid = card.dataset.id;
+          focusProjectOnMap(pid);
+          openProjectModal(pid);
+        });
+      });
+    }
+
+    // 重繪地圖地標
+    if (markersLayer) {
+      markersLayer.clearLayers();
+      projectMarkers.clear();
+      renderOfficeMarker();
+
+      list.forEach((p) => {
+        const icon = L.divIcon({
+          className: 'gs-pin-wrap',
+          html: `<div class="gs-pin ${state.selectedProjectId === p.id ? 'active' : ''}">🏢 ${Ltext(p.name).split('–')[0].trim()}</div>`,
+          iconSize: [0, 0]
+        });
+        const marker = L.marker([p.lat, p.lng], { icon }).addTo(markersLayer);
+        marker.on('click', () => {
+          focusProjectOnMap(p.id);
+          openProjectModal(p.id);
+        });
+        projectMarkers.set(p.id, marker);
+      });
+    }
+
+    // 更新手機版底部快速預覽卡
+    const peekEl = $('#mobile-peek');
+    if (peekEl) {
+      const target = list.find((item) => item.id === state.selectedProjectId) || list[0];
+      if (!target) {
+        peekEl.hidden = true;
+      } else {
+        const cover = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
+        peekEl.hidden = false;
+        peekEl.innerHTML = `
+          <img src="${cover}" alt="${Ltext(target.name)}">
+          <div class="mobile-peek-info">
+            <div class="mobile-peek-title">${Ltext(target.name)}</div>
+            <div class="mobile-peek-sub">${Ltext(target.district)} ・ ${target.developer}</div>
+            <div class="mobile-peek-price">${formatVndShort(target.unitPriceVnd)} / ㎡</div>
+          </div>
+          <span class="mobile-peek-go">${t('map.detailBtn')} ›</span>
+        `;
+        peekEl.onclick = () => openProjectModal(target.id);
+      }
+    }
+  }
+
+  function focusProjectOnMap(projectId) {
+    state.selectedProjectId = projectId;
+    const p = DATA.projects.find((item) => item.id === projectId);
+    if (p && map) {
+      map.flyTo([p.lat, p.lng], 14, { duration: 0.65 });
+    }
+    $$('.project-card').forEach((c) => c.classList.toggle('active', c.dataset.id === projectId));
+  }
+
+  function updateMobileToggleButton() {
+    $('#mobile-toggle-ico').textContent = state.mobileListOpen ? '🗺️' : '📋';
+    $('#mobile-toggle-label').textContent = state.mobileListOpen ? t('map.viewMap') : t('map.viewList');
+    $('#view-map').classList.toggle('mobile-list-open', state.mobileListOpen);
+  }
+
+  function bindMapControls() {
+    const searchInput = $('#search-input');
+    const clearBtn = $('#search-clear');
+
+    searchInput.addEventListener('input', () => {
+      state.search = searchInput.value;
+      clearBtn.hidden = !state.search;
+      renderProjectsAndMarkers();
+    });
+
+    clearBtn.addEventListener('click', () => {
+      state.search = '';
+      searchInput.value = '';
+      clearBtn.hidden = true;
+      renderProjectsAndMarkers();
+    });
+
+    $('#reset-filters-btn').addEventListener('click', () => {
+      state.search = '';
+      state.cityId = 'all';
+      state.status = 'all';
+      state.district = 'all';
+      searchInput.value = '';
+      clearBtn.hidden = true;
+      renderCityChips();
+      renderStatusChips();
+      renderDistrictChips();
+      renderProjectsAndMarkers();
+    });
+
+    $('#btn-office').addEventListener('click', () => {
+      state.mobileListOpen = false;
+      updateMobileToggleButton();
+      const off = DATA.brand.office;
+      if (map) {
+        map.flyTo([off.lat, off.lng], 15, { duration: 0.7 });
+        setTimeout(() => {
+          if (officeMarker) officeMarker.openPopup();
+        }, 720);
+      }
+    });
+
+    $('#btn-nearest').addEventListener('click', () => {
+      if (!navigator.geolocation) {
+        showToast(t('map.locationDenied'));
+        return;
+      }
+      showToast(t('map.locating'));
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          state.userLoc = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          renderProjectsAndMarkers();
+          const sorted = getFilteredProjects();
+          if (sorted.length > 0) {
+            showToast(t('map.nearestDone', { name: Ltext(sorted[0].name) }));
+            focusProjectOnMap(sorted[0].id);
+          }
+        },
+        () => showToast(t('map.locationDenied')),
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    });
+
+    $('#btn-map-theme').addEventListener('click', () => {
+      state.mapTheme = state.mapTheme === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('gs_map_theme', state.mapTheme);
+      applyMapTiles();
+    });
+
+    $('#btn-mobile-toggle').addEventListener('click', () => {
+      state.mobileListOpen = !state.mobileListOpen;
+      updateMobileToggleButton();
+    });
+  }
+
+  // =========================================================================
+  // 4. 建案詳情彈窗與圖片全螢幕燈箱
+  // =========================================================================
+  function openProjectModal(projectId) {
+    const p = DATA.projects.find((item) => item.id === projectId);
+    if (!p) return;
+    state.selectedProjectId = projectId;
+
+    const images = p.images || [];
+    const activeImg = images[0] || { src: './assets/icons/og-cover.jpg', caption: { tw: '' } };
+    const grabUrl = buildGrabUrl(p.lat, p.lng, Ltext(p.name));
+
+    // 以目前匯率換算參考最低總價
+    const usdMin = p.totalPriceMinVnd / state.rates.VND;
+    const approxText = state.lang === 'en'
+      ? t('map.approxConvert', {
+          twd: ((usdMin * state.rates.TWD) / 1e6).toFixed(2),
+          usd: Math.round(usdMin / 1000).toLocaleString()
+        })
+      : t('map.approxConvert', {
+          twd: Math.round((usdMin * state.rates.TWD) / 10000).toLocaleString(),
+          usd: (usdMin / 10000).toFixed(1)
+        });
+
+    const tags = p.tags[state.lang] || p.tags.tw || [];
+
+    $('#modal-body').innerHTML = `
+      <div class="modal-hero">
+        <img id="modal-main-img" class="modal-hero-img" src="${activeImg.src}" alt="${Ltext(p.name)}">
+        <div class="modal-hero-caption">
+          <span id="modal-main-caption">${Ltext(activeImg.caption)}</span>
+          <span class="zoom-pill">🔍 ${t('map.gallery').split('（')[0]}</span>
+        </div>
+      </div>
+
+      ${images.length > 1 ? `
+        <div class="thumb-strip" id="modal-thumbs">
+          ${images.map((img, idx) => `
+            <button type="button" class="thumb-item ${idx === 0 ? 'active' : ''}" data-idx="${idx}">
+              <img src="${img.src}" alt="${Ltext(img.caption)}">
+            </button>
+          `).join('')}
+        </div>
+      ` : ''}
+
+      <div class="modal-content">
+        <div class="modal-title-row">
+          <span class="badge badge-${p.status}">${t(`status.${p.status}`)}</span>
+          <h2>${Ltext(p.name)}</h2>
+        </div>
+        <div class="modal-subtitle">${p.developer} ・ ${Ltext(p.locationText)}</div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <small>${t('map.pricePerSqm')}</small>
+            <strong>${Ltext(p.pricePerSqmText)}</strong>
+          </div>
+          <div class="kpi-card">
+            <small>${t('map.totalPrice')}</small>
+            <strong>${Ltext(p.totalPriceRangeText)}</strong>
+          </div>
+          <div class="kpi-card">
+            <small>${t('map.area')}</small>
+            <strong>${p.areaRangeText}</strong>
+          </div>
+          <div class="kpi-card">
+            <small>${t('map.handover')}</small>
+            <strong>${Ltext(p.handover)}</strong>
+          </div>
+        </div>
+        <p class="fx-approx">≈ ${approxText}</p>
+
+        <div class="modal-actions-grid">
+          <a href="${DATA.brand.lineUrl}" target="_blank" rel="noopener" class="btn-line-primary">
+            <span>💬</span><span>${t('map.btnLine')}</span>
+          </a>
+          <button type="button" id="modal-copy-inq" class="btn-outline">
+            <span>📋</span><span>${t('map.btnCopyInquiry')}</span>
+          </button>
+          <a href="${p.mapsUrl}" target="_blank" rel="noopener" class="btn-outline">
+            <span>🧭</span><span>${t('map.btnNavigate')}</span>
+          </a>
+          <a href="${grabUrl}" target="_blank" rel="noopener" class="btn-grab">
+            <span>🚗</span><span>${t('map.btnGrab')}</span>
+          </a>
+        </div>
+        <button type="button" id="modal-to-roi" class="btn-gold-full" style="margin-bottom: 18px;">
+          <span>🧮</span><span>${t('map.btnCalc')}</span>
+        </button>
+
+        <div class="spec-table">
+          <div class="spec-row"><span>${t('map.developer')}</span><div>${p.developer}</div></div>
+          <div class="spec-row"><span>${t('map.district')}</span><div>${Ltext(p.locationText)}</div></div>
+          <div class="spec-row"><span>${t('map.unitTypes')}</span><div>${Ltext(p.unitTypes)}</div></div>
+          <div class="spec-row"><span>${t('map.ownership')}</span><div>${Ltext(p.ownership)}</div></div>
+          <div class="spec-row"><span>${t('map.scale')}</span><div>${Ltext(p.scale)}</div></div>
+        </div>
+
+        <div class="modal-section">
+          <h4>${t('map.highlights')}</h4>
+          <div class="project-card-specs">
+            ${tags.map((tag) => `<span class="spec-pill">${tag}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h4>${t('map.intro')}</h4>
+          <p>${Ltext(p.summary)}</p>
+        </div>
+
+        <div class="disclaimer-box">
+          <strong>${t('map.disclaimerTitle')}</strong>
+          ${Ltext(p.disclaimer)}
+        </div>
+      </div>
+    `;
+
+    let currentImgIdx = 0;
+    const mainImg = $('#modal-main-img');
+    const mainCap = $('#modal-main-caption');
+
+    mainImg.addEventListener('click', () => openLightbox(images, currentImgIdx));
+
+    $$('#modal-thumbs .thumb-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentImgIdx = Number(btn.dataset.idx);
+        const target = images[currentImgIdx];
+        mainImg.src = target.src;
+        mainCap.textContent = Ltext(target.caption);
+        $$('#modal-thumbs .thumb-item').forEach((b) => b.classList.toggle('active', b === btn));
+      });
+    });
+
+    $('#modal-copy-inq').addEventListener('click', () => {
+      const msg = t('map.inquiryTemplate', { name: Ltext(p.name) });
+      copyText(msg, t('map.copiedInquiry'));
+    });
+
+    $('#modal-to-roi').addEventListener('click', () => {
+      applyProjectToRoi(p);
+      closeProjectModal();
+      window._gsSwitchTab('roi');
+    });
+
+    $('#project-modal').hidden = false;
+  }
+
+  function closeProjectModal() {
+    $('#project-modal').hidden = true;
+  }
+
+  function openLightbox(images, startIdx) {
+    if (!images || images.length === 0) return;
+    state.lightboxImages = images;
+    state.lightboxIndex = startIdx;
+    renderLightboxFrame();
+    $('#lightbox').hidden = false;
+  }
+
+  function renderLightboxFrame() {
+    const img = state.lightboxImages[state.lightboxIndex];
+    if (!img) return;
+    $('#lb-img').src = img.src;
+    $('#lb-caption').textContent = `${state.lightboxIndex + 1} / ${state.lightboxImages.length}　${Ltext(img.caption)}`;
+  }
+
+  function bindModalAndLightbox() {
+    $('#modal-close').addEventListener('click', closeProjectModal);
+    $('#project-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'project-modal') closeProjectModal();
+    });
+
+    $('#lb-close').addEventListener('click', () => { $('#lightbox').hidden = true; });
+    $('#lightbox').addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox') $('#lightbox').hidden = true;
+    });
+    $('#lb-prev').addEventListener('click', () => {
+      state.lightboxIndex = (state.lightboxIndex - 1 + state.lightboxImages.length) % state.lightboxImages.length;
+      renderLightboxFrame();
+    });
+    $('#lb-next').addEventListener('click', () => {
+      state.lightboxIndex = (state.lightboxIndex + 1) % state.lightboxImages.length;
+      renderLightboxFrame();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!$('#lightbox').hidden) $('#lightbox').hidden = true;
+        else if (!$('#project-modal').hidden) closeProjectModal();
+      } else if (!$('#lightbox').hidden) {
+        if (e.key === 'ArrowLeft') $('#lb-prev').click();
+        if (e.key === 'ArrowRight') $('#lb-next').click();
+      }
+    });
+  }
+
+  // =========================================================================
+  // 5. 跨國買房匯率換算（自動抓取即時匯率 + 離線快取 + 自訂微調）
+  // =========================================================================
+  function loadSavedRates() {
+    try {
+      const saved = JSON.parse(localStorage.getItem('gs_rates_v1') || 'null');
+      if (saved && saved.rates && saved.rates.VND) {
+        state.rates = Object.assign({}, DATA.fallbackRatesPerUsd, saved.rates);
+        state.rateSource = saved.source || 'fallback';
+      }
+    } catch (_) {}
+  }
+
+  function saveRates() {
+    try {
+      localStorage.setItem('gs_rates_v1', JSON.stringify({
+        rates: state.rates,
+        source: state.rateSource,
+        updatedAt: Date.now()
+      }));
+    } catch (_) {}
+  }
+
+  function fetchLiveRates(forceToast) {
+    if (state.rateSource === 'custom' && !forceToast) return;
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then((res) => res.json())
+      .then((json) => {
+        if (json && json.result === 'success' && json.rates && json.rates.VND) {
+          CURRENCIES.forEach((c) => {
+            if (json.rates[c.code]) state.rates[c.code] = json.rates[c.code];
+          });
+          state.rateSource = 'live';
+          saveRates();
+          renderRateSection();
+          calculateRoi();
+          if (forceToast) showToast(t('rate.liveBadge'));
+        }
+      })
+      .catch(() => {
+        if (forceToast) showToast(t('rate.fallbackBadge'));
+      });
+  }
+
+  function formatReadableUnit(code, amount) {
+    if (!isFinite(amount) || amount <= 0) return '';
+    if (code === 'VND') {
+      if (state.lang === 'en') {
+        return t('rate.readableVnd', { n: (amount / 1e9).toFixed(2) });
+      }
+      return t('rate.readableVnd', { n: (amount / 1e8).toFixed(2) });
+    }
+    if (state.lang !== 'en' && amount >= 10000) {
+      return `${t('rate.readableWan', { n: (amount / 10000).toFixed(1) })} ${t(`rate.currencies.${code}.name`)}`;
+    }
+    return '';
+  }
+
+  function renderRateSection() {
+    const badgeKey =
+      state.rateSource === 'live' ? 'rate.liveBadge' :
+      state.rateSource === 'custom' ? 'rate.customBadge' : 'rate.fallbackBadge';
+    $('#rate-status-badge').textContent = t(badgeKey);
+
+    // 快捷房產金額按鈕
+    const presets = t('rate.presetLabels') || [];
+    $('#rate-presets').innerHTML = presets.map((p, idx) =>
+      `<button type="button" class="preset-btn" data-pidx="${idx}">${p.label}</button>`
+    ).join('');
+    $$('#rate-presets .preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = presets[Number(btn.dataset.pidx)];
+        state.baseUsdAmount = p.val / state.rates[p.code];
+        syncCurrencyInputs(null);
+      });
+    });
+
+    // 自訂匯率欄位
+    $('#custom-rate-inputs').innerHTML = CURRENCIES.filter((c) => c.code !== 'USD').map((c) => `
+      <div class="custom-rate-item">
+        <label>${c.flag} ${c.code}</label>
+        <input type="number" step="any" data-rate-code="${c.code}" value="${Number(state.rates[c.code].toFixed(2))}">
+      </div>
+    `).join('');
+    $$('#custom-rate-inputs input').forEach((inp) => {
+      inp.addEventListener('input', () => {
+        const v = parseFloat(inp.value);
+        if (v > 0) {
+          state.rates[inp.dataset.rateCode] = v;
+          state.rateSource = 'custom';
+          saveRates();
+          $('#rate-status-badge').textContent = t('rate.customBadge');
+          syncCurrencyInputs(null);
+          calculateRoi();
+        }
+      });
+    });
+
+    // 五大幣別輸入卡
+    $('#currency-list').innerHTML = CURRENCIES.map((c) => {
+      const info = t(`rate.currencies.${c.code}`);
+      const val = state.baseUsdAmount * state.rates[c.code];
+      return `
+        <div class="currency-card">
+          <div class="curr-code">
+            <span class="curr-flag">${c.flag}</span>
+            <div>
+              <strong>${c.code}</strong>
+              <small>${info.name}</small>
+            </div>
+          </div>
+          <div class="curr-input-wrap">
+            <input class="curr-input" type="text" inputmode="decimal" data-curr="${c.code}" value="${Math.round(val).toLocaleString('en-US')}">
+            <div class="curr-readable" data-readable="${c.code}">${formatReadableUnit(c.code, val)}</div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    $$('.curr-input').forEach((inp) => {
+      inp.addEventListener('focus', () => {
+        const raw = inp.value.replace(/,/g, '');
+        inp.value = raw;
+        inp.select();
+      });
+      inp.addEventListener('blur', () => {
+        const num = parseFloat(inp.value.replace(/,/g, ''));
+        if (isFinite(num)) inp.value = Math.round(num).toLocaleString('en-US');
+      });
+      inp.addEventListener('input', () => {
+        const clean = parseFloat(inp.value.replace(/,/g, ''));
+        if (!isFinite(clean) || clean < 0) return;
+        const code = inp.dataset.curr;
+        state.baseUsdAmount = clean / state.rates[code];
+        syncCurrencyInputs(code);
+      });
+    });
+  }
+
+  function syncCurrencyInputs(skipCode) {
+    CURRENCIES.forEach((c) => {
+      const val = state.baseUsdAmount * state.rates[c.code];
+      const inp = document.querySelector(`.curr-input[data-curr="${c.code}"]`);
+      const readable = document.querySelector(`[data-readable="${c.code}"]`);
+      if (inp && c.code !== skipCode) {
+        inp.value = Math.round(val).toLocaleString('en-US');
+      }
+      if (readable) {
+        readable.textContent = formatReadableUnit(c.code, val);
+      }
+    });
+  }
+
+  function bindRateEvents() {
+    $('#btn-refresh-rate').addEventListener('click', () => {
+      state.rateSource = 'fallback';
+      fetchLiveRates(true);
+    });
+    $('#btn-toggle-custom-rate').addEventListener('click', () => {
+      $('#custom-rate-panel').hidden = !$('#custom-rate-panel').hidden;
+    });
+    $('#btn-reset-rates').addEventListener('click', () => {
+      state.rates = Object.assign({}, DATA.fallbackRatesPerUsd);
+      state.rateSource = 'fallback';
+      saveRates();
+      renderRateSection();
+      fetchLiveRates(true);
+    });
+  }
+
+  // =========================================================================
+  // 6. 房價／租金投報（ROI）試算器
+  // =========================================================================
+  function renderRoiProjectPresets() {
+    const container = $('#roi-project-presets');
+    container.innerHTML = DATA.projects.map((p) =>
+      `<button type="button" class="chip" data-roi-pid="${p.id}">🏢 ${Ltext(p.name)}</button>`
+    ).join('');
+    container.querySelectorAll('.chip').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const p = DATA.projects.find((item) => item.id === btn.dataset.roiPid);
+        if (p) applyProjectToRoi(p);
+      });
+    });
+  }
+
+  function applyProjectToRoi(p) {
+    const area = p.defaultCalcAreaSqm || 70;
+    const estPriceBillion = Number(((p.unitPriceVnd * area) / 1e8).toFixed(1));
+    const estRentMillion = Math.round((p.defaultCalcRentVnd || 28000000) / 1e6);
+
+    $('#roi-price').value = estPriceBillion;
+    $('#roi-price-range').value = Math.min(200, Math.max(15, estPriceBillion));
+    $('#roi-area').value = area;
+    $('#roi-rent').value = estRentMillion;
+    calculateRoi();
+    showToast(`${Ltext(p.name)}`);
+  }
+
+  function calculateRoi() {
+    const priceBillion = parseFloat($('#roi-price').value) || 0; // 億越盾
+    const totalVnd = priceBillion * 1e8;
+    const areaSqm = parseFloat($('#roi-area').value) || 1;
+    const monthlyRentMillion = parseFloat($('#roi-rent').value) || 0;
+    const monthlyRentVnd = monthlyRentMillion * 1e6;
+    const downPct = Math.min(100, Math.max(0, parseFloat($('#roi-down').value) || 0));
+    const expensePct = Math.min(90, Math.max(0, parseFloat($('#roi-expense').value) || 0));
+    const loanRate = Math.max(0, parseFloat($('#roi-rate').value) || 0);
+    const loanYears = Math.max(1, parseFloat($('#roi-years').value) || 20);
+
+    // 匯率換算參考
+    const totalUsd = totalVnd / state.rates.VND;
+    const totalTwdWan = (totalUsd * state.rates.TWD) / 10000;
+    const totalCnyWan = (totalUsd * state.rates.CNY) / 10000;
+    const wanChar = state.lang === 'cn' ? '万' : '萬';
+    const pingChar = state.lang === 'en' ? 'ping' : '坪';
+    const moChar = state.lang === 'en' ? 'mo' : '月';
+    $('#roi-price-fx').textContent = state.lang === 'en'
+      ? `≈ US$ ${Math.round(totalUsd).toLocaleString()} | NT$ ${(totalTwdWan / 100).toFixed(2)}M | ¥ ${(totalCnyWan / 100).toFixed(2)}M`
+      : `≈ NT$ ${Math.round(totalTwdWan).toLocaleString()} ${wanChar} ｜ ¥ ${Math.round(totalCnyWan).toLocaleString()} ${wanChar} ｜ US$ ${Math.round(totalUsd).toLocaleString()}`;
+
+    const annualGrossVnd = monthlyRentVnd * 12;
+    const annualNetVnd = annualGrossVnd * (1 - expensePct / 100);
+
+    const grossYield = totalVnd > 0 ? (annualGrossVnd / totalVnd) * 100 : 0;
+    const netYield = totalVnd > 0 ? (annualNetVnd / totalVnd) * 100 : 0;
+    const payback = annualNetVnd > 0 ? totalVnd / annualNetVnd : 0;
+
+    // 單價（每平米 & 每坪，1 坪 = 3.305785 ㎡）
+    const pricePerSqmVnd = totalVnd / areaSqm;
+    const pricePerPingTwdWan = ((pricePerSqmVnd * 3.305785) / state.rates.VND) * state.rates.TWD / 10000;
+
+    // 自備款與貸款月付金
+    const downVnd = totalVnd * (downPct / 100);
+    const loanVnd = Math.max(0, totalVnd - downVnd);
+    let monthlyMortgageVnd = 0;
+    if (loanVnd > 0 && loanRate > 0) {
+      const r = loanRate / 100 / 12;
+      const n = loanYears * 12;
+      monthlyMortgageVnd = (loanVnd * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+    } else if (loanVnd > 0 && loanRate === 0) {
+      monthlyMortgageVnd = loanVnd / (loanYears * 12);
+    }
+
+    const monthlyNetCashflowVnd = (annualNetVnd / 12) - monthlyMortgageVnd;
+
+    // 更新畫面
+    $('#res-gross-yield').textContent = `${grossYield.toFixed(2)}%`;
+    $('#res-net-yield').textContent = `${netYield.toFixed(2)}%`;
+
+    const annualNetTwdWan = ((annualNetVnd / state.rates.VND) * state.rates.TWD) / 10000;
+    const annualNetUsd = annualNetVnd / state.rates.VND;
+    $('#res-annual-net').textContent = state.lang === 'en'
+      ? `${(annualNetVnd / 1e9).toFixed(2)}B VND (≈ $${Math.round(annualNetUsd).toLocaleString()})`
+      : `${(annualNetVnd / 1e8).toFixed(2)} ${t('roi.billionVnd')}（≈ NT$${annualNetTwdWan.toFixed(1)}${wanChar} / $${Math.round(annualNetUsd).toLocaleString()}）`;
+    $('#res-payback').textContent = payback > 0 ? `${payback.toFixed(1)} ${t('roi.yearsUnit')}` : '-';
+    $('#res-unit-sqm').textContent = `${Math.round(pricePerSqmVnd / 1e6).toLocaleString()} ${t('roi.millionVnd')} / ㎡`;
+    $('#res-unit-ping').textContent = state.lang === 'en'
+      ? `≈ NT$ ${Math.round(pricePerPingTwdWan * 10000).toLocaleString()} / ${pingChar}`
+      : `≈ NT$ ${pricePerPingTwdWan.toFixed(1)} ${t('roi.wanTwd')} / ${pingChar}`;
+
+    const downTwdWan = ((downVnd / state.rates.VND) * state.rates.TWD) / 10000;
+    const downUsd = downVnd / state.rates.VND;
+    $('#res-down-amt').textContent = state.lang === 'en'
+      ? `${(downVnd / 1e9).toFixed(2)}B VND (≈ $${Math.round(downUsd).toLocaleString()})`
+      : `${(downVnd / 1e8).toFixed(2)} ${t('roi.billionVnd')}（≈ NT$${Math.round(downTwdWan).toLocaleString()}${wanChar}）`;
+
+    $('#res-mortgage').textContent = loanVnd <= 0
+      ? t('roi.noLoan')
+      : `${(monthlyMortgageVnd / 1e6).toFixed(1)} ${t('roi.millionVnd')} / ${moChar}`;
+
+    const cfTwd = ((monthlyNetCashflowVnd / state.rates.VND) * state.rates.TWD);
+    const cfUsd = monthlyNetCashflowVnd / state.rates.VND;
+    const cfSign = monthlyNetCashflowVnd >= 0 ? '+' : '';
+    $('#res-cashflow').textContent = state.lang === 'en'
+      ? `${cfSign}${(monthlyNetCashflowVnd / 1e6).toFixed(1)}M VND (≈ ${cfSign}$${Math.round(cfUsd).toLocaleString()})`
+      : `${cfSign}${(monthlyNetCashflowVnd / 1e6).toFixed(1)} ${t('roi.millionVnd')}（≈ NT$${cfSign}${Math.round(cfTwd).toLocaleString()}）`;
+  }
+
+  function bindRoiEvents() {
+    const priceInput = $('#roi-price');
+    const priceRange = $('#roi-price-range');
+
+    priceInput.addEventListener('input', () => {
+      priceRange.value = Math.min(200, Math.max(15, parseFloat(priceInput.value) || 15));
+      calculateRoi();
+    });
+    priceRange.addEventListener('input', () => {
+      priceInput.value = priceRange.value;
+      calculateRoi();
+    });
+
+    ['#roi-area', '#roi-rent', '#roi-down', '#roi-expense', '#roi-rate', '#roi-years'].forEach((id) => {
+      $(id).addEventListener('input', calculateRoi);
+    });
+  }
+
+  // =========================================================================
+  // 7. 買房須知／稅費與法規指南
+  // =========================================================================
+  function renderGuideSection() {
+    // 最新建案動態
+    $('#updates-list').innerHTML = DATA.updates.map((u) => `
+      <article class="update-card">
+        <div class="update-meta">
+          <span class="badge badge-presale">${Ltext(u.badge)}</span>
+          <span style="font-size:0.78rem;color:var(--text-muted);">${u.date}</span>
+        </div>
+        <h4>${Ltext(u.title)}</h4>
+        <p>${Ltext(u.desc)}</p>
+        ${u.projectId ? `<button type="button" class="btn-outline-sm" data-goto-project="${u.projectId}">🗺️ ${t('guide.viewProject')}</button>` : ''}
+      </article>
+    `).join('');
+
+    $$('[data-goto-project]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.gotoProject;
+        window._gsSwitchTab('map');
+        setTimeout(() => {
+          focusProjectOnMap(pid);
+          openProjectModal(pid);
+        }, 120);
+      });
+    });
+
+    // 外國人買房核心攻略手風琴
+    const items = t('guide.items') || [];
+    $('#guide-accordion').innerHTML = items.map((item, idx) => `
+      <details class="accordion-item" ${idx === 0 ? 'open' : ''}>
+        <summary><span>${item.icon} ${item.title}</span></summary>
+        <div class="accordion-body">
+          <ul>
+            ${item.bullets.map((b) => `<li>${b}</li>`).join('')}
+          </ul>
+        </div>
+      </details>
+    `).join('');
+  }
+
+  // =========================================================================
+  // 8. 聯絡我們與 PWA 手機桌面設定
+  // =========================================================================
+  function renderContactDynamic() {
+    const off = DATA.brand.office;
+    $('#contact-office-addr').textContent = Ltext(off.address);
+    $('#contact-office-nav').href = off.mapsUrl;
+    $('#contact-office-grab').href = buildGrabUrl(off.lat, off.lng, 'Citilight Tower - Giang Son Property');
+
+    const iosSteps = t('contact.iosSteps') || [];
+    const androidSteps = t('contact.androidSteps') || [];
+    $('#ios-steps').innerHTML = iosSteps.map((s) => `<li>${s}</li>`).join('');
+    $('#android-steps').innerHTML = androidSteps.map((s) => `<li>${s}</li>`).join('');
+  }
+
+  function bindContactEvents() {
+    $('#btn-copy-line').addEventListener('click', () => {
+      copyText(DATA.brand.lineId, t('contact.copiedLineId'));
+    });
+
+    $('#btn-copy-share').addEventListener('click', () => {
+      const base = window.location.origin + window.location.pathname;
+      const shareUrl = `${base}?openExternalBrowser=1`;
+      copyText(shareUrl, t('contact.copiedShare'));
+    });
+  }
+
+  function initPwaInstall() {
+    // 註冊 Service Worker（僅在 http/https 環境，如 GitHub Pages）
+    if ('serviceWorker' in navigator && /^https?:/.test(window.location.protocol)) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      state.deferredPrompt = e;
+      $('#btn-pwa-install').hidden = false;
+    });
+
+    $('#btn-pwa-install').addEventListener('click', async () => {
+      if (!state.deferredPrompt) return;
+      state.deferredPrompt.prompt();
+      await state.deferredPrompt.userChoice;
+      state.deferredPrompt = null;
+      $('#btn-pwa-install').hidden = true;
+    });
+  }
+
+  // 啟動
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+
+  </script>
+</body>
+</html>
