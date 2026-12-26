@@ -32,6 +32,7 @@
     // 圖層開關狀態（預設全部開啟，讓客戶一眼看懂分郡、地標、捷運、高鐵與環線）
     layerVis: {
       zones: true,
+      investmentZones: true,
       airports: true,
       metro1: true,
       metro2: true,
@@ -276,6 +277,18 @@
     renderMapOverlays();
     renderOfficeMarker();
     renderProjectsAndMarkers();
+
+    // 縮放時自動控制重點重劃區文字標籤顯示（zoom >= 11.5 顯示完整標籤避免遠景擁擠）
+    map.on('zoomend', () => updateInvestmentZoneLabels());
+    updateInvestmentZoneLabels();
+  }
+
+  function updateInvestmentZoneLabels() {
+    if (!map) return;
+    const showLabels = map.getZoom() >= 12.5;
+    $$('.iz-label-wrap').forEach((el) => {
+      el.style.display = showLabels ? '' : 'none';
+    });
   }
 
   // =========================================================================
@@ -353,6 +366,44 @@
       });
       grp.addTo(map);
       overlayGroups.zones = grp;
+    }
+
+    // 1B. 九大重點重劃區與核心腹地分布圖（富美興、VGP、高科技園區、VCP、VGR、Global City、守添IFC、守添TOD、草田）
+    clearOverlayGroup('investmentZones');
+    if (state.layerVis.investmentZones && LAYERS_DATA.investmentZones) {
+      const grp = L.layerGroup();
+      LAYERS_DATA.investmentZones.forEach((iz) => {
+        const poly = L.polygon(iz.polygons, {
+          color: iz.color,
+          weight: 2.4,
+          opacity: 0.95,
+          fillColor: iz.color,
+          fillOpacity: 0.34
+        }).addTo(grp);
+
+        const popupHtml = `
+          <div class="popup-card">
+            <h4>💎 ${Ltext(iz.name)}</h4>
+            <p style="color:var(--gold-300);font-weight:700;margin-bottom:5px;">${Ltext(iz.district)} ・ ${Ltext(iz.area)}</p>
+            <p>${Ltext(iz.desc)}</p>
+          </div>
+        `;
+        poly.bindPopup(popupHtml);
+        poly.bindTooltip(`💎 ${Ltext(iz.name)}`, { sticky: true });
+
+        const shortMapName = Ltext(iz.shortName || iz.name);
+        const lblIcon = L.divIcon({
+          className: 'iz-label-wrap',
+          html: `<div class="iz-label" style="--izc:${iz.color}"><i></i><span>${shortMapName}</span></div>`,
+          iconSize: [0, 0]
+        });
+        L.marker(iz.label, { icon: lblIcon, zIndexOffset: 420 })
+          .bindPopup(popupHtml)
+          .addTo(grp);
+      });
+      grp.addTo(map);
+      overlayGroups.investmentZones = grp;
+      setTimeout(() => updateInvestmentZoneLabels(), 0);
     }
 
     // 2. 胡志明二環線、三環線、四環線（依 OSM 真實多段道路繪製）
@@ -508,6 +559,10 @@
       </label>
     `).join('');
 
+    const izQuickChips = (LAYERS_DATA.investmentZones || []).map((iz) =>
+      `<button type="button" class="iz-quick-chip" data-fly-iz="${iz.id}" style="--izc:${iz.color}">${Ltext(iz.name).split('（')[0]}</button>`
+    ).join('');
+
     panel.innerHTML = `
       <div class="layers-panel-head">
         <strong>🗺️ ${t('map.layersTitle')}</strong>
@@ -519,10 +574,17 @@
         <span>${t('map.layerZones')}</span>
       </label>
       <label class="layer-toggle-row">
+        <input type="checkbox" data-layer-key="investmentZones" ${state.layerVis.investmentZones ? 'checked' : ''}>
+        <span>💎</span>
+        <span>${t('map.layerInvestZones')}</span>
+      </label>
+      <label class="layer-toggle-row">
         <input type="checkbox" data-layer-key="airports" ${state.layerVis.airports ? 'checked' : ''}>
         <span>✈️</span>
         <span>${t('map.layerAirports')}</span>
       </label>
+      <div class="layer-group-title">${t('map.layerInvestQuick')}</div>
+      <div class="iz-quick-grid">${izQuickChips}</div>
       <div class="layer-group-title">${t('map.layerMetroGroup')}</div>
       ${metroRows}
       <div class="layer-group-title">${t('map.layerRingGroup')}</div>
@@ -538,6 +600,22 @@
       chk.addEventListener('change', () => {
         state.layerVis[chk.dataset.layerKey] = chk.checked;
         renderMapOverlays();
+      });
+    });
+
+    panel.querySelectorAll('[data-fly-iz]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const iz = (LAYERS_DATA.investmentZones || []).find((x) => x.id === btn.dataset.flyIz);
+        if (!iz || !map) return;
+        if (!state.layerVis.investmentZones) {
+          state.layerVis.investmentZones = true;
+          renderMapOverlays();
+          renderLayersPanel();
+        }
+        const bounds = L.polygon(iz.polygons).getBounds();
+        map.fitBounds(bounds, { padding: [55, 55], maxZoom: 14.5 });
+        panel.hidden = true;
+        showToast(`💎 ${Ltext(iz.name)}（${Ltext(iz.area)}）`);
       });
     });
 

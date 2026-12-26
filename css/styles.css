@@ -784,6 +784,56 @@ input { font: inherit; color: inherit; }
   font-size: 0.75rem;
 }
 
+/* 九大重點重劃區與核心腹地標籤 */
+.iz-label-wrap {
+  background: transparent;
+  border: none;
+}
+.iz-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(14, 20, 38, 0.88);
+  border: 1.5px solid var(--izc, #fbbf24);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+  cursor: pointer;
+}
+.iz-label i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--izc, #fbbf24);
+  flex: none;
+}
+.iz-quick-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 6px;
+}
+.iz-quick-chip {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-main);
+  background: rgba(12, 18, 34, 0.75);
+  border: 1px solid var(--izc, var(--border));
+  transition: all 0.16s;
+}
+.iz-quick-chip:hover {
+  background: var(--izc, var(--gold-400));
+  color: #0c1222;
+}
+
 .route-badge-wrap {
   background: transparent;
   border: none;
