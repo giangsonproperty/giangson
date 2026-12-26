@@ -4,7 +4,7 @@
  * 有網路時永遠載入您最新更新的建案資料；無網路時仍可正常開啟使用。
  */
 
-const CACHE_NAME = 'giang-son-v6';
+const CACHE_NAME = 'giang-son-v7';
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,7 +17,8 @@ const APP_SHELL = [
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/icons/apple-touch-icon.png',
-  './assets/icons/logo.jpg'
+  './assets/icons/logo-transparent.png',
+  './assets/icons/logo-mark-transparent.png'
 ];
 
 self.addEventListener('install', (event) => {

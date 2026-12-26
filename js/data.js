@@ -42,7 +42,7 @@ window.GS_DATA = {
     }
   },
 
-  // 2. 支援城市清單（日後新增河內、台灣、中國等建案會自動歸類）
+  // 2. 支援城市清單（日後新增河內等越南城市建案會自動歸類）
   cities: [
     {
       id: 'hcmc',
@@ -55,18 +55,6 @@ window.GS_DATA = {
       name: { tw: '河內', cn: '河内', en: 'Hanoi' },
       center: [21.0285, 105.8542],
       zoom: 12
-    },
-    {
-      id: 'taiwan',
-      name: { tw: '台灣', cn: '台湾', en: 'Taiwan' },
-      center: [25.033, 121.5654],
-      zoom: 11
-    },
-    {
-      id: 'china',
-      name: { tw: '中國', cn: '中国', en: 'China' },
-      center: [31.2304, 121.4737],
-      zoom: 11
     }
   ],
 

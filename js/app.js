@@ -1548,19 +1548,48 @@
       navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
+    const installBtn = $('#btn-pwa-install');
+    // 永遠顯示「一鍵安裝到手機桌面」按鈕（支援 Android 原生一鍵安裝 + iPhone/LINE 專屬視覺彈窗引導）
+    if (installBtn) installBtn.hidden = false;
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       state.deferredPrompt = e;
-      $('#btn-pwa-install').hidden = false;
+      if (installBtn) installBtn.hidden = false;
     });
 
-    $('#btn-pwa-install').addEventListener('click', async () => {
-      if (!state.deferredPrompt) return;
-      state.deferredPrompt.prompt();
-      await state.deferredPrompt.userChoice;
-      state.deferredPrompt = null;
-      $('#btn-pwa-install').hidden = true;
-    });
+    if (installBtn) {
+      installBtn.addEventListener('click', async () => {
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) {
+          showToast(t('contact.pwaAlreadyInstalled'));
+          return;
+        }
+        if (state.deferredPrompt) {
+          state.deferredPrompt.prompt();
+          await state.deferredPrompt.userChoice;
+          state.deferredPrompt = null;
+          return;
+        }
+        // 偵測裝置類型（LINE 內建瀏覽器 / iPhone / Android）跳出對應圖文引導彈窗
+        const ua = navigator.userAgent || '';
+        const isLine = /Line\//i.test(ua);
+        const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        const title = isLine ? t('contact.pwaLineWarnTitle') : (isIos ? t('contact.pwaIosGuideTitle') : t('contact.pwaAndroidGuideTitle'));
+        const body  = isLine ? t('contact.pwaLineWarnBody')  : (isIos ? t('contact.pwaIosGuideBody')  : t('contact.pwaAndroidGuideBody'));
+
+        $('#modal-body').innerHTML = `
+          <div class="modal-content" style="text-align:center;padding:28px 22px 26px;">
+            <img src="./assets/icons/logo-transparent.png" alt="越南江山不動產" style="width:150px;height:auto;margin-bottom:14px;">
+            <h2 style="margin:0 0 12px;color:var(--gold-300);font-size:1.18rem;">📲 ${title}</h2>
+            <p style="margin:0 0 20px;color:var(--text-main);font-size:0.92rem;line-height:1.75;text-align:left;background:rgba(12,18,34,0.55);border:1px solid var(--border);border-radius:12px;padding:14px 16px;">${body}</p>
+            <button type="button" id="pwa-guide-ok" class="btn-gold-full">${t('contact.pwaGuideClose')}</button>
+          </div>
+        `;
+        $('#project-modal').hidden = false;
+        $('#pwa-guide-ok').addEventListener('click', closeProjectModal);
+      });
+    }
   }
 
   // 啟動
