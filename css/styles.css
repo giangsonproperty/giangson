@@ -1843,9 +1843,12 @@ input[type="range"] {
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
+    z-index: 600;
   }
-  .view-map.mobile-list-open .mobile-peek {
-    display: none;
+  .view-map.mobile-list-open .mobile-peek,
+  .view-map.mobile-list-open .map-float-top,
+  .view-map.mobile-list-open .layers-panel {
+    display: none !important;
   }
 
   .mobile-peek {
@@ -1978,6 +1981,9 @@ input[type="range"] {
   }
   .modal-close {
     display: none;
+  }
+  .modal-content {
+    padding: 16px 16px 34px;
   }
   .modal-hero-img { height: 215px; }
   .modal-actions-grid { grid-template-columns: 1fr 1fr; }
