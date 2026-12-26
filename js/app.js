@@ -35,6 +35,7 @@
       airports: true,
       metro1: true,
       metro2: true,
+      metro4: true,
       'airport-rail': true,
       'cangio-hsr': true,
       ring2: true,
@@ -439,9 +440,11 @@
           ? (state.lang === 'en' ? 'Metro 1' : (state.lang === 'cn' ? '捷运1号线' : '捷運1號線'))
           : lineObj.id === 'metro2'
             ? (state.lang === 'en' ? 'Metro 2' : (state.lang === 'cn' ? '捷运2号线' : '捷運2號線'))
-            : lineObj.id === 'cangio-hsr'
-              ? (state.lang === 'en' ? 'Can Gio HSR' : (state.lang === 'cn' ? '槟城-芹蒢高铁' : '檳城-芹蒢高鐵'))
-              : (state.lang === 'en' ? 'Airport Rail' : (state.lang === 'cn' ? '守添-隆城机场捷运' : '守添-隆城機場捷運'));
+            : lineObj.id === 'metro4'
+              ? (state.lang === 'en' ? 'Metro 4' : (state.lang === 'cn' ? '捷运4号线' : '捷運4號線'))
+              : lineObj.id === 'cangio-hsr'
+                ? (state.lang === 'en' ? 'Can Gio HSR' : (state.lang === 'cn' ? '槟城-芹蒢高铁' : '檳城-芹蒢高鐵'))
+                : (state.lang === 'en' ? 'Airport Rail' : (state.lang === 'cn' ? '守添-隆城机场捷运' : '守添-隆城機場捷運'));
         const badgeIcon = L.divIcon({
           className: 'route-badge-wrap',
           html: `<span class="route-badge" style="--rc:${lineObj.color}">${shortLbl}</span>`,
