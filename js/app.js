@@ -6,6 +6,7 @@
 
   const DATA = window.GS_DATA;
   const I18N = window.GS_I18N;
+  const LAYERS_DATA = window.GS_MAP_LAYERS || null;
   const CURRENCIES = [
     { code: 'VND', flag: '🇻🇳', decimals: 0 },
     { code: 'TWD', flag: '🇹🇼', decimals: 0 },
@@ -26,6 +27,19 @@
     mapTheme: localStorage.getItem('gs_map_theme') || 'dark',
     mobileListOpen: false,
     selectedProjectId: null,
+    selectedZoneId: null,
+
+    // 圖層開關狀態（預設全部開啟，讓客戶一眼看懂分郡、機場、捷運與環線）
+    layerVis: {
+      zones: true,
+      airports: true,
+      metro1: true,
+      metro2: true,
+      'airport-rail': true,
+      ring2: true,
+      ring3: true,
+      ring4: true
+    },
 
     // 匯率狀態（以 1 USD 為基準）
     rates: Object.assign({}, DATA.fallbackRatesPerUsd),
@@ -46,6 +60,7 @@
   let markersLayer = null;
   let officeMarker = null;
   const projectMarkers = new Map();
+  const overlayGroups = {};
 
   // DOM 輔助
   const $ = (sel) => document.querySelector(sel);
@@ -180,6 +195,8 @@
     renderStatusChips();
     renderDistrictChips();
     renderProjectsAndMarkers();
+    renderLayersPanel();
+    renderMapOverlays();
     renderRateSection();
     renderRoiProjectPresets();
     calculateRoi();
@@ -243,25 +260,289 @@
       }
       return;
     }
-    const defaultCity = DATA.cities[0]; // 預設胡志明市
+    const isMobile = window.innerWidth <= 920;
     map = L.map('map', {
-      center: defaultCity.center,
-      zoom: defaultCity.zoom,
+      center: isMobile ? [10.80, 106.81] : [10.795, 106.805],
+      zoom: isMobile ? 9.5 : 10.5,
+      zoomSnap: 0.5,
       zoomControl: true
     });
     map.zoomControl.setPosition('bottomleft');
 
     applyMapTiles();
     markersLayer = L.layerGroup().addTo(map);
+    renderMapOverlays();
     renderOfficeMarker();
     renderProjectsAndMarkers();
+  }
 
-    // 讓地圖初始自動完整框住所有建案與辦公室（留出足夠邊距避免標籤貼邊）
-    const pts = [[DATA.brand.office.lat, DATA.brand.office.lng]];
-    DATA.projects.forEach((p) => pts.push([p.lat, p.lng]));
-    if (pts.length > 1) {
-      map.fitBounds(pts, { paddingTopLeft: [65, 90], paddingBottomRight: [95, 165], maxZoom: 13 });
+  // =========================================================================
+  // 3B. 胡志明分郡邊界、隆城機場、捷運規劃、二三四環線圖層
+  // =========================================================================
+  function getProjectCountForZone(zone) {
+    return DATA.projects.filter((p) => {
+      if (p.zoneId && p.zoneId === zone.id) return true;
+      const pDist = Ltext(p.district).replace(/\s+/g, '');
+      const zName = Ltext(zone.name).replace(/\s+/g, '');
+      return pDist && zName && (pDist === zName || pDist.includes(zName) || zName.includes(pDist));
+    }).length;
+  }
+
+  function clearOverlayGroup(key) {
+    if (overlayGroups[key] && map) {
+      map.removeLayer(overlayGroups[key]);
     }
+    delete overlayGroups[key];
+  }
+
+  function renderMapOverlays() {
+    if (!map || !LAYERS_DATA) return;
+
+    // 1. 行政區分郡色塊與標籤（含平陽、同奈）
+    clearOverlayGroup('zones');
+    if (state.layerVis.zones) {
+      const grp = L.layerGroup();
+      LAYERS_DATA.zones.forEach((zone) => {
+        const count = getProjectCountForZone(zone);
+        const isSelected = state.selectedZoneId === zone.id;
+        const fillOpacity = zone.isProvince ? (isSelected ? 0.22 : 0.1) : (isSelected ? 0.36 : 0.2);
+        const weight = isSelected ? 2.8 : (zone.isProvince ? 1.6 : 1.5);
+
+        const poly = L.polygon(zone.polygons, {
+          color: zone.color,
+          weight: weight,
+          opacity: zone.isProvince ? 0.72 : 0.88,
+          fillColor: zone.color,
+          fillOpacity: fillOpacity,
+          dashArray: zone.isProvince ? '6 4' : null
+        }).addTo(grp);
+
+        const onZoneClick = () => {
+          const zLabel = Ltext(zone.name);
+          if (state.selectedZoneId === zone.id) {
+            state.selectedZoneId = null;
+            state.district = 'all';
+          } else {
+            state.selectedZoneId = zone.id;
+            state.cityId = 'hcmc';
+            state.district = zLabel;
+            if (poly.getBounds) {
+              map.fitBounds(poly.getBounds(), { padding: [45, 45], maxZoom: 13 });
+            }
+            showToast(t('map.zoneFilterOn', { name: zLabel }));
+          }
+          renderCityChips();
+          renderDistrictChips();
+          renderProjectsAndMarkers();
+          renderMapOverlays();
+        };
+
+        poly.on('click', onZoneClick);
+
+        // 郡別文字與建案數量標章
+        const badgeHtml = count > 0 ? `<span class="zone-label-count" style="--zc:${zone.color}">${count}</span>` : '';
+        const lblIcon = L.divIcon({
+          className: 'zone-label-wrap',
+          html: `<div class="zone-label ${zone.isProvince ? 'is-province' : ''}"><span class="zone-label-name">${Ltext(zone.name)}</span>${badgeHtml}</div>`,
+          iconSize: [0, 0]
+        });
+        const lblMarker = L.marker(zone.label, { icon: lblIcon, interactive: true }).addTo(grp);
+        lblMarker.on('click', onZoneClick);
+      });
+      grp.addTo(map);
+      overlayGroups.zones = grp;
+    }
+
+    // 2. 胡志明二環線、三環線、四環線
+    (LAYERS_DATA.ringRoads || []).forEach((ring) => {
+      clearOverlayGroup(ring.id);
+      if (!state.layerVis[ring.id]) return;
+      const grp = L.layerGroup();
+
+      const line = L.polyline(ring.path, {
+        color: ring.color,
+        weight: ring.id === 'ring4' ? 3 : 3.5,
+        opacity: 0.88,
+        dashArray: ring.dashed ? '9 7' : null
+      }).addTo(grp);
+
+      line.bindPopup(`
+        <div class="popup-card">
+          <h4>🛣️ ${Ltext(ring.name)}</h4>
+          <p>${Ltext(ring.desc)}</p>
+        </div>
+      `);
+
+      // 在環線上放 2 個簡短路線標籤方便客戶辨識（避開各郡名稱）
+      const shortTag = ring.id === 'ring2' ? '二環線' : ring.id === 'ring3' ? '三環線' : '四環線';
+      const shortTagEn = ring.id === 'ring2' ? 'Ring 2' : ring.id === 'ring3' ? 'Ring 3' : 'Ring 4';
+      const tagText = state.lang === 'en' ? shortTagEn : (state.lang === 'cn' ? shortTag.replace('環', '环').replace('線', '线') : shortTag);
+      const anchorIndices = ring.id === 'ring2'
+        ? [10, 16]
+        : ring.id === 'ring3'
+          ? [3, 13]
+          : [4, 10];
+      anchorIndices.forEach((idx) => {
+        const pt = ring.path[idx];
+        if (!pt) return;
+        const badgeIcon = L.divIcon({
+          className: 'route-badge-wrap',
+          html: `<span class="route-badge" style="--rc:${ring.color}">${tagText}</span>`,
+          iconSize: [0, 0]
+        });
+        L.marker(pt, { icon: badgeIcon, interactive: false }).addTo(grp);
+      });
+
+      grp.addTo(map);
+      overlayGroups[ring.id] = grp;
+    });
+
+    // 3. 捷運 1 號線、捷運 2 號線、守添－隆城機場捷運
+    (LAYERS_DATA.metroLines || []).forEach((lineObj) => {
+      clearOverlayGroup(lineObj.id);
+      if (!state.layerVis[lineObj.id]) return;
+      const grp = L.layerGroup();
+
+      const coords = lineObj.stations.map((s) => [s.lat, s.lng]);
+      const poly = L.polyline(coords, {
+        color: lineObj.color,
+        weight: 4.5,
+        opacity: 0.95,
+        dashArray: lineObj.dashed ? '8 6' : null
+      }).addTo(grp);
+
+      poly.bindPopup(`
+        <div class="popup-card">
+          <h4>🚇 ${Ltext(lineObj.name)}</h4>
+          <p>${Ltext(lineObj.status)}</p>
+        </div>
+      `);
+
+      // 捷運站點圓點
+      lineObj.stations.forEach((st) => {
+        L.circleMarker([st.lat, st.lng], {
+          radius: 4.5,
+          color: '#0c1222',
+          weight: 1.5,
+          fillColor: lineObj.color,
+          fillOpacity: 1
+        }).bindPopup(`
+          <div class="popup-card">
+            <h4>🚇 ${st.name}</h4>
+            <p>${Ltext(lineObj.name)}<br>${Ltext(lineObj.status)}</p>
+          </div>
+        `).addTo(grp);
+      });
+
+      // 在路線中段加一個小路線標章
+      const midSt = lineObj.stations[Math.floor(lineObj.stations.length / 2)];
+      if (midSt) {
+        const shortLbl = lineObj.id === 'metro1'
+          ? (state.lang === 'en' ? 'Metro 1' : (state.lang === 'cn' ? '捷运1号线' : '捷運1號線'))
+          : lineObj.id === 'metro2'
+            ? (state.lang === 'en' ? 'Metro 2' : (state.lang === 'cn' ? '捷运2号线' : '捷運2號線'))
+            : (state.lang === 'en' ? 'Airport Rail' : (state.lang === 'cn' ? '守添-隆城机场捷运' : '守添-隆城機場捷運'));
+        const badgeIcon = L.divIcon({
+          className: 'route-badge-wrap',
+          html: `<span class="route-badge" style="--rc:${lineObj.color}">${shortLbl}</span>`,
+          iconSize: [0, 0]
+        });
+        L.marker([midSt.lat + 0.008, midSt.lng], { icon: badgeIcon, interactive: false }).addTo(grp);
+      }
+
+      grp.addTo(map);
+      overlayGroups[lineObj.id] = grp;
+    });
+
+    // 4. 隆城國際機場與新山一機場地標
+    clearOverlayGroup('airports');
+    if (state.layerVis.airports) {
+      const grp = L.layerGroup();
+      (LAYERS_DATA.airports || []).forEach((ap) => {
+        const icon = L.divIcon({
+          className: 'airport-pin-wrap',
+          html: `<div class="airport-pin ${ap.primary ? 'primary' : 'secondary'}">✈️ ${Ltext(ap.name)}</div>`,
+          iconSize: [0, 0]
+        });
+        L.marker([ap.lat, ap.lng], { icon })
+          .bindPopup(`
+            <div class="popup-card">
+              <h4>✈️ ${Ltext(ap.name)}</h4>
+              <p>${Ltext(ap.desc)}</p>
+            </div>
+          `)
+          .addTo(grp);
+      });
+      grp.addTo(map);
+      overlayGroups.airports = grp;
+    }
+
+    // 確保建案地標與辦公室地標永遠在最上層
+    if (markersLayer) markersLayer.eachLayer((l) => { if (l.setZIndexOffset) l.setZIndexOffset(600); });
+    if (officeMarker && officeMarker.setZIndexOffset) officeMarker.setZIndexOffset(650);
+  }
+
+  function renderLayersPanel() {
+    const panel = $('#layers-panel');
+    if (!panel || !LAYERS_DATA) return;
+
+    const metroRows = (LAYERS_DATA.metroLines || []).map((m) => `
+      <label class="layer-toggle-row">
+        <input type="checkbox" data-layer-key="${m.id}" ${state.layerVis[m.id] ? 'checked' : ''}>
+        <span class="legend-swatch ${m.dashed ? 'dashed' : ''}" style="--lc:${m.color}"></span>
+        <span>${Ltext(m.name)}</span>
+      </label>
+    `).join('');
+
+    const ringRows = (LAYERS_DATA.ringRoads || []).map((r) => `
+      <label class="layer-toggle-row">
+        <input type="checkbox" data-layer-key="${r.id}" ${state.layerVis[r.id] ? 'checked' : ''}>
+        <span class="legend-swatch ${r.dashed ? 'dashed' : ''}" style="--lc:${r.color}"></span>
+        <span>${Ltext(r.name)}</span>
+      </label>
+    `).join('');
+
+    panel.innerHTML = `
+      <div class="layers-panel-head">
+        <strong>🗺️ ${t('map.layersTitle')}</strong>
+        <button type="button" id="layers-close-btn" class="layers-close" aria-label="關閉">✕</button>
+      </div>
+      <label class="layer-toggle-row">
+        <input type="checkbox" data-layer-key="zones" ${state.layerVis.zones ? 'checked' : ''}>
+        <span class="legend-box"></span>
+        <span>${t('map.layerZones')}</span>
+      </label>
+      <label class="layer-toggle-row">
+        <input type="checkbox" data-layer-key="airports" ${state.layerVis.airports ? 'checked' : ''}>
+        <span>✈️</span>
+        <span>${t('map.layerAirports')}</span>
+      </label>
+      <div class="layer-group-title">${t('map.layerMetroGroup')}</div>
+      ${metroRows}
+      <div class="layer-group-title">${t('map.layerRingGroup')}</div>
+      ${ringRows}
+      <div class="layer-zoom-row">
+        <button type="button" id="btn-zoom-core" class="layer-zoom-btn">🏙️ ${t('map.viewCityZoom')}</button>
+        <button type="button" id="btn-zoom-region" class="layer-zoom-btn">✈️ ${t('map.viewRegionZoom')}</button>
+      </div>
+    `;
+
+    $('#layers-close-btn').addEventListener('click', () => { panel.hidden = true; });
+    panel.querySelectorAll('input[data-layer-key]').forEach((chk) => {
+      chk.addEventListener('change', () => {
+        state.layerVis[chk.dataset.layerKey] = chk.checked;
+        renderMapOverlays();
+      });
+    });
+
+    $('#btn-zoom-core').addEventListener('click', () => {
+      if (map) map.flyTo([10.785, 106.715], 12, { duration: 0.7 });
+      panel.hidden = true;
+    });
+    $('#btn-zoom-region').addEventListener('click', () => {
+      if (map) map.fitBounds([[10.56, 106.42], [11.14, 107.12]], { padding: [25, 25] });
+      panel.hidden = true;
+    });
   }
 
   function applyMapTiles() {
@@ -552,13 +833,23 @@
       state.cityId = 'all';
       state.status = 'all';
       state.district = 'all';
+      state.selectedZoneId = null;
       searchInput.value = '';
       clearBtn.hidden = true;
       renderCityChips();
       renderStatusChips();
       renderDistrictChips();
       renderProjectsAndMarkers();
+      renderMapOverlays();
     });
+
+    const layersBtn = $('#btn-layers');
+    if (layersBtn) {
+      layersBtn.addEventListener('click', () => {
+        const panel = $('#layers-panel');
+        if (panel) panel.hidden = !panel.hidden;
+      });
+    }
 
     $('#btn-office').addEventListener('click', () => {
       state.mobileListOpen = false;

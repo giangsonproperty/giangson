@@ -75,6 +75,7 @@ window.GS_DATA = {
     {
       id: 'masteri-ct2-global-city',
       cityId: 'hcmc',
+      zoneId: 'q2',
       status: 'presale', // 可填：'presale'(預售屋) | 'construction'(興建中) | 'ready'(成屋)
       featured: true,
       name: {
@@ -84,8 +85,8 @@ window.GS_DATA = {
       },
       developer: 'Masterise Homes®',
       district: {
-        tw: '第 2 郡',
-        cn: '第 2 郡',
+        tw: '第二郡',
+        cn: '第二郡',
         en: 'District 2'
       },
       locationText: {

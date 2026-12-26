@@ -700,6 +700,208 @@ input { font: inherit; color: inherit; }
   border-color: #f5f3ec transparent transparent transparent;
 }
 
+/* ---------- 行政區分郡標籤、機場地標與交通圖層面板 ---------- */
+.zone-label-wrap {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+.zone-label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  white-space: nowrap;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.zone-label-name {
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95), 0 0 8px rgba(10, 15, 30, 0.95);
+  letter-spacing: 0.04em;
+}
+.zone-label.is-province .zone-label-name {
+  font-size: 0.9rem;
+  color: var(--gold-300);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(12, 18, 34, 0.62);
+  border: 1px solid rgba(223, 197, 123, 0.35);
+}
+.zone-label-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  height: 21px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #131a31;
+  background: var(--zc, #dfc57b);
+  border: 1.5px solid #0c1222;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+}
+
+.airport-pin-wrap {
+  background: transparent;
+  border: none;
+}
+.airport-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+.airport-pin.primary {
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  color: #131a31;
+  border: 2px solid #fff7d6;
+  font-size: 0.78rem;
+}
+.airport-pin.secondary {
+  background: rgba(19, 27, 51, 0.92);
+  color: #e2e8f0;
+  border: 1.5px solid rgba(148, 163, 184, 0.7);
+}
+
+.route-badge-wrap {
+  background: transparent;
+  border: none;
+  pointer-events: none;
+}
+.route-badge {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #0c1222;
+  background: var(--rc, #fb923c);
+  border: 1.5px solid rgba(12, 18, 34, 0.85);
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+/* 圖層控制浮動面板 */
+.layers-panel {
+  position: absolute;
+  top: 58px;
+  right: 14px;
+  z-index: 620;
+  width: 288px;
+  max-width: calc(100vw - 24px);
+  max-height: calc(100% - 130px);
+  overflow-y: auto;
+  background: rgba(17, 24, 46, 0.95);
+  border: 1px solid var(--border-strong);
+  border-radius: 14px;
+  padding: 13px 14px;
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-lg);
+}
+.layers-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.layers-panel-head strong {
+  font-size: 0.88rem;
+  color: var(--gold-300);
+}
+.layers-close {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-sub);
+  font-size: 0.8rem;
+}
+.layer-group-title {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--gold-400);
+  margin: 10px 0 6px;
+  letter-spacing: 0.04em;
+}
+.layer-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 4px;
+  font-size: 0.8rem;
+  color: var(--text-main);
+  cursor: pointer;
+  border-radius: 8px;
+}
+.layer-toggle-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.layer-toggle-row input[type="checkbox"] {
+  accent-color: var(--gold-400);
+  width: 15px;
+  height: 15px;
+  flex: none;
+  cursor: pointer;
+}
+.legend-swatch {
+  width: 22px;
+  height: 0;
+  border-top: 3px solid var(--lc, #dfc57b);
+  flex: none;
+}
+.legend-swatch.dashed {
+  border-top-style: dashed;
+}
+.legend-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: rgba(223, 197, 123, 0.3);
+  border: 1.5px solid var(--gold-400);
+  flex: none;
+}
+.layer-zoom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.layer-zoom-btn {
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(38, 47, 86, 0.75);
+  border: 1px solid var(--border);
+  color: var(--gold-300);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-align: center;
+}
+.layer-zoom-btn:hover {
+  background: var(--gold-grad);
+  color: #131a31;
+}
+
 /* Leaflet Popup 暗金風格 */
 .leaflet-popup-content-wrapper {
   background: #18213f;

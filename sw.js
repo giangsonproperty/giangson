@@ -4,13 +4,14 @@
  * 有網路時永遠載入您最新更新的建案資料；無網路時仍可正常開啟使用。
  */
 
-const CACHE_NAME = 'giang-son-v1';
+const CACHE_NAME = 'giang-son-v2';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './css/styles.css',
   './js/data.js',
+  './js/map-layers.js',
   './js/i18n.js',
   './js/app.js',
   './assets/icons/icon-192.png',
