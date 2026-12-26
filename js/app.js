@@ -226,6 +226,11 @@
   // =========================================================================
   function bindNavigation() {
     const switchTab = (tabName) => {
+      // 切換任何分頁時自動關閉建案詳情視窗與圖片燈箱，確保隨時能順暢切頁
+      closeProjectModal();
+      const lb = $('#lightbox');
+      if (lb) lb.hidden = true;
+
       state.activeTab = tabName;
       $$('.view').forEach((v) => {
         const isTarget = v.id === `view-${tabName}`;
@@ -1006,7 +1011,13 @@
 
     const tags = p.tags[state.lang] || p.tags.tw || [];
 
+    const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     $('#modal-body').innerHTML = `
+      <div class="modal-backbar">
+        <button type="button" id="modal-back-btn" class="modal-back-btn">‹ ${backLabel}</button>
+        <span class="modal-back-title">${Ltext(p.name)}</span>
+        <span style="width:62px;"></span>
+      </div>
       <div class="modal-hero">
         <img id="modal-main-img" class="modal-hero-img" src="${activeImg.src}" alt="${Ltext(p.name)}">
         <div class="modal-hero-caption">
@@ -1096,6 +1107,9 @@
         </div>
       </div>
     `;
+
+    const backBtn = $('#modal-back-btn');
+    if (backBtn) backBtn.addEventListener('click', closeProjectModal);
 
     let currentImgIdx = 0;
     const mainImg = $('#modal-main-img');

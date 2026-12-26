@@ -31,6 +31,9 @@
 
   --topbar-h: 64px;
   --tabbar-h: 64px;
+  --topbar-pad-top: env(safe-area-inset-top, 0px);
+  --topbar-total: calc(var(--topbar-h) + var(--topbar-pad-top));
+  --tabbar-total: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
   --radius: 14px;
   --radius-sm: 10px;
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
@@ -130,9 +133,9 @@ input { font: inherit; color: inherit; }
   top: 0;
   left: 0;
   right: 0;
-  z-index: 900;
-  height: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
-  padding-top: env(safe-area-inset-top, 0px);
+  z-index: 1300;
+  height: var(--topbar-total);
+  padding-top: var(--topbar-pad-top);
   padding-inline: 16px;
   background: linear-gradient(180deg, #262f56 0%, #1b2444 100%);
   border-bottom: 1px solid var(--border);
@@ -236,7 +239,7 @@ input { font: inherit; color: inherit; }
 /* ---------- 主工作區 ---------- */
 .workspace {
   position: fixed;
-  top: calc(var(--topbar-h) + env(safe-area-inset-top, 0px));
+  top: var(--topbar-total);
   left: 0;
   right: 0;
   bottom: 0;
@@ -995,8 +998,11 @@ input { font: inherit; color: inherit; }
 /* ---------- 建案詳情彈窗 Modal ---------- */
 .modal-backdrop {
   position: fixed;
-  inset: 0;
-  z-index: 1200;
+  top: var(--topbar-total);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1100;
   background: rgba(7, 11, 24, 0.76);
   backdrop-filter: blur(6px);
   display: flex;
@@ -1008,7 +1014,7 @@ input { font: inherit; color: inherit; }
   position: relative;
   width: 100%;
   max-width: 760px;
-  max-height: 90vh;
+  max-height: 100%;
   background: var(--navy-900);
   border: 1px solid var(--border-strong);
   border-radius: 18px;
@@ -1016,6 +1022,39 @@ input { font: inherit; color: inherit; }
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+.modal-backbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #1d274a 0%, #161f3c 100%);
+  border-bottom: 1px solid var(--border);
+  flex: none;
+}
+.modal-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(223, 197, 123, 0.16);
+  border: 1px solid var(--border-strong);
+  color: var(--gold-300);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.modal-back-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: center;
 }
 .modal-close {
   position: absolute;
@@ -1305,7 +1344,7 @@ input { font: inherit; color: inherit; }
   display: grid;
   place-items: center;
 }
-.lb-close { top: 18px; right: 18px; font-size: 1.1rem; }
+.lb-close { top: calc(env(safe-area-inset-top, 0px) + 18px); right: 18px; font-size: 1.1rem; }
 .lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
 .lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
 
@@ -1732,18 +1771,28 @@ input[type="range"] {
    ========================================================================== */
 @media (max-width: 920px) {
   :root {
-    --topbar-h: 56px;
+    --topbar-h: 58px;
     --tabbar-h: 60px;
+    /* iPhone 全螢幕 PWA 頂部多保留安全緩衝，避免動態島或系統漸層模糊到 LOGO 與標題 */
+    --topbar-pad-top: calc(env(safe-area-inset-top, 0px) + 12px);
+    --topbar-total: calc(var(--topbar-h) + var(--topbar-pad-top));
+    --tabbar-total: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
   }
   .desktop-nav { display: none; }
-  .topbar { padding-inline: 12px; gap: 8px; }
+  .topbar {
+    padding-inline: 12px;
+    padding-bottom: 6px;
+    gap: 8px;
+    background: #1d2647;
+  }
   .topbar-logo { width: 38px; height: 30px; border-radius: 0; }
   .topbar-titles h1 { font-size: 0.96rem; }
   .topbar-titles small { font-size: 0.68rem; }
   .lang-btn { padding: 4px 8px; font-size: 0.74rem; }
 
   .workspace {
-    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+    top: var(--topbar-total);
+    bottom: var(--tabbar-total);
   }
 
   .tabbar {
@@ -1751,8 +1800,8 @@ input[type="range"] {
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 950;
-    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px));
+    z-index: 1300;
+    height: var(--tabbar-total);
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background: linear-gradient(180deg, #1b2444 0%, #121a30 100%);
     border-top: 1px solid var(--border);
@@ -1915,13 +1964,22 @@ input[type="range"] {
     grid-template-columns: 1fr;
   }
 
-  .modal-backdrop { padding: 0; align-items: flex-end; }
-  .modal-sheet {
-    max-height: 92vh;
-    border-radius: 18px 18px 0 0;
-    border-bottom: none;
+  .modal-backdrop {
+    top: var(--topbar-total);
+    bottom: var(--tabbar-total);
+    padding: 0;
+    align-items: stretch;
   }
-  .modal-hero-img { height: 220px; }
+  .modal-sheet {
+    height: 100%;
+    max-height: 100%;
+    border-radius: 0;
+    border: none;
+  }
+  .modal-close {
+    display: none;
+  }
+  .modal-hero-img { height: 215px; }
   .modal-actions-grid { grid-template-columns: 1fr 1fr; }
 }
 
