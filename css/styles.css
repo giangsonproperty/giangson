@@ -777,6 +777,12 @@ input { font: inherit; color: inherit; }
   color: #e2e8f0;
   border: 1.5px solid rgba(148, 163, 184, 0.7);
 }
+.airport-pin.landmark {
+  background: linear-gradient(135deg, #be123c 0%, #881337 100%);
+  color: #fff7ed;
+  border: 2px solid #fde68a;
+  font-size: 0.75rem;
+}
 
 .route-badge-wrap {
   background: transparent;
@@ -1829,6 +1835,19 @@ input[type="range"] {
   .map-fab {
     padding: 7px 10px;
     font-size: 0.75rem;
+  }
+  .gs-pin {
+    padding: 4px 8px;
+    font-size: 0.72rem;
+  }
+  .airport-pin {
+    padding: 4px 8px;
+    font-size: 0.7rem;
+  }
+  .airport-pin.landmark,
+  .airport-pin.secondary {
+    padding: 3px 7px;
+    font-size: 0.68rem;
   }
   /* 手機支援雙指縮放，隱藏左下角 +/- 按鈕避免遮擋底部建案預覽卡 */
   .leaflet-control-zoom {

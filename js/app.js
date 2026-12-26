@@ -29,13 +29,14 @@
     selectedProjectId: null,
     selectedZoneId: null,
 
-    // 圖層開關狀態（預設全部開啟，讓客戶一眼看懂分郡、機場、捷運與環線）
+    // 圖層開關狀態（預設全部開啟，讓客戶一眼看懂分郡、地標、捷運、高鐵與環線）
     layerVis: {
       zones: true,
       airports: true,
       metro1: true,
       metro2: true,
       'airport-rail': true,
+      'cangio-hsr': true,
       ring2: true,
       ring3: true,
       ring4: true
@@ -262,8 +263,8 @@
     }
     const isMobile = window.innerWidth <= 920;
     map = L.map('map', {
-      center: isMobile ? [10.80, 106.81] : [10.795, 106.805],
-      zoom: isMobile ? 9.5 : 10.5,
+      center: isMobile ? [10.75, 106.80] : [10.755, 106.805],
+      zoom: isMobile ? 9.5 : 10,
       zoomSnap: 0.5,
       zoomControl: true
     });
@@ -353,17 +354,18 @@
       overlayGroups.zones = grp;
     }
 
-    // 2. 胡志明二環線、三環線、四環線
+    // 2. 胡志明二環線、三環線、四環線（依 OSM 真實多段道路繪製）
     (LAYERS_DATA.ringRoads || []).forEach((ring) => {
       clearOverlayGroup(ring.id);
       if (!state.layerVis[ring.id]) return;
       const grp = L.layerGroup();
 
-      const line = L.polyline(ring.path, {
+      const segs = ring.segments || (ring.path ? [ring.path] : []);
+      const line = L.polyline(segs, {
         color: ring.color,
         weight: ring.id === 'ring4' ? 3 : 3.5,
-        opacity: 0.88,
-        dashArray: ring.dashed ? '9 7' : null
+        opacity: 0.9,
+        dashArray: ring.dashed ? '9 6' : null
       }).addTo(grp);
 
       line.bindPopup(`
@@ -373,18 +375,10 @@
         </div>
       `);
 
-      // 在環線上放 2 個簡短路線標籤方便客戶辨識（避開各郡名稱）
       const shortTag = ring.id === 'ring2' ? '二環線' : ring.id === 'ring3' ? '三環線' : '四環線';
       const shortTagEn = ring.id === 'ring2' ? 'Ring 2' : ring.id === 'ring3' ? 'Ring 3' : 'Ring 4';
       const tagText = state.lang === 'en' ? shortTagEn : (state.lang === 'cn' ? shortTag.replace('環', '环').replace('線', '线') : shortTag);
-      const anchorIndices = ring.id === 'ring2'
-        ? [10, 16]
-        : ring.id === 'ring3'
-          ? [3, 13]
-          : [4, 10];
-      anchorIndices.forEach((idx) => {
-        const pt = ring.path[idx];
-        if (!pt) return;
+      (ring.badges || []).forEach((pt) => {
         const badgeIcon = L.divIcon({
           className: 'route-badge-wrap',
           html: `<span class="route-badge" style="--rc:${ring.color}">${tagText}</span>`,
@@ -397,29 +391,33 @@
       overlayGroups[ring.id] = grp;
     });
 
-    // 3. 捷運 1 號線、捷運 2 號線、守添－隆城機場捷運
+    // 3. 捷運 1/2 號線、守添－隆城機場捷運、檳城－芹蒢高鐵（依 OSM 真實軌道繪製）
     (LAYERS_DATA.metroLines || []).forEach((lineObj) => {
       clearOverlayGroup(lineObj.id);
       if (!state.layerVis[lineObj.id]) return;
       const grp = L.layerGroup();
 
-      const coords = lineObj.stations.map((s) => [s.lat, s.lng]);
-      const poly = L.polyline(coords, {
+      const segs = lineObj.segments && lineObj.segments.length
+        ? lineObj.segments
+        : [lineObj.stations.map((s) => [s.lat, s.lng])];
+
+      const poly = L.polyline(segs, {
         color: lineObj.color,
-        weight: 4.5,
+        weight: lineObj.id === 'cangio-hsr' ? 4.5 : 4,
         opacity: 0.95,
         dashArray: lineObj.dashed ? '8 6' : null
       }).addTo(grp);
 
+      const lineIcon = lineObj.id === 'cangio-hsr' ? '🚅' : '🚇';
       poly.bindPopup(`
         <div class="popup-card">
-          <h4>🚇 ${Ltext(lineObj.name)}</h4>
+          <h4>${lineIcon} ${Ltext(lineObj.name)}</h4>
           <p>${Ltext(lineObj.status)}</p>
         </div>
       `);
 
-      // 捷運站點圓點
-      lineObj.stations.forEach((st) => {
+      // 每個真實站點圓點（點擊可看站名與所屬路線）
+      (lineObj.stations || []).forEach((st) => {
         L.circleMarker([st.lat, st.lng], {
           radius: 4.5,
           color: '#0c1222',
@@ -428,46 +426,51 @@
           fillOpacity: 1
         }).bindPopup(`
           <div class="popup-card">
-            <h4>🚇 ${st.name}</h4>
+            <h4>${lineIcon} ${st.name}</h4>
             <p>${Ltext(lineObj.name)}<br>${Ltext(lineObj.status)}</p>
           </div>
         `).addTo(grp);
       });
 
-      // 在路線中段加一個小路線標章
-      const midSt = lineObj.stations[Math.floor(lineObj.stations.length / 2)];
-      if (midSt) {
+      // 路線簡稱標章
+      const badgePt = lineObj.badgeAt || (lineObj.stations && lineObj.stations[Math.floor(lineObj.stations.length / 2)] ? [lineObj.stations[Math.floor(lineObj.stations.length / 2)].lat, lineObj.stations[Math.floor(lineObj.stations.length / 2)].lng] : null);
+      if (badgePt) {
         const shortLbl = lineObj.id === 'metro1'
           ? (state.lang === 'en' ? 'Metro 1' : (state.lang === 'cn' ? '捷运1号线' : '捷運1號線'))
           : lineObj.id === 'metro2'
             ? (state.lang === 'en' ? 'Metro 2' : (state.lang === 'cn' ? '捷运2号线' : '捷運2號線'))
-            : (state.lang === 'en' ? 'Airport Rail' : (state.lang === 'cn' ? '守添-隆城机场捷运' : '守添-隆城機場捷運'));
+            : lineObj.id === 'cangio-hsr'
+              ? (state.lang === 'en' ? 'Can Gio HSR' : (state.lang === 'cn' ? '槟城-芹蒢高铁' : '檳城-芹蒢高鐵'))
+              : (state.lang === 'en' ? 'Airport Rail' : (state.lang === 'cn' ? '守添-隆城机场捷运' : '守添-隆城機場捷運'));
         const badgeIcon = L.divIcon({
           className: 'route-badge-wrap',
           html: `<span class="route-badge" style="--rc:${lineObj.color}">${shortLbl}</span>`,
           iconSize: [0, 0]
         });
-        L.marker([midSt.lat + 0.008, midSt.lng], { icon: badgeIcon, interactive: false }).addTo(grp);
+        L.marker([badgePt[0] + 0.008, badgePt[1]], { icon: badgeIcon, interactive: false }).addTo(grp);
       }
 
       grp.addTo(map);
       overlayGroups[lineObj.id] = grp;
     });
 
-    // 4. 隆城國際機場與新山一機場地標
+    // 4. 檳城市場、隆城國際機場、新山一機場地標
     clearOverlayGroup('airports');
     if (state.layerVis.airports) {
       const grp = L.layerGroup();
-      (LAYERS_DATA.airports || []).forEach((ap) => {
+      const lmList = LAYERS_DATA.landmarks || LAYERS_DATA.airports || [];
+      lmList.forEach((ap) => {
+        const cls = ap.kind === 'landmark' ? 'landmark' : (ap.primary ? 'primary' : 'secondary');
+        const ico = ap.icon || '✈️';
         const icon = L.divIcon({
           className: 'airport-pin-wrap',
-          html: `<div class="airport-pin ${ap.primary ? 'primary' : 'secondary'}">✈️ ${Ltext(ap.name)}</div>`,
+          html: `<div class="airport-pin ${cls}">${ico} ${Ltext(ap.name)}</div>`,
           iconSize: [0, 0]
         });
-        L.marker([ap.lat, ap.lng], { icon })
+        L.marker([ap.lat, ap.lng], { icon, zIndexOffset: ap.kind === 'landmark' ? 520 : 500 })
           .bindPopup(`
             <div class="popup-card">
-              <h4>✈️ ${Ltext(ap.name)}</h4>
+              <h4>${ico} ${Ltext(ap.name)}</h4>
               <p>${Ltext(ap.desc)}</p>
             </div>
           `)
@@ -540,7 +543,7 @@
       panel.hidden = true;
     });
     $('#btn-zoom-region').addEventListener('click', () => {
-      if (map) map.fitBounds([[10.56, 106.42], [11.14, 107.12]], { padding: [25, 25] });
+      if (map) map.fitBounds([[10.38, 106.42], [11.12, 107.12]], { padding: [25, 25] });
       panel.hidden = true;
     });
   }
