@@ -276,10 +276,18 @@
       let activeCf = 'b';
 
       const shared = GSProjectShared.initCommon({
-        lat: 10.807172, lng: 106.771272, zoom: 15,
+        lat: 10.807172, lng: 106.771272, zoom: 14,
         pinText: 'CT6 LUMIÈRE Series',
         pinSub: 'The Global City・臨河與 SOLA 半島旁',
         grabTitle: 'CT6 Lumiere Series - The Global City',
+        rings: [{ meters: 800, color: '#dfc57b' }],
+        landmarks: [
+          { lat: 10.8058, lng: 106.7688, label: '🏝️ SOLA 別墅半島', type: 'highlight', desc: '三面環水低密度封閉式別墅區' },
+          { lat: 10.8015, lng: 106.7703, label: '⛲ 音樂噴泉湖景 & Masteri CT2', desc: '亞洲指標音樂噴泉運河' },
+          { lat: 10.8065, lng: 106.7605, label: '🏟️ 國家體育中心（500m）', type: 'highlight', desc: 'Rạch Chiếc 國家級綜合體育園區' },
+          { lat: 10.8005, lng: 106.7745, label: '🛍️ 12.3 萬㎡大型商場 & SOHO', desc: 'The Global City 核心商業街區' },
+          { lat: 10.7935, lng: 106.7520, label: '🛣️ 安富立體交流道', desc: '銜接梅志壽大道與隆城高速公路' }
+        ],
         onRatesUpdate: () => { renderTable(); renderCf(); }
       });
 

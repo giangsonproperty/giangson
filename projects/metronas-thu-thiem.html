@@ -98,14 +98,27 @@
         <div class="kpi-box"><small>預計交屋時程</small><strong>預計 2030 年 Q3</strong><span>每季僅付 5% 超輕鬆長週期分期</span></div>
       </div>
 
-      <div class="grid-2">
-        <div class="media-card" data-zoom="../assets/projects/metronas-thu-thiem/towers.jpg" data-cap="The Orbis 雙塔立面與 1–60 樓垂直機能剖面圖">
-          <img src="../assets/projects/metronas-thu-thiem/towers.jpg" alt="雙塔垂直機能圖">
-          <div class="media-cap"><strong>雙塔 1–60 樓垂直立體機能配置</strong><span>🔍 放大</span></div>
+      <div class="grid-2" style="align-items:stretch;">
+        <div class="media-card" data-zoom="../assets/projects/metronas-thu-thiem/towers.jpg" data-cap="The Orbis 53–60 層地標雙塔純淨建築外觀">
+          <img src="../assets/projects/metronas-thu-thiem/towers.jpg" alt="The Orbis 雙塔建築外觀" style="aspect-ratio:4/3;">
+          <div class="media-cap"><strong>The Orbis 雙塔立面外觀（1 棟 53F・2 棟 60F）</strong><span>🔍 放大</span></div>
         </div>
-        <div class="media-card" data-zoom="../assets/projects/metronas-thu-thiem/tod-complex.jpg" data-cap="Metronas Thủ Thiêm 守添超級車站複合城鳥瞰願景">
-          <img src="../assets/projects/metronas-thu-thiem/tod-complex.jpg" alt="守添超級車站複合城">
-          <div class="media-cap"><strong>守添超級車站 TOD 5.0 複合城全貌</strong><span>🔍 放大</span></div>
+        <div class="card bullet-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="pill-gold" style="margin-bottom:8px;display:inline-block;">1–60 樓垂直機能配置</span>
+            <h3>🏙️ 雙塔立體生態規劃（原生繁中總覽）</h3>
+            <ul>
+              <li><strong>8 – 60 樓高空住宅層</strong>：1 棟 8–53 樓、2 棟 8–60 樓，涵蓋 1–4 房、稀有雙層樓中樓（Duplex）與頂層豪宅。</li>
+              <li><strong>7 樓雙塔共享空中公設層</strong>：無邊際泳池、男女日式溫泉桑拿、高爾夫模擬器、全景健身房與中西式宴會私廚。</li>
+              <li><strong>3 – 6 樓國際級精品飯店</strong>：結合 MICE 國際商務差旅與星級餐飲服務。</li>
+              <li><strong>2 樓空橋直通守添車站</strong>：全天候冷氣連通道無縫銜接捷運 2 號線與機場快線。</li>
+              <li><strong>1 – 2 樓精品商街＆迎賓大廳</strong>：住戶與商業出入口完全分流，確保極致隱私。</li>
+            </ul>
+          </div>
+          <div class="media-card" style="margin-top:12px;" data-zoom="../assets/projects/metronas-thu-thiem/tod-complex.jpg" data-cap="守添超級車站複合城 TOD 5.0 遠景">
+            <img src="../assets/projects/metronas-thu-thiem/tod-complex.jpg" alt="守添超級車站複合城" style="aspect-ratio:16/9;">
+            <div class="media-cap"><strong>守添超級車站複合城 TOD 5.0</strong><span>🔍 放大</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -150,6 +163,16 @@
           <img src="../assets/projects/metronas-thu-thiem/floor-t2.png" alt="2棟標準層">
           <div class="media-cap"><strong>2 棟 25–58 樓標準層（12 戶）</strong><span>🔍 放大</span></div>
         </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <h3 style="margin:0 0 10px;color:var(--gold-300);font-size:1.03rem;">📋 樓層公設編號與標準層繁體中文對照表（對應上方純淨平面圖）</h3>
+        <div class="filter-pills" id="mt-fp-tabs">
+          <button type="button" class="tab-pill active" data-fp="f7">7 樓泳池與會所（25 項）</button>
+          <button type="button" class="tab-pill" data-fp="f1">1 樓大廳與廣場（28 項）</button>
+          <button type="button" class="tab-pill" data-fp="f2">2 棟 25–58 樓戶型顏色圖例</button>
+        </div>
+        <div id="mt-fp-body"></div>
       </div>
 
       <div class="card">
@@ -303,11 +326,60 @@
       let activeCf = '2br';
 
       const shared = GSProjectShared.initCommon({
-        lat: 10.785377, lng: 106.743250, zoom: 15,
-        pinText: 'Metronas Thủ Thiêm',
-        pinSub: 'The Orbis・守添超級車站 TOD 5.0',
+        lat: 10.785377, lng: 106.743250, zoom: 13.5,
+        pinText: 'Metronas 守添車站 TOD',
+        pinSub: 'The Orbis・三鐵共構超級樞紐',
         grabTitle: 'Metronas Thu Thiem - Ga Thu Thiem',
+        rings: [{ meters: 1500, color: '#dfc57b' }],
+        lines: [
+          { label: '🚇 捷運 2 號線（檳城－守添・2026 已開工）', color: '#ef4444', dashed: true, points: [[10.7720, 106.6980], [10.7751, 106.7248], [10.7854, 106.7433]] },
+          { label: '✈️ 守添－隆城機場快線', color: '#f59e0b', dashed: true, points: [[10.7854, 106.7433], [10.7935, 106.7750], [10.7980, 106.8050]] }
+        ],
+        landmarks: [
+          { lat: 10.7751, lng: 106.7248, label: '🌿 Sala 都會區（3分）', desc: 'Thiso Mall 與捷運 2 號線沿線' },
+          { lat: 10.7745, lng: 106.7150, label: '🏦 守添新金融中心 IFC', type: 'highlight', desc: '胡志明國際金融核心區' },
+          { lat: 10.7720, lng: 106.6980, label: '🏛️ 第一郡檳城市場', type: 'highlight', desc: '捷運 2 號線數分鐘直達' },
+          { lat: 10.8015, lng: 106.7703, label: '✨ The Global City', desc: '鄰近國際指標大城' }
+        ],
         onRatesUpdate: () => { renderTable(); renderCf(); }
+      });
+
+      const MT_FP = {
+        f7: [
+          ['A1','1 棟電梯廳'],['B1','2 棟電梯廳'],['E1','景觀健身房'],['E2','寧靜閱讀交誼廳'],['E3','私密商務會議室'],
+          ['E4','共享辦公空間'],['E5','辦公交誼吧台'],['E6','高爾夫模擬器'],['E7','互動遊戲室'],['E8','男湯日式溫泉桑拿'],
+          ['E9','女湯日式溫泉桑拿'],['E10','全景瑜伽教室'],['E11','西式宴會私廚'],['E12','東方宴會私廚'],['E13','室內兒童樂園'],
+          ['E14','尊榮娛樂會館'],['01','無邊際泳池（1.2m）'],['02','觀景休憩草坪'],['03','陽光泳池甲板'],['04','池畔度假涼亭'],
+          ['05','泳池休閒吧台'],['06','恆溫按摩水療池'],['07','下沉式景觀座'],['08','兒童戲水池（0.8m）'],['09','戶外兒童場＆餐飲露台']
+        ],
+        f1: [
+          ['A1','1 棟迎賓大廳'],['A2','1 棟私梯門廳'],['A3','1 棟包裹收發'],['B1','2 棟迎賓大廳'],['B2','2 棟私梯門廳'],
+          ['C1','飯店 1 大廳＆咖啡'],['D1','飯店 2 大廳＆咖啡'],['E1','商場電梯大廳'],['E3','寵物美容空間'],['01','主迎賓大門'],
+          ['02','中央景觀島'],['03','住戶接送車道'],['05','飯店迎賓車道'],['07','迎賓藝術水景'],['08','飛瀑水景牆'],
+          ['09','露天餐飲商街'],['13','花園散步小徑'],['14','休閒景觀草坪'],['15','街角地標廣場']
+        ]
+      };
+      function renderMtFp(k) {
+        const el = document.getElementById('mt-fp-body');
+        if (k === 'f2') {
+          el.innerHTML = `<div class="swatch-row">
+            <span class="swatch-item"><i class="swatch-dot" style="background:#b7ba97;"></i>1 房（44.8–56.1㎡）</span>
+            <span class="swatch-item"><i class="swatch-dot" style="background:#9ebec4;"></i>2 房（63.6–95.5㎡）</span>
+            <span class="swatch-item"><i class="swatch-dot" style="background:#b3a598;"></i>3 房邊間（151–175㎡）</span>
+            <span class="swatch-item"><i class="swatch-dot" style="background:#9b959b;"></i>4 房旗艦（214–227㎡）</span>
+            <span class="swatch-item">🌊 北向：西貢河與第一郡市中心景觀</span>
+            <span class="swatch-item">🌿 南向：中央景觀公園面向</span>
+          </div>`;
+          return;
+        }
+        el.innerHTML = `<div class="amenity-grid">${MT_FP[k].map(([n,t]) => `<div class="amenity-chip"><span class="amenity-num ${/^[A-Z]/.test(n)?'indoor':'outdoor'}">${n}</span><span>${t}</span></div>`).join('')}</div>`;
+      }
+      renderMtFp('f7');
+      document.querySelectorAll('#mt-fp-tabs .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#mt-fp-tabs .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active'); renderMtFp(btn.dataset.fp);
+        });
       });
 
       function renderLayout(id) {

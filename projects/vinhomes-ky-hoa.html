@@ -117,11 +117,15 @@
         <div class="conn-card"><span class="conn-time">約 15–20 分鐘</span><strong>新山一國際機場</strong><span>便捷串聯國內外商務航線</span></div>
       </div>
 
-      <div class="loc-grid" style="margin-bottom:16px;">
-        <div id="loc-map" class="loc-map-dark"></div>
-        <div class="media-card" data-zoom="../assets/projects/vinhomes-ky-hoa/location.jpg" data-cap="Vinhomes Kỳ Hòa 與第一郡、捷運 2 號線區位關聯圖">
-          <img src="../assets/projects/vinhomes-ky-hoa/location.jpg" alt="區位關聯圖" style="height:100%;aspect-ratio:auto;">
-          <div class="media-cap"><strong>第 10 郡核心與捷運 2 號線關聯圖</strong><span>🔍 放大檢視</span></div>
+      <div class="card" style="margin-bottom:16px;padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <strong style="color:var(--gold-300);font-size:1rem;">🗺️ 全繁體中文互動區位地標地圖（可縮放點選查看周邊建設）</strong>
+          <span style="font-size:0.78rem;color:var(--text-sub);">🔴 虛線：動工中之捷運 2 號線 ｜ 虛線圓圈：1 公里＆3 公里生活圈</span>
+        </div>
+        <div id="loc-map" class="loc-map-dark" style="min-height:400px;"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
+          <a href="https://www.google.com/maps/search/?api=1&query=10.7712,106.6708" target="_blank" rel="noopener" class="btn-outline-gold">🧭 開啟 Google 導航</a>
+          <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn">🚗 Grab 一鍵叫車前往</a>
         </div>
       </div>
 
@@ -285,11 +289,27 @@
       ];
 
       const shared = GSProjectShared.initCommon({
-        lat: 10.7712, lng: 106.6708, zoom: 15,
-        pinText: 'Vinhomes Kỳ Hòa',
+        lat: 10.7712, lng: 106.6708, zoom: 14,
+        pinText: 'Vinhomes Kỳ Hòa（8.2 公頃）',
         pinSub: '238 號 3 Tháng 2 大道・第 10 郡核心',
         grabTitle: '238 Duong 3 Thang 2 - Vinhomes Ky Hoa',
         inquiryMsg: '您好，我在越南江山不動產網站看到「Vinhomes Kỳ Hòa（第10郡3/2大道）」專頁，想登記接收官方核准與開盤第一手通知！',
+        rings: [{ meters: 1000, color: '#dfc57b' }, { meters: 3000, color: '#60a5fa' }],
+        lines: [{
+          label: '🚇 捷運 2 號線（檳城－參良・2026 已動工）',
+          color: '#ef4444', dashed: true,
+          points: [[10.7905, 106.6635], [10.7832, 106.6740], [10.7785, 106.6812], [10.7748, 106.6895], [10.7720, 106.6980]]
+        }],
+        landmarks: [
+          { lat: 10.7785, lng: 106.6812, label: '🚇 民主圓環站（約1km）', type: 'metro', desc: '捷運 2 號線 ST03 站（2026/12 已動工）' },
+          { lat: 10.7720, lng: 106.6980, label: '🏛️ 檳城市場（5-10分）', type: 'highlight', desc: '第一郡核心商圈與捷運轉乘樞紐' },
+          { lat: 10.7705, lng: 106.6701, label: '🛕 越南國寺', desc: '緊鄰基地南側文化地標' },
+          { lat: 10.7704, lng: 106.6698, label: '🛍️ 萬行購物中心（3分）', desc: '第 10 郡指標大型百貨商圈' },
+          { lat: 10.7825, lng: 106.6768, label: '🚉 西貢火車站（5分）', desc: '胡志明主要鐵路樞紐' },
+          { lat: 10.7685, lng: 106.6702, label: '🏥 第一兒童醫院', desc: '胡志明指標大型專科醫院' },
+          { lat: 10.7689, lng: 106.6572, label: '🏟️ 富壽體育館', desc: '大型綜合體育與展演中心' },
+          { lat: 10.7662, lng: 106.6752, label: '🌳 李太祖公園', desc: '周邊大型都會綠地' }
+        ],
         onRatesUpdate: () => renderTable()
       });
 

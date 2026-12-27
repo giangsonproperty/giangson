@@ -204,14 +204,22 @@
         </div>
       </div>
 
-      <div class="grid-2">
-        <div class="media-card plan-bg" data-zoom="../assets/projects/sarene-savila-sala/savila-floorplan.png" data-light="1" data-cap="Savila Sky Villa 5–11 樓標準層平面圖（每棟每層僅 4 戶邊間）">
-          <img src="../assets/projects/sarene-savila-sala/savila-floorplan.png" alt="Savila 標準層">
-          <div class="media-cap"><strong>Savila 5–11 樓標準層（每層 4 戶）</strong><span>🔍 放大檢視</span></div>
+      <div class="card">
+        <div class="grid-2" style="align-items:center;">
+          <div class="media-card plan-bg" data-zoom="../assets/projects/sarene-savila-sala/savila-floorplan.png" data-light="1" data-cap="Savila Sky Villa 5–11 樓標準層純淨平面圖（左：A 棟 4 戶／右：B 棟 4 戶）">
+            <img src="../assets/projects/sarene-savila-sala/savila-floorplan.png" alt="Savila 標準層">
+            <div class="media-cap"><strong>5–11 樓標準層純淨配置（A 棟＋B 棟）</strong><span>🔍 放大檢視</span></div>
+          </div>
+          <div class="media-card plan-bg" data-zoom="../assets/projects/sarene-savila-sala/savila-layout-pan.png" data-light="1" data-cap="Savila Panorama 1A 空中別墅格局圖（已校正方向・總面積 311.74㎡）">
+            <img src="../assets/projects/sarene-savila-sala/savila-layout-pan.png" alt="Savila 格局圖">
+            <div class="media-cap"><strong>Panorama 1A 空中別墅（已校正正向）</strong><span>🔍 放大檢視</span></div>
+          </div>
         </div>
-        <div class="media-card plan-bg" data-zoom="../assets/projects/sarene-savila-sala/savila-layout-pan.png" data-light="1" data-cap="Savila Panorama 1A 空中別墅格局圖（總面積 311.74㎡）">
-          <img src="../assets/projects/sarene-savila-sala/savila-layout-pan.png" alt="Savila 格局圖">
-          <div class="media-cap"><strong>Panorama 1A 空中別墅格局圖</strong><span>🔍 放大檢視</span></div>
+        <div class="swatch-row">
+          <span class="swatch-item"><i class="swatch-dot" style="background:#94bdd8;"></i>藍色：Panorama 1A/1B 開闊邊間（311.6–311.7㎡）</span>
+          <span class="swatch-item"><i class="swatch-dot" style="background:#a9c79b;"></i>綠色：Garden 花園別墅（292.5㎡）</span>
+          <span class="swatch-item"><i class="swatch-dot" style="background:#e5d285;"></i>黃色：Panorama 2 景觀戶（311.1㎡）</span>
+          <span class="swatch-item">🛗 左側私人電梯直達玄關・雙向陽台・乾濕雙廚房・每房獨立套房</span>
         </div>
       </div>
     </section>
@@ -361,10 +369,23 @@
       let activeCf = '2br';
 
       const shared = GSProjectShared.initCommon({
-        lat: 10.7751, lng: 106.7248, zoom: 15,
+        lat: 10.7751, lng: 106.7248, zoom: 14,
         pinText: 'Sarene & Savila Sala',
         pinSub: '守添 Sala 都會區・梅志壽大道正面',
         grabTitle: 'Sarene & Savila Sala - Mai Chi Tho',
+        rings: [{ meters: 1200, color: '#dfc57b' }],
+        lines: [{
+          label: '🚇 捷運 2 號線（檳城－守添・2026/04 已開工）',
+          color: '#ef4444', dashed: true,
+          points: [[10.7720, 106.6980], [10.7722, 106.7165], [10.7745, 106.7248], [10.7854, 106.7433]]
+        }],
+        landmarks: [
+          { lat: 10.7721, lng: 106.7218, label: '🛍️ Thiso Mall & Emart（2分）', type: 'highlight', desc: 'Sala 旗艦購物中心與大型超市' },
+          { lat: 10.7728, lng: 106.7195, label: '🚇 兒童宮捷運站', type: 'metro', desc: '捷運 2 號線地下站點' },
+          { lat: 10.7765, lng: 106.7295, label: '🚇 國際醫院捷運站', type: 'metro', desc: '捷運 2 號線地下站點' },
+          { lat: 10.7720, lng: 106.6980, label: '🏛️ 第一郡檳城市場（5分）', type: 'highlight', desc: '經守添隧道或巴松橋直達' },
+          { lat: 10.7795, lng: 106.7095, label: '🌉 巴松橋', desc: '連接守添與第一郡地標斜張橋' }
+        ],
         onRatesUpdate: () => { renderTable(); renderCf(); }
       });
 

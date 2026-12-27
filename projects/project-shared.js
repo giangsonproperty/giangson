@@ -69,19 +69,51 @@ window.GSProjectShared = (function () {
     const grabUrl = buildGrabUrl(cfg.lat, cfg.lng, cfg.grabTitle);
     document.querySelectorAll('.js-grab-btn').forEach((el) => { el.href = grabUrl; });
 
-    // 地圖初始化
+    // 地圖初始化（支援繁體中文周邊地標、捷運路線與距離圈）
     if (typeof L !== 'undefined' && document.getElementById('loc-map')) {
-      const lmap = L.map('loc-map', { center: [cfg.lat, cfg.lng], zoom: cfg.zoom || 15, scrollWheelZoom: false });
+      const lmap = L.map('loc-map', { center: [cfg.lat, cfg.lng], zoom: cfg.zoom || 14, scrollWheelZoom: false });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap', maxZoom: 19
       }).addTo(lmap);
+
+      // 距離參考圈（公尺）
+      (cfg.rings || []).forEach((r) => {
+        L.circle([cfg.lat, cfg.lng], {
+          radius: r.meters,
+          color: r.color || '#dfc57b',
+          weight: 1.5,
+          dashArray: '6 6',
+          fillColor: r.color || '#dfc57b',
+          fillOpacity: 0.04
+        }).addTo(lmap);
+      });
+
+      // 交通路線（如捷運線）
+      (cfg.lines || []).forEach((ln) => {
+        L.polyline(ln.points, {
+          color: ln.color || '#ef4444',
+          weight: 4,
+          opacity: 0.9,
+          dashArray: ln.dashed ? '8 6' : null
+        }).addTo(lmap).bindPopup(`<strong>${ln.label}</strong>`);
+      });
+
+      // 周邊繁體中文地標
+      (cfg.landmarks || []).forEach((lm) => {
+        const cls = lm.type ? `pin-poi ${lm.type}` : 'pin-poi';
+        const icon = L.divIcon({ className: '', html: `<div class="${cls}">${lm.label}</div>`, iconSize: [0, 0] });
+        L.marker([lm.lat, lm.lng], { icon, zIndexOffset: 200 })
+          .addTo(lmap)
+          .bindPopup(`<strong>${lm.label}</strong>${lm.desc ? '<br>' + lm.desc : ''}`);
+      });
+
       const pinIcon = L.divIcon({
         className: '',
         html: `<div class="pin-gold">🏢 ${cfg.pinText}</div>`,
         iconSize: [0, 0]
       });
-      L.marker([cfg.lat, cfg.lng], { icon: pinIcon }).addTo(lmap)
-        .bindPopup(`<strong>${cfg.pinText}</strong><br>${cfg.pinSub || ''}`).openPopup();
+      L.marker([cfg.lat, cfg.lng], { icon: pinIcon, zIndexOffset: 600 }).addTo(lmap)
+        .bindPopup(`<strong>${cfg.pinText}</strong><br>${cfg.pinSub || ''}`);
     }
 
     // 複製預約訊息
