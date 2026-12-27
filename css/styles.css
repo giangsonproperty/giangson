@@ -190,18 +190,21 @@ input { font: inherit; color: inherit; }
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
+  flex: 0 1 auto;
+  min-width: 0;
 }
 .nav-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
+  gap: 5px;
+  padding: 7px 12px;
   border-radius: 999px;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 500;
   color: var(--text-sub);
   border: 1px solid transparent;
+  white-space: nowrap;
   transition: all 0.2s ease;
 }
 .nav-pill:hover {
@@ -2086,10 +2089,18 @@ input[type="range"] {
 }
 
 .footnote {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--text-muted);
   margin: 14px 0 8px;
-  line-height: 1.6;
+  line-height: 1.75;
+  white-space: pre-line;
+}
+.roi-disclaimer {
+  background: rgba(18, 25, 47, 0.72);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  color: var(--text-sub);
 }
 .site-footer {
   text-align: center;
@@ -2126,7 +2137,14 @@ input[type="range"] {
 /* ==========================================================================
    RWD 手機與平板響應式設計
    ========================================================================== */
-@media (max-width: 920px) {
+@media (max-width: 1180px) {
+  .topbar { padding-inline: 12px; gap: 8px; }
+  .nav-pill { padding: 6px 9px; font-size: 0.8rem; gap: 4px; }
+  .topbar-titles h1 { font-size: 0.98rem; }
+  .topbar-titles small { display: none; }
+}
+
+@media (max-width: 960px) {
   :root {
     --topbar-h: 58px;
     --tabbar-h: 60px;

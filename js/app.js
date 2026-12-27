@@ -1470,10 +1470,7 @@
     const areaSqm = parseFloat($('#roi-area').value) || 1;
     const monthlyRentMillion = parseFloat($('#roi-rent').value) || 0;
     const monthlyRentVnd = monthlyRentMillion * 1e6;
-    const downPct = Math.min(100, Math.max(0, parseFloat($('#roi-down').value) || 0));
     const expensePct = Math.min(90, Math.max(0, parseFloat($('#roi-expense').value) || 0));
-    const loanRate = Math.max(0, parseFloat($('#roi-rate').value) || 0);
-    const loanYears = Math.max(1, parseFloat($('#roi-years').value) || 20);
 
     // 匯率換算參考
     const totalUsd = totalVnd / state.rates.VND;
@@ -1481,7 +1478,6 @@
     const totalCnyWan = (totalUsd * state.rates.CNY) / 10000;
     const wanChar = state.lang === 'cn' ? '万' : '萬';
     const pingChar = state.lang === 'en' ? 'ping' : '坪';
-    const moChar = state.lang === 'en' ? 'mo' : '月';
     $('#roi-price-fx').textContent = state.lang === 'en'
       ? `≈ US$ ${Math.round(totalUsd).toLocaleString()} | NT$ ${(totalTwdWan / 100).toFixed(2)}M | ¥ ${(totalCnyWan / 100).toFixed(2)}M`
       : `≈ NT$ ${Math.round(totalTwdWan).toLocaleString()} ${wanChar} ｜ ¥ ${Math.round(totalCnyWan).toLocaleString()} ${wanChar} ｜ US$ ${Math.round(totalUsd).toLocaleString()}`;
@@ -1497,19 +1493,8 @@
     const pricePerSqmVnd = totalVnd / areaSqm;
     const pricePerPingTwdWan = ((pricePerSqmVnd * 3.305785) / state.rates.VND) * state.rates.TWD / 10000;
 
-    // 自備款與貸款月付金
-    const downVnd = totalVnd * (downPct / 100);
-    const loanVnd = Math.max(0, totalVnd - downVnd);
-    let monthlyMortgageVnd = 0;
-    if (loanVnd > 0 && loanRate > 0) {
-      const r = loanRate / 100 / 12;
-      const n = loanYears * 12;
-      monthlyMortgageVnd = (loanVnd * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
-    } else if (loanVnd > 0 && loanRate === 0) {
-      monthlyMortgageVnd = loanVnd / (loanYears * 12);
-    }
-
-    const monthlyNetCashflowVnd = (annualNetVnd / 12) - monthlyMortgageVnd;
+    // 全現金購屋：每月淨租金現金流
+    const monthlyNetCashflowVnd = annualNetVnd / 12;
 
     // 更新畫面
     $('#res-gross-yield').textContent = `${grossYield.toFixed(2)}%`;
@@ -1526,22 +1511,11 @@
       ? `≈ NT$ ${Math.round(pricePerPingTwdWan * 10000).toLocaleString()} / ${pingChar}`
       : `≈ NT$ ${pricePerPingTwdWan.toFixed(1)} ${t('roi.wanTwd')} / ${pingChar}`;
 
-    const downTwdWan = ((downVnd / state.rates.VND) * state.rates.TWD) / 10000;
-    const downUsd = downVnd / state.rates.VND;
-    $('#res-down-amt').textContent = state.lang === 'en'
-      ? `${(downVnd / 1e9).toFixed(2)}B VND (≈ $${Math.round(downUsd).toLocaleString()})`
-      : `${(downVnd / 1e8).toFixed(2)} ${t('roi.billionVnd')}（≈ NT$${Math.round(downTwdWan).toLocaleString()}${wanChar}）`;
-
-    $('#res-mortgage').textContent = loanVnd <= 0
-      ? t('roi.noLoan')
-      : `${(monthlyMortgageVnd / 1e6).toFixed(1)} ${t('roi.millionVnd')} / ${moChar}`;
-
     const cfTwd = ((monthlyNetCashflowVnd / state.rates.VND) * state.rates.TWD);
     const cfUsd = monthlyNetCashflowVnd / state.rates.VND;
-    const cfSign = monthlyNetCashflowVnd >= 0 ? '+' : '';
     $('#res-cashflow').textContent = state.lang === 'en'
-      ? `${cfSign}${(monthlyNetCashflowVnd / 1e6).toFixed(1)}M VND (≈ ${cfSign}$${Math.round(cfUsd).toLocaleString()})`
-      : `${cfSign}${(monthlyNetCashflowVnd / 1e6).toFixed(1)} ${t('roi.millionVnd')}（≈ NT$${cfSign}${Math.round(cfTwd).toLocaleString()}）`;
+      ? `${(monthlyNetCashflowVnd / 1e6).toFixed(1)}M VND (≈ $${Math.round(cfUsd).toLocaleString()})`
+      : `${(monthlyNetCashflowVnd / 1e6).toFixed(1)} ${t('roi.millionVnd')}（≈ NT$${Math.round(cfTwd).toLocaleString()}）`;
   }
 
   function bindRoiEvents() {
@@ -1557,8 +1531,9 @@
       calculateRoi();
     });
 
-    ['#roi-area', '#roi-rent', '#roi-down', '#roi-expense', '#roi-rate', '#roi-years'].forEach((id) => {
-      $(id).addEventListener('input', calculateRoi);
+    ['#roi-area', '#roi-rent', '#roi-expense'].forEach((id) => {
+      const el = $(id);
+      if (el) el.addEventListener('input', calculateRoi);
     });
   }
 
