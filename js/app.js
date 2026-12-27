@@ -810,7 +810,8 @@
       `;
     } else {
       listEl.innerHTML = list.map((p) => {
-        const cover = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
+        const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=20`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
@@ -887,7 +888,8 @@
       if (!target) {
         peekEl.hidden = true;
       } else {
-        const cover = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
+        const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=20`;
         peekEl.hidden = false;
         peekEl.innerHTML = `
           <img src="${cover}" alt="${Ltext(target.name)}">
@@ -1011,7 +1013,8 @@
     if (sheet) sheet.classList.add('modal-sheet-embed');
     const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
-    const safeUrl = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
+    const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
+    const safeUrl = `${baseEmbed}&v=20`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
