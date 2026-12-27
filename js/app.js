@@ -298,8 +298,11 @@
     renderOfficeMarker();
     renderProjectsAndMarkers();
 
-    // 縮放時自動控制重點重劃區文字標籤顯示（zoom >= 11.5 顯示完整標籤避免遠景擁擠）
-    map.on('zoomend', () => updateInvestmentZoneLabels());
+    // 縮放時自動控制重點重劃區標籤與建案智慧分群聚合（避免遠景擠成一團）
+    map.on('zoomend', () => {
+      updateInvestmentZoneLabels();
+      renderMapMarkersOnly(getFilteredProjects());
+    });
     updateInvestmentZoneLabels();
   }
 
@@ -811,7 +814,7 @@
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=21`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=22`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
@@ -859,27 +862,8 @@
       });
     }
 
-    // 重繪地圖地標
-    if (markersLayer) {
-      markersLayer.clearLayers();
-      projectMarkers.clear();
-      renderOfficeMarker();
-
-      list.forEach((p) => {
-        const pinText = p.pinLabel ? Ltext(p.pinLabel) : `🏢 ${Ltext(p.name).split('–')[0].trim()}`;
-        const icon = L.divIcon({
-          className: 'gs-pin-wrap',
-          html: `<div class="gs-pin ${p.isFlagship ? 'is-flagship' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}">${pinText}</div>`,
-          iconSize: [0, 0]
-        });
-        const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: p.isFlagship ? 520 : 480 }).addTo(markersLayer);
-        marker.on('click', () => {
-          focusProjectOnMap(p.id);
-          openProjectModal(p.id);
-        });
-        projectMarkers.set(p.id, marker);
-      });
-    }
+    // 重繪地圖地標（依縮放層級自動智慧分群聚合，遠景整潔不重疊）
+    renderMapMarkersOnly(list);
 
     // 更新手機版底部快速預覽卡
     const peekEl = $('#mobile-peek');
@@ -889,7 +873,7 @@
         peekEl.hidden = true;
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=21`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=22`;
         peekEl.hidden = false;
         peekEl.innerHTML = `
           <img src="${cover}" alt="${Ltext(target.name)}">
@@ -905,11 +889,96 @@
     }
   }
 
+  function renderMapMarkersOnly(list) {
+    if (!markersLayer || !map) return;
+    markersLayer.clearLayers();
+    projectMarkers.clear();
+    renderOfficeMarker();
+    if (!list || list.length === 0) return;
+
+    const zoom = map.getZoom();
+    const unitWord = state.lang === 'en' ? '' : (state.lang === 'cn' ? '案' : '案');
+
+    const addSinglePin = (p, compact) => {
+      const pinText = p.pinLabel ? Ltext(p.pinLabel) : `🏢 ${Ltext(p.name).split('–')[0].trim()}`;
+      const icon = L.divIcon({
+        className: 'gs-pin-wrap',
+        html: `<div class="gs-pin ${p.isFlagship ? 'is-flagship' : ''} ${compact ? 'is-compact' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}">${pinText}</div>`,
+        iconSize: [0, 0]
+      });
+      const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: p.isFlagship ? 540 : 480 }).addTo(markersLayer);
+      marker.on('click', () => {
+        focusProjectOnMap(p.id);
+        openProjectModal(p.id);
+      });
+      projectMarkers.set(p.id, marker);
+    };
+
+    // 1) 遠景與中距模式（zoom < 14.5 且篩選後超過 4 案）：依螢幕像素距離自動聚合，任何縮放層級皆零重疊！
+    if (zoom < 14.5 && list.length > 4) {
+      const radiusPx = zoom < 11 ? 54 : (zoom < 12.5 ? 58 : (zoom < 13.5 ? 54 : 38));
+      const visited = new Array(list.length).fill(false);
+      const pts = list.map((p) => map.latLngToLayerPoint([p.lat, p.lng]));
+
+      for (let i = 0; i < list.length; i++) {
+        if (visited[i]) continue;
+        visited[i] = true;
+        const group = [list[i]];
+        for (let j = i + 1; j < list.length; j++) {
+          if (visited[j]) continue;
+          const dx = pts[i].x - pts[j].x;
+          const dy = pts[i].y - pts[j].y;
+          if (Math.hypot(dx, dy) <= radiusPx) {
+            visited[j] = true;
+            group.push(list[j]);
+          }
+        }
+        if (group.length === 1) {
+          addSinglePin(group[0], true);
+        } else {
+          let sumLat = 0;
+          let sumLng = 0;
+          const distSet = new Set();
+          group.forEach((p) => {
+            sumLat += p.lat;
+            sumLng += p.lng;
+            if (p.district) distSet.add(Ltext(p.district));
+          });
+          const cLat = sumLat / group.length;
+          const cLng = sumLng / group.length;
+          const distArr = Array.from(distSet);
+          const singleDist = distArr.length === 1 ? distArr[0] : '';
+          const sizeCls = group.length >= 20 ? 'is-lg' : (group.length >= 8 ? 'is-md' : 'is-sm');
+          const subTxt = singleDist || (state.lang === 'en' ? 'condos' : '案');
+          const icon = L.divIcon({
+            className: 'gs-cluster-wrap',
+            html: `<div class="gs-cluster-ball ${sizeCls}" title="${group.map((x) => Ltext(x.name)).join(' / ')}"><strong>${group.length}</strong><span>${subTxt}</span></div>`,
+            iconSize: [0, 0]
+          });
+          const m = L.marker([cLat, cLng], { icon, zIndexOffset: 620 + Math.min(group.length, 50) }).addTo(markersLayer);
+          m.on('click', () => {
+            const bounds = L.latLngBounds(group.map((p) => [p.lat, p.lng]));
+            const targetZoom = zoom < 12 ? Math.min(13.5, zoom + 2.5) : Math.min(16, Math.max(zoom + 2, 15));
+            if (bounds.getNorthEast().distanceTo(bounds.getSouthWest()) < 80) {
+              map.flyTo([cLat, cLng], 16, { duration: 0.55 });
+            } else {
+              map.flyToBounds(bounds, { padding: [55, 55], maxZoom: targetZoom, duration: 0.6 });
+            }
+          });
+        }
+      }
+      return;
+    }
+
+    // 3) 近距離放大模式（zoom >= 14.5）：展開顯示每一個獨立建案名稱標籤
+    list.forEach((p) => addSinglePin(p, false));
+  }
+
   function focusProjectOnMap(projectId) {
     state.selectedProjectId = projectId;
     const p = DATA.projects.find((item) => item.id === projectId);
     if (p && map) {
-      map.flyTo([p.lat, p.lng], 14, { duration: 0.65 });
+      map.flyTo([p.lat, p.lng], 15, { duration: 0.65 });
     }
     $$('.project-card').forEach((c) => c.classList.toggle('active', c.dataset.id === projectId));
   }
@@ -1014,7 +1083,7 @@
     const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&v=21`;
+    const safeUrl = `${baseEmbed}&v=22`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1443,15 +1512,67 @@
   // =========================================================================
   function renderRoiProjectPresets() {
     const container = $('#roi-project-presets');
-    container.innerHTML = DATA.projects.map((p) =>
-      `<button type="button" class="chip" data-roi-pid="${p.id}">🏢 ${Ltext(p.name)}</button>`
-    ).join('');
-    container.querySelectorAll('.chip').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const p = DATA.projects.find((item) => item.id === btn.dataset.roiPid);
-        if (p) applyProjectToRoi(p);
+    if (!container) return;
+
+    const searchPlaceholder = state.lang === 'en'
+      ? 'Search project name or district...'
+      : (state.lang === 'cn' ? '输入关键字快速筛选建案（如 Midtown、Eaton）' : '輸入關鍵字快速篩選建案（如 Midtown、Eaton）');
+    const selectPlaceholder = state.lang === 'en'
+      ? `— Select from ${DATA.projects.length} projects —`
+      : (state.lang === 'cn' ? `— 请选择要套用的建案（共 ${DATA.projects.length} 案）—` : `— 請選擇要套用的建案（共 ${DATA.projects.length} 案）—`);
+
+    container.classList.remove('chip-row');
+    container.classList.add('roi-preset-selector');
+    container.innerHTML = `
+      <div class="roi-preset-controls">
+        <div class="roi-preset-search-wrap">
+          <span class="roi-preset-ico">🔍</span>
+          <input id="roi-preset-filter" type="search" class="roi-preset-search" placeholder="${searchPlaceholder}" autocomplete="off">
+        </div>
+        <select id="roi-project-select" class="roi-preset-select" aria-label="${selectPlaceholder}"></select>
+      </div>
+    `;
+
+    const sel = $('#roi-project-select');
+    const inp = $('#roi-preset-filter');
+
+    const populateOptions = (q) => {
+      const kw = (q || '').trim().toLowerCase();
+      const filtered = DATA.projects.filter((p) => {
+        if (!kw) return true;
+        const hay = `${p.name.tw} ${p.name.cn} ${p.name.en} ${p.district.tw} ${p.district.en} ${p.developer}`.toLowerCase();
+        return hay.includes(kw);
       });
+
+      const byDist = new Map();
+      filtered.forEach((p) => {
+        const d = Ltext(p.district) || '其他';
+        if (!byDist.has(d)) byDist.set(d, []);
+        byDist.get(d).push(p);
+      });
+
+      let html = `<option value="">${kw ? `找到 ${filtered.length} 個符合建案（點擊選擇）` : selectPlaceholder}</option>`;
+      byDist.forEach((items, dist) => {
+        html += `<optgroup label="📍 ${dist}（${items.length}）">`;
+        items.forEach((p) => {
+          const priceShort = `${Math.round(p.unitPriceVnd / 1e6)}M/㎡`;
+          html += `<option value="${p.id}">${Ltext(p.name)}（${priceShort}）</option>`;
+        });
+        html += `</optgroup>`;
+      });
+      sel.innerHTML = html;
+      if (state.selectedProjectId && filtered.some((x) => x.id === state.selectedProjectId)) {
+        sel.value = state.selectedProjectId;
+      }
+    };
+
+    populateOptions('');
+
+    sel.addEventListener('change', () => {
+      const p = DATA.projects.find((item) => item.id === sel.value);
+      if (p) applyProjectToRoi(p);
     });
+    inp.addEventListener('input', () => populateOptions(inp.value));
   }
 
   function applyProjectToRoi(p) {
@@ -1618,7 +1739,7 @@
         <div class="about-story-grid">
           <article class="about-story-card">
             <div class="about-story-media">
-              <img src="./assets/about/office-story.jpg?v=21" alt="${a.originTitle}" loading="lazy">
+              <img src="./assets/about/office-story.jpg?v=22" alt="${a.originTitle}" loading="lazy">
             </div>
             <div class="about-story-body">
               <span class="about-kicker">OUR ORIGIN</span>

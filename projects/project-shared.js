@@ -65,7 +65,36 @@ window.GSProjectShared = (function () {
     return scan;
   }
 
+  function enhanceMobileTables() {
+    document.querySelectorAll('.table-wrap').forEach((wrap) => {
+      const table = wrap.querySelector('table');
+      if (!table) return;
+      const headers = Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent.trim());
+      if (headers.length === 0 || headers.length > 7) return;
+      wrap.classList.add('is-mobile-cards');
+
+      const stampRows = () => {
+        table.querySelectorAll('tbody tr').forEach((tr) => {
+          Array.from(tr.children).forEach((td, idx) => {
+            if (headers[idx]) td.setAttribute('data-label', headers[idx]);
+            const txt = (td.textContent || '').trim();
+            if (idx > 0 && txt.length >= 16) td.classList.add('is-long-cell');
+            else td.classList.remove('is-long-cell');
+          });
+        });
+      };
+      stampRows();
+      const tbody = table.querySelector('tbody');
+      if (tbody && !tbody.dataset.mobileCardsObserved && typeof MutationObserver !== 'undefined') {
+        tbody.dataset.mobileCardsObserved = '1';
+        const obs = new MutationObserver(() => stampRows());
+        obs.observe(tbody, { childList: true });
+      }
+    });
+  }
+
   function initCommon(cfg) {
+    enhanceMobileTables();
     const grabUrl = buildGrabUrl(cfg.lat, cfg.lng, cfg.grabTitle);
     document.querySelectorAll('.js-grab-btn').forEach((el) => { el.href = grabUrl; });
 
