@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>成屋市場參考單價</small>
-            <strong>約 65 – 88 百萬越盾 / ㎡</strong>
+            <strong>約 6500 – 8800 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>分區規模與綠覆</small>
@@ -274,14 +274,14 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房＋1（1PN+）', area: '50 – 54 ㎡', unitM: 70, minB: 3.45, maxB: 4.1, rentM: '11.5 – 15.0 百萬越盾', note: '歐規全精裝＋森林綠景・高質感收租' },
-        { name: '2 房公寓（2PN）', area: '67 – 76 ㎡', unitM: 69, minB: 4.55, maxB: 5.7, rentM: '15.0 – 20.0 百萬越盾', note: '最受外籍家庭青睞的森活兩房' },
-        { name: '3 房邊間（3PN）', area: '90 – 100 ㎡', unitM: 74, minB: 6.5, maxB: 8.2, rentM: '21.0 – 28.0 百萬越盾', note: '雙面採光全景戶・低密度大尺度' },
+        { name: '1 房＋1（1PN+）', area: '50 – 54 ㎡', unitM: 70, minB: 3.45, maxB: 4.1, rentM: '1150 – 1500 萬越盾', note: '歐規全精裝＋森林綠景・高質感收租' },
+        { name: '2 房公寓（2PN）', area: '67 – 76 ㎡', unitM: 69, minB: 4.55, maxB: 5.7, rentM: '1500 – 2000 萬越盾', note: '最受外籍家庭青睞的森活兩房' },
+        { name: '3 房邊間（3PN）', area: '90 – 100 ㎡', unitM: 74, minB: 6.5, maxB: 8.2, rentM: '2100 – 2800 萬越盾', note: '雙面採光全景戶・低密度大尺度' },
         { name: '花園複式 Duplex', area: '115 – 145 ㎡', unitM: 82, minB: 9, maxB: 12.5, rentM: '專案評估', note: '挑高空間與專屬私家小花園' }
       ];
       const CF = [
@@ -330,7 +330,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;
@@ -355,7 +355,7 @@
       const FAQS = [
         { q: '外牆上的 24 座垂直空中花園是由誰維護保養？', a: '全數由 Masterise Property Management 專業園藝團隊與自動滴灌系統定期維護修剪，住戶不需自行費心打理，即可天天享受翠綠生機。' },
         { q: 'LUMIÈRE Boulevard 已經可以買現房直接入住嗎？', a: '是的，5 棟高塔皆已完工交屋，所有實景公設（65m 泳池、星空影院、健身房）均已開放營運。' },
-        { q: '跟草田的 LUMIÈRE Riverside 相比，哪個適合我？', a: 'LUMIÈRE Riverside 位於第二郡草田（單價約 150–175 百萬越盾／㎡），離第一郡最近；LUMIÈRE Boulevard 位於第九郡大城內（單價約 65–85 百萬越盾／㎡），僅不到一半價格即可享有同等級 Masterise 垂直森林精裝與 271 公頃超大公園配套。' }
+        { q: '跟草田的 LUMIÈRE Riverside 相比，哪個適合我？', a: 'LUMIÈRE Riverside 位於第二郡草田（單價約 15000 – 17500 萬越盾／㎡），離第一郡最近；LUMIÈRE Boulevard 位於第九郡大城內（單價約 6500 – 8500 萬越盾／㎡），僅不到一半價格即可享有同等級 Masterise 垂直森林精裝與 271 公頃超大公園配套。' }
       ];
       document.getElementById('faq-list').innerHTML = FAQS.map((f, i) => `
         <details class="faq-item" ${i === 0 ? 'open' : ''}>

@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>超豪宅二手參考單價</small>
-            <strong>約 160 – 215+ 百萬越盾 / ㎡</strong>
+            <strong>約 16000 – 21500+ 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>極稀缺總量</small>
@@ -268,13 +268,13 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '3 房空中花園（Jardin）', area: '197 – 220 ㎡', unitM: 172, minB: 34.5, maxB: 40, rentM: '95 – 120 百萬越盾', note: '私人電梯＋空中私家花園' },
-        { name: '4 房私人泳池（Rivière）', area: '296 – 325 ㎡', unitM: 185, minB: 46, maxB: 67, rentM: '135 – 185 百萬越盾', note: '陽台內建專屬高空泳池・傳世收藏' },
+        { name: '3 房空中花園（Jardin）', area: '197 – 220 ㎡', unitM: 172, minB: 34.5, maxB: 40, rentM: '9500 – 12000 萬越盾', note: '私人電梯＋空中私家花園' },
+        { name: '4 房私人泳池（Rivière）', area: '296 – 325 ㎡', unitM: 185, minB: 46, maxB: 67, rentM: '13500 – 18500 萬越盾', note: '陽台內建專屬高空泳池・傳世收藏' },
         { name: '頂樓 Penthouse', area: '570 ㎡', unitM: 350, minB: 180, maxB: 210, rentM: '專案評估', note: '極稀有頂峰行館' }
       ];
       const CF = [
@@ -322,7 +322,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;

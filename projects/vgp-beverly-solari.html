@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>成屋市場參考單價</small>
-            <strong>約 48 – 60 百萬越盾 / ㎡</strong>
+            <strong>約 4800 – 6000 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>分區規模與交屋</small>
@@ -70,7 +70,7 @@
         </div>
         <div class="hero-ctas">
           <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 LINE 索取最新釋出戶型</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=10.847169,106.845158" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
+          <a href="https://maps.app.goo.gl/wpHcbUR1RSDa4hCT8" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
           <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn">🚗 Grab 叫車看房</a>
         </div>
       </div>
@@ -177,9 +177,9 @@
         <div class="map-box">
           <div id="loc-map"></div>
           <div class="map-foot">
-            <span>📍 精準定位：10.847169, 106.845158</span>
+            <span>📍 精準定位：10.846306, 106.842094</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="https://www.google.com/maps/search/?api=1&query=10.847169,106.845158" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
+              <a href="https://maps.app.goo.gl/wpHcbUR1RSDa4hCT8" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
               <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn" style="padding:6px 12px;font-size:0.78rem;">🚗 Grab 一鍵叫車</a>
             </div>
           </div>
@@ -253,7 +253,7 @@
   <div class="bottom-bar">
     <div class="bottom-bar-inner">
       <a href="../index.html" class="bb-btn">‹ 地圖</a>
-      <a href="https://www.google.com/maps/search/?api=1&query=10.847169,106.845158" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
+      <a href="https://maps.app.goo.gl/wpHcbUR1RSDa4hCT8" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
       <a href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab js-grab-btn">🚗 Grab</a>
       <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line">💬 LINE 預約看房</a>
     </div>
@@ -266,15 +266,15 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: 'Studio 套房', area: '30 – 35 ㎡', unitM: 55, minB: 1.95, maxB: 2.35, rentM: '7.0 – 9.0 百萬越盾', note: '近商場高顏值套房・年輕租客最愛' },
-        { name: '1 房＋1（1PN+）', area: '46 – 52 ㎡', unitM: 52, minB: 2.45, maxB: 3.05, rentM: '8.5 – 11.5 百萬越盾', note: '多一間彈性書房／次臥・超值首選' },
-        { name: '2 房公寓（2PN／2PN+）', area: '59 – 80 ㎡', unitM: 52, minB: 3.15, maxB: 4.3, rentM: '11.0 – 15.0 百萬越盾', note: '面泳池或老鷹廣場・家庭自住主力' },
-        { name: '3 房邊間（3PN）', area: '81 – 108 ㎡', unitM: 54, minB: 4.4, maxB: 5.9, rentM: '15.0 – 21.0 百萬越盾', note: '大尺度角戶・三代同堂首選' }
+        { name: 'Studio 套房', area: '30 – 35 ㎡', unitM: 55, minB: 1.95, maxB: 2.35, rentM: '700 – 900 萬越盾', note: '近商場高顏值套房・年輕租客最愛' },
+        { name: '1 房＋1（1PN+）', area: '46 – 52 ㎡', unitM: 52, minB: 2.45, maxB: 3.05, rentM: '850 – 1150 萬越盾', note: '多一間彈性書房／次臥・超值首選' },
+        { name: '2 房公寓（2PN／2PN+）', area: '59 – 80 ㎡', unitM: 52, minB: 3.15, maxB: 4.3, rentM: '1100 – 1500 萬越盾', note: '面泳池或老鷹廣場・家庭自住主力' },
+        { name: '3 房邊間（3PN）', area: '81 – 108 ㎡', unitM: 54, minB: 4.4, maxB: 5.9, rentM: '1500 – 2100 萬越盾', note: '大尺度角戶・三代同堂首選' }
       ];
       const CF = [
         { id: 'studio', label: 'Studio 參考（約 21 億）', b: 2.1, rentM: 8 },
@@ -284,7 +284,7 @@
       let activeCf = 'studio';
 
       const shared = GSProjectShared.initCommon({
-        lat: 10.847169, lng: 106.845158, zoom: 15,
+        lat: 10.846306, lng: 106.842094, zoom: 15,
         pinText: 'VGP · Beverly Solari',
         pinSub: 'BS1–BS16・黃金老鷹廣場＆Vincom 商場核心',
         grabTitle: 'The Beverly Solari BS11 - Vinhomes Grand Park',
@@ -322,7 +322,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;
@@ -345,7 +345,7 @@
       }
 
       const FAQS = [
-        { q: 'The Beverly Solari 跟 The Beverly 有什麼不同？', a: 'The Beverly Solari 位於北側靠三環線、VinBus 總站與 Rodeo 大道，單價約 48–60 百萬越盾／㎡；The Beverly 則位於正面向 36 公頃大公園的第一排，採更高一階的度假豪宅交屋標準，單價約 58–75 百萬越盾／㎡。' },
+        { q: 'The Beverly Solari 跟 The Beverly 有什麼不同？', a: 'The Beverly Solari 位於北側靠三環線、VinBus 總站與 Rodeo 大道，單價約 4800 – 6000 萬越盾／㎡；The Beverly 則位於正面向 36 公頃大公園的第一排，採更高一階的度假豪宅交屋標準，單價約 5800 – 7500 萬越盾／㎡。' },
         { q: 'The Beverly Solari 已經交屋了嗎？', a: '是的！三大主題小區皆已完工並陸續交屋迎來住戶入住，樓下 Vincom Mega Mall 亦已盛大開幕，現在即可實地看房挑戶型。' },
         { q: '外國人可購買哪些戶型？', a: '從 Studio 到 3 房皆有符合外國人配額之釋出戶別，歡迎聯繫越南江山不動產索取最新可售清單。' }
       ];

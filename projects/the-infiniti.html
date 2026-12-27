@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>二手市場參考單價</small>
-            <strong>約 88 – 115 百萬越盾 / ㎡</strong>
+            <strong>約 8800 – 11500 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>社區規模與亮點</small>
@@ -259,15 +259,15 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房精品戶（1PN）', area: '54.6 – 58.3 ㎡', unitM: 95, minB: 5.2, maxB: 5.9, rentM: '20 – 24 百萬越盾', note: '稀缺一房・吉寶新屋低門檻' },
-        { name: '2 房主力戶（2PN）', area: '79.6 – 106.3 ㎡', unitM: 98, minB: 7.6, maxB: 10.6, rentM: '28 – 38 百萬越盾', note: '外派親子家庭詢問度最高' },
-        { name: '3 房河景大戶（3PN）', area: '121.7 – 145.4 ㎡', unitM: 105, minB: 12.2, maxB: 15.8, rentM: '42 – 56 百萬越盾', note: '寬闊大陽台・俯瞰河景與水樂園' },
-        { name: '挑高樓中樓（Duplex）', area: '150.9 – 177.6 ㎡', unitM: 115, minB: 17, maxB: 22, rentM: '60 – 78 百萬越盾', note: '限量雙層奢華空中別墅' }
+        { name: '1 房精品戶（1PN）', area: '54.6 – 58.3 ㎡', unitM: 95, minB: 5.2, maxB: 5.9, rentM: '2000 – 2400 萬越盾', note: '稀缺一房・吉寶新屋低門檻' },
+        { name: '2 房主力戶（2PN）', area: '79.6 – 106.3 ㎡', unitM: 98, minB: 7.6, maxB: 10.6, rentM: '2800 – 3800 萬越盾', note: '外派親子家庭詢問度最高' },
+        { name: '3 房河景大戶（3PN）', area: '121.7 – 145.4 ㎡', unitM: 105, minB: 12.2, maxB: 15.8, rentM: '4200 – 5600 萬越盾', note: '寬闊大陽台・俯瞰河景與水樂園' },
+        { name: '挑高樓中樓（Duplex）', area: '150.9 – 177.6 ㎡', unitM: 115, minB: 17, maxB: 22, rentM: '6000 – 7800 萬越盾', note: '限量雙層奢華空中別墅' }
       ];
       const CF = [
         { id: '1br', label: '1 房參考（約 55 億）', b: 5.5, rentM: 22 },
@@ -315,7 +315,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;

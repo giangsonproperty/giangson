@@ -57,11 +57,11 @@
           <span class="pill-navy">約 70M/㎡ 入手山金品牌</span>
         </div>
         <h1>The 9 Stellars<br>SonKim Land・胡志明首座捷運 TOD 智慧大城</h1>
-        <p class="hero-sub">胡志明頂級豪宅代名詞 <strong>SonKim Land（Metropole 開發商）</strong>攜手美國科技巨頭 <strong>Qualcomm（高通）</strong>與 <strong>Viettel</strong> 聯手打造的 <strong>16.5 公頃全智慧 TOD 大城</strong>！步行直達已通車的<strong>捷運 1 號線仙泉總站與新東部客運樞紐</strong>，只要約 <strong>70 百萬越盾/㎡</strong> 即可擁有山金地產頂級工藝（Alta Height 公寓＋湖畔別墅）！</p>
+        <p class="hero-sub">胡志明頂級豪宅代名詞 <strong>SonKim Land（Metropole 開發商）</strong>攜手美國科技巨頭 <strong>Qualcomm（高通）</strong>與 <strong>Viettel</strong> 聯手打造的 <strong>16.5 公頃全智慧 TOD 大城</strong>！步行直達已通車的<strong>捷運 1 號線仙泉總站與新東部客運樞紐</strong>，只要約 <strong>7000 萬越盾/㎡</strong> 即可擁有山金地產頂級工藝（Alta Height 公寓＋湖畔別墅）！</p>
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>山金品牌親民單價</small>
-            <strong>約 68 – 82 百萬越盾 / ㎡（約 36 億起）</strong>
+            <strong>約 6800 – 8200 萬越盾 / ㎡（約 36 億起）</strong>
           </div>
           <div class="hero-metric">
             <small>大城規劃與開發</small>
@@ -94,7 +94,7 @@
         <div class="kpi-box"><small>豪宅推手</small><strong>SonKim Land 山金地產</strong><span>打造 Metropole 與 Gateway 的胡志明第一豪宅品牌</span></div>
         <div class="kpi-box"><small>TOD 交通王</small><strong>捷運 1 號線終點站旁</strong><span>無縫對接已通車捷運 1 號線與新東部國際客運站</span></div>
         <div class="kpi-box"><small>科技智慧城</small><strong>美國 Qualcomm 高通合作</strong><span>16.5 公頃全智慧管理・導入無人接駁車與智慧安防</span></div>
-        <div class="kpi-box"><small>入手門檻</small><strong>約 70 百萬越盾 / ㎡</strong><span>1PN (51–66㎡) 至 3PN／Duplex・超值收藏山金品質</span></div>
+        <div class="kpi-box"><small>入手門檻</small><strong>約 7000 萬越盾 / ㎡</strong><span>1PN (51–66㎡) 至 3PN／Duplex・超值收藏山金品質</span></div>
       </div>
     </section>
 
@@ -251,14 +251,14 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房精品公寓（1PN）', area: '51 – 66 ㎡', unitM: 72, minB: 3.6, maxB: 4.9, rentM: '預估 13 – 16 百萬', note: '超低門檻入手山金地產' },
-        { name: '2 房主力公寓（2PN）', area: '70 – 79 ㎡', unitM: 71, minB: 4.9, maxB: 5.9, rentM: '預估 17 – 22 百萬', note: '高科技工程師家庭主力' },
-        { name: '3 房大坪數（3PN）', area: '95 – 98 ㎡', unitM: 73, minB: 6.8, maxB: 7.8, rentM: '預估 24 – 30 百萬', note: '俯瞰高爾夫球場與湖景' }
+        { name: '1 房精品公寓（1PN）', area: '51 – 66 ㎡', unitM: 72, minB: 3.6, maxB: 4.9, rentM: '預估 1300 – 1600 萬', note: '超低門檻入手山金地產' },
+        { name: '2 房主力公寓（2PN）', area: '70 – 79 ㎡', unitM: 71, minB: 4.9, maxB: 5.9, rentM: '預估 1700 – 2200 萬', note: '高科技工程師家庭主力' },
+        { name: '3 房大坪數（3PN）', area: '95 – 98 ㎡', unitM: 73, minB: 6.8, maxB: 7.8, rentM: '預估 2400 – 3000 萬', note: '俯瞰高爾夫球場與湖景' }
       ];
       const CF = [
         { id: '1br', label: '1 房參考（約 41 億）', b: 4.1, rentM: 14.5 },
@@ -306,7 +306,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;

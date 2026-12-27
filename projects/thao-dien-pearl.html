@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>二手市場參考單價</small>
-            <strong>約 78 – 96 百萬越盾 / ㎡</strong>
+            <strong>約 7800 – 9600 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>社區規模與產權</small>
@@ -261,13 +261,13 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '大 2 房（2PN）', area: '95 – 122 ㎡', unitM: 86, minB: 7.2, maxB: 11.2, rentM: '22 – 30 百萬越盾', note: '超大兩房・草田最高 CP 值首選' },
-        { name: '大 3 房（3PN）', area: '132 – 136 ㎡', unitM: 88, minB: 10.2, maxB: 13.5, rentM: '30 – 42 百萬越盾', note: '三面採光河景・適合家庭自住' }
+        { name: '大 2 房（2PN）', area: '95 – 122 ㎡', unitM: 86, minB: 7.2, maxB: 11.2, rentM: '2200 – 3000 萬越盾', note: '超大兩房・草田最高 CP 值首選' },
+        { name: '大 3 房（3PN）', area: '132 – 136 ㎡', unitM: 88, minB: 10.2, maxB: 13.5, rentM: '3000 – 4200 萬越盾', note: '三面採光河景・適合家庭自住' }
       ];
       const CF = [
         { id: '2br', label: '大 2 房（約 88 億）', b: 8.8, rentM: 25 },
@@ -314,7 +314,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;

@@ -135,13 +135,11 @@
   }
 
   function formatVndShort(vnd) {
-    const b = vnd / 1e8; // 億
     if (state.lang === 'en') {
-      const bn = vnd / 1e9;
-      return `${bn.toFixed(2)}B VND`;
+      return `${Math.round(vnd / 1e6)}M VND`;
     }
-    const unit = state.lang === 'cn' ? '亿' : '億';
-    return `${Number(b.toFixed(2))} ${unit} VND`;
+    const unit = state.lang === 'cn' ? '万越盾' : '萬越盾';
+    return `${Math.round(vnd / 1e4)} ${unit}`;
   }
 
   // =========================================================================
@@ -814,7 +812,7 @@
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=22`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=23`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
@@ -873,7 +871,7 @@
         peekEl.hidden = true;
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=22`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=23`;
         peekEl.hidden = false;
         peekEl.innerHTML = `
           <img src="${cover}" alt="${Ltext(target.name)}">
@@ -1083,7 +1081,7 @@
     const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&v=22`;
+    const safeUrl = `${baseEmbed}&v=23`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1555,7 +1553,9 @@
       byDist.forEach((items, dist) => {
         html += `<optgroup label="📍 ${dist}（${items.length}）">`;
         items.forEach((p) => {
-          const priceShort = `${Math.round(p.unitPriceVnd / 1e6)}M/㎡`;
+          const priceShort = state.lang === 'en'
+            ? `${Math.round(p.unitPriceVnd / 1e6)}M/㎡`
+            : `${Math.round(p.unitPriceVnd / 1e4)}${state.lang === 'cn' ? '万' : '萬'}/㎡`;
           html += `<option value="${p.id}">${Ltext(p.name)}（${priceShort}）</option>`;
         });
         html += `</optgroup>`;
@@ -1578,12 +1578,12 @@
   function applyProjectToRoi(p) {
     const area = p.defaultCalcAreaSqm || 70;
     const estPriceBillion = Number(((p.unitPriceVnd * area) / 1e8).toFixed(1));
-    const estRentMillion = Math.round((p.defaultCalcRentVnd || 28000000) / 1e6);
+    const estRentWan = Math.round((p.defaultCalcRentVnd || 28000000) / 1e4);
 
     $('#roi-price').value = estPriceBillion;
     $('#roi-price-range').value = Math.min(200, Math.max(15, estPriceBillion));
     $('#roi-area').value = area;
-    $('#roi-rent').value = estRentMillion;
+    $('#roi-rent').value = estRentWan;
     calculateRoi();
     showToast(`${Ltext(p.name)}`);
   }
@@ -1592,8 +1592,8 @@
     const priceBillion = parseFloat($('#roi-price').value) || 0; // 億越盾
     const totalVnd = priceBillion * 1e8;
     const areaSqm = parseFloat($('#roi-area').value) || 1;
-    const monthlyRentMillion = parseFloat($('#roi-rent').value) || 0;
-    const monthlyRentVnd = monthlyRentMillion * 1e6;
+    const monthlyRentWan = parseFloat($('#roi-rent').value) || 0;
+    const monthlyRentVnd = monthlyRentWan * 1e4;
     const expensePct = Math.min(90, Math.max(0, parseFloat($('#roi-expense').value) || 0));
 
     // 匯率換算參考
@@ -1627,19 +1627,20 @@
     const annualNetTwdWan = ((annualNetVnd / state.rates.VND) * state.rates.TWD) / 10000;
     const annualNetUsd = annualNetVnd / state.rates.VND;
     $('#res-annual-net').textContent = state.lang === 'en'
-      ? `${(annualNetVnd / 1e9).toFixed(2)}B VND (≈ $${Math.round(annualNetUsd).toLocaleString()})`
-      : `${(annualNetVnd / 1e8).toFixed(2)} ${t('roi.billionVnd')}（≈ NT$${annualNetTwdWan.toFixed(1)}${wanChar} / $${Math.round(annualNetUsd).toLocaleString()}）`;
-    $('#res-payback').textContent = payback > 0 ? `${payback.toFixed(1)} ${t('roi.yearsUnit')}` : '-';
-    $('#res-unit-sqm').textContent = `${Math.round(pricePerSqmVnd / 1e6).toLocaleString()} ${t('roi.millionVnd')} / ㎡`;
+      ? `${Number((annualNetVnd / 1e9).toFixed(2))}B VND (≈ $${Math.round(annualNetUsd).toLocaleString()})`
+      : `${Number((annualNetVnd / 1e8).toFixed(2))} ${t('roi.billionVnd')}（≈ NT$${Number(annualNetTwdWan.toFixed(1))}${wanChar} / $${Math.round(annualNetUsd).toLocaleString()}）`;
+    $('#res-payback').textContent = payback > 0 ? `${Number(payback.toFixed(1))} ${t('roi.yearsUnit')}` : '-';
+    $('#res-unit-sqm').textContent = `${Math.round(pricePerSqmVnd / 1e4)} ${t('roi.millionVnd')} / ㎡`;
     $('#res-unit-ping').textContent = state.lang === 'en'
       ? `≈ NT$ ${Math.round(pricePerPingTwdWan * 10000).toLocaleString()} / ${pingChar}`
-      : `≈ NT$ ${pricePerPingTwdWan.toFixed(1)} ${t('roi.wanTwd')} / ${pingChar}`;
+      : `≈ NT$ ${Number(pricePerPingTwdWan.toFixed(1))} ${t('roi.wanTwd')} / ${pingChar}`;
 
     const cfTwd = ((monthlyNetCashflowVnd / state.rates.VND) * state.rates.TWD);
     const cfUsd = monthlyNetCashflowVnd / state.rates.VND;
+    const cfWan = Math.round(monthlyNetCashflowVnd / 1e4);
     $('#res-cashflow').textContent = state.lang === 'en'
-      ? `${(monthlyNetCashflowVnd / 1e6).toFixed(1)}M VND (≈ $${Math.round(cfUsd).toLocaleString()})`
-      : `${(monthlyNetCashflowVnd / 1e6).toFixed(1)} ${t('roi.millionVnd')}（≈ NT$${Math.round(cfTwd).toLocaleString()}）`;
+      ? `${cfWan.toLocaleString()} ${t('roi.millionVnd')} (≈ $${Math.round(cfUsd).toLocaleString()})`
+      : `${cfWan} ${t('roi.millionVnd')}（≈ NT$${Math.round(cfTwd).toLocaleString()}）`;
   }
 
   function bindRoiEvents() {
@@ -1739,7 +1740,7 @@
         <div class="about-story-grid">
           <article class="about-story-card">
             <div class="about-story-media">
-              <img src="./assets/about/office-story.jpg?v=22" alt="${a.originTitle}" loading="lazy">
+              <img src="./assets/about/office-story.jpg?v=23" alt="${a.originTitle}" loading="lazy">
             </div>
             <div class="about-story-body">
               <span class="about-kicker">OUR ORIGIN</span>

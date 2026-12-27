@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>參考均價（未含稅）</small>
-            <strong>約 125 – 145 百萬越盾 / ㎡（約 1.35 億均價）</strong>
+            <strong>約 12500 – 14500 萬越盾 / ㎡（約 1.35 億均價）</strong>
           </div>
           <div class="hero-metric">
             <small>工程與交屋時程</small>
@@ -92,7 +92,7 @@
       <p class="sec-lead">Masteri Cosmo Central 坐落 The Global City 商業動線最繁華的 Nexus Zone，走出大廳即達 123,000㎡ 購物中心與 Soho 精品商街；加上 2026 年 1 月 Sun Group 正式動工 187 公頃迪芝國家體育園區（總投資 146 兆越盾），未來增值與租賃人流潛力極為驚人。</p>
       <div class="kpi-grid">
         <div class="kpi-box"><small>核心地塊</small><strong>CT3＋CT4 四面臨路</strong><span>Global City 最精華中軸・四面開闊採光視野</span></div>
-        <div class="kpi-box"><small>參考單價</small><strong>約 135 百萬越盾 / ㎡</strong><span>Masteri Collection 升級版・高性價比入主正核心</span></div>
+        <div class="kpi-box"><small>參考單價</small><strong>約 13500 萬越盾 / ㎡</strong><span>Masteri Collection 升級版・高性價比入主正核心</span></div>
         <div class="kpi-box"><small>齊全房型</small><strong>1PN (47–57㎡) ～ 4PN (120㎡)</strong><span>另有 143.8–372.2㎡ 限量毛胚 Penthouse Duplex</span></div>
         <div class="kpi-box"><small>工程進度</small><strong>地下室完工・2027 升主體</strong><span>預計 2028 年 Q3 完工交屋（依合約為準）</span></div>
       </div>
@@ -250,14 +250,14 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房／1 房+（1PN / 1PN+）', area: '47.3 – 57.7 ㎡', unitM: 135, minB: 6.4, maxB: 7.9, rentM: '預估 22 – 28 百萬', note: '正核心低總價高租效首選' },
-        { name: '2 房／2 房+（2PN / 2PN+）', area: '72.9 – 85.6 ㎡', unitM: 135, minB: 9.8, maxB: 11.8, rentM: '預估 32 – 40 百萬', note: '最搶手主力・雙面採光格局' },
-        { name: '3 房／4 房大戶', area: '99.2 – 121 ㎡', unitM: 138, minB: 13.5, maxB: 17.2, rentM: '預估 48 – 65 百萬', note: '面向運河音樂噴泉與商場主軸' }
+        { name: '1 房／1 房+（1PN / 1PN+）', area: '47.3 – 57.7 ㎡', unitM: 135, minB: 6.4, maxB: 7.9, rentM: '預估 2200 – 2800 萬', note: '正核心低總價高租效首選' },
+        { name: '2 房／2 房+（2PN / 2PN+）', area: '72.9 – 85.6 ㎡', unitM: 135, minB: 9.8, maxB: 11.8, rentM: '預估 3200 – 4000 萬', note: '最搶手主力・雙面採光格局' },
+        { name: '3 房／4 房大戶', area: '99.2 – 121 ㎡', unitM: 138, minB: 13.5, maxB: 17.2, rentM: '預估 4800 – 6500 萬', note: '面向運河音樂噴泉與商場主軸' }
       ];
       const CF = [
         { id: '1br', label: '1 房參考（約 72 億）', b: 7.2, rentM: 25 },
@@ -305,7 +305,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;

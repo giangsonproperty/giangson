@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>封頂熱銷參考單價</small>
-            <strong>約 115 – 125 百萬越盾 / ㎡</strong>
+            <strong>約 11500 – 12500 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>半島規模與進度</small>
@@ -70,7 +70,7 @@
         </div>
         <div class="hero-ctas">
           <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 LINE 索取最新釋出戶型</a>
-          <a href="https://maps.app.goo.gl/wke1DVumUWWsAtRt7" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
+          <a href="https://maps.app.goo.gl/3hGuJXR9MGYNCCMv6" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
           <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn">🚗 Grab 叫車看房</a>
         </div>
       </div>
@@ -167,9 +167,9 @@
         <div class="map-box">
           <div id="loc-map"></div>
           <div class="map-foot">
-            <span>📍 精準定位：10.790367, 106.766558</span>
+            <span>📍 精準定位：10.791354, 106.765784</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="https://maps.app.goo.gl/wke1DVumUWWsAtRt7" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
+              <a href="https://maps.app.goo.gl/3hGuJXR9MGYNCCMv6" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
               <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn" style="padding:6px 12px;font-size:0.78rem;">🚗 Grab 一鍵叫車</a>
             </div>
           </div>
@@ -242,7 +242,7 @@
   <div class="bottom-bar">
     <div class="bottom-bar-inner">
       <a href="../index.html" class="bb-btn">‹ 地圖</a>
-      <a href="https://maps.app.goo.gl/wke1DVumUWWsAtRt7" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
+      <a href="https://maps.app.goo.gl/3hGuJXR9MGYNCCMv6" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
       <a href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab js-grab-btn">🚗 Grab</a>
       <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line">💬 LINE 預約看房</a>
     </div>
@@ -255,14 +255,14 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房精品河景（1PN）', area: '49.8 ㎡', unitM: 118, minB: 5.8, maxB: 6.4, rentM: '預估 20 – 25 百萬', note: '一層僅 1 戶超稀缺・高租效' },
-        { name: '2 房主力河景（2PN）', area: '71.5 ㎡', unitM: 118, minB: 8.2, maxB: 9.2, rentM: '預估 28 – 35 百萬', note: '主力方正格局・贈豪禮專案' },
-        { name: '3 房三面採光角間（3PN）', area: '98.5 ㎡', unitM: 122, minB: 11.5, maxB: 13, rentM: '預估 40 – 50 百萬', note: '一層僅 2 戶大景觀角間' }
+        { name: '1 房精品河景（1PN）', area: '49.8 ㎡', unitM: 118, minB: 5.8, maxB: 6.4, rentM: '預估 2000 – 2500 萬', note: '一層僅 1 戶超稀缺・高租效' },
+        { name: '2 房主力河景（2PN）', area: '71.5 ㎡', unitM: 118, minB: 8.2, maxB: 9.2, rentM: '預估 2800 – 3500 萬', note: '主力方正格局・贈豪禮專案' },
+        { name: '3 房三面採光角間（3PN）', area: '98.5 ㎡', unitM: 122, minB: 11.5, maxB: 13, rentM: '預估 4000 – 5000 萬', note: '一層僅 2 戶大景觀角間' }
       ];
       const CF = [
         { id: '1br', label: '1 房參考（約 61 億）', b: 6.1, rentM: 22 },
@@ -272,7 +272,7 @@
       let activeCf = '1br';
 
       const shared = GSProjectShared.initCommon({
-        lat: 10.790367, lng: 106.766558, zoom: 15,
+        lat: 10.791354, lng: 106.765784, zoom: 15,
         pinText: 'The Privé Quận 2',
         pinSub: '第二郡安富南迪芝半島・三面環河 12 棟低密社區',
         grabTitle: 'The Prive - Nam Rach Chiec An Phu D2',
@@ -310,7 +310,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;

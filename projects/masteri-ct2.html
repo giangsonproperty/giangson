@@ -1574,7 +1574,7 @@
             <div class="layout-meta-grid">
               <div class="mini-kpi"><small>總面積（GSA）</small><strong>${item.gsa}</strong></div>
               <div class="mini-kpi"><small>室內淨面積（NSA）</small><strong>${item.nsa}</strong></div>
-              <div class="mini-kpi"><small>參考未稅均價</small><strong>約 ${item.avgPriceVnd.toFixed(2)} 億越盾</strong></div>
+              <div class="mini-kpi"><small>參考未稅均價</small><strong>約 ${Number(item.avgPriceVnd.toFixed(2))} 億越盾</strong></div>
               <div class="mini-kpi"><small>適合對象</small><strong style="font-size:0.84rem;color:var(--text-main);">${item.fit}</strong></div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:8px;">
@@ -1653,13 +1653,13 @@
 
       function fmtMoney(billionVnd, curr) {
         const vnd = billionVnd * 1e9;
-        if (curr === 'VND') return `${(billionVnd * 10).toFixed(1)} 億越盾`;
+        if (curr === 'VND') return `${Number((billionVnd * 10).toFixed(1))} 億越盾`;
         const usd = vnd / rates.VND;
         if (curr === 'TWD') {
           const twdWan = Math.round((usd * rates.TWD) / 10000);
           return `約 NT$ ${twdWan.toLocaleString()} 萬`;
         }
-        return `約 US$ ${(usd / 10000).toFixed(1)} 萬`;
+        return `約 US$ ${Number((usd / 10000).toFixed(1))} 萬`;
       }
 
       function renderPriceTable() {
@@ -1704,7 +1704,7 @@
         document.getElementById('cf-result-grid').innerHTML = `
           <div class="cf-box">
             <small>步驟 1・預約選戶訂金</small>
-            <strong>1.0 億越盾</strong>
+            <strong>1 億越盾</strong>
             <span>≈ NT$ ${toTwdWan(1e8)} 萬（可退機制）</span>
           </div>
           <div class="cf-box gold">

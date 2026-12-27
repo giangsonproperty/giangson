@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>二手市場參考單價</small>
-            <strong>約 145 – 175 百萬越盾 / ㎡</strong>
+            <strong>約 14500 – 17500 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>成屋規模與產權</small>
@@ -261,14 +261,14 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房公寓（1PN）', area: '49 – 53 ㎡', unitM: 165, minB: 8.3, maxB: 9.5, rentM: '22 – 28 百萬越盾', note: '單身外派與收租熱門・入手門檻最低' },
-        { name: '2 房公寓（2PN）', area: '68 – 77 ㎡', unitM: 158, minB: 10.5, maxB: 13.5, rentM: '30 – 42 百萬越盾', note: '主力剛需戶型・雙衛浴配景觀陽台' },
-        { name: '3 房邊間（3PN）', area: '92 – 113 ㎡', unitM: 162, minB: 15, maxB: 19, rentM: '48 – 65 百萬越盾', note: '外籍家庭首選・高樓直望西貢河與地標 81' },
+        { name: '1 房公寓（1PN）', area: '49 – 53 ㎡', unitM: 165, minB: 8.3, maxB: 9.5, rentM: '2200 – 2800 萬越盾', note: '單身外派與收租熱門・入手門檻最低' },
+        { name: '2 房公寓（2PN）', area: '68 – 77 ㎡', unitM: 158, minB: 10.5, maxB: 13.5, rentM: '3000 – 4200 萬越盾', note: '主力剛需戶型・雙衛浴配景觀陽台' },
+        { name: '3 房邊間（3PN）', area: '92 – 113 ㎡', unitM: 162, minB: 15, maxB: 19, rentM: '4800 – 6500 萬越盾', note: '外籍家庭首選・高樓直望西貢河與地標 81' },
         { name: '頂樓豪宅 Penthouse', area: '200 – 350 ㎡', unitM: 200, minB: 35, maxB: 70, rentM: '電洽評估', note: '極少量釋出・挑高與全景河岸視野' }
       ];
       const CF = [
@@ -318,7 +318,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;

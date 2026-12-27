@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>成屋二手參考單價</small>
-            <strong>約 115 – 145 百萬越盾 / ㎡</strong>
+            <strong>約 11500 – 14500 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>分區棟別與規模</small>
@@ -274,15 +274,15 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房公寓（1PN）', area: '50.5 – 57.2 ㎡', unitM: 128, minB: 6.4, maxB: 7.6, rentM: '17 – 22 百萬越盾', note: '投資收租主力・空置期極短' },
-        { name: '2 房公寓（2PN）', area: '68.5 – 91.4 ㎡', unitM: 132, minB: 8.3, maxB: 12.8, rentM: '23 – 32 百萬越盾', note: '最受歡迎家庭自住與外派長租戶型' },
-        { name: '3 房景觀戶（3PN）', area: '94.7 – 154 ㎡', unitM: 136, minB: 12.5, maxB: 21, rentM: '34 – 48 百萬越盾', note: '多為邊間雙採光・眺望公園或市景' },
-        { name: '4 房大平層（C1/C3）', area: '139.3 – 187.7 ㎡', unitM: 142, minB: 19.5, maxB: 28, rentM: '52 – 70 百萬越盾', note: '限量大面積自住首選・高私密性' }
+        { name: '1 房公寓（1PN）', area: '50.5 – 57.2 ㎡', unitM: 128, minB: 6.4, maxB: 7.6, rentM: '1700 – 2200 萬越盾', note: '投資收租主力・空置期極短' },
+        { name: '2 房公寓（2PN）', area: '68.5 – 91.4 ㎡', unitM: 132, minB: 8.3, maxB: 12.8, rentM: '2300 – 3200 萬越盾', note: '最受歡迎家庭自住與外派長租戶型' },
+        { name: '3 房景觀戶（3PN）', area: '94.7 – 154 ㎡', unitM: 136, minB: 12.5, maxB: 21, rentM: '3400 – 4800 萬越盾', note: '多為邊間雙採光・眺望公園或市景' },
+        { name: '4 房大平層（C1/C3）', area: '139.3 – 187.7 ㎡', unitM: 142, minB: 19.5, maxB: 28, rentM: '5200 – 7000 萬越盾', note: '限量大面積自住首選・高私密性' }
       ];
       const CF = [
         { id: '1br', label: '1 房參考（約 70 億）', b: 7, rentM: 20 },
@@ -331,7 +331,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;
@@ -356,7 +356,7 @@
       const FAQS = [
         { q: 'The Central 和 The Park、The Landmark 最大的差別是什麼？', a: 'The Central（C1–C3）位於大城最外側靠阮友景大道，進出最省時且緊鄰 Vinschool 與 Vinmec 醫院，生活步調最單純安靜；The Park 緊貼 14 公頃河濱公園；The Landmark 則圍繞 Landmark 81 商場最熱鬧。' },
         { q: 'The Central 的房子都拿到粉紅書了嗎？外國人能買嗎？', a: 'C1–C3 皆已完工多年並核發粉紅書。外國人須選擇「原為外國人持有（外國人配額）」的物件進行轉售過戶，江山不動產可免費幫您核實產權類別。' },
-        { q: '社區管理費與停車費大約多少？', a: '管理費約 19,000–22,000 越盾／㎡／月（含泳池與健身房免費使用），汽車月租停車費約 1.7 百萬越盾／月（依管委會最新公告為準）。' }
+        { q: '社區管理費與停車費大約多少？', a: '管理費約 19,000–22,000 越盾／㎡／月（含泳池與健身房免費使用），汽車月租停車費約 170 萬越盾／月（依管委會最新公告為準）。' }
       ];
       document.getElementById('faq-list').innerHTML = FAQS.map((f, i) => `
         <details class="faq-item" ${i === 0 ? 'open' : ''}>

@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>二手市場參考單價</small>
-            <strong>約 86 – 115 百萬越盾 / ㎡</strong>
+            <strong>約 8600 – 11500 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>社區規模與狀態</small>
@@ -144,7 +144,7 @@
           <h3>💰 守添最親民價格帶・租金投報率穩健</h3>
           <ul>
             <li>周邊 Sala、Metropole 單價動輒 160–350M/㎡，New City 僅約 86–115M/㎡，門檻親切許多。</li>
-            <li>2 房總價約 65–78 億越盾即可入主守添，月租可達 18–25 百萬越盾。</li>
+            <li>2 房總價約 65–78 億越盾即可入主守添，月租可達 1800 – 2500 萬越盾。</li>
             <li>樓下進駐超市、診所、幼兒園、銀行與眾多韓越美食餐廳。</li>
           </ul>
         </div>
@@ -263,14 +263,14 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房公寓（1PN）', area: '45 – 51 ㎡', unitM: 95, minB: 3.8, maxB: 5.4, rentM: '14 – 18 百萬越盾', note: '守添最低總價入場選擇' },
-        { name: '2 房公寓（2PN）', area: '62 – 75 ㎡', unitM: 96, minB: 6.2, maxB: 7.8, rentM: '18 – 25 百萬越盾', note: '家庭與外派白領主力租售戶型' },
-        { name: '3 房邊間（3PN）', area: '85 – 102 ㎡', unitM: 98, minB: 7.8, maxB: 11.8, rentM: '25 – 35 百萬越盾', note: '寬敞雙面採光・面公園或河景' }
+        { name: '1 房公寓（1PN）', area: '45 – 51 ㎡', unitM: 95, minB: 3.8, maxB: 5.4, rentM: '1400 – 1800 萬越盾', note: '守添最低總價入場選擇' },
+        { name: '2 房公寓（2PN）', area: '62 – 75 ㎡', unitM: 96, minB: 6.2, maxB: 7.8, rentM: '1800 – 2500 萬越盾', note: '家庭與外派白領主力租售戶型' },
+        { name: '3 房邊間（3PN）', area: '85 – 102 ㎡', unitM: 98, minB: 7.8, maxB: 11.8, rentM: '2500 – 3500 萬越盾', note: '寬敞雙面採光・面公園或河景' }
       ];
       const CF = [
         { id: '1br', label: '1 房參考（約 46 億）', b: 4.6, rentM: 16 },
@@ -318,7 +318,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;

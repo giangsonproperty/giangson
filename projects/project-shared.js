@@ -23,18 +23,21 @@ window.GSProjectShared = (function () {
 
   function fmtBillion(billionVnd, curr) {
     const vnd = billionVnd * 1e9;
-    if (curr === 'VND') return `${(billionVnd * 10).toFixed(1)} 億越盾`;
+    if (curr === 'VND') {
+      const yi = Number((billionVnd * 10).toFixed(1));
+      return `${yi} 億越盾`;
+    }
     const usd = vnd / rates.VND;
     if (curr === 'TWD') {
       const twdWan = Math.round((usd * rates.TWD) / 10000);
       return `約 NT$ ${twdWan.toLocaleString()} 萬`;
     }
-    return `約 US$ ${(usd / 10000).toFixed(1)} 萬`;
+    return `約 US$ ${Number((usd / 10000).toFixed(1))} 萬`;
   }
 
   function fmtMPerSqm(millionVnd, curr) {
     const vnd = millionVnd * 1e6;
-    if (curr === 'VND') return `${millionVnd.toFixed(0)} 百萬越盾 / ㎡`;
+    if (curr === 'VND') return `${Math.round(millionVnd * 100)} 萬越盾 / ㎡`;
     const usd = vnd / rates.VND;
     if (curr === 'TWD') return `約 NT$ ${Math.round((usd * rates.TWD) / 10000).toLocaleString()} 萬 / ㎡`;
     return `約 US$ ${Math.round(usd).toLocaleString()} / ㎡`;

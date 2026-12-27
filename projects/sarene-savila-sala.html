@@ -62,7 +62,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>Sarene 公寓參考單價</small>
-            <strong>約 160 – 172 百萬越盾 / ㎡</strong>
+            <strong>約 16000 – 17200 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>雙分區稀有總量</small>
@@ -347,7 +347,7 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
@@ -409,7 +409,7 @@
           <div class="cf-box"><small>參考房屋總價（未稅）</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
           <div class="cf-box gold"><small>預估前期 30% 自備款</small><strong>${shared.fmtBillion(d30, 'VND')}</strong><span>${shared.fmtBillion(d30, 'TWD')}</span></div>
           <div class="cf-box"><small>其餘 70% 分期／交屋款</small><strong>${shared.fmtBillion(d70, 'VND')}</strong><span>${shared.fmtBillion(d70, 'TWD')}</span></div>
-          <div class="cf-box"><small>THACO 0.2% 禮券價值</small><strong>約 ${(vch * 1000).toFixed(0)} 百萬越盾</strong><span>可用於 EMART / THACO 體系</span></div>
+          <div class="cf-box"><small>THACO 0.2% 禮券價值</small><strong>約 ${Math.round(vch * 100000)} 萬越盾</strong><span>可用於 EMART / THACO 體系</span></div>
         `;
       }
 

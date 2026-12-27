@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>高端豪宅參考單價</small>
-            <strong>約 145 – 168 百萬越盾 / ㎡（約 77.1 億起）</strong>
+            <strong>約 14500 – 16800 萬越盾 / ㎡（約 77.1 億起）</strong>
           </div>
           <div class="hero-metric">
             <small>工程與交屋進度</small>
@@ -70,7 +70,7 @@
         </div>
         <div class="hero-ctas">
           <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 LINE 索取最新釋出戶型</a>
-          <a href="https://maps.app.goo.gl/HFDEtDTzdVDb2co28" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
+          <a href="https://maps.app.goo.gl/NSm1i9fkfiGYP25w9" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
           <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn">🚗 Grab 叫車看房</a>
         </div>
       </div>
@@ -166,9 +166,9 @@
         <div class="map-box">
           <div id="loc-map"></div>
           <div class="map-foot">
-            <span>📍 精準定位：10.803404, 106.774586</span>
+            <span>📍 精準定位：10.803706, 106.775716</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="https://maps.app.goo.gl/HFDEtDTzdVDb2co28" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
+              <a href="https://maps.app.goo.gl/NSm1i9fkfiGYP25w9" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
               <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn" style="padding:6px 12px;font-size:0.78rem;">🚗 Grab 一鍵叫車</a>
             </div>
           </div>
@@ -241,7 +241,7 @@
   <div class="bottom-bar">
     <div class="bottom-bar-inner">
       <a href="../index.html" class="bb-btn">‹ 地圖</a>
-      <a href="https://maps.app.goo.gl/HFDEtDTzdVDb2co28" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
+      <a href="https://maps.app.goo.gl/NSm1i9fkfiGYP25w9" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
       <a href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab js-grab-btn">🚗 Grab</a>
       <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line">💬 LINE 預約看房</a>
     </div>
@@ -254,15 +254,15 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房奢華套房（1PN）', area: '48 – 55 ㎡', unitM: 152, minB: 7.71, maxB: 8.8, rentM: '預估 26 – 32 百萬', note: '一手精選戶 77.1 億起' },
-        { name: '2 房明星主力（2PN）', area: '66 – 80 ㎡', unitM: 152, minB: 10.2, maxB: 12.8, rentM: '預估 36 – 46 百萬', note: '75.6㎡ 主力戶最受歡迎' },
-        { name: '3 房家庭大戶（3PN）', area: '90 – 128 ㎡', unitM: 155, minB: 14.5, maxB: 20.5, rentM: '預估 52 – 70 百萬', note: '俯瞰商場與音樂噴泉全景' },
-        { name: '4 房尊榮平層（4PN）', area: '110 – 150 ㎡', unitM: 162, minB: 18.5, maxB: 26, rentM: '預估 68 – 90 百萬', note: '限量雙景觀大戶' }
+        { name: '1 房奢華套房（1PN）', area: '48 – 55 ㎡', unitM: 152, minB: 7.71, maxB: 8.8, rentM: '預估 2600 – 3200 萬', note: '一手精選戶 77.1 億起' },
+        { name: '2 房明星主力（2PN）', area: '66 – 80 ㎡', unitM: 152, minB: 10.2, maxB: 12.8, rentM: '預估 3600 – 4600 萬', note: '75.6㎡ 主力戶最受歡迎' },
+        { name: '3 房家庭大戶（3PN）', area: '90 – 128 ㎡', unitM: 155, minB: 14.5, maxB: 20.5, rentM: '預估 5200 – 7000 萬', note: '俯瞰商場與音樂噴泉全景' },
+        { name: '4 房尊榮平層（4PN）', area: '110 – 150 ㎡', unitM: 162, minB: 18.5, maxB: 26, rentM: '預估 6800 – 9000 萬', note: '限量雙景觀大戶' }
       ];
       const CF = [
         { id: '1br', label: '1 房參考（約 79 億）', b: 7.9, rentM: 28 },
@@ -272,7 +272,7 @@
       let activeCf = '1br';
 
       const shared = GSProjectShared.initCommon({
-        lat: 10.803404, lng: 106.774586, zoom: 15,
+        lat: 10.803706, lng: 106.775716, zoom: 15,
         pinText: 'LUMIÈRE Midtown',
         pinSub: 'The Global City 60m 聯坊大道首排・正對 12.3 萬㎡ 大商場',
         grabTitle: 'Lumiere Midtown - The Global City D2',
@@ -310,7 +310,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;

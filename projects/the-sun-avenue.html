@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>二手市場參考單價</small>
-            <strong>約 85 – 98 百萬越盾 / ㎡</strong>
+            <strong>約 8500 – 9800 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>社區規模與狀態</small>
@@ -152,7 +152,7 @@
         <div class="card bullet-card">
           <h3>💼 Officetel 約 30 億越盾起・收租門檻超低</h3>
           <ul>
-            <li>35–55㎡ Officetel 可住可辦，總價約 29–45 億越盾，月租約 11–16 百萬越盾。</li>
+            <li>35–55㎡ Officetel 可住可辦，總價約 29–45 億越盾，月租約 1100 – 1600 萬越盾。</li>
             <li>2–3 房住宅總價約 68–96 億越盾，適合預算 800–1,200 萬台幣的置產買家。</li>
             <li>社區知名度高、年輕白領與台商新創承租需求旺盛。</li>
           </ul>
@@ -263,15 +263,15 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '商住 Officetel', area: '35 – 55 ㎡', unitM: 86, minB: 2.9, maxB: 4.6, rentM: '11 – 16 百萬越盾', note: '可設公司登記・高投報入門首選' },
-        { name: '1 房公寓（1PN）', area: '51 – 56 ㎡', unitM: 92, minB: 4.6, maxB: 5.6, rentM: '15 – 19 百萬越盾', note: '單身白領與小資自住熱門' },
-        { name: '2 房公寓（2PN）', area: '73 – 76 ㎡', unitM: 94, minB: 6.8, maxB: 7.8, rentM: '19 – 25 百萬越盾', note: '雙衛浴方正格局・成交量最大' },
-        { name: '3 房邊間（3PN）', area: '89 – 109 ㎡', unitM: 92, minB: 7.8, maxB: 9.8, rentM: '24 – 32 百萬越盾', note: '寬敞邊間大三房・適合家庭自住' }
+        { name: '商住 Officetel', area: '35 – 55 ㎡', unitM: 86, minB: 2.9, maxB: 4.6, rentM: '1100 – 1600 萬越盾', note: '可設公司登記・高投報入門首選' },
+        { name: '1 房公寓（1PN）', area: '51 – 56 ㎡', unitM: 92, minB: 4.6, maxB: 5.6, rentM: '1500 – 1900 萬越盾', note: '單身白領與小資自住熱門' },
+        { name: '2 房公寓（2PN）', area: '73 – 76 ㎡', unitM: 94, minB: 6.8, maxB: 7.8, rentM: '1900 – 2500 萬越盾', note: '雙衛浴方正格局・成交量最大' },
+        { name: '3 房邊間（3PN）', area: '89 – 109 ㎡', unitM: 92, minB: 7.8, maxB: 9.8, rentM: '2400 – 3200 萬越盾', note: '寬敞邊間大三房・適合家庭自住' }
       ];
       const CF = [
         { id: 'ot', label: 'Officetel（約 36 億）', b: 3.6, rentM: 13.5 },
@@ -319,7 +319,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;

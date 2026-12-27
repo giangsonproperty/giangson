@@ -185,7 +185,7 @@
     <section id="sec-pricing" class="block">
       <div class="sec-kicker">Rumor Pricing · 178M VND/㎡</div>
       <h2 class="sec-title">The Orbis 13 款戶型市場參考價格表</h2>
-      <p class="sec-lead">依市場傳聞參考單價 <strong>178 百萬越盾／㎡</strong>（按室內淨面積、未含 VAT）推算，方便您快速評估各房型預算；正式定價以 SonKim Land 官方公告為準。</p>
+      <p class="sec-lead">依市場傳聞參考單價 <strong>17800 萬越盾／㎡</strong>（按室內淨面積、未含 VAT）推算，方便您快速評估各房型預算；正式定價以 SonKim Land 官方公告為準。</p>
 
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
         <div class="filter-pills" id="price-curr-tabs" style="margin-bottom:0;">
@@ -266,7 +266,7 @@
 
       <div class="disclaimer-box">
         <strong>免責聲明</strong>
-        本頁所載 The Orbis（Metronas Thủ Thiêm）之 178 百萬越盾／㎡ 參考單價、13 款戶型面積、付款進度與折扣係依公開階段性資料（Unit Layout R1 V3）整理，最終均以開發商 SonKim Land 正式官方公告與買賣合約（SPA）為準。
+        本頁所載 The Orbis（Metronas Thủ Thiêm）之 17800 萬越盾／㎡ 參考單價、13 款戶型面積、付款進度與折扣係依公開階段性資料（Unit Layout R1 V3）整理，最終均以開發商 SonKim Land 正式官方公告與買賣合約（SPA）為準。
       </div>
     </section>
   </main>
@@ -287,18 +287,18 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const LAYOUTS = [
         { id: '1pn', label: '1 房（4 款）', img: '../assets/projects/metronas-thu-thiem/layout-1pn.png', area: '44.80 – 56.09 ㎡', price: '約 79.7 – 99.8 億越盾', codes: '1BR-1 / 1B / 1C / 1D', desc: '收錄 4 款精巧高坪效一房格局，入主守添超級車站 TOD 5.0 門檻最低、未來商旅與外派租金投報最具潛力。' },
         { id: '2pn-s', label: '2 房精巧（2 款）', img: '../assets/projects/metronas-thu-thiem/layout-2pn-s.png', area: '63.59 – 63.92 ㎡', price: '約 113.2 – 113.8 億越盾', codes: '2BR-1 / 2BR-1B', desc: '面向中央公園的高效率兩房兩衛，總價帶精準、極受核心上班族與年輕家庭青睞。' },
-        { id: '2pn-l', label: '2 房大戶（2 款）', img: '../assets/projects/metronas-thu-thiem/layout-2pn-l.png', area: '95.02 – 95.51 ㎡', price: '約 169.1 – 170.0 億越盾', codes: '2BR-3 / 2BR-3B', desc: '95㎡ 寬闊客餐廳尺度，大幅提升主臥與開放式廚房舒適度，適合高階自住買家。' },
-        { id: '3pn', label: '3 房（3 款）', img: '../assets/projects/metronas-thu-thiem/layout-3pn.png', area: '150.99 – 155.08 ㎡', price: '約 268.8 – 276.0 億越盾', codes: '3BR-2H / 3BR-2AH / 3BR-2C', desc: '邊間雙面採光豪華三房，高樓層俯瞰西貢河與守添新金融中心繁華天際線。' },
+        { id: '2pn-l', label: '2 房大戶（2 款）', img: '../assets/projects/metronas-thu-thiem/layout-2pn-l.png', area: '95.02 – 95.51 ㎡', price: '約 169.1 – 170 億越盾', codes: '2BR-3 / 2BR-3B', desc: '95㎡ 寬闊客餐廳尺度，大幅提升主臥與開放式廚房舒適度，適合高階自住買家。' },
+        { id: '3pn', label: '3 房（3 款）', img: '../assets/projects/metronas-thu-thiem/layout-3pn.png', area: '150.99 – 155.08 ㎡', price: '約 268.8 – 276 億越盾', codes: '3BR-2H / 3BR-2AH / 3BR-2C', desc: '邊間雙面採光豪華三房，高樓層俯瞰西貢河與守添新金融中心繁華天際線。' },
         { id: '3pn-l', label: '大 3 房（2 款）', img: '../assets/projects/metronas-thu-thiem/layout-3pn-l.png', area: '172.91 – 175.02 ㎡', price: '約 307.8 – 311.5 億越盾', codes: '3BR-2D / 3BR-2D H', desc: '175㎡ 頂級大三房角戶，客廳與景觀陽台格局氣派非凡。' },
         { id: '4pn', label: '4 房旗艦（214㎡）', img: '../assets/projects/metronas-thu-thiem/layout-4pn.png', area: '214.22 ㎡', price: '約 381.3 億越盾', codes: '4BR-1H', desc: '稀缺空中大四房，尊享獨立起居動線與壯闊高空視野。' },
-        { id: '4pn-l', label: '4 房頂規（227㎡）', img: '../assets/projects/metronas-thu-thiem/layout-4pn-l.png', area: '227.50 ㎡', price: '約 405.0 億越盾', codes: '4BR-2', desc: '2 棟最高規格 227.5㎡ 收藏級大戶，直面西貢河與胡志明第一郡核心全景。' }
+        { id: '4pn-l', label: '4 房頂規（227㎡）', img: '../assets/projects/metronas-thu-thiem/layout-4pn-l.png', area: '227.50 ㎡', price: '約 405 億越盾', codes: '4BR-2', desc: '2 棟最高規格 227.5㎡ 收藏級大戶，直面西貢河與胡志明第一郡核心全景。' }
       ];
 
       const UNITS = [
@@ -320,8 +320,8 @@
       const CF = [
         { id: '1br', label: '1 房（約 79.7 億）', b: 7.97 },
         { id: '2br', label: '2 房（約 113.8 億）', b: 11.38 },
-        { id: '3br', label: '3 房（約 276.0 億）', b: 27.60 },
-        { id: '4br', label: '4 房（約 405.0 億）', b: 40.50 }
+        { id: '3br', label: '3 房（約 276 億）', b: 27.60 },
+        { id: '4br', label: '4 房（約 405 億）', b: 40.50 }
       ];
       let activeCf = '2br';
 
@@ -429,7 +429,7 @@
         const it = CF.find(x => x.id === activeCf) || CF[0];
         const q5 = it.b * 0.05, y20 = it.b * 0.20, h25 = it.b * 0.25;
         document.getElementById('cf-grid').innerHTML = `
-          <div class="cf-box"><small>諮詢優先登記金</small><strong>3.0 億越盾</strong><span>${shared.fmtBillion(0.3, 'TWD')}</span></div>
+          <div class="cf-box"><small>諮詢優先登記金</small><strong>3 億越盾</strong><span>${shared.fmtBillion(0.3, 'TWD')}</span></div>
           <div class="cf-box gold"><small>每季輕鬆分期（5%）</small><strong>${shared.fmtBillion(q5, 'VND')}</strong><span>${shared.fmtBillion(q5, 'TWD')}／每季</span></div>
           <div class="cf-box"><small>2027–2029 每年累計（20%）</small><strong>${shared.fmtBillion(y20, 'VND')}</strong><span>${shared.fmtBillion(y20, 'TWD')}／每年</span></div>
           <div class="cf-box"><small>2030 Q3 交屋款（25%）</small><strong>${shared.fmtBillion(h25, 'VND')}</strong><span>${shared.fmtBillion(h25, 'TWD')}</span></div>

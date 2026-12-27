@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>成屋市場參考單價</small>
-            <strong>約 60 – 78 百萬越盾 / ㎡</strong>
+            <strong>約 6000 – 7800 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>分區規模與交屋</small>
@@ -70,7 +70,7 @@
         </div>
         <div class="hero-ctas">
           <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 LINE 索取最新釋出戶型</a>
-          <a href="https://www.google.com/maps/search/?api=1&query=10.839653,106.840424" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
+          <a href="https://maps.app.goo.gl/GYMbotWweaq7GpJy7" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
           <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn">🚗 Grab 叫車看房</a>
         </div>
       </div>
@@ -180,9 +180,9 @@
         <div class="map-box">
           <div id="loc-map"></div>
           <div class="map-foot">
-            <span>📍 精準定位：10.839653, 106.840424</span>
+            <span>📍 精準定位：10.841826, 106.840498</span>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <a href="https://www.google.com/maps/search/?api=1&query=10.839653,106.840424" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
+              <a href="https://maps.app.goo.gl/GYMbotWweaq7GpJy7" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
               <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn" style="padding:6px 12px;font-size:0.78rem;">🚗 Grab 一鍵叫車</a>
             </div>
           </div>
@@ -256,7 +256,7 @@
   <div class="bottom-bar">
     <div class="bottom-bar-inner">
       <a href="../index.html" class="bb-btn">‹ 地圖</a>
-      <a href="https://www.google.com/maps/search/?api=1&query=10.839653,106.840424" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
+      <a href="https://maps.app.goo.gl/GYMbotWweaq7GpJy7" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
       <a href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab js-grab-btn">🚗 Grab</a>
       <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line">💬 LINE 預約看房</a>
     </div>
@@ -269,14 +269,14 @@
   <div id="toast" class="toast" hidden></div>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="./project-shared.js"></script>
+  <script src="./project-shared.js?v=23"></script>
   <script>
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房＋1（1PN+）', area: '50.7 – 53.9 ㎡', unitM: 66, minB: 3.2, maxB: 3.85, rentM: '11.0 – 14.0 百萬越盾', note: '歐規全套廚衛精裝・單身外派高指名' },
-        { name: '2 房公寓（2PN）', area: '68.7 – 77.0 ㎡', unitM: 65, minB: 4.3, maxB: 5.4, rentM: '14.5 – 19.0 百萬越盾', note: 'Riviera 棟面公園河景最搶手' },
-        { name: '3 房邊間（3PN）', area: '95.9 – 100.5 ㎡', unitM: 68, minB: 6.2, maxB: 7.6, rentM: '20.0 – 26.0 百萬越盾', note: '寬敞雙面採光・主管家庭首選' },
+        { name: '1 房＋1（1PN+）', area: '50.7 – 53.9 ㎡', unitM: 66, minB: 3.2, maxB: 3.85, rentM: '1100 – 1400 萬越盾', note: '歐規全套廚衛精裝・單身外派高指名' },
+        { name: '2 房公寓（2PN）', area: '68.7 – 77.0 ㎡', unitM: 65, minB: 4.3, maxB: 5.4, rentM: '1450 – 1900 萬越盾', note: 'Riviera 棟面公園河景最搶手' },
+        { name: '3 房邊間（3PN）', area: '95.9 – 100.5 ㎡', unitM: 68, minB: 6.2, maxB: 7.6, rentM: '2000 – 2600 萬越盾', note: '寬敞雙面採光・主管家庭首選' },
         { name: '複式 Duplex／花園戶', area: '110 – 150 ㎡', unitM: 75, minB: 8.2, maxB: 11.5, rentM: '專案評估', note: '極少量高隱私特色戶型' }
       ];
       const CF = [
@@ -287,7 +287,7 @@
       let activeCf = '1br';
 
       const shared = GSProjectShared.initCommon({
-        lat: 10.839653, lng: 106.840424, zoom: 15,
+        lat: 10.841826, lng: 106.840498, zoom: 15,
         pinText: 'Masteri Centre Point',
         pinSub: 'Masteri Centre Point・VGP 核心封閉式社區',
         grabTitle: 'Masteri Centre Point - Vinhomes Grand Park',
@@ -325,7 +325,7 @@
         const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
         document.getElementById('cf-grid').innerHTML = `
           <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
-          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${Math.round(item.rentM * 100)} 萬越盾 / 月</strong><span>年收約 ${Number((annualRentM / 100).toFixed(2))} 億越盾</span></div>
           <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
           <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
         `;
