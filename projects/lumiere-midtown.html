@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LUMIÈRE Midtown – The Global City（商場正對面・LUMIÈRE 頂級奢華系）｜越南江山不動產</title>
+  <meta name="description" content="LUMIÈRE Midtown – The Global City（Masterise Homes）完整繁體中文介紹：正對 123,000㎡ 購物中心與英國名校 King's College School、已蓋至 12 層、參考單價 150M/㎡ 與 2027 Q4 交屋。">
+  <meta name="theme-color" content="#1b2444">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./project-shared.css">
+  <script>
+    (function () {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        if (qs.get('embed') === '1' || window.self !== window.top) document.documentElement.classList.add('is-embedded');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../assets/icons/logo-mark-transparent.png" alt="越南江山不動產" class="brand-mark">
+        <span class="brand-text"><strong>越南江山不動產</strong><small>GIANG SON PROPERTY・精選旗艦專頁</small></span>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn-back-map">‹ 返回公寓地圖</a>
+        <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-header-line">💬 LINE 預約看房</a>
+      </div>
+    </div>
+    <nav class="toc-bar" aria-label="章節導覽">
+      <div class="toc-inner">
+        <a href="#sec-overview" class="toc-pill active">總覽與規格</a>
+        <a href="#sec-gallery" class="toc-pill">實景圖集與棟別</a>
+        <a href="#sec-features" class="toc-pill">社區亮點與公設</a>
+        <a href="#sec-location" class="toc-pill">黃金區位地圖</a>
+        <a href="#sec-price" class="toc-pill">行情參考與租金</a>
+        <a href="#sec-faq" class="toc-pill">常見問答與預約</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="../assets/projects/lumiere-midtown/hero.jpg" alt="" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="pill-gold">LUMIÈRE 頂級豪宅系列</span>
+          <span class="pill-navy">Masterise Homes®</span>
+          <span class="pill-navy">正對 12.3 萬㎡ 商場＋英國名校</span>
+          <span class="pill-navy">已蓋至 12 層・2027 Q4 交屋</span>
+        </div>
+        <h1>LUMIÈRE Midtown<br>The Global City・正對旗艦商場頂級奢華宅</h1>
+        <p class="hero-sub">Masterise Homes 旗下最高規格 <strong>LUMIÈRE Series</strong> 登陸 The Global City 的首發旗艦！坐擁 <strong>60 公尺聯坊大道正門面</strong>、過馬路即是 <strong>123,000㎡ 旗艦購物中心、音樂噴泉運河與英國名校 King's College School Wimbledon（2027/08 開學）</strong>，實體大樓已蓋至 <strong>第 12 層</strong>，預計 <strong>2027 年 Q4 交屋</strong>！</p>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <small>高端豪宅參考單價</small>
+            <strong>約 145 – 168 百萬越盾 / ㎡（約 77.1 億起）</strong>
+          </div>
+          <div class="hero-metric">
+            <small>工程與交屋進度</small>
+            <strong>已蓋至第 12 層主體・預計 2027 Q4 交屋</strong>
+          </div>
+        </div>
+        <div class="hero-ctas">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 LINE 索取最新釋出戶型</a>
+          <a href="https://maps.app.goo.gl/HFDEtDTzdVDb2co28" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
+          <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn">🚗 Grab 叫車看房</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-zoom="../assets/projects/lumiere-midtown/hero.jpg" data-cap="LUMIÈRE Midtown 現代紐約曼哈頓風格玻璃帷幕雙塔外觀">
+        <img src="../assets/projects/lumiere-midtown/hero.jpg" alt="LUMIÈRE Midtown – The Global City（商場正對面・LUMIÈRE 頂級奢華系）">
+        <div class="hero-visual-cap">
+          <span>LUMIÈRE Midtown 頂級玻璃雙塔</span>
+          <span class="pill-navy" style="padding:2px 9px;">🔍 點擊放大</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- 1. 總覽 -->
+    <section id="sec-overview" class="block">
+      <div class="sec-kicker">Masterise Homes · LUMIÈRE Series at The Global City</div>
+      <h2 class="sec-title">一線商場門牌＋英國百年貴族名校旁・The Global City 最頂級標竿</h2>
+      <p class="sec-lead">LUMIÈRE Midtown 延續 LUMIÈRE Riverside（草田）與 LUMIÈRE Boulevard 的頂級精裝血統，採曼哈頓風格全景玻璃立面與五星藝廊級大廳；緊鄰即將於 2027 年 8 月開學的英國頂尖貴族名校 King's College School Wimbledon，交屋時間（2027 Q4）完美接軌學區與商場開幕潮！</p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><small>頂級品牌線</small><strong>LUMIÈRE Series 旗艦</strong><span>Masterise Homes 僅次於萬豪豪宅之最高住宅線</span></div>
+        <div class="kpi-box"><small>無敵門牌</small><strong>正對 12.3 萬㎡ 商場</strong><span>60m 聯坊大道首排・出門即逛商場與音樂噴泉</span></div>
+        <div class="kpi-box"><small>頂尖學區</small><strong>英國 King's College 旁</strong><span>百年貴族名校 2027/08 開學・外派家庭剛需極強</span></div>
+        <div class="kpi-box"><small>實體進度</small><strong>主體結構已達第 12 層</strong><span>2027 年 Q4 如期交屋・一手精選戶熱售中</span></div>
+      </div>
+    </section>
+
+    <!-- 2. 實景圖集與棟別規格 -->
+    <section id="sec-gallery" class="block">
+      <div class="sec-kicker">Architecture &amp; Towers</div>
+      <h2 class="sec-title">建築實景與分棟規劃總覽</h2>
+      <p class="sec-lead">搶先鑑賞 LUMIÈRE Midtown 曼哈頓玻璃雙塔外觀、氣派迎賓車道門廳與雙層挑高五星大廳。</p>
+
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="media-card" data-zoom="../assets/projects/lumiere-midtown/hero.jpg" data-cap="挺拔優雅的紐約 Midtown 建築美學，矗立聯坊大道首排">
+          <img src="../assets/projects/lumiere-midtown/hero.jpg" alt="LUMIÈRE Midtown 現代玻璃雙塔建築外觀" loading="lazy">
+          <div class="media-cap"><strong>LUMIÈRE Midtown 現代玻璃雙塔建築外觀</strong><span>🔍 點擊放大</span></div>
+        </div>
+        <div class="media-card" data-zoom="../assets/projects/lumiere-midtown/arrival.jpg" data-cap="流金線條格柵立面，歸家第一步即享尊榮禮賓體驗">
+          <img src="../assets/projects/lumiere-midtown/arrival.jpg" alt="五星飯店級挑高迎賓大門與迴車道" loading="lazy">
+          <div class="media-cap"><strong>五星飯店級挑高迎賓大門與迴車道</strong><span>🔍 點擊放大</span></div>
+        </div>
+        <div class="media-card" data-zoom="../assets/projects/lumiere-midtown/lobby.png" data-cap="拱門石材建築美學配大面自然採光，媲美精品五星酒店">
+          <img src="../assets/projects/lumiere-midtown/lobby.png" alt="雙層挑高藝廊級迎賓大廳實境透視" loading="lazy">
+          <div class="media-cap"><strong>雙層挑高藝廊級迎賓大廳實境透視</strong><span>🔍 點擊放大</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px;color:var(--gold-300);font-size:1.04rem;">🏢 分棟樓高與配置一覽表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>棟別／分區</th><th>樓高配置</th><th>產品與密度</th><th>核心景觀與特色</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>LUMIÈRE Midtown 旗艦雙塔</strong></td><td>高層奢華玻璃帷幕塔樓（已蓋至 12F）</td><td>1 房 (約 48–55㎡)・2 房 (66–80㎡)・3 房 (90–128㎡)・4 房 (110–150㎡)</td><td>LUMIÈRE 頂級歐美精裝標準，預計 2027 Q4 交屋</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 社區亮點與公設 -->
+    <section id="sec-features" class="block">
+      <div class="sec-kicker">Lifestyle &amp; Amenities</div>
+      <h2 class="sec-title">核心優勢與專屬公設配套</h2>
+      <div class="grid-3">
+        <div class="card bullet-card">
+          <h3>🎓 旁英國百年貴族名校＋正對 12.3 萬㎡ 大商場</h3>
+          <ul>
+            <li>緊鄰英國頂尖學府 King's College School Wimbledon（2027/08 首屆開學），為胡志明富豪家長指定學區。</li>
+            <li>過馬路即達 123,000㎡ 大型購物中心、音樂噴泉運河與迪芝體育城。</li>
+            <li>承襲 LUMIÈRE Riverside（已漲破 170M/㎡）的強大品牌溢價能力。</li>
+          </ul>
+        </div>
+        <div class="card bullet-card">
+          <h3>🏗️ 主體已蓋至第 12 層・2027 Q4 搶先入住收租</h3>
+          <ul>
+            <li>實體高樓進度飛快，交屋期明確，免除漫長等待。</li>
+            <li>全室配置頂級進口廚衛、隔音 Low-E 玻璃帷幕與奢華五星會館。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 區位與互動地圖 -->
+    <section id="sec-location" class="block">
+      <div class="sec-kicker">Prime Location &amp; Transit</div>
+      <h2 class="sec-title">精準區位與周邊生活圈互動地圖</h2>
+      <p class="sec-lead">雄踞第二郡 The Global City 60m 聯坊大道首排，正對旗艦商場與英國貴族國際學校。</p>
+      <div class="loc-grid">
+        <div class="map-box">
+          <div id="loc-map"></div>
+          <div class="map-foot">
+            <span>📍 精準定位：10.803404, 106.774586</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="https://maps.app.goo.gl/HFDEtDTzdVDb2co28" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
+              <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn" style="padding:6px 12px;font-size:0.78rem;">🚗 Grab 一鍵叫車</a>
+            </div>
+          </div>
+        </div>
+        <div class="card bullet-card">
+          <h3>🚗 核心通勤與生活機能</h3>
+          <ul>
+            <li><strong>步行 1 分鐘</strong> — 123,000㎡ 旗艦購物中心、英國 King's College 名校與音樂噴泉運河。</li>
+            <li><strong>車程 4～5 分鐘</strong> — 捷運 1 號線安富站、Estella Place 與草田商圈。</li>
+            <li><strong>車程 10 分鐘</strong> — 經聯坊延伸線直達守添新金融中心與第一郡。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 參考行情與租金試算 -->
+    <section id="sec-price" class="block">
+      <div class="sec-kicker">Market Price &amp; Rental Yield</div>
+      <h2 class="sec-title">各房型參考行情與全現金租金報酬試算</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="filter-pills" id="price-curr-tabs" style="margin:0;">
+          <button type="button" class="tab-pill active" data-pcurr="VND">🇻🇳 越南盾 VND</button>
+          <button type="button" class="tab-pill" data-pcurr="TWD">🇹🇼 新台幣 TWD</button>
+          <button type="button" class="tab-pill" data-pcurr="USD">🇺🇸 美元 USD</button>
+        </div>
+        <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
+          </thead>
+          <tbody id="price-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
+        <div class="filter-pills" id="cf-tabs"></div>
+        <div class="cashflow-grid" id="cf-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ 與聯絡 -->
+    <section id="sec-faq" class="block">
+      <div class="sec-kicker">FAQ &amp; Consultation</div>
+      <h2 class="sec-title">外國人買房常見問答與專人預約</h2>
+      <div class="faq-list" id="faq-list" style="margin-bottom:24px;"></div>
+
+      <div class="consult-card">
+        <img src="../assets/icons/logo-transparent.png" alt="越南江山不動產" class="consult-logo">
+        <h2>預約賞屋「LUMIÈRE Midtown」・索取最新出售／出租精選清單</h2>
+        <p>由越南江山不動產一對一中文顧問為您篩選高樓景觀戶、確認外國人產權與買賣流程，並安排胡志明實地看房與後續物業代租代管。</p>
+        <div class="consult-actions">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 加入 LINE 官方帳號（@gsproperty）</a>
+          <button type="button" id="btn-copy-inquiry" class="btn-primary-gold">📋 複製預約詢問訊息</button>
+          <a href="tel:+84359409139" target="_top" class="btn-outline-gold">📞 撥打 +84 359 409 139</a>
+          <a href="../index.html" class="btn-outline-gold js-back-map">🗺️ 回到胡志明公寓大地圖</a>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>免責聲明</strong>
+        本頁所載「LUMIÈRE Midtown」之建築規格、參考面積、二手轉售／開發商行情價格與預估月租金係依現行市場公開資訊整理，僅供置產評估參考，不代表未來實際收益保證；實際售價、樓層景觀、裝潢條件、外國人配額與交易稅費悉以實際物件書面資料與正式買賣合約（SPA）為準。
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <a href="../index.html" class="bb-btn">‹ 地圖</a>
+      <a href="https://maps.app.goo.gl/HFDEtDTzdVDb2co28" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
+      <a href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab js-grab-btn">🚗 Grab</a>
+      <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line">💬 LINE 預約看房</a>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" id="lb-close" class="lb-close" aria-label="關閉">✕</button>
+    <img id="lb-img" src="" alt=""><div id="lb-cap" class="lb-cap"></div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./project-shared.js"></script>
+  <script>
+    (function () {
+      let activeCurr = 'VND';
+      const ROWS = [
+        { name: '1 房奢華套房（1PN）', area: '48 – 55 ㎡', unitM: 152, minB: 7.71, maxB: 8.8, rentM: '預估 26 – 32 百萬', note: '一手精選戶 77.1 億起' },
+        { name: '2 房明星主力（2PN）', area: '66 – 80 ㎡', unitM: 152, minB: 10.2, maxB: 12.8, rentM: '預估 36 – 46 百萬', note: '75.6㎡ 主力戶最受歡迎' },
+        { name: '3 房家庭大戶（3PN）', area: '90 – 128 ㎡', unitM: 155, minB: 14.5, maxB: 20.5, rentM: '預估 52 – 70 百萬', note: '俯瞰商場與音樂噴泉全景' },
+        { name: '4 房尊榮平層（4PN）', area: '110 – 150 ㎡', unitM: 162, minB: 18.5, maxB: 26, rentM: '預估 68 – 90 百萬', note: '限量雙景觀大戶' }
+      ];
+      const CF = [
+        { id: '1br', label: '1 房參考（約 79 億）', b: 7.9, rentM: 28 },
+        { id: '2br', label: '2 房參考（約 115 億）', b: 11.5, rentM: 40 },
+        { id: '3br', label: '3 房參考（約 165 億）', b: 16.5, rentM: 58 }
+      ];
+      let activeCf = '1br';
+
+      const shared = GSProjectShared.initCommon({
+        lat: 10.803404, lng: 106.774586, zoom: 15,
+        pinText: 'LUMIÈRE Midtown',
+        pinSub: 'The Global City 60m 聯坊大道首排・正對 12.3 萬㎡ 大商場',
+        grabTitle: 'Lumiere Midtown - The Global City D2',
+        rings: [{ meters: 1000, color: '#dfc57b' }],
+        lines: [
+          { label: '🚇 捷運 2 號線＆守添－隆城機場快線軸線', color: '#ef4444', dashed: true, points: [[10.772, 106.698], [10.7854, 106.7433], [10.7976, 106.7535], [10.8018, 106.7735]] }
+        ],
+        landmarks: [
+          { lat: 10.8015, lng: 106.7705, label: '⛲ 東南亞最大音樂噴泉運河', type: 'highlight', desc: 'The Global City 2 公里運河與星光音樂噴泉' },
+          { lat: 10.8035, lng: 106.7735, label: '🛍️ 123,000㎡ 旗艦購物中心', type: 'highlight', desc: '胡志明東區最大規模國際精品商場規劃' },
+          { lat: 10.7995, lng: 106.766, label: '🏟️ 迪芝國家體育園區 187ha', desc: '2026 動土・總投資 146 兆越盾國際體育中心' },
+          { lat: 10.8021, lng: 106.7423, label: '🚇 捷運 1 號線安富站（5 分鐘）', type: 'metro', desc: '已通車營運・快速直達第一郡' }
+        ],
+        onRatesUpdate: () => { renderTable(); renderCf(); }
+      });
+
+      function renderTable() {
+        document.getElementById('price-tbody').innerHTML = ROWS.map(r => `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.area}</td>
+            <td class="price-hl">${shared.fmtMPerSqm(r.unitM, activeCurr)}</td>
+            <td class="green-hl">${shared.fmtBillion(r.minB, activeCurr)} ～ ${shared.fmtBillion(r.maxB, activeCurr)}</td>
+            <td style="color:var(--gold-300);font-weight:700;">${r.rentM}</td>
+            <td style="color:var(--text-sub);">${r.note}</td>
+          </tr>
+        `).join('');
+        document.getElementById('fx-hint').textContent = `匯率基準：1 USD ≈ ${Math.round(shared.rates.VND).toLocaleString()} VND ｜ ${shared.rates.TWD.toFixed(1)} TWD`;
+      }
+
+      function renderCf() {
+        const item = CF.find(x => x.id === activeCf) || CF[0];
+        const annualRentM = item.rentM * 12;
+        const grossYield = item.b > 0 ? ((annualRentM / (item.b * 1000)) * 100).toFixed(2) : '0.00';
+        const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
+        document.getElementById('cf-grid').innerHTML = `
+          <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
+          <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
+        `;
+      }
+
+      document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active'); activeCurr = btn.dataset.pcurr; renderTable();
+        });
+      });
+
+      function renderCfTabs() {
+        document.getElementById('cf-tabs').innerHTML = CF.map(c =>
+          `<button type="button" class="tab-pill ${c.id === activeCf ? 'active' : ''}" data-cf="${c.id}">${c.label}</button>`
+        ).join('');
+        document.querySelectorAll('#cf-tabs .tab-pill').forEach(btn => {
+          btn.addEventListener('click', () => { activeCf = btn.dataset.cf; renderCfTabs(); renderCf(); });
+        });
+      }
+
+      const FAQS = [
+        { q: 'LUMIÈRE Midtown 與隔壁 Masteri 系列差別在哪裡？', a: 'LUMIÈRE 是 Masterise Homes 更高一階的頂級奢華系列（類似草田 LUMIÈRE Riverside），無論外牆玻璃工藝、大廳挑高、公設與室內交屋品牌都更頂級，且正對 12.3 萬㎡ 商場與英國名校，未來二手溢價空間更強。' },
+        { q: '外國人現在還能挑選一手房型嗎？', a: '可以！目前開發商尚有精選 1–3 房一手戶型（約 77.1 億起），江山不動產可為您即時查詢最新外國人配額樓層。' }
+      ];
+      document.getElementById('faq-list').innerHTML = FAQS.map((f, i) => `
+        <details class="faq-item" ${i === 0 ? 'open' : ''}>
+          <summary><span>${f.q}</span></summary>
+          <div class="faq-body">${f.a}</div>
+        </details>
+      `).join('');
+
+      document.getElementById('btn-copy-inquiry').addEventListener('click', () => {
+        shared.copyText('您好，我在越南江山不動產網站看到「LUMIÈRE Midtown」完整專頁，想了解最新釋出戶型、實價行情與看房預約資訊！', '已複製詢問訊息，可直接貼到 LINE 對話框！');
+      });
+
+      renderTable(); renderCfTabs(); renderCf();
+    })();
+  </script>
+</body>
+</html>
