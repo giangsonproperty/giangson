@@ -2546,6 +2546,7 @@ window.GS_DATA = {
       lat: 10.800912,
       lng: 106.770578,
       mapsUrl: 'https://maps.app.goo.gl/XUgbPh9bEXTH1meP7',
+      detailPageUrl: './projects/masteri-ct2.html',
 
       // 價格與投資參考數值（供顯示與一鍵帶入投報試算）
       unitPriceVnd: 110000000,           // 每平米單價（越盾）：1.1 億 VND/㎡
@@ -2765,6 +2766,7 @@ window.GS_I18N = {
       btnNavigate: 'Google 導航',
       btnGrab: 'Grab 叫車',
       btnCalc: '帶入投報試算',
+      btnFullPage: '查看完整建案旗艦專頁',
       btnLine: 'LINE 預約看房',
       btnCopyInquiry: '複製詢問訊息',
       copiedInquiry: '已複製詢問訊息，可直接貼到 LINE 對話框！',
@@ -2987,6 +2989,7 @@ window.GS_I18N = {
       btnNavigate: 'Google 导航',
       btnGrab: 'Grab 叫车',
       btnCalc: '带入投报试算',
+      btnFullPage: '查看完整楼盘旗舰专页',
       btnLine: 'LINE 预约看房',
       btnCopyInquiry: '复制咨询信息',
       copiedInquiry: '已复制咨询信息，可直接粘贴到 LINE 对话框！',
@@ -3209,6 +3212,7 @@ window.GS_I18N = {
       btnNavigate: 'Google Maps',
       btnGrab: 'Book Grab',
       btnCalc: 'Run ROI Calc',
+      btnFullPage: 'View Full Project Showcase',
       btnLine: 'LINE Viewing',
       btnCopyInquiry: 'Copy Inquiry',
       copiedInquiry: 'Inquiry message copied! Paste it directly in LINE.',
@@ -4446,7 +4450,12 @@ window.GS_I18N = {
             <span>🚗</span><span>${t('map.btnGrab')}</span>
           </a>
         </div>
-        <button type="button" id="modal-to-roi" class="btn-gold-full" style="margin-bottom: 18px;">
+        ${p.detailPageUrl ? `
+        <a href="${p.detailPageUrl}" class="btn-gold-full" style="margin-bottom: 10px;">
+          <span>📖</span><span>${t('map.btnFullPage')}</span>
+        </a>
+        ` : ''}
+        <button type="button" id="modal-to-roi" class="btn-outline" style="width:100%;justify-content:center;margin-bottom: 18px;">
           <span>🧮</span><span>${t('map.btnCalc')}</span>
         </button>
 

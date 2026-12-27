@@ -1077,7 +1077,12 @@
             <span>🚗</span><span>${t('map.btnGrab')}</span>
           </a>
         </div>
-        <button type="button" id="modal-to-roi" class="btn-gold-full" style="margin-bottom: 18px;">
+        ${p.detailPageUrl ? `
+        <a href="${p.detailPageUrl}" class="btn-gold-full" style="margin-bottom: 10px;">
+          <span>📖</span><span>${t('map.btnFullPage')}</span>
+        </a>
+        ` : ''}
+        <button type="button" id="modal-to-roi" class="btn-outline" style="width:100%;justify-content:center;margin-bottom: 18px;">
           <span>🧮</span><span>${t('map.btnCalc')}</span>
         </button>
 

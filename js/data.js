@@ -85,6 +85,7 @@ window.GS_DATA = {
       lat: 10.800912,
       lng: 106.770578,
       mapsUrl: 'https://maps.app.goo.gl/XUgbPh9bEXTH1meP7',
+      detailPageUrl: './projects/masteri-ct2.html',
 
       // 價格與投資參考數值（供顯示與一鍵帶入投報試算）
       unitPriceVnd: 110000000,           // 每平米單價（越盾）：1.1 億 VND/㎡

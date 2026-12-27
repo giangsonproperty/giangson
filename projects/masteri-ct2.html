@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Masteri CT2 – The Global City 完整建案介紹｜越南江山不動產</title>
+  <meta name="description" content="Masteri CT2 – The Global City 完整繁體中文建案專頁：區位交通、15分鐘國際生活圈、7大房型格局圖、26項公設、各房型參考售價、三大付款優惠方案與資金試算。越南江山不動產專屬呈現。">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://giangsonproperty.github.io/giangson/projects/masteri-ct2.html">
+  <meta property="og:title" content="Masteri CT2 – The Global City 旗艦建案專頁｜越南江山不動產">
+  <meta property="og:description" content="胡志明市第 2 郡 The Global City 音樂噴泉湖畔精品公寓，完整格局圖、價格表、付款方案與預約看房。">
+  <meta property="og:image" content="https://giangsonproperty.github.io/giangson/assets/projects/masteri-ct2/01-fountain-twilight.jpg">
+
+  <meta name="theme-color" content="#1b2444">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="越南江山">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <style>
+    :root {
+      --navy-950: #0b1121;
+      --navy-900: #121a32;
+      --navy-850: #192343;
+      --navy-800: #262f56;
+      --navy-700: #313d6e;
+
+      --gold-200: #f6e9be;
+      --gold-300: #efdba0;
+      --gold-400: #dfc57b;
+      --gold-500: #c5a052;
+      --gold-grad: linear-gradient(135deg, #f0dc9c 0%, #c8a253 55%, #b1883c 100%);
+
+      --text-main: #f6f4ed;
+      --text-sub: #b7c0d9;
+      --text-muted: #8894b8;
+
+      --border: rgba(223, 197, 123, 0.22);
+      --border-strong: rgba(223, 197, 123, 0.48);
+      --emerald: #34d399;
+      --line-green: #06c755;
+      --grab-green: #00b14f;
+
+      --radius: 16px;
+      --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      --font-serif: "Noto Serif TC", Georgia, serif;
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--navy-950); }
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at 80% 0%, rgba(38, 47, 86, 0.5) 0%, var(--navy-950) 48%);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; }
+    img { max-width: 100%; display: block; }
+    [hidden] { display: none !important; }
+
+    /* ---------- 頂部固定品牌列 ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(25, 35, 67, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding-top: env(safe-area-inset-top, 0px);
+    }
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 40px;
+      height: 30px;
+      object-fit: contain;
+      flex: none;
+    }
+    .brand-text strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.02rem;
+      color: var(--gold-300);
+      letter-spacing: 0.06em;
+      line-height: 1.15;
+    }
+    .brand-text small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--text-sub);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: none;
+    }
+    .btn-back-map {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(38, 47, 86, 0.65);
+      color: var(--gold-300);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .btn-header-line {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #06c755, #059e43);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* 快速章節目錄列 */
+    .toc-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(15, 22, 43, 0.9);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .toc-bar::-webkit-scrollbar { display: none; }
+    .toc-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .toc-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      border: 1px solid transparent;
+      transition: all 0.18s;
+    }
+    .toc-pill:hover,
+    .toc-pill.active {
+      color: var(--gold-300);
+      background: rgba(223, 197, 123, 0.14);
+      border-color: var(--border-strong);
+    }
+
+    /* ---------- 主容器與區塊排版 ---------- */
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    section.block {
+      padding: 34px 0 12px;
+      scroll-margin-top: 116px;
+    }
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-400);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-kicker::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--gold-grad);
+    }
+    .sec-title {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.38rem, 2.8vw, 1.85rem);
+      color: var(--gold-200);
+      letter-spacing: 0.03em;
+      line-height: 1.3;
+    }
+    .sec-lead {
+      margin: 0 0 20px;
+      color: var(--text-sub);
+      font-size: 0.94rem;
+      max-width: 780px;
+    }
+
+    .card {
+      background: linear-gradient(155deg, rgba(31, 41, 78, 0.92), rgba(18, 25, 48, 0.97));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 14px 34px rgba(4, 8, 18, 0.4);
+    }
+
+    /* ---------- Hero 主視覺 ---------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      filter: saturate(1.1);
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 17, 33, 0.72) 0%, rgba(18, 26, 50, 0.88) 65%, var(--navy-950) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 16px 34px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+    .pill-gold {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--gold-grad);
+      color: #121a32;
+    }
+    .pill-navy {
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      background: rgba(38, 47, 86, 0.82);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-300);
+    }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      font-size: clamp(1.72rem, 3.6vw, 2.55rem);
+      color: var(--gold-200);
+      letter-spacing: 0.03em;
+      line-height: 1.2;
+    }
+    .hero-sub {
+      margin: 0 0 16px;
+      font-size: 1rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+    .hero-price-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .hero-stat {
+      background: rgba(12, 18, 34, 0.74);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .hero-stat small {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-sub);
+    }
+    .hero-stat strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--gold-300);
+      margin-top: 2px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-primary-gold,
+    .btn-primary-line,
+    .btn-primary-grab,
+    .btn-outline-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: transform 0.16s ease, filter 0.16s ease;
+    }
+    .btn-primary-gold:hover,
+    .btn-primary-line:hover,
+    .btn-primary-grab:hover,
+    .btn-outline-gold:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+    }
+    .btn-primary-gold { background: var(--gold-grad); color: #121a32; }
+    .btn-primary-line { background: linear-gradient(135deg, #06c755, #059e43); color: #fff; }
+    .btn-primary-grab { background: linear-gradient(135deg, #00b14f, #008b3d); color: #fff; }
+    .btn-outline-gold {
+      background: rgba(38, 47, 86, 0.7);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-300);
+    }
+
+    .hero-visual-card {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--border-strong);
+      background: #0d1326;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      cursor: zoom-in;
+      position: relative;
+    }
+    .hero-visual-card img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+    }
+    .img-zoom-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 20px 14px 10px;
+      background: linear-gradient(180deg, transparent, rgba(11, 17, 33, 0.92));
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-main);
+    }
+    .zoom-tag {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(223, 197, 123, 0.22);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-300);
+      font-size: 0.74rem;
+      white-space: nowrap;
+    }
+
+    /* ---------- 總覽規格格 ---------- */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .spec-box {
+      background: linear-gradient(155deg, rgba(31, 41, 78, 0.85), rgba(17, 24, 46, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 14px;
+    }
+    .spec-box small {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--gold-400);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .spec-box strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    .zoom-figure {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: #0d1326;
+      cursor: zoom-in;
+    }
+    .zoom-figure.light-bg {
+      background: #ffffff;
+    }
+    .zoom-figure img {
+      width: 100%;
+      height: auto;
+    }
+
+    /* ---------- 15 分鐘生活圈 + 定位地圖 ---------- */
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .tab-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: rgba(12, 18, 34, 0.65);
+      border: 1px solid var(--border);
+      transition: all 0.18s;
+    }
+    .tab-pill.active {
+      background: var(--gold-grad);
+      color: #121a32;
+      border-color: transparent;
+      font-weight: 800;
+    }
+
+    .conn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .conn-card {
+      background: rgba(12, 18, 34, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+    }
+    .conn-time {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(223, 197, 123, 0.18);
+      color: var(--gold-300);
+      font-size: 0.74rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .conn-card strong {
+      display: block;
+      font-size: 0.94rem;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+    .conn-card span {
+      font-size: 0.8rem;
+      color: var(--text-sub);
+    }
+
+    #loc-map {
+      width: 100%;
+      height: 320px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+      z-index: 1;
+    }
+    #loc-map .leaflet-tile-pane {
+      filter: invert(100%) hue-rotate(195deg) brightness(86%) contrast(94%) saturate(65%);
+    }
+
+    /* ---------- 戶型互動切換 ---------- */
+    .layout-showcase {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      align-items: center;
+    }
+    .layout-img-box {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 12px;
+      border: 1.5px solid var(--border-strong);
+      cursor: zoom-in;
+      position: relative;
+      text-align: center;
+    }
+    .layout-img-box img {
+      max-height: 430px;
+      width: auto;
+      margin: 0 auto;
+    }
+    .layout-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .mini-kpi {
+      background: rgba(12, 18, 34, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .mini-kpi small { display: block; font-size: 0.74rem; color: var(--text-sub); }
+    .mini-kpi strong { display: block; font-size: 0.98rem; color: var(--gold-300); margin-top: 2px; }
+
+    /* 交屋標準 6 格 */
+    .handover-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .handover-item {
+      background: rgba(12, 18, 34, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+    .handover-item .hi-ico { font-size: 1.35rem; line-height: 1.1; }
+    .handover-item strong { display: block; color: var(--gold-300); font-size: 0.9rem; margin-bottom: 2px; }
+    .handover-item span { font-size: 0.82rem; color: var(--text-sub); }
+
+    /* ---------- 26 項公設編號表 ---------- */
+    .amenity-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .amenity-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: rgba(12, 18, 34, 0.6);
+      border: 1px solid rgba(223, 197, 123, 0.16);
+      font-size: 0.85rem;
+    }
+    .amenity-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 0.74rem;
+      font-weight: 800;
+      flex: none;
+    }
+    .amenity-num.indoor { background: #701a4b; color: #fce7f3; }
+    .amenity-num.outdoor { background: var(--gold-grad); color: #121a32; }
+
+    /* ---------- 價格表 ---------- */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(12, 18, 34, 0.65);
+    }
+    table.price-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 560px;
+    }
+    .price-table th,
+    .price-table td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.88rem;
+    }
+    .price-table th {
+      background: rgba(38, 47, 86, 0.75);
+      color: var(--gold-300);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .price-table tr:last-child td { border-bottom: none; }
+    .price-table tr:hover td { background: rgba(223, 197, 123, 0.06); }
+    .price-highlight {
+      color: var(--gold-300);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+    .view-tier-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    /* ---------- 三大付款方案 + 互動資金試算 ---------- */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .policy-card {
+      background: linear-gradient(160deg, rgba(31, 41, 78, 0.92), rgba(16, 22, 43, 0.97));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+    }
+    .policy-card.featured {
+      border-color: var(--gold-400);
+      box-shadow: 0 0 0 1px rgba(223, 197, 123, 0.28), 0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+    .policy-badge {
+      align-self: flex-start;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: var(--gold-grad);
+      color: #121a32;
+      margin-bottom: 10px;
+    }
+    .policy-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.06rem;
+      color: var(--gold-200);
+    }
+    .policy-card ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text-sub);
+      font-size: 0.86rem;
+      display: grid;
+      gap: 7px;
+    }
+
+    .gift-banner {
+      background: linear-gradient(135deg, rgba(223, 197, 123, 0.18), rgba(38, 47, 86, 0.85));
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .gift-banner strong { color: var(--gold-200); font-size: 1rem; }
+    .gift-banner p { margin: 2px 0 0; font-size: 0.84rem; color: var(--text-sub); }
+
+    .cashflow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .cf-box {
+      background: rgba(12, 18, 34, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+    .cf-box.gold { border-color: var(--gold-400); }
+    .cf-box small { display: block; font-size: 0.74rem; color: var(--text-sub); }
+    .cf-box strong { display: block; font-size: 1.08rem; color: var(--gold-300); margin: 3px 0; }
+    .cf-box span { font-size: 0.76rem; color: var(--emerald); }
+
+    /* ---------- 時間軸 + FAQ ---------- */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .tl-step {
+      background: rgba(12, 18, 34, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 15px;
+    }
+    .tl-date {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--gold-300);
+      margin-bottom: 5px;
+    }
+    .tl-step strong { display: block; margin-bottom: 4px; font-size: 0.95rem; }
+    .tl-step p { margin: 0; font-size: 0.84rem; color: var(--text-sub); }
+
+    .faq-list { display: grid; gap: 10px; }
+    .faq-item {
+      background: linear-gradient(160deg, rgba(28, 37, 68, 0.9), rgba(16, 22, 43, 0.96));
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      overflow: hidden;
+    }
+    .faq-item summary {
+      list-style: none;
+      padding: 14px 18px;
+      font-weight: 700;
+      color: var(--gold-200);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .faq-item summary::-webkit-scrollbar,
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "＋"; color: var(--gold-400); font-size: 1.1rem; flex: none; }
+    .faq-item[open] summary::after { content: "－"; }
+    .faq-body {
+      padding: 0 18px 15px;
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 12px;
+    }
+
+    /* ---------- 聯絡江山不動產與免責聲明 ---------- */
+    .consult-card {
+      background: radial-gradient(circle at 50% 0%, #313d6e 0%, #262f56 42%, #131b33 100%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .consult-logo {
+      width: 220px;
+      max-width: 68%;
+      margin: 0 auto 14px;
+    }
+    .consult-card h2 {
+      margin: 0 0 8px;
+      font-family: var(--font-serif);
+      color: var(--gold-200);
+      font-size: 1.4rem;
+    }
+    .consult-card p {
+      margin: 0 auto 18px;
+      max-width: 580px;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+    }
+    .consult-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    .disclaimer-box {
+      margin-top: 20px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      background: rgba(12, 18, 34, 0.72);
+      border: 1px solid rgba(180, 189, 214, 0.2);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+    .disclaimer-box strong { display: block; color: var(--text-sub); margin-bottom: 4px; }
+
+    /* ---------- 底部固定行動快捷列 ---------- */
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 950;
+      background: rgba(18, 26, 50, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-strong);
+      padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    }
+    .bottom-bar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto auto auto 1fr;
+      gap: 8px;
+    }
+    .bb-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      background: rgba(38, 47, 86, 0.8);
+      border: 1px solid var(--border);
+      color: var(--gold-300);
+      white-space: nowrap;
+    }
+    .bb-btn-grab { background: linear-gradient(135deg, #00b14f, #008b3d); border-color: transparent; color: #fff; }
+    .bb-btn-line { background: linear-gradient(135deg, #06c755, #059e43); border-color: transparent; color: #fff; }
+
+    /* ---------- 全螢幕圖片燈箱 ---------- */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(5, 8, 18, 0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox img {
+      max-width: 94vw;
+      max-height: 80vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d1326;
+    }
+    .lightbox img.light-bg { background: #ffffff; padding: 8px; }
+    .lb-cap {
+      margin-top: 12px;
+      color: var(--gold-300);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    .lb-close {
+      position: fixed;
+      top: calc(env(safe-area-inset-top, 0px) + 16px);
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: rgba(38, 47, 86, 0.9);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-300);
+      font-size: 1.15rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 2500;
+      background: #262f56;
+      color: var(--gold-300);
+      border: 1px solid var(--gold-400);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    /* ---------- 手機響應式 ---------- */
+    @media (max-width: 900px) {
+      .hero-inner,
+      .two-col,
+      .layout-showcase,
+      .policy-grid,
+      .view-tier-grid,
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+      .overview-grid,
+      .cashflow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .handover-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .hero-visual-card img { height: 225px; }
+      .btn-header-line { display: none; }
+    }
+    @media (max-width: 520px) {
+      .site-header { padding-top: calc(env(safe-area-inset-top, 0px) + 8px); }
+      .brand-text strong { font-size: 0.94rem; }
+      .hero-price-strip,
+      .handover-grid,
+      .amenity-list {
+        grid-template-columns: 1fr;
+      }
+      .bottom-bar-inner {
+        grid-template-columns: auto auto auto 1fr;
+        gap: 6px;
+      }
+      .bb-btn { padding: 9px 9px; font-size: 0.78rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部品牌與導覽 -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../assets/icons/logo-mark-transparent.png" alt="越南江山不動產" class="brand-mark">
+        <div class="brand-text">
+          <strong>越南江山不動產</strong>
+          <small>Masteri CT2 完整建案旗艦專頁</small>
+        </div>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn-back-map">‹ 返回公寓地圖</a>
+        <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-header-line">💬 LINE 預約看房</a>
+      </div>
+    </div>
+    <nav class="toc-bar" aria-label="章節快速導覽">
+      <div class="toc-inner">
+        <a class="toc-pill active" href="#sec-overview">建案總覽</a>
+        <a class="toc-pill" href="#sec-location">區位與 15 分鐘生活圈</a>
+        <a class="toc-pill" href="#sec-layouts">平面圖與 7 大戶型</a>
+        <a class="toc-pill" href="#sec-handover">精裝交屋標準</a>
+        <a class="toc-pill" href="#sec-amenities">26 項湖畔公設</a>
+        <a class="toc-pill" href="#sec-pricing">參考價格分析</a>
+        <a class="toc-pill" href="#sec-policy">三大付款與資金試算</a>
+        <a class="toc-pill" href="#sec-timeline">開盤進度與問答</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- 主視覺 Hero -->
+  <section class="hero">
+    <img src="../assets/projects/masteri-ct2/01-fountain-twilight.jpg" alt="" class="hero-bg" aria-hidden="true">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="pill-gold">精選預售屋</span>
+          <span class="pill-navy">Masteri Collection</span>
+          <span class="pill-navy">胡志明市・第 2 郡</span>
+          <span class="pill-navy">有外國人配額</span>
+        </div>
+        <h1>Masteri CT2 – The Global City</h1>
+        <p class="hero-sub">坐落國際新市中心音樂噴泉湖畔，由 Masterise Homes® 傾力打造的 25–26 層雙塔精裝公寓，兼顧自住尺度與長期置產潛力。</p>
+
+        <div class="hero-price-strip">
+          <div class="hero-stat">
+            <small>開盤參考均價（未含稅費）</small>
+            <strong>約 26.2 億 ～ 86.3 億越盾</strong>
+          </div>
+          <div class="hero-stat">
+            <small>參考單價 ／ 含稅參考總價</small>
+            <strong>1.1 億/㎡ ｜ 28.9–106.8 億</strong>
+          </div>
+        </div>
+
+        <div class="hero-cta-row">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 LINE 索取最新價目表</a>
+          <a href="https://maps.app.goo.gl/mwPTjdujTbTncEvKA" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
+          <a id="hero-grab-btn" href="#" target="_blank" rel="noopener" class="btn-primary-grab">🚗 Grab 叫車看房</a>
+        </div>
+      </div>
+
+      <div class="hero-visual-card" data-zoom="../assets/projects/masteri-ct2/01-fountain-twilight.jpg" data-cap="Masteri CT2 – The Global City 黃昏音樂噴泉水舞湖景實境示意">
+        <img src="../assets/projects/masteri-ct2/01-fountain-twilight.jpg" alt="Masteri CT2 音樂噴泉湖景">
+        <div class="img-zoom-bar">
+          <span>音樂噴泉水舞湖景示意</span>
+          <span class="zoom-tag">🔍 點擊放大</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- ==================== 1. 建案總覽 ==================== -->
+    <section id="sec-overview" class="block">
+      <div class="sec-kicker">Project Overview</div>
+      <h2 class="sec-title">Masteri CT2 – The Global City 建案總覽</h2>
+      <p class="sec-lead">位於 The Global City 西側門戶 CT2 地塊（緊鄰國際醫院、杜春合大道與連坊大道交匯），同屬 Masteri Collection 精品系列，專為追求合理總價與完整國際大城配套的年輕家庭與海外置產投資人打造。</p>
+
+      <div class="overview-grid">
+        <div class="spec-box"><small>開發商</small><strong>Masterise Homes®</strong></div>
+        <div class="spec-box"><small>所在區位</small><strong>胡志明市第 2 郡・The Global City（CT2 地塊）</strong></div>
+        <div class="spec-box"><small>建築規模</small><strong>A 棟 26 層、B 棟 25 層（優先開盤）、5 層商辦裙樓、2 層地下室</strong></div>
+        <div class="spec-box"><small>電梯配置</small><strong>每層規劃 7 部電梯（依正式公告為準）</strong></div>
+        <div class="spec-box"><small>規劃房型</small><strong>套房 Studio ～ 四房（含 1 房+、2 房+）</strong></div>
+        <div class="spec-box"><small>面積區間</small><strong>約 25.4㎡ ～ 111.6㎡</strong></div>
+        <div class="spec-box"><small>預計交屋</small><strong>2029 年（預計 Q3，以合約為準）</strong></div>
+        <div class="spec-box"><small>產權類型</small><strong>越南公民長期所有權；外國人 50 年產權</strong></div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3 style="margin:0 0 10px;color:var(--gold-300);font-size:1.08rem;">為什麼 Masteri CT2 備受置產族青睞？</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--text-sub);display:grid;gap:9px;font-size:0.9rem;">
+            <li><strong style="color:var(--text-main);">親民總價入主國際大城</strong>：同區 Lumière 系列定位高端豪宅，而 Masteri CT2 套房參考未稅起價約 26.2 億越盾，讓首購族與收租投資人能以更輕鬆門檻卡位 The Global City 核心。</li>
+            <li><strong style="color:var(--text-main);">緊鄰音樂噴泉與大型商場規劃</strong>：下樓即享 5 層商辦裙樓與音樂噴泉水舞湖景，步行可達規劃中 12.3 萬㎡大型商場與 SOHO 商業街區。</li>
+            <li><strong style="color:var(--text-main);">大城開發逐步成型</strong>：周邊 Masteri Grand View 陸續邁向完工交屋、King's College Wimbledon 國際名校已封頂、Lumière Midtown 持續興建，區域成熟度看得到。</li>
+            <li><strong style="color:var(--text-main);">未來機場捷運紅利</strong>：鄰近規劃中的守添－隆城機場捷運線走廊，串聯守添國際金融中心與未來隆城國際機場。</li>
+          </ul>
+        </div>
+
+        <div class="zoom-figure light-bg" data-zoom="../assets/projects/masteri-ct2/02-exterior-render.png" data-cap="Masteri CT2 雙塔建築外觀與 5 層裙樓、水舞湖景透視示意" data-light="1">
+          <img src="../assets/projects/masteri-ct2/02-exterior-render.png" alt="Masteri CT2 雙塔外觀">
+          <div class="img-zoom-bar">
+            <span>雙塔 25–26 層外觀透視</span>
+            <span class="zoom-tag">🔍 點擊放大</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 區位與 15 分鐘生活圈 ==================== -->
+    <section id="sec-location" class="block">
+      <div class="sec-kicker">Prime Location</div>
+      <h2 class="sec-title">區位優勢與 15 分鐘國際生活圈</h2>
+      <p class="sec-lead">位處杜春合（Đỗ Xuân Hợp）與連坊（Liên Phường）雙大道交匯處，緊鄰胡志明－隆城－油曳高速公路，迅速銜接草田富人區、守添新金融中心、第一郡市中心與高科技園區。</p>
+
+      <div class="filter-pills" id="conn-filters">
+        <button type="button" class="tab-pill active" data-conn="all">全部交通節點</button>
+        <button type="button" class="tab-pill" data-conn="walk">社區步行內</button>
+        <button type="button" class="tab-pill" data-conn="5m">約 5 分鐘</button>
+        <button type="button" class="tab-pill" data-conn="15m">約 15–20 分鐘</button>
+        <button type="button" class="tab-pill" data-conn="25m">約 25–30 分鐘</button>
+      </div>
+
+      <div class="conn-grid" id="conn-grid"></div>
+
+      <div class="two-col">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+            <strong style="color:var(--gold-300);font-size:0.96rem;">📍 建案精準定位（10.801482, 106.770348）</strong>
+            <div style="display:flex;gap:8px;">
+              <a href="https://maps.app.goo.gl/mwPTjdujTbTncEvKA" target="_blank" rel="noopener" class="pill-navy">🧭 Google 導航</a>
+              <a id="map-grab-btn" href="#" target="_blank" rel="noopener" class="pill-gold">🚗 Grab 叫車</a>
+            </div>
+          </div>
+          <div id="loc-map"></div>
+          <p style="margin:10px 0 0;font-size:0.78rem;color:var(--text-muted);">※ 通勤時間依開發商公開資料參考，實際車程視路線與當下交通狀況為準。</p>
+        </div>
+
+        <div class="zoom-figure" data-zoom="../assets/projects/masteri-ct2/03-masterplan.jpg" data-cap="The Global City 全區總平面分區圖（編號 01 為 Masteri CT2 位置）">
+          <img src="../assets/projects/masteri-ct2/03-masterplan.jpg" alt="The Global City 總平面分區圖">
+          <div class="img-zoom-bar">
+            <span>The Global City 全區總平面圖（01 為 CT2）</span>
+            <span class="zoom-tag">🔍 放大全圖</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 平面圖與 7 大房型格局 ==================== -->
+    <section id="sec-layouts" class="block">
+      <div class="sec-kicker">Floor Plans &amp; Layouts</div>
+      <h2 class="sec-title">B 棟標準層平面圖與 7 大房型格局</h2>
+      <p class="sec-lead">B 棟（優先開盤）7（8A）至 24 樓標準層規劃 27 戶、配置 7 部電梯；點選下方房型分頁即可檢視各戶型格局圖與面積規格，點擊圖片可全螢幕放大看尺寸細節。</p>
+
+      <!-- B 棟整層大圖 -->
+      <div class="card" style="margin-bottom:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <strong style="color:var(--gold-300);font-size:1rem;">📐 B 棟標準層平面圖｜7（8A）至 24 樓（每層 27 戶）</strong>
+          <span style="font-size:0.8rem;color:var(--text-sub);">右側臨音樂噴泉水舞湖（NHẠC NƯỚC）</span>
+        </div>
+        <div class="zoom-figure light-bg" data-zoom="../assets/projects/masteri-ct2/05-floorplan-b.jpg" data-cap="Masteri CT2 B 棟 7(8A)–24 樓標準層平面圖（共 27 戶）" data-light="1">
+          <img src="../assets/projects/masteri-ct2/05-floorplan-b.jpg" alt="Masteri CT2 B 棟標準層平面圖">
+          <div class="img-zoom-bar">
+            <span>點擊開啟整層高清大圖（含各戶號 GSA / NSA 面積）</span>
+            <span class="zoom-tag">🔍 放大平面圖</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 大戶型互動切換 -->
+      <div class="card">
+        <div class="filter-pills" id="layout-tabs"></div>
+        <div class="layout-showcase" id="layout-showcase"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 精裝交屋標準 ==================== -->
+    <section id="sec-handover" class="block">
+      <div class="sec-kicker">Handover Standards</div>
+      <h2 class="sec-title">Masteri Collection 精裝交屋標準</h2>
+      <p class="sec-lead">延續 Masterise Homes 精品交屋規格，交屋即配齊固定式高端廚衛與空調系統，大幅節省海外業主跨國裝潢心力（實際配備清單以正式買賣合約為準）。</p>
+
+      <div class="handover-grid">
+        <div class="handover-item">
+          <span class="hi-ico">🍳</span>
+          <div><strong>全套精品廚房</strong><span>配齊上下廚櫃、高級石材檯面、抽油煙機與爐具配備。</span></div>
+        </div>
+        <div class="handover-item">
+          <span class="hi-ico">🚿</span>
+          <div><strong>Kohler 品牌衛浴</strong><span>全套國際知名 Kohler 衛浴潔具與五金配件。</span></div>
+        </div>
+        <div class="handover-item">
+          <span class="hi-ico">❄️</span>
+          <div><strong>雙向冷暖空調</strong><span>全戶標配雙向冷暖變頻空調，四季居住舒適。</span></div>
+        </div>
+        <div class="handover-item">
+          <span class="hi-ico">♨️</span>
+          <div><strong>全戶熱水系統</strong><span>標配冷熱水系統，交屋即具備拎包入住基礎。</span></div>
+        </div>
+        <div class="handover-item">
+          <span class="hi-ico">🪵</span>
+          <div><strong>高級木地板</strong><span>臥室與起居空間採用高級耐磨木地板鋪設。</span></div>
+        </div>
+        <div class="handover-item">
+          <span class="hi-ico">🪟</span>
+          <div><strong>高規玻璃與透明護欄</strong><span>大面採光高級玻璃系統搭配透明玻璃陽台護欄，景觀無遮擋。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 26 項室內外公設 ==================== -->
+    <section id="sec-amenities" class="block">
+      <div class="sec-kicker">26 Resort Amenities</div>
+      <h2 class="sec-title">26 項室內外公設・圍繞音樂噴泉湖畔</h2>
+      <p class="sec-lead">Masteri CT2 規劃 7 項專屬室內設施與 19 項環湖戶外休閒設施，搭配 5 層裙樓商場與 The Global City 大城生態，滿足全齡生活機能。</p>
+
+      <div class="two-col">
+        <div class="zoom-figure light-bg" data-zoom="../assets/projects/masteri-ct2/04-facilities.jpg" data-cap="Masteri CT2 設施配置示意：室內 7 項＋戶外 19 項公設編號對照" data-light="1">
+          <img src="../assets/projects/masteri-ct2/04-facilities.jpg" alt="Masteri CT2 26 項公設配置圖">
+          <div class="img-zoom-bar">
+            <span>26 項公設平面配置編號示意圖</span>
+            <span class="zoom-tag">🔍 放大編號圖</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="filter-pills" id="amenity-tabs">
+            <button type="button" class="tab-pill active" data-am="indoor">🟣 室內設施（7 項）</button>
+            <button type="button" class="tab-pill" data-am="outdoor">🟡 戶外設施（19 項）</button>
+            <button type="button" class="tab-pill" data-am="all">全部 26 項</button>
+          </div>
+          <div class="amenity-list" id="amenity-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. 價格總表與景觀分析 ==================== -->
+    <section id="sec-pricing" class="block">
+      <div class="sec-kicker">Launch Pricing</div>
+      <h2 class="sec-title">Masteri CT2 參考售價總表與景觀分析</h2>
+      <p class="sec-lead">以下整理 B 棟開盤參考均價表（未含 10% 增值稅 VAT 與 2% 維修基金），含稅費總價參考區間約為 <strong>28.9 億 ～ 106.8 億越南盾</strong>（參考單價約 <strong>110,000,000 越南盾／㎡</strong>）。可一鍵切換換算台幣或美元！</p>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="filter-pills" id="price-curr-tabs" style="margin-bottom:0;">
+          <button type="button" class="tab-pill active" data-pcurr="VND">🇻🇳 越南盾（億）</button>
+          <button type="button" class="tab-pill" data-pcurr="TWD">🇹🇼 約合台幣（萬）</button>
+          <button type="button" class="tab-pill" data-pcurr="USD">🇺🇸 約合美元（萬）</button>
+        </div>
+        <span id="fx-hint" style="font-size:0.78rem;color:var(--emerald);">匯率基準載入中…</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>房型類別</th>
+              <th>參考平均面積</th>
+              <th>開盤參考均價（未稅）</th>
+              <th>約估含稅費參考價（+12%）</th>
+              <th>適合客群</th>
+            </tr>
+          </thead>
+          <tbody id="price-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="view-tier-grid">
+        <div class="card">
+          <span class="pill-gold" style="margin-bottom:8px;display:inline-block;">景觀首選</span>
+          <h3 style="margin:0 0 6px;font-size:1rem;color:var(--gold-200);">🌊 音樂噴泉湖景面向</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-sub);">正面東南／東北水舞湖景與城市公園，棟距開闊、景觀辨識度最高，未來轉售與長短租溢價能力最強。</p>
+        </div>
+        <div class="card">
+          <span class="pill-navy" style="margin-bottom:8px;display:inline-block;">靜謐宜居</span>
+          <h3 style="margin:0 0 6px;font-size:1rem;color:var(--gold-200);">🌿 社區中庭泳池公園景</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-sub);">俯瞰 19 項戶外綠意公設與泳池，避開主要幹道車流，總價門檻相對親民，特別受到自住與小家庭喜愛。</p>
+        </div>
+        <div class="card">
+          <span class="pill-navy" style="margin-bottom:8px;display:inline-block;">稀有邊間</span>
+          <h3 style="margin:0 0 6px;font-size:1rem;color:var(--gold-200);">🏙️ 高樓層角戶（3房／4房）</h3>
+          <p style="margin:0;font-size:0.86rem;color:var(--text-sub);">雙面至三面採光通風、每層戶數極為稀有，坐擁寬廣視野，滿足大家庭或企業主高階自住需求。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. 三大付款方案與資金試算 ==================== -->
+    <section id="sec-policy" class="block">
+      <div class="sec-kicker">Payment Policy &amp; Cashflow</div>
+      <h2 class="sec-title">三大付款優惠方案與快速資金試算</h2>
+      <p class="sec-lead">開發商 Masterise Homes 提供三種彈性付款方案，皆從 <strong>1 億越南盾預約訂金</strong>起步，簽訂協議書後按期繳納，大幅減輕預售期間資金壓力。</p>
+
+      <div class="gift-banner">
+        <div>
+          <strong>🎁 限期購屋禮遇：贈送 24 個月社區管理費</strong>
+          <p>於開發商公告優惠期限內完成相關手續之客戶適用（參考公告期限至 2027/02/28，實際條件依當期書面政策為準）。</p>
+        </div>
+        <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-gold">詢問最新優惠與付款明細</a>
+      </div>
+
+      <div class="policy-grid">
+        <div class="policy-card">
+          <span class="policy-badge">方案一・參考優惠約 6.0%</span>
+          <h3>工程進度分期付款</h3>
+          <ul>
+            <li><strong>簽買賣合約（SPA）前（預計 2027/10）</strong>：累計繳足 <strong>30%</strong>（簽協議書 10%、2027/03 付 5%、2027/06 付 5%、簽買賣合約 10%）。</li>
+            <li><strong>施工期間分期</strong>：2027/12 ～ 2029/04 分 <strong>9 期、每期僅 5%</strong>（合計 45%）。</li>
+            <li><strong>通知交屋（預計 2029 Q3）</strong>：付尾款 <strong>25%</strong> ＋ 2% 大樓維修基金。</li>
+            <li><strong>適合對象</strong>：外國人以自有資金分期置產最常用方案，現金流平穩。</li>
+          </ul>
+        </div>
+
+        <div class="policy-card featured">
+          <span class="policy-badge">方案二・最高優惠約 12.0%</span>
+          <h3>提前付款高折扣方案</h3>
+          <ul>
+            <li><strong>簽買賣合約（SPA）前（預計 2027/10）</strong>：累計繳足 <strong>30%</strong>（簽協議書 10%、2027 年分兩次各 5%、簽買賣合約 10%）。</li>
+            <li><strong>提前撥款階段</strong>：簽買賣合約後約 30 天（預計 2027/11）一次付清 <strong>70%</strong>。</li>
+            <li><strong>通知交屋時</strong>：繳納 2% 大樓維修基金即可交屋。</li>
+            <li><strong>適合對象</strong>：資金充裕、希望鎖定最高購屋折扣（約 12%）的投資買家。</li>
+          </ul>
+        </div>
+
+        <div class="policy-card">
+          <span class="policy-badge">方案三・貸款 70% 零利率</span>
+          <h3>銀行貸款 70% 優惠方案</h3>
+          <ul>
+            <li><strong>簽買賣合約前自備款</strong>：僅需準備 <strong>30% 自有資金</strong>分期繳納至 2027/10。</li>
+            <li><strong>銀行撥款 70%（預計 2027/11）</strong>：第一階段享 <strong>0% 利率補貼</strong>至交屋通知日（最晚至 2029/06/30）。</li>
+            <li><strong>第二階段利率保護</strong>：補貼期滿後 <strong>24 個月內最高利率保障 7.5%/年</strong>。</li>
+            <li><strong>外國人提醒</strong>：貸款資格與成數依越南合作銀行與個人收入文件審核為準，歡迎先洽江山顧問評估。</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- 互動 30% 自備款快速資金試算 -->
+      <div class="card">
+        <h3 style="margin:0 0 6px;color:var(--gold-300);font-size:1.06rem;">🧮 快速資金試算：買一戶 Masteri CT2 初期需要準備多少資金？</h3>
+        <p style="margin:0 0 12px;font-size:0.84rem;color:var(--text-sub);">點選您感興趣的房型，立即估算訂金、簽約前 30% 自備款與交屋前其餘 70% 資金配置（以含稅費參考起價試算）：</p>
+
+        <div class="filter-pills" id="cf-unit-tabs"></div>
+        <div class="cashflow-grid" id="cf-result-grid"></div>
+        <p style="margin:12px 0 0;font-size:0.78rem;color:var(--text-muted);">※ 以上為範例估算金額（依參考含稅起價試算，未扣提前／進度付款折扣），實際精確付款日程表請聯繫越南江山不動產索取指定戶號專屬報表。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 8. 開盤時間軸與 FAQ ==================== -->
+    <section id="sec-timeline" class="block">
+      <div class="sec-kicker">Timeline &amp; FAQ</div>
+      <h2 class="sec-title">開盤進度與買家常見問答</h2>
+
+      <div class="timeline">
+        <div class="tl-step">
+          <div class="tl-date">2026 / 12 / 11</div>
+          <strong>專案啟動發表會（Kick-off）</strong>
+          <p>Masterise Homes 正式公開 Masteri CT2 – The Global City 產品定位、公設與 B 棟優先資訊。</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-date">2026 / 12 / 18</div>
+          <strong>第一輪預約優先選戶</strong>
+          <p>已完成 1 億越盾預約訂金（可退機制）之客戶搶先挑選湖景戶、高樓層與稀缺角戶。</p>
+        </div>
+        <div class="tl-step" style="border-color:var(--gold-400);">
+          <div class="tl-date">目前開放登記中</div>
+          <strong>後續梯次選戶與外國人配額諮詢</strong>
+          <p>歡迎透過越南江山不動產登記目標房型與樓層偏好，即時掌握釋出戶別與外國人配額名額。</p>
+        </div>
+      </div>
+
+      <div class="faq-list" id="faq-list"></div>
+    </section>
+
+    <!-- ==================== 9. 聯絡江山不動產與免責聲明 ==================== -->
+    <section id="sec-contact" class="block">
+      <div class="consult-card">
+        <img src="../assets/icons/logo-transparent.png" alt="越南江山不動產 Logo" class="consult-logo">
+        <h2>預約看房・索取 Masteri CT2 指定戶號報價</h2>
+        <p>由越南江山不動產專業顧問為您提供一對一繁體中文諮詢，包含外國人 30% 配額確認、指定樓層景觀分析、現金流付款明細表與胡志明實地帶看安排。</p>
+        <div class="consult-actions">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 加入 LINE 官方帳號（@gsproperty）</a>
+          <button type="button" id="btn-copy-inquiry" class="btn-primary-gold">📋 複製預約詢問訊息</button>
+          <a href="tel:+84359409139" class="btn-outline-gold">📞 撥打 +84 359 409 139</a>
+          <a href="../index.html" class="btn-outline-gold">🗺️ 回到胡志明公寓大地圖</a>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>免責聲明</strong>
+        圖面與參考面積依 Masterise Homes 公開資料。總面積（GSA）以牆體中心線計算，室內淨面積（NSA）依室內淨空計算。實際格局、面積與銷售狀態以書面資料為準。<br>
+        本專頁所列價格、付款優惠方案、貸款利率補貼、贈送管理費與通勤時間均為市場公開階段性參考資訊，可能隨開發商公告與越南法規調整；所有最終交易條件悉以開發商正式買賣合約（SPA）與書面文件為準。
+      </div>
+    </section>
+  </main>
+
+  <!-- 底部固定行動快捷列 -->
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <a href="../index.html" class="bb-btn">‹ 地圖</a>
+      <a href="https://maps.app.goo.gl/mwPTjdujTbTncEvKA" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
+      <a id="bottom-grab-btn" href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab">🚗 Grab</a>
+      <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line">💬 LINE 預約看房</a>
+    </div>
+  </div>
+
+  <!-- 全螢幕圖片放大燈箱 -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" id="lb-close" class="lb-close" aria-label="關閉">✕</button>
+    <img id="lb-img" src="" alt="">
+    <div id="lb-cap" class="lb-cap"></div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // 新精準定位座標（https://maps.app.goo.gl/mwPTjdujTbTncEvKA）
+      const LOC = {
+        lat: 10.801482,
+        lng: 106.770348,
+        mapsUrl: 'https://maps.app.goo.gl/mwPTjdujTbTncEvKA',
+        title: 'Masteri CT2 - The Global City'
+      };
+
+      const rates = { USD: 1, VND: 25450, TWD: 32.5 };
+      let activePriceCurr = 'VND';
+
+      function buildGrabUrl(lat, lng, title) {
+        const deep = `grab://open?screenType=BOOKING&dropOffLatitude=${lat}&dropOffLongitude=${lng}&dropOffTitle=${encodeURIComponent(title)}`;
+        return `https://grab.onelink.me/2695613898?af_force_deeplink=true&af_web_dp=${encodeURIComponent('https://www.grab.com/vn/download/')}&af_dp=${encodeURIComponent(deep)}`;
+      }
+
+      const grabUrl = buildGrabUrl(LOC.lat, LOC.lng, LOC.title);
+      document.getElementById('hero-grab-btn').href = grabUrl;
+      document.getElementById('map-grab-btn').href = grabUrl;
+      document.getElementById('bottom-grab-btn').href = grabUrl;
+
+      // Toast
+      let toastTimer = null;
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+      }
+
+      // 1. 15 分鐘國際生活圈資料
+      const CONNECTIVITY = [
+        { group: 'walk', time: '步行 05 分鐘', name: '5 層商辦裙樓與 26 項公設', desc: '下樓即享健身房、泳池、共享辦公與日常商業配套' },
+        { group: 'walk', time: '步行 10 分鐘', name: '音樂噴泉水舞運河與大型商場', desc: '亞洲指標音樂噴泉景觀與規劃中 12.3 萬㎡大型購物中心' },
+        { group: 'walk', time: '步行 15 分鐘', name: 'SOHO 商業街區與國際名校', desc: '串聯 SOHO 餐飲商圈、City Park 與 King\'s College Wimbledon' },
+        { group: '5m',   time: '約 05 分鐘',   name: 'Thảo Điền 草田富人區', desc: '歐美外派生活圈、國際學校與捷運 1 號線商圈' },
+        { group: '5m',   time: '約 05 分鐘',   name: 'Rạch Chiếc 國家體育中心', desc: '大型國家級體育場館與重大賽事發展走廊' },
+        { group: '15m',  time: '約 15–20 分鐘', name: 'Thủ Thiêm 守添新金融中心', desc: '胡志明國際金融中心（IFC）與守添車站 TOD 樞紐' },
+        { group: '15m',  time: '約 15–20 分鐘', name: '第一郡檳城核心市中心', desc: '經梅志壽大道快速直達第一郡金融商業核心' },
+        { group: '15m',  time: '約 15–20 分鐘', name: '胡志明市高科技園區（SHTP）', desc: 'Intel、Samsung 等跨國科技大廠匯聚，租屋需求強勁' },
+        { group: '25m',  time: '約 25–30 分鐘', name: '新山一國際機場', desc: '現有胡志明市主要國際航空門戶' },
+        { group: '25m',  time: '約 25–30 分鐘', name: '隆城國際機場（未來）', desc: '經高速公路與未來守添－隆城機場捷運迅速直達' }
+      ];
+
+      function renderConnectivity(filter) {
+        const list = filter === 'all' ? CONNECTIVITY : CONNECTIVITY.filter(c => c.group === filter);
+        document.getElementById('conn-grid').innerHTML = list.map(c => `
+          <div class="conn-card">
+            <span class="conn-time">${c.time}</span>
+            <strong>${c.name}</strong>
+            <span>${c.desc}</span>
+          </div>
+        `).join('');
+      }
+      renderConnectivity('all');
+
+      document.querySelectorAll('#conn-filters .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#conn-filters .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderConnectivity(btn.dataset.conn);
+        });
+      });
+
+      // 2. 嵌入式精準定位地圖
+      if (typeof L !== 'undefined') {
+        const lmap = L.map('loc-map', { center: [LOC.lat, LOC.lng], zoom: 15, scrollWheelZoom: false });
+        L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+          attribution: '&copy; OpenStreetMap',
+          maxZoom: 19
+        }).addTo(lmap);
+        const pinIcon = L.divIcon({
+          className: '',
+          html: '<div style="transform:translate(-50%,-100%);background:linear-gradient(135deg,#f0dc9c,#c8a253);color:#121a32;font-weight:800;font-size:12px;padding:6px 12px;border-radius:999px;border:2px solid #fff;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,0.6);">🏢 Masteri CT2 – The Global City</div>',
+          iconSize: [0, 0]
+        });
+        L.marker([LOC.lat, LOC.lng], { icon: pinIcon }).addTo(lmap);
+      }
+
+      // 3. 7 大戶型格局互動資料（使用已裁切乾淨的格局圖）
+      const LAYOUTS = [
+        {
+          id: 'studio', label: '套房 Studio', code: '代表戶型 CH-01 等',
+          gsa: '28.5 – 29.5 ㎡', nsa: '25.1 – 25.9 ㎡', avgPriceVnd: 2.62,
+          img: '../assets/projects/masteri-ct2/layouts/layout-studio.png',
+          fit: '首購族、外派單身菁英、高投報收租投資',
+          desc: '精巧方正格局、零走道浪費，配備獨立廚房區、衛浴與景觀陽台；總價門檻全區最親民，輕鬆卡位 The Global City 國際大城。'
+        },
+        {
+          id: '1brs', label: '1 房 (1BRS)', code: '代表戶型 CH-02 / CH-16',
+          gsa: '42.3 – 43.6 ㎡', nsa: '38.3 – 39.0 ㎡', avgPriceVnd: 3.94,
+          img: '../assets/projects/masteri-ct2/layouts/layout-1brs.png',
+          fit: '單身主管、新婚情侶、長租穩定收租',
+          desc: '客廳與獨立臥室明確分區，保有完整隱私與自然採光，出租市場最搶手的黃金坪數。'
+        },
+        {
+          id: '1brl', label: '1 房+ (1BRL)', code: '代表戶型 CH-10 / 12 / 13 / 24–26',
+          gsa: '49.5 – 50.0 ㎡', nsa: '45.0 – 45.1 ㎡', avgPriceVnd: 4.10,
+          img: '../assets/projects/masteri-ct2/layouts/layout-1brl.png',
+          fit: '居家辦公族、年輕夫妻、靈活空間需求',
+          desc: '在標準一房基礎上多出彈性「+1 空間」，可規劃為書房、衣帽間或兒童次臥，空間坪效極高。'
+        },
+        {
+          id: '2br', label: '2 房 2 衛 (2BR)', code: '代表戶型 CH-06 / 07 / 09 / 11 / 14 / 15 / 21',
+          gsa: '65.0 – 71.1 ㎡', nsa: '59.7 – 65.7 ㎡', avgPriceVnd: 5.55,
+          img: '../assets/projects/masteri-ct2/layouts/layout-2br.png',
+          fit: '核心自住小家庭、外派家庭承租主力',
+          desc: '主力雙衛浴設計，主臥配備獨立套衛，客餐廳相連大面落地窗與陽台，兼顧家庭自住與高轉手流動性。'
+        },
+        {
+          id: '2brp', label: '2 房+ (2BR+)', code: '代表戶型 CH-04 / CH-22',
+          gsa: '70.8 – 70.9 ㎡', nsa: '64.2 – 65.1 ㎡', avgPriceVnd: 6.49,
+          img: '../assets/projects/masteri-ct2/layouts/layout-2br-plus.png',
+          fit: '二胎小家庭、需要獨立工作區之買家',
+          desc: '兩房兩衛升級版，額外增加多功能彈性區域，可隨家庭成長靈活調整使用機能。'
+        },
+        {
+          id: '3br', label: '3 房邊間 (3BR)', code: '代表戶型 CH-03 / CH-18 / CH-19',
+          gsa: '85.7 – 99.3 ㎡', nsa: '78.9 – 79.2 ㎡+', avgPriceVnd: 7.39,
+          img: '../assets/projects/masteri-ct2/layouts/layout-3br.png',
+          fit: '換屋自住家庭、高階外派主管家庭',
+          desc: '坐落大樓稀缺角戶位置，擁雙面開闊採光與絕佳通風，多數面向水舞運河或開闊景觀，質感與尺度兼備。'
+        },
+        {
+          id: '4br', label: '4 房大戶 (4BR)', code: '代表戶型 CH-08（每層極稀缺）',
+          gsa: '106.0 – 111.6 ㎡', nsa: '99.3 ㎡+', avgPriceVnd: 8.63,
+          img: '../assets/projects/masteri-ct2/layouts/layout-4br.png',
+          fit: '三代同堂、企業主長期自住置產',
+          desc: '每層僅極少數席次的旗艦大戶型，寬敞客餐廳結合三衛配置與完整收納空間，滿足多人口高品質居住需求。'
+        }
+      ];
+
+      function renderLayoutShowcase(id) {
+        const item = LAYOUTS.find(x => x.id === id) || LAYOUTS[0];
+        document.getElementById('layout-showcase').innerHTML = `
+          <div class="layout-img-box" data-zoom="${item.img}" data-cap="Masteri CT2 ${item.label} 格局參考圖（${item.code}）" data-light="1">
+            <img src="${item.img}" alt="${item.label} 格局圖">
+            <div style="margin-top:8px;font-size:0.78rem;color:#334155;font-weight:700;">🔍 點擊放大檢視格局細節</div>
+          </div>
+          <div>
+            <span class="pill-gold" style="margin-bottom:8px;display:inline-block;">${item.code}</span>
+            <h3 style="margin:0 0 8px;font-family:var(--font-serif);font-size:1.35rem;color:var(--gold-200);">${item.label}</h3>
+            <p style="margin:0;color:var(--text-sub);font-size:0.92rem;">${item.desc}</p>
+            <div class="layout-meta-grid">
+              <div class="mini-kpi"><small>總面積（GSA）</small><strong>${item.gsa}</strong></div>
+              <div class="mini-kpi"><small>室內淨面積（NSA）</small><strong>${item.nsa}</strong></div>
+              <div class="mini-kpi"><small>參考未稅均價</small><strong>約 ${item.avgPriceVnd.toFixed(2)} 億越盾</strong></div>
+              <div class="mini-kpi"><small>適合對象</small><strong style="font-size:0.84rem;color:var(--text-main);">${item.fit}</strong></div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 詢問 ${item.label} 最新餘戶</a>
+              <a href="#sec-policy" class="btn-outline-gold">🧮 查看付款與自備款</a>
+            </div>
+          </div>
+        `;
+        bindZoomTriggers();
+      }
+
+      document.getElementById('layout-tabs').innerHTML = LAYOUTS.map((x, idx) =>
+        `<button type="button" class="tab-pill ${idx === 0 ? 'active' : ''}" data-lid="${x.id}">${x.label}</button>`
+      ).join('');
+      document.querySelectorAll('#layout-tabs .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#layout-tabs .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderLayoutShowcase(btn.dataset.lid);
+        });
+      });
+      renderLayoutShowcase('studio');
+
+      // 4. 26 項公設對照清單（對應 04-facilities.jpg 編號）
+      const AMENITIES = {
+        indoor: [
+          ['01', 'VIP 迎賓大廳'], ['02', '住戶交誼廳'], ['03', '多功能訓練室'],
+          ['04', '景觀健身房'], ['05', '瑜伽教室'], ['06', '室內兒童遊戲區'],
+          ['07', '青少年活動室']
+        ],
+        outdoor: [
+          ['01', '兒童遊戲場'], ['02', '多功能草坪'], ['03', '瑜伽平台'],
+          ['04', '休憩座椅區'], ['05', '戶外健身區'], ['06', '戶外休憩空間'],
+          ['07', '野餐草坪'], ['08', '瑜伽草坪'], ['09', '羽球場'],
+          ['10', '湖畔休憩區'], ['11', '滑板場'], ['12', '香草花園'],
+          ['13', '戶外共享工作區'], ['14', '水生植物造景'], ['15', 'BBQ 烤肉亭'],
+          ['16', '湖畔戶外看台'], ['17', '多功能運動場'], ['18', '迎賓入口廣場'],
+          ['19', '度假游泳池']
+        ]
+      };
+
+      function renderAmenities(mode) {
+        let html = '';
+        if (mode === 'indoor' || mode === 'all') {
+          html += AMENITIES.indoor.map(([n, name]) =>
+            `<div class="amenity-chip"><span class="amenity-num indoor">${n}</span><span>${name}</span></div>`
+          ).join('');
+        }
+        if (mode === 'outdoor' || mode === 'all') {
+          html += AMENITIES.outdoor.map(([n, name]) =>
+            `<div class="amenity-chip"><span class="amenity-num outdoor">${n}</span><span>${name}</span></div>`
+          ).join('');
+        }
+        document.getElementById('amenity-list').innerHTML = html;
+      }
+      renderAmenities('indoor');
+      document.querySelectorAll('#amenity-tabs .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#amenity-tabs .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderAmenities(btn.dataset.am);
+        });
+      });
+
+      // 5. 參考價格表（支援 VND / TWD / USD 一鍵切換）
+      const PRICE_ROWS = [
+        { type: '套房 Studio', area: '28.9 ㎡', baseBillion: 2.62, who: '首購族、高投報收租投資' },
+        { type: '1 房 (1BRS)', area: '43.6 ㎡', baseBillion: 3.94, who: '外派主管、單身質感自住' },
+        { type: '1 房+ (1BRL)', area: '49.7 ㎡', baseBillion: 4.10, who: '居家辦公、年輕夫妻' },
+        { type: '2 房 2 衛 (2BR)', area: '67.1 ㎡', baseBillion: 5.55, who: '核心家庭自住、市場交易主力' },
+        { type: '2 房+ (2BR+)', area: '70.9 ㎡', baseBillion: 6.49, who: '需要書房／次臥之小家庭' },
+        { type: '3 房邊間 (3BR)', area: '86.2 ㎡', baseBillion: 7.39, who: '換屋家庭、高階外派家庭' },
+        { type: '大 3 房 (3BR Large)', area: '99.3 ㎡', baseBillion: 7.80, who: '重視客廳尺度之換屋買家' },
+        { type: '4 房大戶 (4BR)', area: '109.9 ㎡', baseBillion: 8.63, who: '三代同堂、旗艦稀缺收藏' }
+      ];
+
+      function fmtMoney(billionVnd, curr) {
+        const vnd = billionVnd * 1e9;
+        if (curr === 'VND') return `${(billionVnd * 10).toFixed(1)} 億越盾`;
+        const usd = vnd / rates.VND;
+        if (curr === 'TWD') {
+          const twdWan = Math.round((usd * rates.TWD) / 10000);
+          return `約 NT$ ${twdWan.toLocaleString()} 萬`;
+        }
+        return `約 US$ ${(usd / 10000).toFixed(1)} 萬`;
+      }
+
+      function renderPriceTable() {
+        document.getElementById('price-tbody').innerHTML = PRICE_ROWS.map(r => `
+          <tr>
+            <td><strong>${r.type}</strong></td>
+            <td>${r.area}</td>
+            <td class="price-highlight">${fmtMoney(r.baseBillion, activePriceCurr)}</td>
+            <td style="color:var(--emerald);font-weight:700;">${fmtMoney(r.baseBillion * 1.12, activePriceCurr)}</td>
+            <td style="color:var(--text-sub);">${r.who}</td>
+          </tr>
+        `).join('');
+        document.getElementById('fx-hint').textContent = `目前換算匯率參考：1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VND ｜ ${rates.TWD.toFixed(1)} TWD`;
+      }
+
+      document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activePriceCurr = btn.dataset.pcurr;
+          renderPriceTable();
+        });
+      });
+
+      // 6. 30% 自備款快速資金試算
+      const CF_PRESETS = [
+        { id: 'studio', label: '套房 Studio（約 29.3 億含稅）', totalBillion: 2.93 },
+        { id: '1br',    label: '1 房（約 44.1 億含稅）',       totalBillion: 4.41 },
+        { id: '2br',    label: '2 房（約 62.2 億含稅）',       totalBillion: 6.22 },
+        { id: '3br',    label: '3 房（約 82.8 億含稅）',       totalBillion: 8.28 },
+        { id: '4br',    label: '4 房（約 96.7 億含稅）',       totalBillion: 9.67 }
+      ];
+      let activeCf = '1br';
+
+      function renderCashflow() {
+        const p = CF_PRESETS.find(x => x.id === activeCf) || CF_PRESETS[0];
+        const totalVnd = p.totalBillion * 1e9;
+        const down30 = totalVnd * 0.30;
+        const rem70  = totalVnd * 0.70;
+        const toTwdWan = (v) => Math.round(((v / rates.VND) * rates.TWD) / 10000).toLocaleString();
+
+        document.getElementById('cf-result-grid').innerHTML = `
+          <div class="cf-box">
+            <small>步驟 1・預約選戶訂金</small>
+            <strong>1.0 億越盾</strong>
+            <span>≈ NT$ ${toTwdWan(1e8)} 萬（可退機制）</span>
+          </div>
+          <div class="cf-box gold">
+            <small>步驟 2・簽約前累計 30% 自備款</small>
+            <strong>${(down30 / 1e8).toFixed(1)} 億越盾</strong>
+            <span>≈ NT$ ${toTwdWan(down30)} 萬（分期繳至 2027/10）</span>
+          </div>
+          <div class="cf-box">
+            <small>步驟 3・其餘 70% 分期或貸款</small>
+            <strong>${(rem70 / 1e8).toFixed(1)} 億越盾</strong>
+            <span>≈ NT$ ${toTwdWan(rem70)} 萬（分 9 期＋交屋尾款）</span>
+          </div>
+          <div class="cf-box">
+            <small>參考含稅總價合計</small>
+            <strong>${(totalVnd / 1e8).toFixed(1)} 億越盾</strong>
+            <span>≈ NT$ ${toTwdWan(totalVnd)} 萬</span>
+          </div>
+        `;
+      }
+
+      document.getElementById('cf-unit-tabs').innerHTML = CF_PRESETS.map(p =>
+        `<button type="button" class="tab-pill ${p.id === activeCf ? 'active' : ''}" data-cf="${p.id}">${p.label}</button>`
+      ).join('');
+      document.querySelectorAll('#cf-unit-tabs .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#cf-unit-tabs .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCf = btn.dataset.cf;
+          renderCashflow();
+        });
+      });
+
+      // 7. FAQ 常見問答
+      const FAQS = [
+        ['Masteri CT2 – The Global City 是什麼樣的建案？', 'Masteri CT2 是開發商 Masterise Homes 在胡志明市第 2 郡國際指標大城 The Global City 內推出的精品高層公寓分區，坐落於音樂噴泉水舞運河旁，規劃兩座 25–26 層塔樓與 5 層商辦裙樓。'],
+        ['Masteri CT2 屬於哪個產品系列？與同區 Lumière 有何不同？', '屬於 Masteri Collection 精品系列，主打「剛剛好的高坪效尺度與親民總價」，相較於超高價位的 Lumière 豪宅線，Masteri CT2 讓首購自住與海外收租買家更能輕鬆進場，同時共享整座 The Global City 的國際級大城資源。'],
+        ['外國人（台灣、香港、海外華人）可以購買嗎？產權幾年？', '可以！Masteri CT2 具備外國人購屋配額（每棟上限 30%），只要持有效護照合法入境越南即可購買；外國人產權為 50 年（期滿可依法申請續期），越南籍公民則為長期所有權。'],
+        ['哪一棟優先開盤？預計什麼時候交屋？', '優先開盤的是 B 棟（樓高 25 層，標準層 7/8A–24 樓共 27 戶），全案預計於 2029 年（預計 Q3）交屋，實際時間以正式買賣合約（SPA）為準。'],
+        ['有小坪數套房（Studio）嗎？總價大約多少？', '有的！規劃約 25.4–29.5㎡ 精巧套房，開盤參考未稅均價約 26.2 億越盾（含稅費總價約 28.9 億越盾起，約合台幣 360 多萬起），是許多海外投資客入門胡志明市第 2 郡的熱門首選。'],
+        ['建案交屋包含哪些裝潢配備？', '採 Masteri Collection 精品精裝交屋標準，包含全套上下廚具、抽油煙機、石材檯面、全套 Kohler 衛浴設備、雙向冷暖空調、熱水系統、高級木地板與透明玻璃陽台護欄。'],
+        ['社區內有哪些公設？', '規劃 26 項專屬公設（7 項室內＋19 項戶外），包括 VIP 迎賓大廳、景觀健身房、瑜伽教室、兒童與青少年活動區、戶外共享工作區、度假泳池、BBQ 烤肉亭、羽球場、滑板場與環湖步道。'],
+        ['預約選戶需要準備多少訂金？沒選到滿意戶型可以退嗎？', '預約選戶訂金為 1 億越南盾，若於選戶階段未挑選到合適戶別，依開發商與代理流程可辦理退還，細節可透過 LINE 向越南江山不動產顧問確認。'],
+        ['如何透過越南江山不動產索取指定樓層價目表或預約帶看？', '直接點擊頁面下方的「LINE 預約看房」加入官方帳號 @gsproperty，或撥打專線 +84 359 409 139，顧問將以繁體中文一對一為您篩選外國人配額戶別並安排現場參觀！']
+      ];
+
+      document.getElementById('faq-list').innerHTML = FAQS.map(([q, a], i) => `
+        <details class="faq-item" ${i === 0 ? 'open' : ''}>
+          <summary>${q}</summary>
+          <div class="faq-body">${a}</div>
+        </details>
+      `).join('');
+
+      // 8. 圖片全螢幕放大燈箱
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+
+      function bindZoomTriggers() {
+        document.querySelectorAll('[data-zoom]').forEach(el => {
+          if (el.dataset.zoomBound) return;
+          el.dataset.zoomBound = '1';
+          el.addEventListener('click', () => {
+            lbImg.src = el.dataset.zoom;
+            lbImg.classList.toggle('light-bg', el.dataset.light === '1');
+            lbCap.textContent = el.dataset.cap || '';
+            lb.hidden = false;
+          });
+        });
+      }
+      bindZoomTriggers();
+
+      document.getElementById('lb-close').addEventListener('click', () => { lb.hidden = true; });
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.hidden = true; });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.hidden = true; });
+
+      // 9. 複製預約訊息
+      document.getElementById('btn-copy-inquiry').addEventListener('click', () => {
+        const msg = '您好，我在越南江山不動產網站看到「Masteri CT2 – The Global City」完整專頁，想索取最新戶型價目表、外國人配額與預約看房資訊。';
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => showToast('已複製預約訊息，可直接貼到 LINE！'));
+        } else {
+          showToast('請加入 LINE @gsproperty 直接諮詢！');
+        }
+      });
+
+      // 10. 自動同步最新匯率（失敗則使用內建參考匯率）
+      renderPriceTable();
+      renderCashflow();
+      fetch('https://open.er-api.com/v6/latest/USD')
+        .then(r => r.json())
+        .then(j => {
+          if (j && j.result === 'success' && j.rates && j.rates.VND) {
+            rates.VND = j.rates.VND;
+            if (j.rates.TWD) rates.TWD = j.rates.TWD;
+            renderPriceTable();
+            renderCashflow();
+          }
+        })
+        .catch(() => {});
+
+      // 目錄高亮跟隨捲動
+      const tocLinks = Array.from(document.querySelectorAll('.toc-pill'));
+      const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY + 150;
+        let current = sections[0];
+        for (const s of sections) {
+          if (s.offsetTop <= y) current = s;
+        }
+        tocLinks.forEach(a => a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id));
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
