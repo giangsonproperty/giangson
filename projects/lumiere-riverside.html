@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>LUMIÈRE Riverside — 草田綠意雙塔地標豪宅｜越南江山不動產</title>
+  <meta name="description" content="LUMIÈRE Riverside 草田（Thảo Điền）Masterise Homes 成屋完整繁體中文介紹：East 36 層與 West 44 層垂直綠化雙塔、已核發粉紅書、捷運一號線安富站旁、二手行情與租金報酬試算。">
+  <meta name="theme-color" content="#1b2444">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./project-shared.css">
+  <script>
+    (function () {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        if (qs.get('embed') === '1' || window.self !== window.top) document.documentElement.classList.add('is-embedded');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../assets/icons/logo-mark-transparent.png" alt="越南江山不動產" class="brand-mark">
+        <span class="brand-text"><strong>越南江山不動產</strong><small>GIANG SON PROPERTY・精選旗艦專頁</small></span>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn-back-map">‹ 返回公寓地圖</a>
+        <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-header-line">💬 LINE 預約看房</a>
+      </div>
+    </div>
+    <nav class="toc-bar" aria-label="章節導覽">
+      <div class="toc-inner">
+        <a href="#sec-overview" class="toc-pill active">總覽與規格</a>
+        <a href="#sec-gallery" class="toc-pill">實景圖集與棟別</a>
+        <a href="#sec-features" class="toc-pill">社區亮點與公設</a>
+        <a href="#sec-location" class="toc-pill">黃金區位地圖</a>
+        <a href="#sec-price" class="toc-pill">行情參考與租金</a>
+        <a href="#sec-faq" class="toc-pill">常見問答與預約</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="../assets/projects/lumiere-riverside/hero.jpg" alt="" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="pill-gold">精選成屋・已交屋</span>
+          <span class="pill-navy">Masterise Homes®</span>
+          <span class="pill-navy">第 2 郡 Thảo Điền 草田</span>
+          <span class="pill-navy">近捷運 1 號線安富站</span>
+        </div>
+        <h1>LUMIÈRE Riverside<br>草田門戶・葉影垂直綠化雙塔</h1>
+        <p class="hero-sub">Masterise Homes 攜手國際團隊 Atkins 與 BAAD 打造的草田（Thảo Điền）壓軸豪宅。<strong>2023 年底完工交屋並陸續核發粉紅書</strong>，步行即達捷運 1 號線安富站與國際學校聚落，歐美日韓外派租客指名度極高。</p>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <small>二手市場參考單價</small>
+            <strong>約 145 – 175 百萬越盾 / ㎡</strong>
+          </div>
+          <div class="hero-metric">
+            <small>成屋規模與產權</small>
+            <strong>2 棟 36–44 層・已交屋核發粉紅書</strong>
+          </div>
+        </div>
+        <div class="hero-ctas">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 LINE 索取最新釋出戶型</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=10.804035,106.748843" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
+          <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn">🚗 Grab 叫車看房</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-zoom="../assets/projects/lumiere-riverside/hero.jpg" data-cap="LUMIÈRE Riverside 雙塔立面、捷運一號線與西貢河全景">
+        <img src="../assets/projects/lumiere-riverside/hero.jpg" alt="LUMIÈRE Riverside — 草田綠意雙塔地標豪宅">
+        <div class="hero-visual-cap">
+          <span>LUMIÈRE Riverside 草田門戶雙塔</span>
+          <span class="pill-navy" style="padding:2px 9px;">🔍 點擊放大</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- 1. 總覽 -->
+    <section id="sec-overview" class="block">
+      <div class="sec-kicker">Thao Dien Iconic Green Residences</div>
+      <h2 class="sec-title">草田富人區最後一塊河景門戶・現買現住現收租</h2>
+      <p class="sec-lead">坐落胡志明第二郡武元甲大道（原河內高速公路）門牌 259 號，緊鄰草田富人生活圈與 Estella Place、Vincom Mega Mall 草田。以獨特「Leafscape 葉脈綠化」外牆成為第二郡最具辨識度的綠建築地標。</p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><small>開發商與設計</small><strong>Masterise Homes®</strong><span>英國 Atkins 建築設計・HBA 室內設計</span></div>
+        <div class="kpi-box"><small>建築規模</small><strong>2 棟（East 36F / West 44F）</strong><span>基地 1.9 公頃・建蔽率僅約 30%・約 1,030 戶</span></div>
+        <div class="kpi-box"><small>房型與面積</small><strong>1 房 ～ 3 房／頂樓豪宅</strong><span>49㎡ ～ 113㎡（另有雙拼與 Penthouse）</span></div>
+        <div class="kpi-box"><small>交屋與產權</small><strong>成屋（2023 年底已交屋）</strong><span>越南人長期產權／外國人 50 年配額</span></div>
+      </div>
+    </section>
+
+    <!-- 2. 實景圖集與棟別規格 -->
+    <section id="sec-gallery" class="block">
+      <div class="sec-kicker">Architecture &amp; Towers</div>
+      <h2 class="sec-title">建築實景與分棟規劃總覽</h2>
+      <p class="sec-lead">以下皆為 LUMIÈRE Riverside 建築實景與交屋實拍，呈現草田門戶雙塔視野與高規格室內精裝品質。</p>
+
+      <div class="grid-2" style="margin-bottom:18px;">
+        <div class="media-card" data-zoom="../assets/projects/lumiere-riverside/hero.jpg" data-cap="LUMIÈRE Riverside 鄰近捷運一號線安富站與西貢河景觀">
+          <img src="../assets/projects/lumiere-riverside/hero.jpg" alt="草田雙塔與捷運一號線全景" loading="lazy">
+          <div class="media-cap"><strong>草田雙塔與捷運一號線全景</strong><span>🔍 點擊放大</span></div>
+        </div>
+        <div class="media-card" data-zoom="../assets/projects/lumiere-riverside/towers.jpg" data-cap="West 棟高樓直望西貢河、西貢大橋與地標 81 璀璨夜景視野">
+          <img src="../assets/projects/lumiere-riverside/towers.jpg" alt="西貢河與地標 81 夜景視野" loading="lazy">
+          <div class="media-cap"><strong>西貢河與地標 81 璀璨夜景視野</strong><span>🔍 點擊放大</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px;color:var(--gold-300);font-size:1.04rem;">🏢 分棟樓高與配置一覽表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>棟別／分區</th><th>樓高配置</th><th>產品與密度</th><th>核心景觀與特色</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>East 棟（東塔）</strong></td><td>36 層＋2 層地下室</td><td>每層約 14 戶・含低樓層商辦與店面</td><td>面向草田富人區、西貢河與守添方向視野</td></tr>
+            <tr><td><strong>West 棟（西塔）</strong></td><td>44 層＋2 層地下室</td><td>每層約 13–19 戶・純住宅高塔為主</td><td>面向市中心、地標 81 夜景與捷運一號線雙景觀</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 社區亮點與公設 -->
+    <section id="sec-features" class="block">
+      <div class="sec-kicker">Lifestyle &amp; Amenities</div>
+      <h2 class="sec-title">核心優勢與專屬公設配套</h2>
+      <div class="grid-3">
+        <div class="card bullet-card">
+          <h3>🌿 國際大獎 Leafscape 垂直生態建築</h3>
+          <ul>
+            <li>外牆結合熱帶空中植栽與 Low-E 落地雙層玻璃，兼顧隔熱降噪與無遮蔽河景。</li>
+            <li>全區配置逾 7,000 ㎡ 空中花園與立體綠化，入住即享靜謐度假氛圍。</li>
+            <li>獲得越南房地產大獎「最佳豪宅建築設計」肯定。</li>
+          </ul>
+        </div>
+        <div class="card bullet-card">
+          <h3>🏊 雙塔專屬空中無邊際泳池與飯店式公設</h3>
+          <ul>
+            <li>兩棟皆於高裙樓打造無邊際景觀泳池、戶外按摩池、健身中心與瑜珈室。</li>
+            <li>裙樓整合精品商業店面、咖啡館、超市與五星級迎賓大廳，下樓即滿足日常。</li>
+            <li>Masterise Property Management 國際物業團隊 24 小時嚴格門禁管理。</li>
+          </ul>
+        </div>
+        <div class="card bullet-card">
+          <h3>🎓 歐美外派租客首選・高租金流動性</h3>
+          <ul>
+            <li>3 分鐘內串聯 ISHCMC、BIS 英國國際學校與歐洲國際學校，外籍家庭租賃剛性需求強。</li>
+            <li>步行約 5 分鐘即達捷運 1 號線 An Phú（安富）站，直達第一郡濱城市中心。</li>
+            <li>屬於成屋現房，可實際看房挑景觀、即刻收租，免除預售屋等待期。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 區位與互動地圖 -->
+    <section id="sec-location" class="block">
+      <div class="sec-kicker">Prime Location &amp; Transit</div>
+      <h2 class="sec-title">精準區位與周邊生活圈互動地圖</h2>
+      <p class="sec-lead">位於第二郡草田（Thảo Điền）與安富（An Phú）雙核心交匯處，享捷運 1 號線通車紅利，10 分鐘直達第一郡。</p>
+      <div class="loc-grid">
+        <div class="map-box">
+          <div id="loc-map"></div>
+          <div class="map-foot">
+            <span>📍 精準定位：10.804035, 106.748843</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="https://www.google.com/maps/search/?api=1&query=10.804035,106.748843" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
+              <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn" style="padding:6px 12px;font-size:0.78rem;">🚗 Grab 一鍵叫車</a>
+            </div>
+          </div>
+        </div>
+        <div class="card bullet-card">
+          <h3>🚗 核心通勤與生活機能</h3>
+          <ul>
+            <li><strong>步行 5 分鐘</strong> — 捷運 1 號線安富站（An Phú）、Estella Place 與 Vincom Mega Mall。</li>
+            <li><strong>車程 3～5 分鐘</strong> — 草田歐美餐廳街、BIS 英國國際學校、ISHCMC 美國國際學校。</li>
+            <li><strong>車程 8～10 分鐘</strong> — 平盛郡 Landmark 81 地標商圈、守添新金融中心與第一郡核心。</li>
+            <li><strong>車程 20～25 分鐘</strong> — 新山一國際機場；沿武元甲大道亦可快速銜接守德高科技園區。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 參考行情與租金試算 -->
+    <section id="sec-price" class="block">
+      <div class="sec-kicker">Market Price &amp; Rental Yield</div>
+      <h2 class="sec-title">各房型參考行情與全現金租金報酬試算</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="filter-pills" id="price-curr-tabs" style="margin:0;">
+          <button type="button" class="tab-pill active" data-pcurr="VND">🇻🇳 越南盾 VND</button>
+          <button type="button" class="tab-pill" data-pcurr="TWD">🇹🇼 新台幣 TWD</button>
+          <button type="button" class="tab-pill" data-pcurr="USD">🇺🇸 美元 USD</button>
+        </div>
+        <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
+          </thead>
+          <tbody id="price-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
+        <div class="filter-pills" id="cf-tabs"></div>
+        <div class="cashflow-grid" id="cf-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ 與聯絡 -->
+    <section id="sec-faq" class="block">
+      <div class="sec-kicker">FAQ &amp; Consultation</div>
+      <h2 class="sec-title">外國人買房常見問答與專人預約</h2>
+      <div class="faq-list" id="faq-list" style="margin-bottom:24px;"></div>
+
+      <div class="consult-card">
+        <img src="../assets/icons/logo-transparent.png" alt="越南江山不動產" class="consult-logo">
+        <h2>預約賞屋「LUMIÈRE Riverside」・索取最新出售／出租精選清單</h2>
+        <p>由越南江山不動產一對一中文顧問為您篩選高樓景觀戶、確認外國人產權與買賣流程，並安排胡志明實地看房與後續物業代租代管。</p>
+        <div class="consult-actions">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 加入 LINE 官方帳號（@gsproperty）</a>
+          <button type="button" id="btn-copy-inquiry" class="btn-primary-gold">📋 複製預約詢問訊息</button>
+          <a href="tel:+84359409139" target="_top" class="btn-outline-gold">📞 撥打 +84 359 409 139</a>
+          <a href="../index.html" class="btn-outline-gold js-back-map">🗺️ 回到胡志明公寓大地圖</a>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>免責聲明</strong>
+        本頁所載「LUMIÈRE Riverside」之建築規格、參考面積、二手轉售／開發商行情價格與預估月租金係依現行市場公開資訊整理，僅供置產評估參考，不代表未來實際收益保證；實際售價、樓層景觀、裝潢條件、外國人配額與交易稅費悉以實際物件書面資料與正式買賣合約（SPA）為準。
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <a href="../index.html" class="bb-btn">‹ 地圖</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=10.804035,106.748843" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
+      <a href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab js-grab-btn">🚗 Grab</a>
+      <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line">💬 LINE 預約看房</a>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" id="lb-close" class="lb-close" aria-label="關閉">✕</button>
+    <img id="lb-img" src="" alt=""><div id="lb-cap" class="lb-cap"></div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./project-shared.js"></script>
+  <script>
+    (function () {
+      let activeCurr = 'VND';
+      const ROWS = [
+        { name: '1 房公寓（1PN）', area: '49 – 53 ㎡', unitM: 165, minB: 8.3, maxB: 9.5, rentM: '22 – 28 百萬越盾', note: '單身外派與收租熱門・入手門檻最低' },
+        { name: '2 房公寓（2PN）', area: '68 – 77 ㎡', unitM: 158, minB: 10.5, maxB: 13.5, rentM: '30 – 42 百萬越盾', note: '主力剛需戶型・雙衛浴配景觀陽台' },
+        { name: '3 房邊間（3PN）', area: '92 – 113 ㎡', unitM: 162, minB: 15, maxB: 19, rentM: '48 – 65 百萬越盾', note: '外籍家庭首選・高樓直望西貢河與地標 81' },
+        { name: '頂樓豪宅 Penthouse', area: '200 – 350 ㎡', unitM: 200, minB: 35, maxB: 70, rentM: '電洽評估', note: '極少量釋出・挑高與全景河岸視野' }
+      ];
+      const CF = [
+        { id: '1br', label: '1 房參考（約 88 億）', b: 8.8, rentM: 25 },
+        { id: '2br', label: '2 房參考（約 118 億）', b: 11.8, rentM: 36 },
+        { id: '3br', label: '3 房參考（約 168 億）', b: 16.8, rentM: 55 }
+      ];
+      let activeCf = '1br';
+
+      const shared = GSProjectShared.initCommon({
+        lat: 10.804035, lng: 106.748843, zoom: 14,
+        pinText: 'LUMIÈRE Riverside',
+        pinSub: '259 Võ Nguyên Giáp・第二郡草田門戶',
+        grabTitle: 'Lumiere Riverside - Thao Dien',
+        rings: [{ meters: 1200, color: '#dfc57b' }],
+        lines: [
+          { label: '🚇 捷運 1 號線（濱城－仙泉・已通車營運）', color: '#38bdf8', dashed: false, points: [[10.7985, 106.7235], [10.8005, 106.7336], [10.8021, 106.7423], [10.8048, 106.7532]] }
+        ],
+        landmarks: [
+          { lat: 10.8021, lng: 106.7423, label: '🚇 捷運 1 號線安富站（步行 5 分）', type: 'metro', desc: '直達第一郡歌劇院與濱城市場' },
+          { lat: 10.8028, lng: 106.7408, label: '🛍️ Vincom Mega Mall 草田', type: 'highlight', desc: '大型商場、超市、影城與異國美食' },
+          { lat: 10.8012, lng: 106.7482, label: '🛍️ Estella Place 精品商場（3 分）', desc: '精品餐飲與生活購物中心' },
+          { lat: 10.8075, lng: 106.7355, label: '🎓 BIS / ISHCMC 國際學校聚落', desc: '胡志明最頂尖國際學校集中區' },
+          { lat: 10.795, lng: 106.7219, label: '🏙️ 地標 81（8 分鐘車程）', desc: '跨西貢橋即達平盛郡與第一郡' }
+        ],
+        onRatesUpdate: () => { renderTable(); renderCf(); }
+      });
+
+      function renderTable() {
+        document.getElementById('price-tbody').innerHTML = ROWS.map(r => `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.area}</td>
+            <td class="price-hl">${shared.fmtMPerSqm(r.unitM, activeCurr)}</td>
+            <td class="green-hl">${shared.fmtBillion(r.minB, activeCurr)} ～ ${shared.fmtBillion(r.maxB, activeCurr)}</td>
+            <td style="color:var(--gold-300);font-weight:700;">${r.rentM}</td>
+            <td style="color:var(--text-sub);">${r.note}</td>
+          </tr>
+        `).join('');
+        document.getElementById('fx-hint').textContent = `匯率基準：1 USD ≈ ${Math.round(shared.rates.VND).toLocaleString()} VND ｜ ${shared.rates.TWD.toFixed(1)} TWD`;
+      }
+
+      function renderCf() {
+        const item = CF.find(x => x.id === activeCf) || CF[0];
+        const annualRentM = item.rentM * 12;
+        const grossYield = item.b > 0 ? ((annualRentM / (item.b * 1000)) * 100).toFixed(2) : '0.00';
+        const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
+        document.getElementById('cf-grid').innerHTML = `
+          <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
+          <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
+        `;
+      }
+
+      document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active'); activeCurr = btn.dataset.pcurr; renderTable();
+        });
+      });
+
+      function renderCfTabs() {
+        document.getElementById('cf-tabs').innerHTML = CF.map(c =>
+          `<button type="button" class="tab-pill ${c.id === activeCf ? 'active' : ''}" data-cf="${c.id}">${c.label}</button>`
+        ).join('');
+        document.querySelectorAll('#cf-tabs .tab-pill').forEach(btn => {
+          btn.addEventListener('click', () => { activeCf = btn.dataset.cf; renderCfTabs(); renderCf(); });
+        });
+      }
+
+      const FAQS = [
+        { q: 'LUMIÈRE Riverside 目前是成屋嗎？外國人可以買二手轉售嗎？', a: '是的，LUMIÈRE Riverside 已於 2023 年底全面交屋並陸續核發粉紅書。外國人可購買具「外國人配額（SPA／外國人粉紅書）」之轉售戶別，江山不動產可為您篩選合法可過戶外國人的精選物件。' },
+        { q: 'East 棟與 West 棟該怎麼選擇？', a: 'East 棟樓高 36 層、面向草田內區與西貢河景觀較幽靜；West 棟樓高 44 層、高樓層可眺望地標 81 與市中心夜景，距離捷運站與主幹道更近。我們可安排兩棟實景戶別現場對比。' },
+        { q: '目前草田區的租金投報率與出租速度如何？', a: '草田是胡志明市外籍高管與國際學校家庭最密集的區域，LUMIÈRE Riverside 因屋齡新、公設完善且緊鄰捷運站，裝潢完善之 1–3 房通常 2–4 週內即可順利出租。' }
+      ];
+      document.getElementById('faq-list').innerHTML = FAQS.map((f, i) => `
+        <details class="faq-item" ${i === 0 ? 'open' : ''}>
+          <summary><span>${f.q}</span></summary>
+          <div class="faq-body">${f.a}</div>
+        </details>
+      `).join('');
+
+      document.getElementById('btn-copy-inquiry').addEventListener('click', () => {
+        shared.copyText('您好，我在越南江山不動產網站看到「LUMIÈRE Riverside」完整專頁，想了解最新釋出戶型、實價行情與看房預約資訊！', '已複製詢問訊息，可直接貼到 LINE 對話框！');
+      });
+
+      renderTable(); renderCfTabs(); renderCf();
+    })();
+  </script>
+</body>
+</html>

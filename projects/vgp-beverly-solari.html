@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vinhomes Grand Park — The Beverly Solari（美式奔放黃金鷹區）｜越南江山不動產</title>
+  <meta name="description" content="Vinhomes Grand Park 第九郡 The Beverly Solari（13 棟・The Oasis／The Tropical／The Sunset）完整繁體中文介紹：美式加州自由風格、黃金老鷹廣場、Rodeo 精品大道與 Vincom 商場為鄰。">
+  <meta name="theme-color" content="#1b2444">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./project-shared.css">
+  <script>
+    (function () {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        if (qs.get('embed') === '1' || window.self !== window.top) document.documentElement.classList.add('is-embedded');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../assets/icons/logo-mark-transparent.png" alt="越南江山不動產" class="brand-mark">
+        <span class="brand-text"><strong>越南江山不動產</strong><small>GIANG SON PROPERTY・精選旗艦專頁</small></span>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn-back-map">‹ 返回公寓地圖</a>
+        <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-header-line">💬 LINE 預約看房</a>
+      </div>
+    </div>
+    <nav class="toc-bar" aria-label="章節導覽">
+      <div class="toc-inner">
+        <a href="#sec-overview" class="toc-pill active">總覽與規格</a>
+        <a href="#sec-gallery" class="toc-pill">實景圖集與棟別</a>
+        <a href="#sec-features" class="toc-pill">社區亮點與公設</a>
+        <a href="#sec-location" class="toc-pill">黃金區位地圖</a>
+        <a href="#sec-price" class="toc-pill">行情參考與租金</a>
+        <a href="#sec-faq" class="toc-pill">常見問答與預約</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="../assets/projects/vgp-beverly-solari/hero.jpg" alt="" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="pill-gold">美式精品成屋</span>
+          <span class="pill-navy">Vinhomes × Mitsubishi</span>
+          <span class="pill-navy">第 9 郡・緊鄰 Vincom 商場</span>
+          <span class="pill-navy">13 棟・三大主題小區</span>
+        </div>
+        <h1>Vinhomes Grand Park<br>The Beverly Solari（美式奔放區）</h1>
+        <p class="hero-sub">以美國加州陽光與自由老鷹精神為靈感，規劃 <strong>The Oasis、The Tropical、The Sunset</strong> 三大小區共 <strong>13 棟 25–39 層高塔</strong>。緊鄰 <strong>Vincom Mega Mall、黃金老鷹廣場與 500 公尺 Rodeo 購物大道</strong>，屬大城中高階美式度假成屋。</p>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <small>成屋市場參考單價</small>
+            <strong>約 48 – 60 百萬越盾 / ㎡</strong>
+          </div>
+          <div class="hero-metric">
+            <small>分區規模與交屋</small>
+            <strong>13 棟（8.78 公頃）・已完工交屋</strong>
+          </div>
+        </div>
+        <div class="hero-ctas">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 LINE 索取最新釋出戶型</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=10.847169,106.845158" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
+          <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn">🚗 Grab 叫車看房</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-zoom="../assets/projects/vgp-beverly-solari/hero.jpg" data-cap="The Beverly Solari 美式都會群、黃金老鷹廣場與河岸大城全景">
+        <img src="../assets/projects/vgp-beverly-solari/hero.jpg" alt="Vinhomes Grand Park — The Beverly Solari（美式奔放黃金鷹區）">
+        <div class="hero-visual-cap">
+          <span>The Beverly Solari — 美式加州風情社區</span>
+          <span class="pill-navy" style="padding:2px 9px;">🔍 點擊放大</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- 1. 總覽 -->
+    <section id="sec-overview" class="block">
+      <div class="sec-kicker">Vinhomes Grand Park · Zone 3 The Beverly Solari</div>
+      <h2 class="sec-title">加州陽光度假美學・步行直達南越最大 Vincom 商場</h2>
+      <p class="sec-lead">The Beverly Solari 坐落大城正核心北側，直接銜接胡志明三環線與 Phước Thiện 大道，並緊貼 2,000㎡ 黃金老鷹廣場（Golden Eagle）與美式 Rodeo 商業大道。建築立面與公設規格全面升級，已完工交屋迎來大批高質感住戶進駐。</p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><small>開發合資</small><strong>Vinhomes × 日本三菱</strong><span>承襲美式西岸豪奢度假靈感・質感大幅升級</span></div>
+        <div class="kpi-box"><small>三大主題小區</small><strong>Oasis・Tropical・Sunset</strong><span>共 13 棟高塔（25–39 層）・約 9,500 戶</span></div>
+        <div class="kpi-box"><small>房型與面積</small><strong>Studio・1PN+・2PN・3PN</strong><span>30㎡ ～ 108㎡・標配大陽台與挑高迎賓廳</span></div>
+        <div class="kpi-box"><small>核心地段優勢</small><strong>緊鄰 Vincom ＆ 黃金鷹廣場</strong><span>步行 2 分鐘即享商場購物與電動巴士總站</span></div>
+      </div>
+    </section>
+
+    <!-- 2. 實景圖集與棟別規格 -->
+    <section id="sec-gallery" class="block">
+      <div class="sec-kicker">Architecture &amp; Towers</div>
+      <h2 class="sec-title">建築實景與分棟規劃總覽</h2>
+      <p class="sec-lead">飽覽 The Beverly Solari 俯瞰雙河大城航拍、熱帶棕櫚度假泳池與綠意中庭景觀。</p>
+
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="media-card" data-zoom="../assets/projects/vgp-beverly-solari/hero.jpg" data-cap="俯瞰東側同奈河、36 公頃公園與高層美式社區群">
+          <img src="../assets/projects/vgp-beverly-solari/hero.jpg" alt="Beverly Solari 臨河大城壯闊航拍" loading="lazy">
+          <div class="media-cap"><strong>Beverly Solari 臨河大城壯闊航拍</strong><span>🔍 點擊放大</span></div>
+        </div>
+        <div class="media-card" data-zoom="../assets/projects/vgp-beverly-solari/pool.jpg" data-cap="椰林環繞的飯店級度假泳池與日光躺椅區">
+          <img src="../assets/projects/vgp-beverly-solari/pool.jpg" alt="加州熱帶風情大型無邊際泳池" loading="lazy">
+          <div class="media-cap"><strong>加州熱帶風情大型無邊際泳池</strong><span>🔍 點擊放大</span></div>
+        </div>
+        <div class="media-card" data-zoom="../assets/projects/vgp-beverly-solari/view.jpg" data-cap="開闊低密度景觀花園與運動草坪">
+          <img src="../assets/projects/vgp-beverly-solari/view.jpg" alt="黃金老鷹主題中庭與綠意步道" loading="lazy">
+          <div class="media-cap"><strong>黃金老鷹主題中庭與綠意步道</strong><span>🔍 點擊放大</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px;color:var(--gold-300);font-size:1.04rem;">🏢 分棟樓高與配置一覽表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>棟別／分區</th><th>樓高配置</th><th>產品與密度</th><th>核心景觀與特色</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>The Oasis 小區（BS11 – BS16）</strong></td><td>30 – 39 層・4 棟</td><td>Studio 至 3 房・搶先完工交屋</td><td>熱帶綠洲泳池主題，靜謐視野開闊</td></tr>
+            <tr><td><strong>The Tropical 小區（BS7 – BS10）</strong></td><td>25 – 30 層・4 棟</td><td>Studio 至 3 房・鄰近 VinBus 總站與學校</td><td>熱帶雨林度假風情，生活動線極為流暢</td></tr>
+            <tr><td><strong>The Sunset 小區（BS1 – BS6）</strong></td><td>25 – 39 層・5 棟</td><td>Studio 至 3 房・緊貼黃金老鷹廣場與 Rodeo 大道</td><td>離 Vincom Mega Mall 最近，夕陽與商場雙景觀</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 社區亮點與公設 -->
+    <section id="sec-features" class="block">
+      <div class="sec-kicker">Lifestyle &amp; Amenities</div>
+      <h2 class="sec-title">核心優勢與專屬公設配套</h2>
+      <div class="grid-3">
+        <div class="card bullet-card">
+          <h3>🦅 黃金老鷹廣場＋500m Rodeo 美式大道</h3>
+          <ul>
+            <li>社區核心打造 2,000㎡ 黃金老鷹地標廣場、湖泊水景與棕櫚大道。</li>
+            <li>長逾 500 公尺的 Rodeo 精品購物街貫穿社區，聚集時尚咖啡、餐廳與品牌店面。</li>
+            <li>下樓即是 Vincom Mega Mall 大型購物中心，全天候冷氣購物餐飲。</li>
+          </ul>
+        </div>
+        <div class="card bullet-card">
+          <h3>🌴 三大熱帶度假泳池與升級交屋質感</h3>
+          <ul>
+            <li>The Oasis、The Tropical 與 The Sunset 各自擁有專屬熱帶椰林大泳池與噴泉水景。</li>
+            <li>迎賓大廳挑高設計、電梯與門禁全面採用臉部辨識智慧系統。</li>
+            <li>相比前兩期 Sapphire 產品，建材與景觀層次顯著躍升。</li>
+          </ul>
+        </div>
+        <div class="card bullet-card">
+          <h3>🛣️ 緊靠三環線與 VinBus 樞紐・增值動能強</h3>
+          <ul>
+            <li>正對大城 VinBus 電動公車核心總站，免自駕也能輕鬆前往捷運 1 號線與市中心。</li>
+            <li>三環線通車將直接放大本區商場人流與租賃吸引力。</li>
+            <li>現已完工交屋，可現場看房直接入住或招租。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 區位與互動地圖 -->
+    <section id="sec-location" class="block">
+      <div class="sec-kicker">Prime Location &amp; Transit</div>
+      <h2 class="sec-title">精準區位與周邊生活圈互動地圖</h2>
+      <p class="sec-lead">雄踞 Vinhomes Grand Park 核心北段，正對 Vincom Mega Mall 商場、黃金老鷹廣場與 VinBus 總站。</p>
+      <div class="loc-grid">
+        <div class="map-box">
+          <div id="loc-map"></div>
+          <div class="map-foot">
+            <span>📍 精準定位：10.847169, 106.845158</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="https://www.google.com/maps/search/?api=1&query=10.847169,106.845158" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
+              <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn" style="padding:6px 12px;font-size:0.78rem;">🚗 Grab 一鍵叫車</a>
+            </div>
+          </div>
+        </div>
+        <div class="card bullet-card">
+          <h3>🚗 核心通勤與生活機能</h3>
+          <ul>
+            <li><strong>步行 1～3 分鐘</strong> — 黃金老鷹廣場、Rodeo 精品商業街、Vincom Mega Mall 與 VinBus 總站。</li>
+            <li><strong>步行 5 分鐘</strong> — 36 公頃中央光雕大公園、人造白沙灘與 VinWonders 樂園。</li>
+            <li><strong>車程 8～10 分鐘</strong> — 胡志明高科技園區（SHTP）與三環線快速交流道。</li>
+            <li><strong>車程 25～30 分鐘</strong> — 快速銜接第二郡守添、市中心第一郡與未來隆城國際機場。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 參考行情與租金試算 -->
+    <section id="sec-price" class="block">
+      <div class="sec-kicker">Market Price &amp; Rental Yield</div>
+      <h2 class="sec-title">各房型參考行情與全現金租金報酬試算</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="filter-pills" id="price-curr-tabs" style="margin:0;">
+          <button type="button" class="tab-pill active" data-pcurr="VND">🇻🇳 越南盾 VND</button>
+          <button type="button" class="tab-pill" data-pcurr="TWD">🇹🇼 新台幣 TWD</button>
+          <button type="button" class="tab-pill" data-pcurr="USD">🇺🇸 美元 USD</button>
+        </div>
+        <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
+          </thead>
+          <tbody id="price-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
+        <div class="filter-pills" id="cf-tabs"></div>
+        <div class="cashflow-grid" id="cf-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ 與聯絡 -->
+    <section id="sec-faq" class="block">
+      <div class="sec-kicker">FAQ &amp; Consultation</div>
+      <h2 class="sec-title">外國人買房常見問答與專人預約</h2>
+      <div class="faq-list" id="faq-list" style="margin-bottom:24px;"></div>
+
+      <div class="consult-card">
+        <img src="../assets/icons/logo-transparent.png" alt="越南江山不動產" class="consult-logo">
+        <h2>預約賞屋「VGP · Beverly Solari」・索取最新出售／出租精選清單</h2>
+        <p>由越南江山不動產一對一中文顧問為您篩選高樓景觀戶、確認外國人產權與買賣流程，並安排胡志明實地看房與後續物業代租代管。</p>
+        <div class="consult-actions">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 加入 LINE 官方帳號（@gsproperty）</a>
+          <button type="button" id="btn-copy-inquiry" class="btn-primary-gold">📋 複製預約詢問訊息</button>
+          <a href="tel:+84359409139" target="_top" class="btn-outline-gold">📞 撥打 +84 359 409 139</a>
+          <a href="../index.html" class="btn-outline-gold js-back-map">🗺️ 回到胡志明公寓大地圖</a>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>免責聲明</strong>
+        本頁所載「VGP · Beverly Solari」之建築規格、參考面積、二手轉售／開發商行情價格與預估月租金係依現行市場公開資訊整理，僅供置產評估參考，不代表未來實際收益保證；實際售價、樓層景觀、裝潢條件、外國人配額與交易稅費悉以實際物件書面資料與正式買賣合約（SPA）為準。
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <a href="../index.html" class="bb-btn">‹ 地圖</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=10.847169,106.845158" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
+      <a href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab js-grab-btn">🚗 Grab</a>
+      <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line">💬 LINE 預約看房</a>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" id="lb-close" class="lb-close" aria-label="關閉">✕</button>
+    <img id="lb-img" src="" alt=""><div id="lb-cap" class="lb-cap"></div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./project-shared.js"></script>
+  <script>
+    (function () {
+      let activeCurr = 'VND';
+      const ROWS = [
+        { name: 'Studio 套房', area: '30 – 35 ㎡', unitM: 55, minB: 1.95, maxB: 2.35, rentM: '7.0 – 9.0 百萬越盾', note: '近商場高顏值套房・年輕租客最愛' },
+        { name: '1 房＋1（1PN+）', area: '46 – 52 ㎡', unitM: 52, minB: 2.45, maxB: 3.05, rentM: '8.5 – 11.5 百萬越盾', note: '多一間彈性書房／次臥・超值首選' },
+        { name: '2 房公寓（2PN／2PN+）', area: '59 – 80 ㎡', unitM: 52, minB: 3.15, maxB: 4.3, rentM: '11.0 – 15.0 百萬越盾', note: '面泳池或老鷹廣場・家庭自住主力' },
+        { name: '3 房邊間（3PN）', area: '81 – 108 ㎡', unitM: 54, minB: 4.4, maxB: 5.9, rentM: '15.0 – 21.0 百萬越盾', note: '大尺度角戶・三代同堂首選' }
+      ];
+      const CF = [
+        { id: 'studio', label: 'Studio 參考（約 21 億）', b: 2.1, rentM: 8 },
+        { id: '1br', label: '1PN+ 參考（約 27 億）', b: 2.7, rentM: 10 },
+        { id: '2br', label: '2 房參考（約 36 億）', b: 3.6, rentM: 13 }
+      ];
+      let activeCf = 'studio';
+
+      const shared = GSProjectShared.initCommon({
+        lat: 10.847169, lng: 106.845158, zoom: 15,
+        pinText: 'VGP · Beverly Solari',
+        pinSub: 'BS1–BS16・黃金老鷹廣場＆Vincom 商場核心',
+        grabTitle: 'The Beverly Solari BS11 - Vinhomes Grand Park',
+        rings: [{ meters: 1200, color: '#dfc57b' }],
+        lines: [
+          { label: '🛣️ 胡志明三環線（貫穿 VGP・加速通車）', color: '#34d399', dashed: false, points: [[10.865, 106.835], [10.8485, 106.8378], [10.838, 106.8372], [10.822, 106.8365]] }
+        ],
+        landmarks: [
+          { lat: 10.8434, lng: 106.8429, label: '🛍️ Vincom Mega Mall Grand Park', type: 'highlight', desc: '南越最大規模 Life-Design 購物中心' },
+          { lat: 10.8396, lng: 106.8455, label: '🌳 36 公頃中央大公園＆VinWonders', type: 'highlight', desc: '光雕公園、人造白沙灘與主題樂園' },
+          { lat: 10.849, lng: 106.8375, label: '🛣️ 胡志明三環線（串聯全城）', desc: '大幅縮短往返市中心與隆城機場車程' },
+          { lat: 10.842, lng: 106.808, label: '💻 胡志明高科技園區（8 分鐘）', desc: 'Samsung、Intel 等跨國科技巨頭聚落' }
+        ],
+        onRatesUpdate: () => { renderTable(); renderCf(); }
+      });
+
+      function renderTable() {
+        document.getElementById('price-tbody').innerHTML = ROWS.map(r => `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.area}</td>
+            <td class="price-hl">${shared.fmtMPerSqm(r.unitM, activeCurr)}</td>
+            <td class="green-hl">${shared.fmtBillion(r.minB, activeCurr)} ～ ${shared.fmtBillion(r.maxB, activeCurr)}</td>
+            <td style="color:var(--gold-300);font-weight:700;">${r.rentM}</td>
+            <td style="color:var(--text-sub);">${r.note}</td>
+          </tr>
+        `).join('');
+        document.getElementById('fx-hint').textContent = `匯率基準：1 USD ≈ ${Math.round(shared.rates.VND).toLocaleString()} VND ｜ ${shared.rates.TWD.toFixed(1)} TWD`;
+      }
+
+      function renderCf() {
+        const item = CF.find(x => x.id === activeCf) || CF[0];
+        const annualRentM = item.rentM * 12;
+        const grossYield = item.b > 0 ? ((annualRentM / (item.b * 1000)) * 100).toFixed(2) : '0.00';
+        const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
+        document.getElementById('cf-grid').innerHTML = `
+          <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
+          <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
+        `;
+      }
+
+      document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active'); activeCurr = btn.dataset.pcurr; renderTable();
+        });
+      });
+
+      function renderCfTabs() {
+        document.getElementById('cf-tabs').innerHTML = CF.map(c =>
+          `<button type="button" class="tab-pill ${c.id === activeCf ? 'active' : ''}" data-cf="${c.id}">${c.label}</button>`
+        ).join('');
+        document.querySelectorAll('#cf-tabs .tab-pill').forEach(btn => {
+          btn.addEventListener('click', () => { activeCf = btn.dataset.cf; renderCfTabs(); renderCf(); });
+        });
+      }
+
+      const FAQS = [
+        { q: 'The Beverly Solari 跟 The Beverly 有什麼不同？', a: 'The Beverly Solari 位於北側靠三環線、VinBus 總站與 Rodeo 大道，單價約 48–60 百萬越盾／㎡；The Beverly 則位於正面向 36 公頃大公園的第一排，採更高一階的度假豪宅交屋標準，單價約 58–75 百萬越盾／㎡。' },
+        { q: 'The Beverly Solari 已經交屋了嗎？', a: '是的！三大主題小區皆已完工並陸續交屋迎來住戶入住，樓下 Vincom Mega Mall 亦已盛大開幕，現在即可實地看房挑戶型。' },
+        { q: '外國人可購買哪些戶型？', a: '從 Studio 到 3 房皆有符合外國人配額之釋出戶別，歡迎聯繫越南江山不動產索取最新可售清單。' }
+      ];
+      document.getElementById('faq-list').innerHTML = FAQS.map((f, i) => `
+        <details class="faq-item" ${i === 0 ? 'open' : ''}>
+          <summary><span>${f.q}</span></summary>
+          <div class="faq-body">${f.a}</div>
+        </details>
+      `).join('');
+
+      document.getElementById('btn-copy-inquiry').addEventListener('click', () => {
+        shared.copyText('您好，我在越南江山不動產網站看到「VGP · Beverly Solari」完整專頁，想了解最新釋出戶型、實價行情與看房預約資訊！', '已複製詢問訊息，可直接貼到 LINE 對話框！');
+      });
+
+      renderTable(); renderCfTabs(); renderCf();
+    })();
+  </script>
+</body>
+</html>
