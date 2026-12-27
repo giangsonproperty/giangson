@@ -166,6 +166,16 @@
     }
     fetchLiveRates(false);
 
+    // 若網址帶有 ?project=xxx 參數，自動聚焦並於主網站內開啟該建案
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const pid = qs.get('project');
+      if (pid && DATA.projects.some((p) => p.id === pid)) {
+        focusProjectOnMap(pid);
+        openProjectModal(pid);
+      }
+    } catch (_) {}
+
     // 淡出啟動畫面
     setTimeout(() => {
       $('#splash').classList.add('done');
@@ -798,15 +808,17 @@
         const cover = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
+        const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
         const tags = (p.tags[state.lang] || p.tags.tw || []).slice(0, 3);
 
         return `
-          <button type="button" class="project-card ${state.selectedProjectId === p.id ? 'active' : ''}" data-id="${p.id}">
+          <button type="button" class="project-card ${p.isFlagship ? 'is-flagship' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}" data-id="${p.id}">
             <div class="project-card-media">
               <img src="${cover}" alt="${Ltext(p.name)}" loading="lazy">
               <div class="card-badges">
                 <span class="badge badge-${p.status}">${statusLabel}</span>
                 <span class="badge badge-dist">${Ltext(p.district)}</span>
+                ${flagshipBadge}
                 ${distBadge}
               </div>
               <div class="card-price-ribbon">
@@ -848,12 +860,13 @@
       renderOfficeMarker();
 
       list.forEach((p) => {
+        const pinText = p.pinLabel ? Ltext(p.pinLabel) : `🏢 ${Ltext(p.name).split('–')[0].trim()}`;
         const icon = L.divIcon({
           className: 'gs-pin-wrap',
-          html: `<div class="gs-pin ${state.selectedProjectId === p.id ? 'active' : ''}">🏢 ${Ltext(p.name).split('–')[0].trim()}</div>`,
+          html: `<div class="gs-pin ${p.isFlagship ? 'is-flagship' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}">${pinText}</div>`,
           iconSize: [0, 0]
         });
-        const marker = L.marker([p.lat, p.lng], { icon }).addTo(markersLayer);
+        const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: p.isFlagship ? 520 : 480 }).addTo(markersLayer);
         marker.on('click', () => {
           focusProjectOnMap(p.id);
           openProjectModal(p.id);
@@ -988,10 +1001,48 @@
   // =========================================================================
   // 4. 建案詳情彈窗與圖片全螢幕燈箱
   // =========================================================================
+  function openEmbeddedBrochure(p, url) {
+    const sheet = $('#project-modal .modal-sheet');
+    if (sheet) sheet.classList.add('modal-sheet-embed');
+    const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
+    const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
+    const safeUrl = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
+
+    $('#modal-body').innerHTML = `
+      <div class="modal-backbar">
+        <button type="button" id="modal-back-btn" class="modal-back-btn">‹ ${backLabel}</button>
+        <span class="modal-back-title">${Ltext(p.name)}</span>
+        <button type="button" id="modal-embed-roi" class="modal-back-btn modal-back-btn-sub">🧮 ${roiLabel}</button>
+      </div>
+      <iframe id="modal-embed-frame" class="embed-brochure-frame" src="${safeUrl}" title="${Ltext(p.name)}"></iframe>
+    `;
+
+    const backBtn = $('#modal-back-btn');
+    if (backBtn) backBtn.addEventListener('click', closeProjectModal);
+    const roiBtn = $('#modal-embed-roi');
+    if (roiBtn) {
+      roiBtn.addEventListener('click', () => {
+        applyProjectToRoi(p);
+        closeProjectModal();
+        window._gsSwitchTab('roi');
+      });
+    }
+    $('#project-modal').hidden = false;
+  }
+
   function openProjectModal(projectId) {
     const p = DATA.projects.find((item) => item.id === projectId);
     if (!p) return;
     state.selectedProjectId = projectId;
+
+    // 若此建案設定為嵌入式完整旗艦專頁，直接於主網站內開啟（頂部與底部導覽列全程保留）
+    if (p.embedDetailUrl) {
+      openEmbeddedBrochure(p, p.embedDetailUrl);
+      return;
+    }
+
+    const sheet = $('#project-modal .modal-sheet');
+    if (sheet) sheet.classList.remove('modal-sheet-embed');
 
     const images = p.images || [];
     const activeImg = images[0] || { src: './assets/icons/og-cover.jpg', caption: { tw: '' } };
@@ -1078,9 +1129,9 @@
           </a>
         </div>
         ${p.detailPageUrl ? `
-        <a href="${p.detailPageUrl}" class="btn-gold-full" style="margin-bottom: 10px;">
+        <button type="button" id="modal-open-flagship" class="btn-gold-full" style="margin-bottom: 10px;">
           <span>📖</span><span>${t('map.btnFullPage')}</span>
-        </a>
+        </button>
         ` : ''}
         <button type="button" id="modal-to-roi" class="btn-outline" style="width:100%;justify-content:center;margin-bottom: 18px;">
           <span>🧮</span><span>${t('map.btnCalc')}</span>
@@ -1137,6 +1188,13 @@
       copyText(msg, t('map.copiedInquiry'));
     });
 
+    const openFlagshipBtn = $('#modal-open-flagship');
+    if (openFlagshipBtn && p.detailPageUrl) {
+      openFlagshipBtn.addEventListener('click', () => {
+        openEmbeddedBrochure(p, p.detailPageUrl);
+      });
+    }
+
     $('#modal-to-roi').addEventListener('click', () => {
       applyProjectToRoi(p);
       closeProjectModal();
@@ -1147,6 +1205,8 @@
   }
 
   function closeProjectModal() {
+    const sheet = $('#project-modal .modal-sheet');
+    if (sheet) sheet.classList.remove('modal-sheet-embed');
     $('#project-modal').hidden = true;
   }
 
@@ -1169,6 +1229,11 @@
     $('#modal-close').addEventListener('click', closeProjectModal);
     $('#project-modal').addEventListener('click', (e) => {
       if (e.target.id === 'project-modal') closeProjectModal();
+    });
+    window.addEventListener('message', (e) => {
+      if (e && e.data && e.data.type === 'GS_CLOSE_MODAL') {
+        closeProjectModal();
+      }
     });
 
     $('#lb-close').addEventListener('click', () => { $('#lightbox').hidden = true; });
@@ -1597,6 +1662,8 @@
         const title = isLine ? t('contact.pwaLineWarnTitle') : (isIos ? t('contact.pwaIosGuideTitle') : t('contact.pwaAndroidGuideTitle'));
         const body  = isLine ? t('contact.pwaLineWarnBody')  : (isIos ? t('contact.pwaIosGuideBody')  : t('contact.pwaAndroidGuideBody'));
 
+        const sheet = $('#project-modal .modal-sheet');
+        if (sheet) sheet.classList.remove('modal-sheet-embed');
         $('#modal-body').innerHTML = `
           <div class="modal-content" style="text-align:center;padding:28px 22px 26px;">
             <img src="./assets/icons/logo-transparent.png" alt="越南江山不動產" style="width:150px;height:auto;margin-bottom:14px;">

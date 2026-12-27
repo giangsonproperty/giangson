@@ -1057,6 +1057,56 @@ input { font: inherit; color: inherit; }
   display: flex;
   flex-direction: column;
 }
+.modal-sheet.modal-sheet-embed {
+  max-width: 1140px;
+  height: 100%;
+}
+.modal-sheet.modal-sheet-embed .modal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 0;
+}
+.modal-sheet.modal-sheet-embed .modal-close {
+  top: 7px;
+  right: 10px;
+  width: 34px;
+  height: 34px;
+}
+.modal-sheet.modal-sheet-embed .modal-backbar {
+  padding-right: 54px;
+}
+.embed-brochure-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: none;
+  background: #0b1121;
+  display: block;
+}
+.modal-back-btn-sub {
+  background: rgba(38, 47, 86, 0.85);
+  border-color: var(--border);
+  font-size: 0.78rem;
+  padding: 5px 10px;
+}
+.badge-flagship {
+  background: linear-gradient(135deg, #f6e6b0 0%, #c59b47 100%);
+  color: #131a31;
+  font-weight: 800;
+}
+.project-card.is-flagship {
+  border-color: rgba(223, 197, 123, 0.52);
+  box-shadow: 0 10px 26px rgba(197, 160, 82, 0.16);
+}
+.gs-pin.is-flagship {
+  background: linear-gradient(135deg, #f3df9e 0%, #c8a04c 100%);
+  color: #131a31;
+  border-color: #fff6d6;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(197, 160, 82, 0.55);
+}
 .modal-backbar {
   display: flex;
   align-items: center;
@@ -2013,6 +2063,9 @@ input[type="range"] {
     border-radius: 0;
     border: none;
   }
+  .modal-sheet.modal-sheet-embed .modal-backbar {
+    padding-right: 12px;
+  }
   .modal-close {
     display: none;
   }
@@ -2522,15 +2575,119 @@ window.GS_DATA = {
   // 3. 公寓建案資料清單（要新增建案時，直接複製一組 { ... } 貼在下面即可）
   projects: [
     {
+      id: 'masteri-ct2-flagship',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'presale',
+      featured: true,
+      isFlagship: true,
+      pinLabel: {
+        tw: '👑 Masteri CT2 旗艦版',
+        cn: '👑 Masteri CT2 旗舰版',
+        en: '👑 Masteri CT2 Full'
+      },
+      name: {
+        tw: 'Masteri CT2 – The Global City（完整旗艦專頁）',
+        cn: 'Masteri CT2 – The Global City（完整旗舰专页）',
+        en: 'Masteri CT2 – The Global City (Full Brochure)'
+      },
+      developer: 'Masterise Homes®',
+      district: {
+        tw: '第二郡',
+        cn: '第二郡',
+        en: 'District 2'
+      },
+      locationText: {
+        tw: '胡志明市・第 2 郡 The Global City（新精準定位）',
+        cn: '胡志明市・第 2 郡 The Global City（新精准定位）',
+        en: 'The Global City, District 2, HCMC'
+      },
+      lat: 10.801482,
+      lng: 106.770348,
+      mapsUrl: 'https://maps.app.goo.gl/mwPTjdujTbTncEvKA',
+      embedDetailUrl: './projects/masteri-ct2.html?embed=1',
+      detailPageUrl: './projects/masteri-ct2.html',
+
+      unitPriceVnd: 110000000,
+      totalPriceMinVnd: 2890000000,
+      totalPriceMaxVnd: 10680000000,
+      areaMinSqm: 25.4,
+      areaMaxSqm: 111.6,
+      defaultCalcAreaSqm: 70,
+      defaultCalcRentVnd: 28000000,
+
+      handover: {
+        tw: '2029年（以合約為準）',
+        cn: '2029年（以合同为准）',
+        en: '2029 (Subject to SPA)'
+      },
+      ownership: {
+        tw: '長期所有權（適用於越南公民）；外國人適用 50 年。',
+        cn: '长期所有权（适用于越南公民）；外国人适用 50 年。',
+        en: 'Freehold for Vietnamese citizens; 50-year leasehold for foreigners.'
+      },
+      scale: {
+        tw: '兩座 25-26 層高的塔樓，一個 5 層高的裙樓，以及兩層地下室。',
+        cn: '两座 25-26 层高的塔楼，一个 5 层高的裙楼，以及两层地下室。',
+        en: 'Two 25–26 storey residential towers, a 5-storey commercial podium, and 2 basements.'
+      },
+      unitTypes: {
+        tw: '套房 ～ 四房（含 7 大格局圖與價目表）',
+        cn: '套房 ～ 四房（含 7 大格局图与价目表）',
+        en: 'Studio – 4BR (7 Layouts & Price Table)'
+      },
+      areaRangeText: '25.4㎡ ～ 111.6㎡',
+      pricePerSqmText: {
+        tw: '110,000,000 越南盾 / ㎡',
+        cn: '110,000,000 越南盾 / ㎡',
+        en: '110,000,000 VND / sqm'
+      },
+      totalPriceRangeText: {
+        tw: '2,890,000,000 ～ 10,680,000,000 越南盾',
+        cn: '2,890,000,000 ～ 10,680,000,000 越南盾',
+        en: '2.89B – 10.68B VND'
+      },
+      tags: {
+        tw: ['7大格局圖', '開盤價目表', '三大付款方案', '26項公設', '有外國人配額'],
+        cn: ['7大格局图', '开盘价目表', '三大付款方案', '26项公设', '有外国人配额'],
+        en: ['7 Floor Plans', 'Price Table', '3 Payment Plans', '26 Amenities', 'Foreign Quota']
+      },
+      summary: {
+        tw: '完整旗艦建案專頁：收錄 15 分鐘生活圈交通、B 棟樓層平面圖、7 大房型互動格局圖、26 項公設、各房型參考均價表、三大付款優惠方案與 30% 自備款資金試算。',
+        cn: '完整旗舰建案专页：收录 15 分钟生活圈交通、B 栋楼层平面图、7 大房型互动格局图、26 项公设、各房型参考均价表、三大付款优惠方案与 30% 自备款资金试算。',
+        en: 'Full flagship brochure with 15-min connectivity, Tower B floor plan, 7 unit layouts, 26 amenities, pricing table, 3 payment policies & cashflow calculator.'
+      },
+      images: [
+        {
+          src: './assets/projects/masteri-ct2/01-fountain-twilight.jpg',
+          caption: {
+            tw: '黃昏音樂噴泉水舞湖景實境示意',
+            cn: '黄昏音乐喷泉水舞湖景实境示意',
+            en: 'Twilight Musical Fountain Lake View'
+          }
+        }
+      ],
+      disclaimer: {
+        tw: '圖面與參考面積依 Masterise Homes 公開資料。總面積（GSA）以牆體中心線計算，室內淨面積（NSA）依室內淨空計算。實際格局、面積與銷售狀態以書面資料為準。',
+        cn: '图面与参考面积依 Masterise Homes 公开资料。总面积（GSA）以墙体中心线计算，室内净面积（NSA）依室内净空计算。实际格局、面積与销售状态以书面资料为准。',
+        en: 'Layouts and reference areas are based on public materials from Masterise Homes.'
+      }
+    },
+    {
       id: 'masteri-ct2-global-city',
       cityId: 'hcmc',
       zoneId: 'q2',
       status: 'presale', // 可填：'presale'(預售屋) | 'construction'(興建中) | 'ready'(成屋)
       featured: true,
+      pinLabel: {
+        tw: '🏢 Masteri CT2 精簡版',
+        cn: '🏢 Masteri CT2 精简版',
+        en: '🏢 Masteri CT2 Brief'
+      },
       name: {
-        tw: 'Masteri CT2 – The Global City',
-        cn: 'Masteri CT2 – The Global City',
-        en: 'Masteri CT2 – The Global City'
+        tw: 'Masteri CT2 – The Global City（精簡簡介版）',
+        cn: 'Masteri CT2 – The Global City（精简简介版）',
+        en: 'Masteri CT2 – The Global City (Brief)'
       },
       developer: 'Masterise Homes®',
       district: {
@@ -2661,17 +2818,17 @@ window.GS_DATA = {
   updates: [
     {
       date: '2026',
-      projectId: 'masteri-ct2-global-city',
-      badge: { tw: '精選預售', cn: '精选预售', en: 'Featured Presale' },
+      projectId: 'masteri-ct2-flagship',
+      badge: { tw: '旗艦完整版', cn: '旗舰完整版', en: 'Full Brochure' },
       title: {
-        tw: 'Masteri CT2 – The Global City 開放外國人配額諮詢',
-        cn: 'Masteri CT2 – The Global City 开放外国人配额咨询',
-        en: 'Masteri CT2 – The Global City Foreign Quota Inquiry Open'
+        tw: 'Masteri CT2 – The Global City 完整建案專頁上線（含格局圖與價目表）',
+        cn: 'Masteri CT2 – The Global City 完整建案专页上线（含格局图与价目表）',
+        en: 'Masteri CT2 – The Global City Full Brochure Now Live'
       },
       desc: {
-        tw: '胡志明第 2 郡核心大城，參考單價約 1.1 億越盾/㎡，套房至四房多元戶型。歡迎聯繫江山不動產索取最新價目表與樓層圖。',
-        cn: '胡志明第 2 郡核心大城，参考单价约 1.1 亿越盾/㎡，套房至四房多元户型。欢迎联系江山不动产索取最新价目表与楼层图。',
-        en: 'Located in District 2 The Global City, starting around 110M VND/sqm from Studio to 4BR. Contact Giang Son Property for latest pricing & floor plans.'
+        tw: '胡志明第 2 郡核心大城，參考單價約 1.1 億越盾/㎡，完整收錄 7 大格局圖、開盤均價表與三大付款優惠方案。點選即可於網站內直接瀏覽！',
+        cn: '胡志明第 2 郡核心大城，参考单价约 1.1 亿越盾/㎡，完整收录 7 大格局图、开盘均价表与三大付款优惠方案。点选即可于网站内直接浏览！',
+        en: 'Located in District 2 The Global City, starting around 110M VND/sqm with 7 floor plans, pricing table & 3 payment plans.'
       }
     }
   ],
@@ -3539,6 +3696,16 @@ window.GS_I18N = {
     }
     fetchLiveRates(false);
 
+    // 若網址帶有 ?project=xxx 參數，自動聚焦並於主網站內開啟該建案
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const pid = qs.get('project');
+      if (pid && DATA.projects.some((p) => p.id === pid)) {
+        focusProjectOnMap(pid);
+        openProjectModal(pid);
+      }
+    } catch (_) {}
+
     // 淡出啟動畫面
     setTimeout(() => {
       $('#splash').classList.add('done');
@@ -4171,15 +4338,17 @@ window.GS_I18N = {
         const cover = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
+        const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
         const tags = (p.tags[state.lang] || p.tags.tw || []).slice(0, 3);
 
         return `
-          <button type="button" class="project-card ${state.selectedProjectId === p.id ? 'active' : ''}" data-id="${p.id}">
+          <button type="button" class="project-card ${p.isFlagship ? 'is-flagship' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}" data-id="${p.id}">
             <div class="project-card-media">
               <img src="${cover}" alt="${Ltext(p.name)}" loading="lazy">
               <div class="card-badges">
                 <span class="badge badge-${p.status}">${statusLabel}</span>
                 <span class="badge badge-dist">${Ltext(p.district)}</span>
+                ${flagshipBadge}
                 ${distBadge}
               </div>
               <div class="card-price-ribbon">
@@ -4221,12 +4390,13 @@ window.GS_I18N = {
       renderOfficeMarker();
 
       list.forEach((p) => {
+        const pinText = p.pinLabel ? Ltext(p.pinLabel) : `🏢 ${Ltext(p.name).split('–')[0].trim()}`;
         const icon = L.divIcon({
           className: 'gs-pin-wrap',
-          html: `<div class="gs-pin ${state.selectedProjectId === p.id ? 'active' : ''}">🏢 ${Ltext(p.name).split('–')[0].trim()}</div>`,
+          html: `<div class="gs-pin ${p.isFlagship ? 'is-flagship' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}">${pinText}</div>`,
           iconSize: [0, 0]
         });
-        const marker = L.marker([p.lat, p.lng], { icon }).addTo(markersLayer);
+        const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: p.isFlagship ? 520 : 480 }).addTo(markersLayer);
         marker.on('click', () => {
           focusProjectOnMap(p.id);
           openProjectModal(p.id);
@@ -4361,10 +4531,48 @@ window.GS_I18N = {
   // =========================================================================
   // 4. 建案詳情彈窗與圖片全螢幕燈箱
   // =========================================================================
+  function openEmbeddedBrochure(p, url) {
+    const sheet = $('#project-modal .modal-sheet');
+    if (sheet) sheet.classList.add('modal-sheet-embed');
+    const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
+    const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
+    const safeUrl = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
+
+    $('#modal-body').innerHTML = `
+      <div class="modal-backbar">
+        <button type="button" id="modal-back-btn" class="modal-back-btn">‹ ${backLabel}</button>
+        <span class="modal-back-title">${Ltext(p.name)}</span>
+        <button type="button" id="modal-embed-roi" class="modal-back-btn modal-back-btn-sub">🧮 ${roiLabel}</button>
+      </div>
+      <iframe id="modal-embed-frame" class="embed-brochure-frame" src="${safeUrl}" title="${Ltext(p.name)}"></iframe>
+    `;
+
+    const backBtn = $('#modal-back-btn');
+    if (backBtn) backBtn.addEventListener('click', closeProjectModal);
+    const roiBtn = $('#modal-embed-roi');
+    if (roiBtn) {
+      roiBtn.addEventListener('click', () => {
+        applyProjectToRoi(p);
+        closeProjectModal();
+        window._gsSwitchTab('roi');
+      });
+    }
+    $('#project-modal').hidden = false;
+  }
+
   function openProjectModal(projectId) {
     const p = DATA.projects.find((item) => item.id === projectId);
     if (!p) return;
     state.selectedProjectId = projectId;
+
+    // 若此建案設定為嵌入式完整旗艦專頁，直接於主網站內開啟（頂部與底部導覽列全程保留）
+    if (p.embedDetailUrl) {
+      openEmbeddedBrochure(p, p.embedDetailUrl);
+      return;
+    }
+
+    const sheet = $('#project-modal .modal-sheet');
+    if (sheet) sheet.classList.remove('modal-sheet-embed');
 
     const images = p.images || [];
     const activeImg = images[0] || { src: './assets/icons/og-cover.jpg', caption: { tw: '' } };
@@ -4451,9 +4659,9 @@ window.GS_I18N = {
           </a>
         </div>
         ${p.detailPageUrl ? `
-        <a href="${p.detailPageUrl}" class="btn-gold-full" style="margin-bottom: 10px;">
+        <button type="button" id="modal-open-flagship" class="btn-gold-full" style="margin-bottom: 10px;">
           <span>📖</span><span>${t('map.btnFullPage')}</span>
-        </a>
+        </button>
         ` : ''}
         <button type="button" id="modal-to-roi" class="btn-outline" style="width:100%;justify-content:center;margin-bottom: 18px;">
           <span>🧮</span><span>${t('map.btnCalc')}</span>
@@ -4510,6 +4718,13 @@ window.GS_I18N = {
       copyText(msg, t('map.copiedInquiry'));
     });
 
+    const openFlagshipBtn = $('#modal-open-flagship');
+    if (openFlagshipBtn && p.detailPageUrl) {
+      openFlagshipBtn.addEventListener('click', () => {
+        openEmbeddedBrochure(p, p.detailPageUrl);
+      });
+    }
+
     $('#modal-to-roi').addEventListener('click', () => {
       applyProjectToRoi(p);
       closeProjectModal();
@@ -4520,6 +4735,8 @@ window.GS_I18N = {
   }
 
   function closeProjectModal() {
+    const sheet = $('#project-modal .modal-sheet');
+    if (sheet) sheet.classList.remove('modal-sheet-embed');
     $('#project-modal').hidden = true;
   }
 
@@ -4542,6 +4759,11 @@ window.GS_I18N = {
     $('#modal-close').addEventListener('click', closeProjectModal);
     $('#project-modal').addEventListener('click', (e) => {
       if (e.target.id === 'project-modal') closeProjectModal();
+    });
+    window.addEventListener('message', (e) => {
+      if (e && e.data && e.data.type === 'GS_CLOSE_MODAL') {
+        closeProjectModal();
+      }
     });
 
     $('#lb-close').addEventListener('click', () => { $('#lightbox').hidden = true; });
@@ -4970,6 +5192,8 @@ window.GS_I18N = {
         const title = isLine ? t('contact.pwaLineWarnTitle') : (isIos ? t('contact.pwaIosGuideTitle') : t('contact.pwaAndroidGuideTitle'));
         const body  = isLine ? t('contact.pwaLineWarnBody')  : (isIos ? t('contact.pwaIosGuideBody')  : t('contact.pwaAndroidGuideBody'));
 
+        const sheet = $('#project-modal .modal-sheet');
+        if (sheet) sheet.classList.remove('modal-sheet-embed');
         $('#modal-body').innerHTML = `
           <div class="modal-content" style="text-align:center;padding:28px 22px 26px;">
             <img src="./assets/icons/logo-transparent.png" alt="越南江山不動產" style="width:150px;height:auto;margin-bottom:14px;">
@@ -4992,6 +5216,6 @@ window.GS_I18N = {
   }
 })();
 
-  </script>
+</script>
 </body>
 </html>

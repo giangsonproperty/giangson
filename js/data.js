@@ -61,15 +61,119 @@ window.GS_DATA = {
   // 3. 公寓建案資料清單（要新增建案時，直接複製一組 { ... } 貼在下面即可）
   projects: [
     {
+      id: 'masteri-ct2-flagship',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'presale',
+      featured: true,
+      isFlagship: true,
+      pinLabel: {
+        tw: '👑 Masteri CT2 旗艦版',
+        cn: '👑 Masteri CT2 旗舰版',
+        en: '👑 Masteri CT2 Full'
+      },
+      name: {
+        tw: 'Masteri CT2 – The Global City（完整旗艦專頁）',
+        cn: 'Masteri CT2 – The Global City（完整旗舰专页）',
+        en: 'Masteri CT2 – The Global City (Full Brochure)'
+      },
+      developer: 'Masterise Homes®',
+      district: {
+        tw: '第二郡',
+        cn: '第二郡',
+        en: 'District 2'
+      },
+      locationText: {
+        tw: '胡志明市・第 2 郡 The Global City（新精準定位）',
+        cn: '胡志明市・第 2 郡 The Global City（新精准定位）',
+        en: 'The Global City, District 2, HCMC'
+      },
+      lat: 10.801482,
+      lng: 106.770348,
+      mapsUrl: 'https://maps.app.goo.gl/mwPTjdujTbTncEvKA',
+      embedDetailUrl: './projects/masteri-ct2.html?embed=1',
+      detailPageUrl: './projects/masteri-ct2.html',
+
+      unitPriceVnd: 110000000,
+      totalPriceMinVnd: 2890000000,
+      totalPriceMaxVnd: 10680000000,
+      areaMinSqm: 25.4,
+      areaMaxSqm: 111.6,
+      defaultCalcAreaSqm: 70,
+      defaultCalcRentVnd: 28000000,
+
+      handover: {
+        tw: '2029年（以合約為準）',
+        cn: '2029年（以合同为准）',
+        en: '2029 (Subject to SPA)'
+      },
+      ownership: {
+        tw: '長期所有權（適用於越南公民）；外國人適用 50 年。',
+        cn: '长期所有权（适用于越南公民）；外国人适用 50 年。',
+        en: 'Freehold for Vietnamese citizens; 50-year leasehold for foreigners.'
+      },
+      scale: {
+        tw: '兩座 25-26 層高的塔樓，一個 5 層高的裙樓，以及兩層地下室。',
+        cn: '两座 25-26 层高的塔楼，一个 5 层高的裙楼，以及两层地下室。',
+        en: 'Two 25–26 storey residential towers, a 5-storey commercial podium, and 2 basements.'
+      },
+      unitTypes: {
+        tw: '套房 ～ 四房（含 7 大格局圖與價目表）',
+        cn: '套房 ～ 四房（含 7 大格局图与价目表）',
+        en: 'Studio – 4BR (7 Layouts & Price Table)'
+      },
+      areaRangeText: '25.4㎡ ～ 111.6㎡',
+      pricePerSqmText: {
+        tw: '110,000,000 越南盾 / ㎡',
+        cn: '110,000,000 越南盾 / ㎡',
+        en: '110,000,000 VND / sqm'
+      },
+      totalPriceRangeText: {
+        tw: '2,890,000,000 ～ 10,680,000,000 越南盾',
+        cn: '2,890,000,000 ～ 10,680,000,000 越南盾',
+        en: '2.89B – 10.68B VND'
+      },
+      tags: {
+        tw: ['7大格局圖', '開盤價目表', '三大付款方案', '26項公設', '有外國人配額'],
+        cn: ['7大格局图', '开盘价目表', '三大付款方案', '26项公设', '有外国人配额'],
+        en: ['7 Floor Plans', 'Price Table', '3 Payment Plans', '26 Amenities', 'Foreign Quota']
+      },
+      summary: {
+        tw: '完整旗艦建案專頁：收錄 15 分鐘生活圈交通、B 棟樓層平面圖、7 大房型互動格局圖、26 項公設、各房型參考均價表、三大付款優惠方案與 30% 自備款資金試算。',
+        cn: '完整旗舰建案专页：收录 15 分钟生活圈交通、B 栋楼层平面图、7 大房型互动格局图、26 项公设、各房型参考均价表、三大付款优惠方案与 30% 自备款资金试算。',
+        en: 'Full flagship brochure with 15-min connectivity, Tower B floor plan, 7 unit layouts, 26 amenities, pricing table, 3 payment policies & cashflow calculator.'
+      },
+      images: [
+        {
+          src: './assets/projects/masteri-ct2/01-fountain-twilight.jpg',
+          caption: {
+            tw: '黃昏音樂噴泉水舞湖景實境示意',
+            cn: '黄昏音乐喷泉水舞湖景实境示意',
+            en: 'Twilight Musical Fountain Lake View'
+          }
+        }
+      ],
+      disclaimer: {
+        tw: '圖面與參考面積依 Masterise Homes 公開資料。總面積（GSA）以牆體中心線計算，室內淨面積（NSA）依室內淨空計算。實際格局、面積與銷售狀態以書面資料為準。',
+        cn: '图面与参考面积依 Masterise Homes 公开资料。总面积（GSA）以墙体中心线计算，室内净面积（NSA）依室内净空计算。实际格局、面積与销售状态以书面资料为准。',
+        en: 'Layouts and reference areas are based on public materials from Masterise Homes.'
+      }
+    },
+    {
       id: 'masteri-ct2-global-city',
       cityId: 'hcmc',
       zoneId: 'q2',
       status: 'presale', // 可填：'presale'(預售屋) | 'construction'(興建中) | 'ready'(成屋)
       featured: true,
+      pinLabel: {
+        tw: '🏢 Masteri CT2 精簡版',
+        cn: '🏢 Masteri CT2 精简版',
+        en: '🏢 Masteri CT2 Brief'
+      },
       name: {
-        tw: 'Masteri CT2 – The Global City',
-        cn: 'Masteri CT2 – The Global City',
-        en: 'Masteri CT2 – The Global City'
+        tw: 'Masteri CT2 – The Global City（精簡簡介版）',
+        cn: 'Masteri CT2 – The Global City（精简简介版）',
+        en: 'Masteri CT2 – The Global City (Brief)'
       },
       developer: 'Masterise Homes®',
       district: {
@@ -200,17 +304,17 @@ window.GS_DATA = {
   updates: [
     {
       date: '2026',
-      projectId: 'masteri-ct2-global-city',
-      badge: { tw: '精選預售', cn: '精选预售', en: 'Featured Presale' },
+      projectId: 'masteri-ct2-flagship',
+      badge: { tw: '旗艦完整版', cn: '旗舰完整版', en: 'Full Brochure' },
       title: {
-        tw: 'Masteri CT2 – The Global City 開放外國人配額諮詢',
-        cn: 'Masteri CT2 – The Global City 开放外国人配额咨询',
-        en: 'Masteri CT2 – The Global City Foreign Quota Inquiry Open'
+        tw: 'Masteri CT2 – The Global City 完整建案專頁上線（含格局圖與價目表）',
+        cn: 'Masteri CT2 – The Global City 完整建案专页上线（含格局图与价目表）',
+        en: 'Masteri CT2 – The Global City Full Brochure Now Live'
       },
       desc: {
-        tw: '胡志明第 2 郡核心大城，參考單價約 1.1 億越盾/㎡，套房至四房多元戶型。歡迎聯繫江山不動產索取最新價目表與樓層圖。',
-        cn: '胡志明第 2 郡核心大城，参考单价约 1.1 亿越盾/㎡，套房至四房多元户型。欢迎联系江山不动产索取最新价目表与楼层图。',
-        en: 'Located in District 2 The Global City, starting around 110M VND/sqm from Studio to 4BR. Contact Giang Son Property for latest pricing & floor plans.'
+        tw: '胡志明第 2 郡核心大城，參考單價約 1.1 億越盾/㎡，完整收錄 7 大格局圖、開盤均價表與三大付款優惠方案。點選即可於網站內直接瀏覽！',
+        cn: '胡志明第 2 郡核心大城，参考单价约 1.1 亿越盾/㎡，完整收录 7 大格局图、开盘均价表与三大付款优惠方案。点选即可于网站内直接浏览！',
+        en: 'Located in District 2 The Global City, starting around 110M VND/sqm with 7 floor plans, pricing table & 3 payment plans.'
       }
     }
   ],
