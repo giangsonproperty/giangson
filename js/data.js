@@ -145,8 +145,8 @@ window.GS_DATA = {
       },
       images: [
         {
-          src: './assets/projects/masteri-ct2/01-fountain-twilight.jpg',
-          caption: { tw: '黃昏音樂噴泉水舞湖景實境示意', cn: '黄昏音乐喷泉水舞湖景实境示意', en: 'Twilight Musical Fountain View' }
+          src: './assets/projects/masteri-ct2/02-exterior-render.png',
+          caption: { tw: 'Masteri CT2 雙塔與商辦裙樓建築外觀透視', cn: 'Masteri CT2 双塔与商办裙楼建筑外观透视', en: 'Masteri CT2 Twin Towers Exterior' }
         }
       ],
       disclaimer: {
@@ -852,7 +852,7 @@ window.GS_DATA = {
         en: 'Greenest front-row zone along the 14-ha Saigon River Park across 7 towers (P1–P7).'
       },
       images: [
-        { src: './assets/projects/vcp-the-park/hero.jpg', caption: { tw: '14 公頃河濱公園夜景噴泉', cn: '14 公顷河滨公园夜景喷泉', en: '14ha Riverside Park Night View' } }
+        { src: './assets/projects/vcp-the-park/hero.webp', caption: { tw: 'The Park P1–P7 臨河完工高塔與 14 公頃公園實景', cn: 'The Park P1–P7 临河完工高塔与 14 公顷公园实景', en: 'The Park P1–P7 Riverfront Towers' } }
       ],
       disclaimer: { tw: '二手轉售與月租行情依市場現況整理，實際依物件景觀與裝潢為準。', cn: '二手转售与月租行情依市场现况整理，实际依物件景观与装潢为准。', en: 'Market estimates; subject to actual unit condition.' }
     },
@@ -962,7 +962,7 @@ window.GS_DATA = {
         en: 'Vietnam’s 461.2m architectural icon integrating 6–40F luxury sky residences with Marriott hotel & Vincom Center.'
       },
       images: [
-        { src: './assets/projects/vcp-landmark-81/hero.jpg', caption: { tw: 'Landmark 81 西貢河畔 461.2m 天際線', cn: 'Landmark 81 西贡河畔 461.2m 天际线', en: 'Landmark 81 Saigon Skyline' } }
+        { src: './assets/projects/vcp-landmark-81/hero.jpg', caption: { tw: 'Landmark 81 461.2m 真實璀璨夜景航拍', cn: 'Landmark 81 461.2m 真实璀璨夜景航拍', en: 'Landmark 81 Real Night View' } }
       ],
       disclaimer: { tw: '二手轉售與月租行情依市場現況整理，實際依樓層景觀與產權類別為準。', cn: '二手转售与月租行情依市场现况整理，实际依楼层景观与产权类别为准。', en: 'Market estimates; subject to floor, view & title type.' }
     },
@@ -1457,7 +1457,7 @@ window.GS_DATA = {
         en: 'Empire City – Tilia Residences by Keppel Land × Tiến Phước × Gaw Capital in District 2, HCMC.'
       },
       images: [
-        { src: './assets/projects/empire-tilia/hero.webp', caption: { tw: 'Empire City – Tilia Residences', cn: 'Empire City – Tilia Residences', en: 'Empire City – Tilia Residences' } }
+        { src: './assets/projects/empire-tilia/hero.jpg', caption: { tw: 'Empire City – Tilia Residences', cn: 'Empire City – Tilia Residences', en: 'Empire City – Tilia Residences' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -1677,7 +1677,7 @@ window.GS_DATA = {
         en: 'The Metropole – The Galleria Residence by SonKim Land × Quốc Lộc Phát in District 2, HCMC.'
       },
       images: [
-        { src: './assets/projects/metropole-galleria/hero.jpg', caption: { tw: 'Metropole – The Galleria Residence', cn: 'Metropole – The Galleria Residence', en: 'The Metropole – The Galleria Residence' } }
+        { src: './assets/projects/metropole-galleria/hero.png', caption: { tw: 'Metropole – The Galleria Residence', cn: 'Metropole – The Galleria Residence', en: 'The Metropole – The Galleria Residence' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -1732,7 +1732,7 @@ window.GS_DATA = {
         en: 'The Metropole – The Crest Residence by SonKim Land × Quốc Lộc Phát in District 2, HCMC.'
       },
       images: [
-        { src: './assets/projects/metropole-crest/hero.jpg', caption: { tw: 'Metropole – The Crest 懸空泳池', cn: 'Metropole – The Crest 懸空泳池', en: 'The Metropole – The Crest Residence' } }
+        { src: './assets/projects/metropole-crest/hero.jpg', caption: { tw: 'Metropole – The Crest 獨棟外觀', cn: 'Metropole – The Crest 独栋外观', en: 'The Metropole – The Crest Residence' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -1787,7 +1787,7 @@ window.GS_DATA = {
         en: 'The Metropole – The Opera Residence by SonKim Land × Quốc Lộc Phát in District 2, HCMC.'
       },
       images: [
-        { src: './assets/projects/metropole-opera/hero.jpg', caption: { tw: 'Metropole – The Opera 河岸歌劇院首排', cn: 'Metropole – The Opera 河岸歌剧院首排', en: 'The Metropole – The Opera Residence' } }
+        { src: './assets/projects/metropole-opera/hero.png', caption: { tw: 'Metropole – The Opera 玻璃雙塔', cn: 'Metropole – The Opera 玻璃双塔', en: 'The Metropole – The Opera Residence' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -1897,7 +1897,7 @@ window.GS_DATA = {
         en: 'The River Thu Thiem by Refico × CII in District 2, HCMC.'
       },
       images: [
-        { src: './assets/projects/the-river-thu-thiem/hero.jpg', caption: { tw: 'The River Thủ Thiêm 臨河度假豪宅', cn: 'The River Thủ Thiêm 臨河度假豪宅', en: 'The River Thu Thiem' } }
+        { src: './assets/projects/the-river-thu-thiem/hero.webp', caption: { tw: 'The River Thủ Thiêm 三塔實景', cn: 'The River Thủ Thiêm 三塔实景', en: 'The River Thu Thiem' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -2172,7 +2172,7 @@ window.GS_DATA = {
         en: 'The Estella An Phu by Keppel Land × Tiến Phước in District 2, HCMC.'
       },
       images: [
-        { src: './assets/projects/the-estella/hero.webp', caption: { tw: 'The Estella 安富大尺度成屋', cn: 'The Estella 安富大尺度现房', en: 'The Estella An Phu' } }
+        { src: './assets/projects/the-estella/hero.jpg', caption: { tw: 'The Estella 安富建築實景', cn: 'The Estella 安富建築实景', en: 'The Estella An Phu' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -2282,7 +2282,7 @@ window.GS_DATA = {
         en: 'Vista Verde by CapitaLand × Thiên Đức in District 2, HCMC.'
       },
       images: [
-        { src: './assets/projects/vista-verde/hero.jpg', caption: { tw: 'Vista Verde 凱德綠意度假社區', cn: 'Vista Verde 凱德绿意度假社区', en: 'Vista Verde' } }
+        { src: './assets/projects/vista-verde/hero.webp', caption: { tw: 'Vista Verde 凱德綠建築外觀', cn: 'Vista Verde 凱德绿建築外观', en: 'Vista Verde' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -2337,7 +2337,7 @@ window.GS_DATA = {
         en: 'DEFINE by CapitaLand by CapitaLand × Thiên Đức in District 2, HCMC.'
       },
       images: [
-        { src: './assets/projects/define/hero.jpg', caption: { tw: 'DEFINE 限量 88 戶私人泳池豪宅', cn: 'DEFINE 限量 88 户私人泳池豪宅', en: 'DEFINE by CapitaLand' } }
+        { src: './assets/projects/define/hero.png', caption: { tw: 'DEFINE 限量 88 戶獨棟外觀', cn: 'DEFINE 限量 88 户独栋外观', en: 'DEFINE by CapitaLand' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -2612,7 +2612,7 @@ window.GS_DATA = {
         en: 'Masteri Thao Dien by Masterise Homes® in District 2, HCMC.'
       },
       images: [
-        { src: './assets/projects/masteri-thao-dien/hero.webp', caption: { tw: 'Masteri Thảo Điền 商場捷運大城', cn: 'Masteri Thảo Điền 商场地铁大城', en: 'Masteri Thao Dien' } }
+        { src: './assets/projects/masteri-thao-dien/hero.jpg', caption: { tw: 'Masteri Thảo Điền 五塔與商場', cn: 'Masteri Thảo Điền 五塔与商场', en: 'Masteri Thao Dien' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -2722,7 +2722,7 @@ window.GS_DATA = {
         en: 'Gateway Thao Dien by SonKim Land × Hamon Developments in District 2, HCMC.'
       },
       images: [
-        { src: './assets/projects/gateway-thao-dien/hero.jpg', caption: { tw: 'Gateway Thảo Điền 精品度假泳池', cn: 'Gateway Thảo Điền 精品度假泳池', en: 'Gateway Thao Dien' } }
+        { src: './assets/projects/gateway-thao-dien/hero.jpg', caption: { tw: 'Gateway Thảo Điền 雙塔外觀', cn: 'Gateway Thảo Điền 双塔外观', en: 'Gateway Thao Dien' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -3052,7 +3052,7 @@ window.GS_DATA = {
         en: 'Phu My Hung Midtown – The Grande (M5) by 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo） in District 7, HCMC.'
       },
       images: [
-        { src: './assets/projects/midtown-grande/hero.jpg', caption: { tw: 'Midtown The Grande 實景', cn: 'Midtown The Grande 实景', en: 'Phu My Hung Midtown – The Grande (M5)' } }
+        { src: './assets/projects/midtown-grande/hero.jpg', caption: { tw: 'Midtown The Grande M5 建築外觀', cn: 'Midtown The Grande M5 建築外观', en: 'Phu My Hung Midtown – The Grande (M5)' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -3107,7 +3107,7 @@ window.GS_DATA = {
         en: 'Phu My Hung Midtown – The Symphony (M6) by 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo） in District 7, HCMC.'
       },
       images: [
-        { src: './assets/projects/midtown-symphony/hero.jpg', caption: { tw: 'Midtown The Symphony 實景', cn: 'Midtown The Symphony 实景', en: 'Phu My Hung Midtown – The Symphony (M6)' } }
+        { src: './assets/projects/midtown-symphony/hero.jpg', caption: { tw: 'Midtown The Symphony M6 實景', cn: 'Midtown The Symphony M6 实景', en: 'Phu My Hung Midtown – The Symphony (M6)' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -3162,7 +3162,7 @@ window.GS_DATA = {
         en: 'Phu My Hung Midtown – The Signature (M7) by 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo） in District 7, HCMC.'
       },
       images: [
-        { src: './assets/projects/midtown-signature/hero.jpg', caption: { tw: 'Midtown The Signature 地標實景', cn: 'Midtown The Signature 地标实景', en: 'Phu My Hung Midtown – The Signature (M7)' } }
+        { src: './assets/projects/midtown-signature/hero.jpg', caption: { tw: 'Midtown The Signature M7 外觀', cn: 'Midtown The Signature M7 外观', en: 'Phu My Hung Midtown – The Signature (M7)' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -3217,7 +3217,7 @@ window.GS_DATA = {
         en: 'Phu My Hung Midtown – The Peak (M8) by 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo） in District 7, HCMC.'
       },
       images: [
-        { src: './assets/projects/midtown-peak/hero.jpg', caption: { tw: 'Midtown The Peak 壓軸旗艦', cn: 'Midtown The Peak 壓軸旗艦', en: 'Phu My Hung Midtown – The Peak (M8)' } }
+        { src: './assets/projects/midtown-peak/hero.jpg', caption: { tw: 'Midtown The Peak M8 壓軸外觀', cn: 'Midtown The Peak M8 壓軸外观', en: 'Phu My Hung Midtown – The Peak (M8)' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
@@ -3327,7 +3327,7 @@ window.GS_DATA = {
         en: 'The Infiniti at Riviera Point by Keppel Land (新加坡) × Tấn Trường in District 7, HCMC.'
       },
       images: [
-        { src: './assets/projects/the-infiniti/hero.jpg', caption: { tw: 'The Infiniti 夏威夷度假成屋', cn: 'The Infiniti 夏威夷度假现房', en: 'The Infiniti at Riviera Point' } }
+        { src: './assets/projects/the-infiniti/hero.jpg', caption: { tw: 'The Infiniti 四塔實景外觀', cn: 'The Infiniti 四塔实景外观', en: 'The Infiniti at Riviera Point' } }
       ],
       disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     },
