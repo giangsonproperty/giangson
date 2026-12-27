@@ -166,9 +166,13 @@
     }
     fetchLiveRates(false);
 
-    // 若網址帶有 ?project=xxx 參數，自動聚焦並於主網站內開啟該建案
+    // 若網址帶有 ?tab=xxx 或 ?project=xxx 參數，自動切換分頁或開啟指定建案
     try {
       const qs = new URLSearchParams(window.location.search);
+      const tabParam = qs.get('tab');
+      if (tabParam && $(`#view-${tabParam}`) && window._gsSwitchTab) {
+        window._gsSwitchTab(tabParam);
+      }
       const pid = qs.get('project');
       if (pid && DATA.projects.some((p) => p.id === pid)) {
         focusProjectOnMap(pid);
@@ -210,6 +214,7 @@
     renderProjectsAndMarkers();
     renderLayersPanel();
     renderMapOverlays();
+    renderAboutSection();
     renderRateSection();
     renderRoiProjectPresets();
     calculateRoi();
@@ -1597,6 +1602,139 @@
         </div>
       </details>
     `).join('');
+  }
+
+  // =========================================================================
+  // 7B. 關於江山精品品牌專頁（支援三語切換）
+  // =========================================================================
+  function renderAboutSection() {
+    const root = $('#about-root');
+    if (!root) return;
+    const a = t('about');
+    if (!a) return;
+
+    const officeUrl = DATA.brand.office.mapsUrl;
+    const lineUrl = DATA.brand.lineUrl;
+
+    root.innerHTML = `
+      <section class="about-hero">
+        <img src="./assets/about/hero-bg.jpg" alt="" class="about-hero-bg">
+        <div class="about-hero-overlay"></div>
+        <div class="about-hero-inner">
+          <img src="./assets/icons/logo-transparent.png" alt="${a.heroTitle}" class="about-hero-logo">
+          <span class="about-eyebrow">${a.eyebrow}</span>
+          <h2>${a.heroTitle}</h2>
+          <p class="about-hero-sub">${a.heroSubtitle}</p>
+          <div class="about-pill-row">
+            ${(a.badges || []).map((b) => `<span class="about-pill">✦ ${b}</span>`).join('')}
+          </div>
+          <div class="about-hero-ctas">
+            <button type="button" class="btn-gold-full about-go-map" style="width:auto;padding:12px 24px;">🗺️ ${a.ctaMap}</button>
+            <a href="${lineUrl}" target="_blank" rel="noopener" class="btn-line-primary" style="padding:12px 22px;">💬 ${a.ctaLine}</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-container about-container">
+        <!-- 江山緣起 + 認識江山 -->
+        <div class="about-story-grid">
+          <article class="about-story-card">
+            <div class="about-story-media">
+              <img src="./assets/about/office-story.jpg" alt="${a.originTitle}" loading="lazy">
+            </div>
+            <div class="about-story-body">
+              <span class="about-kicker">OUR ORIGIN</span>
+              <h3>${a.originTitle}</h3>
+              <div class="about-story-lead">${a.originSubtitle}</div>
+              <p>${a.originBody}</p>
+            </div>
+          </article>
+
+          <article class="about-story-card">
+            <div class="about-story-media about-team-media">
+              <img src="./assets/about/core-team.png" alt="${a.teamCaption}" loading="lazy">
+            </div>
+            <div class="about-story-body">
+              <span class="about-kicker">WHO WE ARE</span>
+              <h3>${a.meetTitle}</h3>
+              <div class="about-story-lead">${a.meetSubtitle}</div>
+              <p>${a.meetBody}</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 四大核心價值 -->
+        <div class="about-values-band">
+          <img src="./assets/about/skyline-bg.jpg" alt="" class="about-band-bg" loading="lazy">
+          <div class="about-band-overlay"></div>
+          <div class="about-band-content">
+            <span class="about-kicker">${a.valuesKicker}</span>
+            <h3 class="about-sec-title">${a.valuesTitle}</h3>
+            <div class="about-values-grid">
+              ${(a.values || []).map((v) => `
+                <div class="about-val-card">
+                  <span class="about-val-num">${v.num}</span>
+                  <h4>${v.title}</h4>
+                  <p>${v.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- 服務範圍 -->
+        <div class="panel-card about-scope-card">
+          <span class="about-kicker">${a.scopeKicker}</span>
+          <h3 class="about-sec-title">${a.scopeTitle}</h3>
+          <p class="panel-desc">${a.scopeDesc}</p>
+          <div class="about-scope-grid">
+            ${(a.scopeItems || []).map((it) => `
+              <div class="about-scope-item">
+                <span class="about-scope-ico">${it.ico}</span>
+                <strong>${it.name}</strong>
+                <small>${it.sub}</small>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 一站式七大管家服務 -->
+        <div class="panel-card about-concierge-card">
+          <span class="about-kicker">${a.conciergeKicker}</span>
+          <h3 class="about-sec-title">${a.conciergeTitle}</h3>
+          <p class="panel-desc">${a.conciergeSub}</p>
+          <div class="about-steps-grid">
+            ${(a.services || []).map((s, idx) => `
+              <div class="about-step-item">
+                <span class="about-step-num">0${idx + 1}</span>
+                <p>${s}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 底部行動呼籲 -->
+        <div class="about-cta-banner">
+          <h3>${a.ctaBannerTitle}</h3>
+          <p>${a.ctaBannerDesc}</p>
+          <div class="about-cta-actions">
+            <button type="button" class="btn-gold-full about-go-map" style="width:auto;padding:12px 22px;">🗺️ ${a.ctaMap}</button>
+            <a href="${lineUrl}" target="_blank" rel="noopener" class="btn-line-primary" style="padding:12px 20px;">💬 ${a.ctaLine}</a>
+            <a href="${officeUrl}" target="_blank" rel="noopener" class="btn-outline" style="padding:12px 18px;">🧭 ${a.ctaOffice}</a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          © 2026 GIANG SON PROPERTY INVESTMENT CO.,LTD ・ 越南江山不動產
+        </footer>
+      </div>
+    `;
+
+    root.querySelectorAll('.about-go-map').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window._gsSwitchTab) window._gsSwitchTab('map');
+      });
+    });
   }
 
   // =========================================================================

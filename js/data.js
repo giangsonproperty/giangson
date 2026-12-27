@@ -472,9 +472,9 @@ window.GS_DATA = {
         cn: '胡志明市・南西贡 阮友寿大道（近富美兴 5 分钟）',
         en: 'Nguyen Huu Tho Blvd, Nha Be (5 min to Phu My Hung)'
       },
-      lat: 10.713996,
-      lng: 106.706683,
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=10.713996,106.706683',
+      lat: 10.713882,
+      lng: 106.705022,
+      mapsUrl: 'https://maps.app.goo.gl/NZWTDbgXw14mvUeH7',
       embedDetailUrl: './projects/celesta-gold.html?embed=1',
       detailPageUrl: './projects/celesta-gold.html',
 

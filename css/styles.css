@@ -1697,6 +1697,310 @@ input[type="range"] {
   font-size: 0.9rem;
 }
 
+/* ---------- 分頁 0：關於江山精品專頁 ---------- */
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  padding: 46px 18px 42px;
+  text-align: center;
+}
+.about-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  filter: saturate(1.1);
+}
+.about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 25%, rgba(38, 47, 86, 0.72) 0%, rgba(16, 23, 44, 0.92) 68%, var(--navy-950) 100%);
+}
+.about-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.about-hero-logo {
+  width: 210px;
+  max-width: 65%;
+  height: auto;
+  margin: 0 auto 12px;
+  display: block;
+}
+.about-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-400);
+  margin-bottom: 6px;
+}
+.about-hero-inner h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  color: var(--gold-300);
+  letter-spacing: 0.08em;
+}
+.about-hero-sub {
+  margin: 0 auto 18px;
+  max-width: 640px;
+  font-size: 0.96rem;
+  color: var(--text-main);
+  opacity: 0.92;
+}
+.about-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.about-pill {
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold-300);
+  background: rgba(25, 35, 67, 0.85);
+  border: 1px solid var(--border-strong);
+}
+.about-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.about-container {
+  max-width: 1060px;
+  padding-top: 26px;
+}
+.about-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold-400);
+  margin-bottom: 6px;
+}
+.about-kicker::before {
+  content: "";
+  width: 16px;
+  height: 2px;
+  background: var(--gold-grad);
+}
+.about-sec-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--gold-300);
+  letter-spacing: 0.04em;
+}
+
+.about-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.about-story-card {
+  background: linear-gradient(160deg, rgba(31, 41, 77, 0.94), rgba(18, 25, 47, 0.97));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 34px rgba(4, 8, 18, 0.42);
+}
+.about-story-media {
+  height: 245px;
+  overflow: hidden;
+  background: #10172c;
+  border-bottom: 1px solid var(--border);
+}
+.about-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.about-team-media {
+  background: #ffffff;
+}
+.about-team-media img {
+  object-fit: cover;
+  object-position: center top;
+}
+.about-story-body {
+  padding: 20px 22px 22px;
+}
+.about-story-body h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  color: var(--gold-300);
+}
+.about-story-lead {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-400);
+  margin-bottom: 10px;
+}
+.about-story-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-sub);
+  line-height: 1.75;
+}
+
+.about-values-band {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  margin-bottom: 22px;
+}
+.about-band-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+}
+.about-band-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, rgba(19, 27, 51, 0.9), rgba(11, 17, 33, 0.95));
+}
+.about-band-content {
+  position: relative;
+  z-index: 2;
+  padding: 26px 22px;
+}
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.about-val-card {
+  background: rgba(15, 22, 43, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.about-val-num {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #131a31;
+  background: var(--gold-grad);
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.about-val-card h4 {
+  margin: 0 0 6px;
+  font-size: 1.06rem;
+  color: var(--gold-300);
+}
+.about-val-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-sub);
+  line-height: 1.65;
+}
+
+.about-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.about-scope-item {
+  background: rgba(12, 18, 34, 0.68);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.about-scope-ico { font-size: 1.7rem; }
+.about-scope-item strong { color: var(--gold-300); font-size: 0.94rem; }
+.about-scope-item small { color: var(--text-sub); font-size: 0.74rem; line-height: 1.35; }
+
+.about-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+.about-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(12, 18, 34, 0.68);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 15px;
+}
+.about-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--gold-grad);
+  color: #131a31;
+  font-weight: 900;
+  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+}
+.about-step-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.about-cta-banner {
+  background: radial-gradient(circle at 50% 0%, #313d6e 0%, #262f56 45%, #151d38 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 26px 20px;
+  text-align: center;
+  margin-top: 6px;
+}
+.about-cta-banner h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  color: var(--gold-300);
+}
+.about-cta-banner p {
+  margin: 0 auto 18px;
+  max-width: 580px;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+.about-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
 /* ---------- 分頁 5：聯絡我們 ---------- */
 .contact-hero-card {
   background: radial-gradient(circle at 50% 0%, #313d6e 0%, #262f56 42%, #151d38 100%);
@@ -1859,7 +2163,7 @@ input[type="range"] {
     background: linear-gradient(180deg, #1b2444 0%, #121a30 100%);
     border-top: 1px solid var(--border);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     box-shadow: 0 -6px 24px rgba(5, 9, 20, 0.45);
   }
   .tab-item {
@@ -1870,13 +2174,22 @@ input[type="range"] {
     gap: 2px;
     min-width: 0;
     padding: 0 2px;
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     font-weight: 600;
     color: var(--text-muted);
     transition: color 0.18s;
   }
-  .tab-item .tab-ico { font-size: 1.2rem; line-height: 1; }
+  .tab-item .tab-ico { font-size: 1.12rem; line-height: 1; }
   .tab-item.active { color: var(--gold-300); }
+
+  .about-story-grid,
+  .about-values-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-scope-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-story-media { height: 210px; }
 
   /* 手機地圖頁：預設顯示地圖，可一鍵切換成列表 */
   .view-map {

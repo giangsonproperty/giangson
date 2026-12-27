@@ -1731,6 +1731,310 @@ input[type="range"] {
   font-size: 0.9rem;
 }
 
+/* ---------- 分頁 0：關於江山精品專頁 ---------- */
+.about-hero {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  padding: 46px 18px 42px;
+  text-align: center;
+}
+.about-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.34;
+  filter: saturate(1.1);
+}
+.about-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 25%, rgba(38, 47, 86, 0.72) 0%, rgba(16, 23, 44, 0.92) 68%, var(--navy-950) 100%);
+}
+.about-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 820px;
+  margin: 0 auto;
+}
+.about-hero-logo {
+  width: 210px;
+  max-width: 65%;
+  height: auto;
+  margin: 0 auto 12px;
+  display: block;
+}
+.about-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--gold-400);
+  margin-bottom: 6px;
+}
+.about-hero-inner h2 {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: clamp(1.7rem, 3.6vw, 2.5rem);
+  color: var(--gold-300);
+  letter-spacing: 0.08em;
+}
+.about-hero-sub {
+  margin: 0 auto 18px;
+  max-width: 640px;
+  font-size: 0.96rem;
+  color: var(--text-main);
+  opacity: 0.92;
+}
+.about-pill-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.about-pill {
+  padding: 5px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--gold-300);
+  background: rgba(25, 35, 67, 0.85);
+  border: 1px solid var(--border-strong);
+}
+.about-hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.about-container {
+  max-width: 1060px;
+  padding-top: 26px;
+}
+.about-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--gold-400);
+  margin-bottom: 6px;
+}
+.about-kicker::before {
+  content: "";
+  width: 16px;
+  height: 2px;
+  background: var(--gold-grad);
+}
+.about-sec-title {
+  margin: 0 0 10px;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--gold-300);
+  letter-spacing: 0.04em;
+}
+
+.about-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.about-story-card {
+  background: linear-gradient(160deg, rgba(31, 41, 77, 0.94), rgba(18, 25, 47, 0.97));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 14px 34px rgba(4, 8, 18, 0.42);
+}
+.about-story-media {
+  height: 245px;
+  overflow: hidden;
+  background: #10172c;
+  border-bottom: 1px solid var(--border);
+}
+.about-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.about-team-media {
+  background: #ffffff;
+}
+.about-team-media img {
+  object-fit: cover;
+  object-position: center top;
+}
+.about-story-body {
+  padding: 20px 22px 22px;
+}
+.about-story-body h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  color: var(--gold-300);
+}
+.about-story-lead {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-400);
+  margin-bottom: 10px;
+}
+.about-story-body p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-sub);
+  line-height: 1.75;
+}
+
+.about-values-band {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  margin-bottom: 22px;
+}
+.about-band-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.28;
+}
+.about-band-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(150deg, rgba(19, 27, 51, 0.9), rgba(11, 17, 33, 0.95));
+}
+.about-band-content {
+  position: relative;
+  z-index: 2;
+  padding: 26px 22px;
+}
+.about-values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  margin-top: 14px;
+}
+.about-val-card {
+  background: rgba(15, 22, 43, 0.82);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.about-val-num {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #131a31;
+  background: var(--gold-grad);
+  padding: 2px 10px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+}
+.about-val-card h4 {
+  margin: 0 0 6px;
+  font-size: 1.06rem;
+  color: var(--gold-300);
+}
+.about-val-card p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-sub);
+  line-height: 1.65;
+}
+
+.about-scope-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+.about-scope-item {
+  background: rgba(12, 18, 34, 0.68);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.about-scope-ico { font-size: 1.7rem; }
+.about-scope-item strong { color: var(--gold-300); font-size: 0.94rem; }
+.about-scope-item small { color: var(--text-sub); font-size: 0.74rem; line-height: 1.35; }
+
+.about-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 12px;
+}
+.about-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: rgba(12, 18, 34, 0.68);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 15px;
+}
+.about-step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--gold-grad);
+  color: #131a31;
+  font-weight: 900;
+  font-size: 0.82rem;
+  display: grid;
+  place-items: center;
+}
+.about-step-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  line-height: 1.55;
+}
+
+.about-cta-banner {
+  background: radial-gradient(circle at 50% 0%, #313d6e 0%, #262f56 45%, #151d38 100%);
+  border: 1px solid var(--border-strong);
+  border-radius: 18px;
+  padding: 26px 20px;
+  text-align: center;
+  margin-top: 6px;
+}
+.about-cta-banner h3 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  color: var(--gold-300);
+}
+.about-cta-banner p {
+  margin: 0 auto 18px;
+  max-width: 580px;
+  color: var(--text-sub);
+  font-size: 0.9rem;
+}
+.about-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
 /* ---------- 分頁 5：聯絡我們 ---------- */
 .contact-hero-card {
   background: radial-gradient(circle at 50% 0%, #313d6e 0%, #262f56 42%, #151d38 100%);
@@ -1893,7 +2197,7 @@ input[type="range"] {
     background: linear-gradient(180deg, #1b2444 0%, #121a30 100%);
     border-top: 1px solid var(--border);
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     box-shadow: 0 -6px 24px rgba(5, 9, 20, 0.45);
   }
   .tab-item {
@@ -1904,13 +2208,22 @@ input[type="range"] {
     gap: 2px;
     min-width: 0;
     padding: 0 2px;
-    font-size: 0.7rem;
+    font-size: 0.65rem;
     font-weight: 600;
     color: var(--text-muted);
     transition: color 0.18s;
   }
-  .tab-item .tab-ico { font-size: 1.2rem; line-height: 1; }
+  .tab-item .tab-ico { font-size: 1.12rem; line-height: 1; }
   .tab-item.active { color: var(--gold-300); }
+
+  .about-story-grid,
+  .about-values-grid {
+    grid-template-columns: 1fr;
+  }
+  .about-scope-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-story-media { height: 210px; }
 
   /* 手機地圖頁：預設顯示地圖，可一鍵切換成列表 */
   .view-map {
@@ -2112,6 +2425,7 @@ input[type="range"] {
 
     <!-- 電腦版上方主導覽 -->
     <nav class="desktop-nav" aria-label="主選單">
+      <button type="button" class="nav-pill" data-tab="about"><span class="ico">🏛️</span><span data-i18n="tabs.about">關於江山</span></button>
       <button type="button" class="nav-pill active" data-tab="map"><span class="ico">🗺️</span><span data-i18n="tabs.map">公寓地圖</span></button>
       <button type="button" class="nav-pill" data-tab="rate"><span class="ico">💱</span><span data-i18n="tabs.rate">匯率換算</span></button>
       <button type="button" class="nav-pill" data-tab="roi"><span class="ico">🧮</span><span data-i18n="tabs.roi">投報試算</span></button>
@@ -2129,6 +2443,11 @@ input[type="range"] {
 
   <!-- 主內容區域 -->
   <main class="workspace">
+    <!-- ==================== 分頁 0：關於江山 ==================== -->
+    <section id="view-about" class="view view-scroll" hidden aria-label="關於江山">
+      <div id="about-root"></div>
+    </section>
+
     <!-- ==================== 分頁 1：公寓地圖 ==================== -->
     <section id="view-map" class="view view-map active" aria-label="公寓地圖">
       <aside id="map-sidebar" class="sidebar">
@@ -2466,8 +2785,9 @@ input[type="range"] {
     </section>
   </main>
 
-  <!-- 手機版底部 5 大功能導覽列 -->
+  <!-- 手機版底部 6 大功能導覽列 -->
   <nav class="tabbar" aria-label="手機功能列">
+    <button type="button" class="tab-item" data-tab="about"><span class="tab-ico">🏛️</span><span data-i18n="tabs.about">關於江山</span></button>
     <button type="button" class="tab-item active" data-tab="map"><span class="tab-ico">🗺️</span><span data-i18n="tabs.map">公寓地圖</span></button>
     <button type="button" class="tab-item" data-tab="rate"><span class="tab-ico">💱</span><span data-i18n="tabs.rate">匯率換算</span></button>
     <button type="button" class="tab-item" data-tab="roi"><span class="tab-ico">🧮</span><span data-i18n="tabs.roi">投報試算</span></button>
@@ -2989,9 +3309,9 @@ window.GS_DATA = {
         cn: '胡志明市・南西贡 阮友寿大道（近富美兴 5 分钟）',
         en: 'Nguyen Huu Tho Blvd, Nha Be (5 min to Phu My Hung)'
       },
-      lat: 10.713996,
-      lng: 106.706683,
-      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=10.713996,106.706683',
+      lat: 10.713882,
+      lng: 106.705022,
+      mapsUrl: 'https://maps.app.goo.gl/NZWTDbgXw14mvUeH7',
       embedDetailUrl: './projects/celesta-gold.html?embed=1',
       detailPageUrl: './projects/celesta-gold.html',
 
@@ -3233,11 +3553,60 @@ window.GS_I18N = {
     appTitle: '越南江山不動產｜精選公寓地圖與置產工具',
     loading: '載入精選公寓地圖…',
     tabs: {
+      about: '關於江山',
       map: '公寓地圖',
       rate: '匯率換算',
       roi: '投報試算',
       guide: '買房須知',
       contact: '聯絡我們'
+    },
+    about: {
+      eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
+      heroTitle: '越南江山不動產',
+      heroSubtitle: '真正站在買方立場・嚴格審核法規安全・胡志明市第一郡一站式置產管家',
+      ctaMap: '探索胡志明精選公寓地圖',
+      ctaLine: 'LINE 官方顧問諮詢',
+      badges: ['深耕胡志明第一郡', '嚴審法規零孤兒', '中・英・越三語團隊'],
+      originTitle: '江山緣起',
+      originSubtitle: '守護海外置產安全，杜絕海外孤兒',
+      originBody: '近幾年由於越南房地產起飛，房地產業者雨後春筍般冒出，卻又於疫情期間消失，導致許多的越南海外孤兒產生。然而一般大眾沒有能力具備繁瑣的房地產相關法律知識，在海外的投資者往往處於弱勢地位，經常付出許多不必要的時間、精力與金錢。針對這種狀況，建立了江山不動產——一個真正站在買方立場上保護消費者利益，同時保障在越南房地產買賣安全、合法的負責任專業業者。',
+      meetTitle: '認識江山',
+      meetSubtitle: '實戰投資人團隊・胡志明第一郡實體據點',
+      meetBody: '我們是由一群擁有豐富越南房地產實戰經驗的投資人團隊成立，紮根越南多年。透過團隊對於越南房地產多年洞悉觀察，我們有信心為各位海外投資者提供專業而優質的越南房地產一站式管家服務，並於胡志明市第一郡（Citilight Tower）設有辦事處，隨時陪伴客戶實地看房與後續物業管理。',
+      teamCaption: '江山不動產核心專業團隊',
+      valuesKicker: 'CORE VALUES',
+      valuesTitle: '江山核心價值與經營理念',
+      values: [
+        { num: '01', title: '專業審核', desc: '展現「追求完美」之企業精神，為客戶提供優質越南物業，嚴格審核建案法律文件及建築狀況，將客戶的投資風險降至最低。' },
+        { num: '02', title: '創新求變', desc: '不斷創新、培育業界最出色的專業與管理人才，積極開拓多元服務範疇、樹立最受信賴的品牌形象，帶給客戶更明智的投資選擇。' },
+        { num: '03', title: '誠信正直', desc: '誠信正直為江山人最重要的理念，我們秉持誠信理性從事所有業務活動，樹立優秀企業形象，朝永續經營目標邁進。' },
+        { num: '04', title: '共贏共生', desc: '無論售前或售後都著重整體服務素質，永遠站在客戶角度解決問題、提供完善售後保障，為客戶創造長期資產價值，與客戶共贏共生。' }
+      ],
+      scopeKicker: 'SERVICE SCOPE',
+      scopeTitle: '多元物業服務範圍',
+      scopeDesc: '江山不動產專營越南多樣化優質物業，一應俱全，為客戶帶來最豐富的房源選擇及穩健投資機遇：',
+      scopeItems: [
+        { ico: '🏙️', name: '公寓住宅', sub: '胡志明精選預售＆成屋' },
+        { ico: '🏪', name: '精品商舖', sub: '核心商圈店面資產' },
+        { ico: '🏢', name: '商辦空間', sub: '企業進駐與收益商辦' },
+        { ico: '🗺️', name: '土地項目', sub: '潛力重劃區土地評估' },
+        { ico: '🏛️', name: '全幢物業', sub: '高資產客群整棟配置' }
+      ],
+      conciergeKicker: 'ONE-STOP CONCIERGE',
+      conciergeTitle: '一站式管家・七大服務讓您輕鬆投資',
+      conciergeSub: '讓海外買家在家即可輕鬆坐享越南置產豐碩成果，從選房、開戶到交屋代租全程無須煩惱：',
+      services: [
+        '免費諮詢及配合客戶預算精準配對越南物業',
+        '專業項目導覽、胡志明實地考察與協助越南銀行開戶',
+        '妥善安排各項買賣合約（SPA）、外國人申請文件等法規資料',
+        '購屋後的付款進度提醒、協助匯款與交屋驗屋點交',
+        '妥善安排交屋後的室內裝潢、代租與長期物業代管服務',
+        '定期回報區域行情與資產評估，達標可協助代理轉售物業',
+        '提供中文、英文、越文等多國語言專屬顧問無障礙服務'
+      ],
+      ctaBannerTitle: '準備好開始您的越南置產之旅了嗎？',
+      ctaBannerDesc: '先打開胡志明精選公寓地圖比較各大重劃區與最新旗艦建案，或直接加 LINE 與江山第一郡團隊一對一討論！',
+      ctaOffice: '導航至第一郡辦公室'
     },
     status: {
       all: '全部狀態',
@@ -3456,11 +3825,60 @@ window.GS_I18N = {
     appTitle: '越南江山不动产｜精选公寓地图与置产工具',
     loading: '载入精选公寓地图…',
     tabs: {
+      about: '关于江山',
       map: '公寓地图',
       rate: '汇率换算',
       roi: '投报试算',
       guide: '买房须知',
       contact: '联系我们'
+    },
+    about: {
+      eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
+      heroTitle: '越南江山不动产',
+      heroSubtitle: '真正站在买方立场・严格审核法规安全・胡志明市第一郡一站式置产管家',
+      ctaMap: '探索胡志明精选公寓地图',
+      ctaLine: 'LINE 官方顾问咨询',
+      badges: ['深耕胡志明第一郡', '严审法规零孤儿', '中・英・越三语团队'],
+      originTitle: '江山缘起',
+      originSubtitle: '守护海外置产安全，杜绝海外孤儿',
+      originBody: '近几年由于越南房地产起飞，房地产从业者雨后春笋般冒出，却又于疫情期间消失，导致许多越南海外孤儿产生。一般大众难以具备繁琐的房地产法律知识，海外投资者往往处于弱势地位。针对这种状况，建立了江山不动产——真正站在买方立场保护消费者利益，同时保障越南房地产买卖安全、合法的负责任专业团队。',
+      meetTitle: '认识江山',
+      meetSubtitle: '实战投资人团队・胡志明第一郡实体据点',
+      meetBody: '我们由一群拥有丰富越南房地产实战经验的投资人团队成立，扎根越南多年。透过团队对越南房地产多年洞悉观察，我们有信心为海外投资者提供专业优质的一站式管家服务，并于胡志明市第一郡（Citilight Tower）设有办事处。',
+      teamCaption: '江山不动产核心专业团队',
+      valuesKicker: 'CORE VALUES',
+      valuesTitle: '江山核心价值与经营理念',
+      values: [
+        { num: '01', title: '专业审核', desc: '展现“追求完美”之企业精神，严格审核建案法律文件及建筑状况，将客户的投资风险降至最低。' },
+        { num: '02', title: '创新求变', desc: '不断创新、培育业内最出色的专业与管理人员，积极开拓多元服务范畴，带给客户更明智的投资选择。' },
+        { num: '03', title: '诚信正直', desc: '诚信正直为江山人最重要的理念，秉持诚信理性从事所有业务活动，创造永续经营的目标。' },
+        { num: '04', title: '共赢共生', desc: '无论售前或售后都注重整体服务素质，以客户角度解决问题，为客户创造价值，与客户共赢共生。' }
+      ],
+      scopeKicker: 'SERVICE SCOPE',
+      scopeTitle: '多元物业服务范围',
+      scopeDesc: '江山不动产专营越南多样化优质物业，为客户带来丰富房源选择及投资机遇：',
+      scopeItems: [
+        { ico: '🏙️', name: '公寓住宅', sub: '胡志明精选预售＆现房' },
+        { ico: '🏪', name: '精品商铺', sub: '核心商圈店面资产' },
+        { ico: '🏢', name: '商办空间', sub: '企业进驻与收益商办' },
+        { ico: '🗺️', name: '土地项目', sub: '潜力重划区土地评估' },
+        { ico: '🏛️', name: '全幢物业', sub: '高资产客群整栋配置' }
+      ],
+      conciergeKicker: 'ONE-STOP CONCIERGE',
+      conciergeTitle: '一站式管家・七大服务让您轻松投资',
+      conciergeSub: '让海外买家在家即可轻松享受投资成果，从选房、开户到交房代租全程无须烦恼：',
+      services: [
+        '免费咨询及配合客户预算精准配对越南物业',
+        '专业项目导览、实地考察与协助越南银行开户',
+        '安排各项买卖合同（SPA）、申请文件等资料',
+        '购房后的付款进度提醒、协助付款与交房点交',
+        '妥善安排交房后的装潢、代租、代管服务',
+        '定期回报项目评估，达标可代理出售物业',
+        '提供中文、英文、越文等多国语言专属服务'
+      ],
+      ctaBannerTitle: '准备好开始您的越南置产之旅了吗？',
+      ctaBannerDesc: '先打开胡志明精选公寓地图比较各大重划区与旗舰楼盘，或直接加 LINE 与江山第一郡团队一对一交流！',
+      ctaOffice: '导航至第一郡办公室'
     },
     status: {
       all: '全部状态',
@@ -3679,11 +4097,60 @@ window.GS_I18N = {
     appTitle: 'Giang Son Property | Vietnam Condo Map & Investment Toolkit',
     loading: 'Loading Premier Condo Map…',
     tabs: {
+      about: 'About Us',
       map: 'Condo Map',
       rate: 'Currency',
       roi: 'ROI Calc',
       guide: 'Buyer Guide',
       contact: 'Contact'
+    },
+    about: {
+      eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
+      heroTitle: 'Giang Son Property Vietnam',
+      heroSubtitle: 'Buyer-First Integrity • Rigorous Legal Due Diligence • One-Stop Property Concierge in District 1, HCMC',
+      ctaMap: 'Explore HCMC Condo Map',
+      ctaLine: 'Consult via LINE',
+      badges: ['District 1 HCMC Office', 'Strict Legal Vetting', 'CN / EN / VN Team'],
+      originTitle: 'Our Origin',
+      originSubtitle: 'Protecting Overseas Buyers with Legal Certainty',
+      originBody: 'During Vietnam’s real estate boom, many agencies appeared rapidly and vanished during market shifts, leaving overseas buyers stranded. Navigating foreign property regulations alone often costs unnecessary time, effort, and capital. Giang Son Property was founded to stand strictly on the buyer’s side—safeguarding client interests and ensuring every transaction is transparent, compliant, and secure.',
+      meetTitle: 'Who We Are',
+      meetSubtitle: 'Seasoned Vietnam Investors • Physical Office in District 1',
+      meetBody: 'Founded by a team of seasoned investors rooted in Vietnam for years, we combine deep local market insight with an international service mindset. From our Ho Chi Minh City District 1 office (Citilight Tower), we deliver trusted one-stop concierge services from acquisition to leasing and resale.',
+      teamCaption: 'Giang Son Property Core Advisory Team',
+      valuesKicker: 'CORE VALUES',
+      valuesTitle: 'Core Values & Philosophy',
+      values: [
+        { num: '01', title: 'Rigorous Vetting', desc: 'Pursuing excellence by thoroughly reviewing developer legal documentation and construction quality to minimize investment risk.' },
+        { num: '02', title: 'Continuous Innovation', desc: 'Cultivating top industry talent and expanding end-to-end services so clients make smarter, better-informed property decisions.' },
+        { num: '03', title: 'Integrity First', desc: 'Honesty and transparency guide every advisory decision, building lasting trust and sustainable partnerships.' },
+        { num: '04', title: 'Mutual Success', desc: 'Prioritizing both pre-sale and after-sale excellence—solving challenges from the client’s perspective to grow long-term asset value.' }
+      ],
+      scopeKicker: 'SERVICE SCOPE',
+      scopeTitle: 'Property Categories We Cover',
+      scopeDesc: 'We curate diverse real estate opportunities across Vietnam to match every lifestyle and investment mandate:',
+      scopeItems: [
+        { ico: '🏙️', name: 'Condominiums', sub: 'Presale & ready luxury units' },
+        { ico: '🏪', name: 'Retail Shophouses', sub: 'Prime commercial storefronts' },
+        { ico: '🏢', name: 'Office Spaces', sub: 'Corporate & yield offices' },
+        { ico: '🗺️', name: 'Land Plots', sub: 'Strategic growth corridors' },
+        { ico: '🏛️', name: 'Whole Buildings', sub: 'Institutional & family assets' }
+      ],
+      conciergeKicker: 'ONE-STOP CONCIERGE',
+      conciergeTitle: '7 End-to-End Concierge Services',
+      conciergeSub: 'Invest effortlessly from overseas while our local District 1 team handles every milestone:',
+      services: [
+        'Complimentary consultation & tailored property matching to your budget',
+        'Private project tours, on-site inspections & Vietnam bank account setup',
+        'Complete SPA contract coordination & foreign-buyer documentation',
+        'Payment schedule reminders, remittance guidance & handover inspection',
+        'Post-handover interior furnishing, tenant leasing & full property management',
+        'Periodic market valuation updates & resale brokerage when target ROI is met',
+        'Dedicated trilingual advisory in Chinese, English, and Vietnamese'
+      ],
+      ctaBannerTitle: 'Ready to Explore Ho Chi Minh City Real Estate?',
+      ctaBannerDesc: 'Browse our interactive condo map to compare prime districts and flagship projects, or message our District 1 advisors directly on LINE.',
+      ctaOffice: 'Navigate to District 1 Office'
     },
     status: {
       all: 'All Status',
@@ -4066,9 +4533,13 @@ window.GS_I18N = {
     }
     fetchLiveRates(false);
 
-    // 若網址帶有 ?project=xxx 參數，自動聚焦並於主網站內開啟該建案
+    // 若網址帶有 ?tab=xxx 或 ?project=xxx 參數，自動切換分頁或開啟指定建案
     try {
       const qs = new URLSearchParams(window.location.search);
+      const tabParam = qs.get('tab');
+      if (tabParam && $(`#view-${tabParam}`) && window._gsSwitchTab) {
+        window._gsSwitchTab(tabParam);
+      }
       const pid = qs.get('project');
       if (pid && DATA.projects.some((p) => p.id === pid)) {
         focusProjectOnMap(pid);
@@ -4110,6 +4581,7 @@ window.GS_I18N = {
     renderProjectsAndMarkers();
     renderLayersPanel();
     renderMapOverlays();
+    renderAboutSection();
     renderRateSection();
     renderRoiProjectPresets();
     calculateRoi();
@@ -5497,6 +5969,139 @@ window.GS_I18N = {
         </div>
       </details>
     `).join('');
+  }
+
+  // =========================================================================
+  // 7B. 關於江山精品品牌專頁（支援三語切換）
+  // =========================================================================
+  function renderAboutSection() {
+    const root = $('#about-root');
+    if (!root) return;
+    const a = t('about');
+    if (!a) return;
+
+    const officeUrl = DATA.brand.office.mapsUrl;
+    const lineUrl = DATA.brand.lineUrl;
+
+    root.innerHTML = `
+      <section class="about-hero">
+        <img src="./assets/about/hero-bg.jpg" alt="" class="about-hero-bg">
+        <div class="about-hero-overlay"></div>
+        <div class="about-hero-inner">
+          <img src="./assets/icons/logo-transparent.png" alt="${a.heroTitle}" class="about-hero-logo">
+          <span class="about-eyebrow">${a.eyebrow}</span>
+          <h2>${a.heroTitle}</h2>
+          <p class="about-hero-sub">${a.heroSubtitle}</p>
+          <div class="about-pill-row">
+            ${(a.badges || []).map((b) => `<span class="about-pill">✦ ${b}</span>`).join('')}
+          </div>
+          <div class="about-hero-ctas">
+            <button type="button" class="btn-gold-full about-go-map" style="width:auto;padding:12px 24px;">🗺️ ${a.ctaMap}</button>
+            <a href="${lineUrl}" target="_blank" rel="noopener" class="btn-line-primary" style="padding:12px 22px;">💬 ${a.ctaLine}</a>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-container about-container">
+        <!-- 江山緣起 + 認識江山 -->
+        <div class="about-story-grid">
+          <article class="about-story-card">
+            <div class="about-story-media">
+              <img src="./assets/about/office-story.jpg" alt="${a.originTitle}" loading="lazy">
+            </div>
+            <div class="about-story-body">
+              <span class="about-kicker">OUR ORIGIN</span>
+              <h3>${a.originTitle}</h3>
+              <div class="about-story-lead">${a.originSubtitle}</div>
+              <p>${a.originBody}</p>
+            </div>
+          </article>
+
+          <article class="about-story-card">
+            <div class="about-story-media about-team-media">
+              <img src="./assets/about/core-team.png" alt="${a.teamCaption}" loading="lazy">
+            </div>
+            <div class="about-story-body">
+              <span class="about-kicker">WHO WE ARE</span>
+              <h3>${a.meetTitle}</h3>
+              <div class="about-story-lead">${a.meetSubtitle}</div>
+              <p>${a.meetBody}</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- 四大核心價值 -->
+        <div class="about-values-band">
+          <img src="./assets/about/skyline-bg.jpg" alt="" class="about-band-bg" loading="lazy">
+          <div class="about-band-overlay"></div>
+          <div class="about-band-content">
+            <span class="about-kicker">${a.valuesKicker}</span>
+            <h3 class="about-sec-title">${a.valuesTitle}</h3>
+            <div class="about-values-grid">
+              ${(a.values || []).map((v) => `
+                <div class="about-val-card">
+                  <span class="about-val-num">${v.num}</span>
+                  <h4>${v.title}</h4>
+                  <p>${v.desc}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <!-- 服務範圍 -->
+        <div class="panel-card about-scope-card">
+          <span class="about-kicker">${a.scopeKicker}</span>
+          <h3 class="about-sec-title">${a.scopeTitle}</h3>
+          <p class="panel-desc">${a.scopeDesc}</p>
+          <div class="about-scope-grid">
+            ${(a.scopeItems || []).map((it) => `
+              <div class="about-scope-item">
+                <span class="about-scope-ico">${it.ico}</span>
+                <strong>${it.name}</strong>
+                <small>${it.sub}</small>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 一站式七大管家服務 -->
+        <div class="panel-card about-concierge-card">
+          <span class="about-kicker">${a.conciergeKicker}</span>
+          <h3 class="about-sec-title">${a.conciergeTitle}</h3>
+          <p class="panel-desc">${a.conciergeSub}</p>
+          <div class="about-steps-grid">
+            ${(a.services || []).map((s, idx) => `
+              <div class="about-step-item">
+                <span class="about-step-num">0${idx + 1}</span>
+                <p>${s}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- 底部行動呼籲 -->
+        <div class="about-cta-banner">
+          <h3>${a.ctaBannerTitle}</h3>
+          <p>${a.ctaBannerDesc}</p>
+          <div class="about-cta-actions">
+            <button type="button" class="btn-gold-full about-go-map" style="width:auto;padding:12px 22px;">🗺️ ${a.ctaMap}</button>
+            <a href="${lineUrl}" target="_blank" rel="noopener" class="btn-line-primary" style="padding:12px 20px;">💬 ${a.ctaLine}</a>
+            <a href="${officeUrl}" target="_blank" rel="noopener" class="btn-outline" style="padding:12px 18px;">🧭 ${a.ctaOffice}</a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          © 2026 GIANG SON PROPERTY INVESTMENT CO.,LTD ・ 越南江山不動產
+        </footer>
+      </div>
+    `;
+
+    root.querySelectorAll('.about-go-map').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (window._gsSwitchTab) window._gsSwitchTab('map');
+      });
+    });
   }
 
   // =========================================================================

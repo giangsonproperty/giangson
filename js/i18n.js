@@ -8,11 +8,60 @@ window.GS_I18N = {
     appTitle: '越南江山不動產｜精選公寓地圖與置產工具',
     loading: '載入精選公寓地圖…',
     tabs: {
+      about: '關於江山',
       map: '公寓地圖',
       rate: '匯率換算',
       roi: '投報試算',
       guide: '買房須知',
       contact: '聯絡我們'
+    },
+    about: {
+      eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
+      heroTitle: '越南江山不動產',
+      heroSubtitle: '真正站在買方立場・嚴格審核法規安全・胡志明市第一郡一站式置產管家',
+      ctaMap: '探索胡志明精選公寓地圖',
+      ctaLine: 'LINE 官方顧問諮詢',
+      badges: ['深耕胡志明第一郡', '嚴審法規零孤兒', '中・英・越三語團隊'],
+      originTitle: '江山緣起',
+      originSubtitle: '守護海外置產安全，杜絕海外孤兒',
+      originBody: '近幾年由於越南房地產起飛，房地產業者雨後春筍般冒出，卻又於疫情期間消失，導致許多的越南海外孤兒產生。然而一般大眾沒有能力具備繁瑣的房地產相關法律知識，在海外的投資者往往處於弱勢地位，經常付出許多不必要的時間、精力與金錢。針對這種狀況，建立了江山不動產——一個真正站在買方立場上保護消費者利益，同時保障在越南房地產買賣安全、合法的負責任專業業者。',
+      meetTitle: '認識江山',
+      meetSubtitle: '實戰投資人團隊・胡志明第一郡實體據點',
+      meetBody: '我們是由一群擁有豐富越南房地產實戰經驗的投資人團隊成立，紮根越南多年。透過團隊對於越南房地產多年洞悉觀察，我們有信心為各位海外投資者提供專業而優質的越南房地產一站式管家服務，並於胡志明市第一郡（Citilight Tower）設有辦事處，隨時陪伴客戶實地看房與後續物業管理。',
+      teamCaption: '江山不動產核心專業團隊',
+      valuesKicker: 'CORE VALUES',
+      valuesTitle: '江山核心價值與經營理念',
+      values: [
+        { num: '01', title: '專業審核', desc: '展現「追求完美」之企業精神，為客戶提供優質越南物業，嚴格審核建案法律文件及建築狀況，將客戶的投資風險降至最低。' },
+        { num: '02', title: '創新求變', desc: '不斷創新、培育業界最出色的專業與管理人才，積極開拓多元服務範疇、樹立最受信賴的品牌形象，帶給客戶更明智的投資選擇。' },
+        { num: '03', title: '誠信正直', desc: '誠信正直為江山人最重要的理念，我們秉持誠信理性從事所有業務活動，樹立優秀企業形象，朝永續經營目標邁進。' },
+        { num: '04', title: '共贏共生', desc: '無論售前或售後都著重整體服務素質，永遠站在客戶角度解決問題、提供完善售後保障，為客戶創造長期資產價值，與客戶共贏共生。' }
+      ],
+      scopeKicker: 'SERVICE SCOPE',
+      scopeTitle: '多元物業服務範圍',
+      scopeDesc: '江山不動產專營越南多樣化優質物業，一應俱全，為客戶帶來最豐富的房源選擇及穩健投資機遇：',
+      scopeItems: [
+        { ico: '🏙️', name: '公寓住宅', sub: '胡志明精選預售＆成屋' },
+        { ico: '🏪', name: '精品商舖', sub: '核心商圈店面資產' },
+        { ico: '🏢', name: '商辦空間', sub: '企業進駐與收益商辦' },
+        { ico: '🗺️', name: '土地項目', sub: '潛力重劃區土地評估' },
+        { ico: '🏛️', name: '全幢物業', sub: '高資產客群整棟配置' }
+      ],
+      conciergeKicker: 'ONE-STOP CONCIERGE',
+      conciergeTitle: '一站式管家・七大服務讓您輕鬆投資',
+      conciergeSub: '讓海外買家在家即可輕鬆坐享越南置產豐碩成果，從選房、開戶到交屋代租全程無須煩惱：',
+      services: [
+        '免費諮詢及配合客戶預算精準配對越南物業',
+        '專業項目導覽、胡志明實地考察與協助越南銀行開戶',
+        '妥善安排各項買賣合約（SPA）、外國人申請文件等法規資料',
+        '購屋後的付款進度提醒、協助匯款與交屋驗屋點交',
+        '妥善安排交屋後的室內裝潢、代租與長期物業代管服務',
+        '定期回報區域行情與資產評估，達標可協助代理轉售物業',
+        '提供中文、英文、越文等多國語言專屬顧問無障礙服務'
+      ],
+      ctaBannerTitle: '準備好開始您的越南置產之旅了嗎？',
+      ctaBannerDesc: '先打開胡志明精選公寓地圖比較各大重劃區與最新旗艦建案，或直接加 LINE 與江山第一郡團隊一對一討論！',
+      ctaOffice: '導航至第一郡辦公室'
     },
     status: {
       all: '全部狀態',
@@ -231,11 +280,60 @@ window.GS_I18N = {
     appTitle: '越南江山不动产｜精选公寓地图与置产工具',
     loading: '载入精选公寓地图…',
     tabs: {
+      about: '关于江山',
       map: '公寓地图',
       rate: '汇率换算',
       roi: '投报试算',
       guide: '买房须知',
       contact: '联系我们'
+    },
+    about: {
+      eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
+      heroTitle: '越南江山不动产',
+      heroSubtitle: '真正站在买方立场・严格审核法规安全・胡志明市第一郡一站式置产管家',
+      ctaMap: '探索胡志明精选公寓地图',
+      ctaLine: 'LINE 官方顾问咨询',
+      badges: ['深耕胡志明第一郡', '严审法规零孤儿', '中・英・越三语团队'],
+      originTitle: '江山缘起',
+      originSubtitle: '守护海外置产安全，杜绝海外孤儿',
+      originBody: '近几年由于越南房地产起飞，房地产从业者雨后春笋般冒出，却又于疫情期间消失，导致许多越南海外孤儿产生。一般大众难以具备繁琐的房地产法律知识，海外投资者往往处于弱势地位。针对这种状况，建立了江山不动产——真正站在买方立场保护消费者利益，同时保障越南房地产买卖安全、合法的负责任专业团队。',
+      meetTitle: '认识江山',
+      meetSubtitle: '实战投资人团队・胡志明第一郡实体据点',
+      meetBody: '我们由一群拥有丰富越南房地产实战经验的投资人团队成立，扎根越南多年。透过团队对越南房地产多年洞悉观察，我们有信心为海外投资者提供专业优质的一站式管家服务，并于胡志明市第一郡（Citilight Tower）设有办事处。',
+      teamCaption: '江山不动产核心专业团队',
+      valuesKicker: 'CORE VALUES',
+      valuesTitle: '江山核心价值与经营理念',
+      values: [
+        { num: '01', title: '专业审核', desc: '展现“追求完美”之企业精神，严格审核建案法律文件及建筑状况，将客户的投资风险降至最低。' },
+        { num: '02', title: '创新求变', desc: '不断创新、培育业内最出色的专业与管理人员，积极开拓多元服务范畴，带给客户更明智的投资选择。' },
+        { num: '03', title: '诚信正直', desc: '诚信正直为江山人最重要的理念，秉持诚信理性从事所有业务活动，创造永续经营的目标。' },
+        { num: '04', title: '共赢共生', desc: '无论售前或售后都注重整体服务素质，以客户角度解决问题，为客户创造价值，与客户共赢共生。' }
+      ],
+      scopeKicker: 'SERVICE SCOPE',
+      scopeTitle: '多元物业服务范围',
+      scopeDesc: '江山不动产专营越南多样化优质物业，为客户带来丰富房源选择及投资机遇：',
+      scopeItems: [
+        { ico: '🏙️', name: '公寓住宅', sub: '胡志明精选预售＆现房' },
+        { ico: '🏪', name: '精品商铺', sub: '核心商圈店面资产' },
+        { ico: '🏢', name: '商办空间', sub: '企业进驻与收益商办' },
+        { ico: '🗺️', name: '土地项目', sub: '潜力重划区土地评估' },
+        { ico: '🏛️', name: '全幢物业', sub: '高资产客群整栋配置' }
+      ],
+      conciergeKicker: 'ONE-STOP CONCIERGE',
+      conciergeTitle: '一站式管家・七大服务让您轻松投资',
+      conciergeSub: '让海外买家在家即可轻松享受投资成果，从选房、开户到交房代租全程无须烦恼：',
+      services: [
+        '免费咨询及配合客户预算精准配对越南物业',
+        '专业项目导览、实地考察与协助越南银行开户',
+        '安排各项买卖合同（SPA）、申请文件等资料',
+        '购房后的付款进度提醒、协助付款与交房点交',
+        '妥善安排交房后的装潢、代租、代管服务',
+        '定期回报项目评估，达标可代理出售物业',
+        '提供中文、英文、越文等多国语言专属服务'
+      ],
+      ctaBannerTitle: '准备好开始您的越南置产之旅了吗？',
+      ctaBannerDesc: '先打开胡志明精选公寓地图比较各大重划区与旗舰楼盘，或直接加 LINE 与江山第一郡团队一对一交流！',
+      ctaOffice: '导航至第一郡办公室'
     },
     status: {
       all: '全部状态',
@@ -454,11 +552,60 @@ window.GS_I18N = {
     appTitle: 'Giang Son Property | Vietnam Condo Map & Investment Toolkit',
     loading: 'Loading Premier Condo Map…',
     tabs: {
+      about: 'About Us',
       map: 'Condo Map',
       rate: 'Currency',
       roi: 'ROI Calc',
       guide: 'Buyer Guide',
       contact: 'Contact'
+    },
+    about: {
+      eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
+      heroTitle: 'Giang Son Property Vietnam',
+      heroSubtitle: 'Buyer-First Integrity • Rigorous Legal Due Diligence • One-Stop Property Concierge in District 1, HCMC',
+      ctaMap: 'Explore HCMC Condo Map',
+      ctaLine: 'Consult via LINE',
+      badges: ['District 1 HCMC Office', 'Strict Legal Vetting', 'CN / EN / VN Team'],
+      originTitle: 'Our Origin',
+      originSubtitle: 'Protecting Overseas Buyers with Legal Certainty',
+      originBody: 'During Vietnam’s real estate boom, many agencies appeared rapidly and vanished during market shifts, leaving overseas buyers stranded. Navigating foreign property regulations alone often costs unnecessary time, effort, and capital. Giang Son Property was founded to stand strictly on the buyer’s side—safeguarding client interests and ensuring every transaction is transparent, compliant, and secure.',
+      meetTitle: 'Who We Are',
+      meetSubtitle: 'Seasoned Vietnam Investors • Physical Office in District 1',
+      meetBody: 'Founded by a team of seasoned investors rooted in Vietnam for years, we combine deep local market insight with an international service mindset. From our Ho Chi Minh City District 1 office (Citilight Tower), we deliver trusted one-stop concierge services from acquisition to leasing and resale.',
+      teamCaption: 'Giang Son Property Core Advisory Team',
+      valuesKicker: 'CORE VALUES',
+      valuesTitle: 'Core Values & Philosophy',
+      values: [
+        { num: '01', title: 'Rigorous Vetting', desc: 'Pursuing excellence by thoroughly reviewing developer legal documentation and construction quality to minimize investment risk.' },
+        { num: '02', title: 'Continuous Innovation', desc: 'Cultivating top industry talent and expanding end-to-end services so clients make smarter, better-informed property decisions.' },
+        { num: '03', title: 'Integrity First', desc: 'Honesty and transparency guide every advisory decision, building lasting trust and sustainable partnerships.' },
+        { num: '04', title: 'Mutual Success', desc: 'Prioritizing both pre-sale and after-sale excellence—solving challenges from the client’s perspective to grow long-term asset value.' }
+      ],
+      scopeKicker: 'SERVICE SCOPE',
+      scopeTitle: 'Property Categories We Cover',
+      scopeDesc: 'We curate diverse real estate opportunities across Vietnam to match every lifestyle and investment mandate:',
+      scopeItems: [
+        { ico: '🏙️', name: 'Condominiums', sub: 'Presale & ready luxury units' },
+        { ico: '🏪', name: 'Retail Shophouses', sub: 'Prime commercial storefronts' },
+        { ico: '🏢', name: 'Office Spaces', sub: 'Corporate & yield offices' },
+        { ico: '🗺️', name: 'Land Plots', sub: 'Strategic growth corridors' },
+        { ico: '🏛️', name: 'Whole Buildings', sub: 'Institutional & family assets' }
+      ],
+      conciergeKicker: 'ONE-STOP CONCIERGE',
+      conciergeTitle: '7 End-to-End Concierge Services',
+      conciergeSub: 'Invest effortlessly from overseas while our local District 1 team handles every milestone:',
+      services: [
+        'Complimentary consultation & tailored property matching to your budget',
+        'Private project tours, on-site inspections & Vietnam bank account setup',
+        'Complete SPA contract coordination & foreign-buyer documentation',
+        'Payment schedule reminders, remittance guidance & handover inspection',
+        'Post-handover interior furnishing, tenant leasing & full property management',
+        'Periodic market valuation updates & resale brokerage when target ROI is met',
+        'Dedicated trilingual advisory in Chinese, English, and Vietnamese'
+      ],
+      ctaBannerTitle: 'Ready to Explore Ho Chi Minh City Real Estate?',
+      ctaBannerDesc: 'Browse our interactive condo map to compare prime districts and flagship projects, or message our District 1 advisors directly on LINE.',
+      ctaOffice: 'Navigate to District 1 Office'
     },
     status: {
       all: 'All Status',
