@@ -4,11 +4,18 @@
  * 有網路時永遠載入您最新更新的建案資料；無網路時仍可正常開啟使用。
  */
 
-const CACHE_NAME = 'giang-son-v11';
+const CACHE_NAME = 'giang-son-v12';
 const APP_SHELL = [
   './',
   './index.html',
+  './projects/project-shared.css',
+  './projects/project-shared.js',
   './projects/masteri-ct2.html',
+  './projects/sarene-savila-sala.html',
+  './projects/vinhomes-ky-hoa.html',
+  './projects/celesta-gold.html',
+  './projects/ct6-lumiere-global-city.html',
+  './projects/metronas-thu-thiem.html',
   './manifest.webmanifest',
   './css/styles.css',
   './js/data.js',
@@ -43,7 +50,6 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // 僅快取同源網站檔案（不攔截第三方地圖與即時匯率）
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(

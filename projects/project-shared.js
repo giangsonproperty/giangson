@@ -1,0 +1,137 @@
+/**
+ * 越南江山不動產 — 建案旗艦專頁共用互動核心 (project-shared.js)
+ */
+window.GSProjectShared = (function () {
+  'use strict';
+
+  const rates = { USD: 1, VND: 25450, TWD: 32.5 };
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
+  }
+
+  function buildGrabUrl(lat, lng, title) {
+    const deep = `grab://open?screenType=BOOKING&dropOffLatitude=${lat}&dropOffLongitude=${lng}&dropOffTitle=${encodeURIComponent(title)}`;
+    return `https://grab.onelink.me/2695613898?af_force_deeplink=true&af_web_dp=${encodeURIComponent('https://www.grab.com/vn/download/')}&af_dp=${encodeURIComponent(deep)}`;
+  }
+
+  function fmtBillion(billionVnd, curr) {
+    const vnd = billionVnd * 1e9;
+    if (curr === 'VND') return `${(billionVnd * 10).toFixed(1)} 億越盾`;
+    const usd = vnd / rates.VND;
+    if (curr === 'TWD') {
+      const twdWan = Math.round((usd * rates.TWD) / 10000);
+      return `約 NT$ ${twdWan.toLocaleString()} 萬`;
+    }
+    return `約 US$ ${(usd / 10000).toFixed(1)} 萬`;
+  }
+
+  function fmtMPerSqm(millionVnd, curr) {
+    const vnd = millionVnd * 1e6;
+    if (curr === 'VND') return `${millionVnd.toFixed(0)} 百萬越盾 / ㎡`;
+    const usd = vnd / rates.VND;
+    if (curr === 'TWD') return `約 NT$ ${Math.round((usd * rates.TWD) / 10000).toLocaleString()} 萬 / ㎡`;
+    return `約 US$ ${Math.round(usd).toLocaleString()} / ㎡`;
+  }
+
+  function bindLightbox() {
+    const lb = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lb-img');
+    const lbCap = document.getElementById('lb-cap');
+    if (!lb || !lbImg) return;
+
+    function scan() {
+      document.querySelectorAll('[data-zoom]').forEach((el) => {
+        if (el.dataset.zoomBound) return;
+        el.dataset.zoomBound = '1';
+        el.addEventListener('click', () => {
+          lbImg.src = el.dataset.zoom;
+          lbImg.classList.toggle('light-bg', el.dataset.light === '1');
+          lbCap.textContent = el.dataset.cap || '';
+          lb.hidden = false;
+        });
+      });
+    }
+    scan();
+    document.getElementById('lb-close')?.addEventListener('click', () => { lb.hidden = true; });
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.hidden = true; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.hidden = true; });
+    return scan;
+  }
+
+  function initCommon(cfg) {
+    const grabUrl = buildGrabUrl(cfg.lat, cfg.lng, cfg.grabTitle);
+    document.querySelectorAll('.js-grab-btn').forEach((el) => { el.href = grabUrl; });
+
+    // 地圖初始化
+    if (typeof L !== 'undefined' && document.getElementById('loc-map')) {
+      const lmap = L.map('loc-map', { center: [cfg.lat, cfg.lng], zoom: cfg.zoom || 15, scrollWheelZoom: false });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap', maxZoom: 19
+      }).addTo(lmap);
+      const pinIcon = L.divIcon({
+        className: '',
+        html: `<div class="pin-gold">🏢 ${cfg.pinText}</div>`,
+        iconSize: [0, 0]
+      });
+      L.marker([cfg.lat, cfg.lng], { icon: pinIcon }).addTo(lmap)
+        .bindPopup(`<strong>${cfg.pinText}</strong><br>${cfg.pinSub || ''}`).openPopup();
+    }
+
+    // 複製預約訊息
+    const copyBtn = document.getElementById('btn-copy-inquiry');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        const msg = cfg.inquiryMsg || `您好，我在越南江山不動產網站看到「${cfg.pinText}」完整專頁，想索取最新戶型價目表、外國人配額與預約看房資訊。`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(msg).then(() => showToast('已複製預約訊息，可直接貼到 LINE！'));
+        } else {
+          showToast('請加入 LINE @gsproperty 直接諮詢！');
+        }
+      });
+    }
+
+    // 嵌入主網站模式：返回地圖通知父層關閉視窗
+    if (document.documentElement.classList.contains('is-embedded')) {
+      document.querySelectorAll('.js-back-map, a[href="../index.html"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          try { window.parent.postMessage({ type: 'GS_CLOSE_MODAL' }, '*'); } catch (_) {}
+        });
+      });
+    }
+
+    // 目錄捲動高亮
+    const tocLinks = Array.from(document.querySelectorAll('.toc-pill'));
+    const sections = tocLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY + 135;
+      let current = sections[0];
+      for (const s of sections) { if (s.offsetTop <= y) current = s; }
+      tocLinks.forEach((a) => a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id));
+    }, { passive: true });
+
+    // 自動抓最新匯率
+    fetch('https://open.er-api.com/v6/latest/USD')
+      .then((r) => r.json())
+      .then((j) => {
+        if (j && j.result === 'success' && j.rates && j.rates.VND) {
+          rates.VND = j.rates.VND;
+          if (j.rates.TWD) rates.TWD = j.rates.TWD;
+          if (typeof cfg.onRatesUpdate === 'function') cfg.onRatesUpdate(rates);
+        }
+      })
+      .catch(() => {});
+
+    const rescanZoom = bindLightbox();
+    return { rates, rescanZoom, showToast, fmtBillion, fmtMPerSqm };
+  }
+
+  return { initCommon, rates, fmtBillion, fmtMPerSqm, showToast };
+})();

@@ -447,6 +447,7 @@ input { font: inherit; color: inherit; }
 }
 
 .project-card {
+  flex: none;
   background: linear-gradient(155deg, #1d2648 0%, #151d38 100%);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1071,7 +1072,9 @@ input { font: inherit; color: inherit; }
   color: #131a31;
   border-color: #fff6d6;
   font-weight: 800;
-  box-shadow: 0 8px 24px rgba(197, 160, 82, 0.55);
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  box-shadow: 0 6px 18px rgba(197, 160, 82, 0.48);
 }
 .modal-backbar {
   display: flex;

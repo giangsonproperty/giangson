@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vinhomes Kỳ Hòa 第 10 郡 3/2 大道 TOD 複合大城｜越南江山不動產</title>
+  <meta name="description" content="Vinhomes Kỳ Hòa（胡志明第 10 郡 238 號 3/2 大道）完整繁體中文規劃解析：8.2 公頃市中心稀缺大基地、最高 45 層 TOD 複合大城、捷運 2 號線紅利、1.5 公頃公園與市場參考預算。">
+  <meta name="theme-color" content="#1b2444">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./project-shared.css">
+  <script>
+    (function () {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        if (qs.get('embed') === '1' || window.self !== window.top) document.documentElement.classList.add('is-embedded');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../assets/icons/logo-mark-transparent.png" alt="越南江山不動產" class="brand-mark">
+        <span class="brand-text"><strong>越南江山不動產</strong><small>GIANG SON PROPERTY・精選旗艦專頁</small></span>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn-back-map">‹ 返回公寓地圖</a>
+        <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-header-line">💬 LINE 登記早鳥通知</a>
+      </div>
+    </div>
+    <nav class="toc-bar" aria-label="章節導覽">
+      <div class="toc-inner">
+        <a href="#sec-overview" class="toc-pill active">專案總覽</a>
+        <a href="#sec-location" class="toc-pill">市心區位與捷運 2 號線</a>
+        <a href="#sec-plan" class="toc-pill">2026 最新 TOD 規劃</a>
+        <a href="#sec-amenities" class="toc-pill">1.5 公頃公園與公設</a>
+        <a href="#sec-pricing" class="toc-pill">市場參考預算與法規提醒</a>
+        <a href="#sec-eval" class="toc-pill">優勢與風險評估</a>
+        <a href="#sec-faq" class="toc-pill">常見問答與登記</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="../assets/projects/vinhomes-ky-hoa/hero.jpg" alt="" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="pill-gold">市心絕版 8.2 公頃</span>
+          <span class="pill-navy">Vingroup / Vinhomes</span>
+          <span class="pill-navy">胡志明市・第 10 郡</span>
+          <span class="pill-navy">TOD 捷運 2 號線</span>
+        </div>
+        <h1>Vinhomes Kỳ Hòa<br>第 10 郡 3/2 大道旗艦大城</h1>
+        <p class="hero-sub">坐落胡志明市核心 <strong>238 號 3 Tháng 2 大道</strong>（原第 10 郡黃金角地），由 Vingroup 集團規劃高達 <strong>45 層</strong> 的 TOD 複合式高層住宅與商業大城，緊鄰動工中的捷運 2 號線，是老市區極為稀缺的大規模連片開發基地。</p>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <small>市場參考預算區間（未開盤）</small>
+            <strong>約 60 億 ～ 176 億越盾起</strong>
+          </div>
+          <div class="hero-metric">
+            <small>基地規模與建築高度</small>
+            <strong>約 8.2 公頃 ｜ 最高 45 層</strong>
+          </div>
+        </div>
+        <div class="hero-ctas">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 登記開盤第一手通知</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=10.7712,106.6708" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
+          <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn">🚗 Grab 叫車前往</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-zoom="../assets/projects/vinhomes-ky-hoa/hero.jpg" data-cap="Vinhomes Kỳ Hòa 規劃調整提案鳥瞰示意圖（鄰接越南國寺）">
+        <img src="../assets/projects/vinhomes-ky-hoa/hero.jpg" alt="Vinhomes Kỳ Hòa 鳥瞰示意">
+        <div class="hero-visual-cap">
+          <span>238 號 3/2 大道・TOD 提案示意</span>
+          <span class="pill-navy" style="padding:2px 9px;">🔍 點擊放大</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- 1. 總覽 -->
+    <section id="sec-overview" class="block">
+      <div class="sec-kicker">Project Overview</div>
+      <h2 class="sec-title">核心內城稀缺 8.2 公頃・指標規劃參數</h2>
+      <p class="sec-lead">依據 2026 年 10 月 Vingroup 提出之 1/500 局部規劃調整草案，全區朝向「高層複合住宅＋商業服務＋完整社福學校＋大型公共公園」的捷運 TOD 模式轉型。</p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><small>開發主體</small><strong>Vingroup / Vinhomes</strong><span>透過控股 Berjaya VFC 主導開發</span></div>
+        <div class="kpi-box"><small>基地位置</small><strong>238 號 3 Tháng 2 大道</strong><span>胡志明市第 10 郡・鄰接黎鴻豐街</span></div>
+        <div class="kpi-box"><small>總基地與建築密度</small><strong>約 8.2 公頃・建蔽率 ≤60%</strong><span>住宅用地 4.2 公頃（約 51%）</span></div>
+        <div class="kpi-box"><small>樓高與容積率</small><strong>最高 45 層・容積率 ≤11 倍</strong><span>預計容納約 10,000 名住戶</span></div>
+        <div class="kpi-box"><small>公共綠地公園</small><strong>約 1.5 公頃（18.4%）</strong><span>老市心極其稀有的大型開放綠地</span></div>
+        <div class="kpi-box"><small>教育用地配置</small><strong>約 9,394 ㎡ 雙學制校區</strong><span>規劃幼兒園＋國小國中一貫學校</span></div>
+        <div class="kpi-box"><small>交通與停車</small><strong>TOD 串聯捷運 2 號線</strong><span>規劃 2 層大型地下停車場</span></div>
+        <div class="kpi-box"><small>目前法規狀態</small><strong>規劃審核與徵詢意見中</strong><span>尚未正式開盤與公布定價</span></div>
+      </div>
+    </section>
+
+    <!-- 2. 區位與捷運 2 號線 -->
+    <section id="sec-location" class="block">
+      <div class="sec-kicker">Location &amp; Metro Line 2</div>
+      <h2 class="sec-title">緊鄰第一郡核心・捷運 2 號線已正式動工</h2>
+      <p class="sec-lead">基地四面臨主幹道（3 Tháng 2 大道、黎鴻豐街、高勝延伸段、黃余姜街），沿高勝街僅約 1 公里即抵民主圓環（Vòng xoay Dân Chủ）與捷運 2 號線（檳城－參良段）工地現場。</p>
+
+      <div class="conn-grid">
+        <div class="conn-card"><span class="conn-time">約 02–05 分鐘</span><strong>民主圓環・捷運 2 號線 ST03 站</strong><span>2026/01 已動工、2026/12 啟動民主站圍籬施工</span></div>
+        <div class="conn-card"><span class="conn-time">約 03 分鐘</span><strong>Vạn Hạnh Mall &amp; 越南國寺</strong><span>步行可達大型百貨、和平劇院與第一兒童醫院</span></div>
+        <div class="conn-card"><span class="conn-time">約 05 分鐘</span><strong>西貢火車站（Ga Sài Gòn）</strong><span>快速銜接第 3 郡與核心商務辦公圈</span></div>
+        <div class="conn-card"><span class="conn-time">約 05–10 分鐘</span><strong>第一郡檳城市場核心</strong><span>約 3.5–4 公里直達胡志明市心臟地帶</span></div>
+        <div class="conn-card"><span class="conn-time">約 15–20 分鐘</span><strong>新山一國際機場</strong><span>便捷串聯國內外商務航線</span></div>
+      </div>
+
+      <div class="loc-grid" style="margin-bottom:16px;">
+        <div id="loc-map" class="loc-map-dark"></div>
+        <div class="media-card" data-zoom="../assets/projects/vinhomes-ky-hoa/location.jpg" data-cap="Vinhomes Kỳ Hòa 與第一郡、捷運 2 號線區位關聯圖">
+          <img src="../assets/projects/vinhomes-ky-hoa/location.jpg" alt="區位關聯圖" style="height:100%;aspect-ratio:auto;">
+          <div class="media-cap"><strong>第 10 郡核心與捷運 2 號線關聯圖</strong><span>🔍 放大檢視</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="grid-2" style="align-items:center;">
+          <div>
+            <span class="pill-gold" style="margin-bottom:8px;display:inline-block;">2026/12 重大建設實況</span>
+            <h3 style="margin:0 0 8px;color:var(--gold-200);">🚇 捷運 2 號線（檳城－參良）全面動工</h3>
+            <p style="margin:0 0 8px;color:var(--text-sub);font-size:0.88rem;">全線第一階段長 11.3 公里（10 座地下站＋1 座高架站），總投資約 55.18 兆越盾，由 THACO 擔任 EPC 總包、目標 <strong>2030 Q4 完工通車</strong>。</p>
+            <p style="margin:0;color:var(--text-sub);font-size:0.88rem;">自 2026 年 12 月 19 日起，民主圓環已正式圍籬動工興建「民主站（ST03）」，距離本案僅約 1 公里，大幅強化 TOD 軌道增值前景。</p>
+          </div>
+          <div class="media-card" data-zoom="../assets/projects/vinhomes-ky-hoa/metro2.jpg" data-cap="捷運 2 號線沿八月革命大道施工實景">
+            <img src="../assets/projects/vinhomes-ky-hoa/metro2.jpg" alt="捷運2號線施工">
+            <div class="media-cap"><strong>捷運 2 號線沿線施工動態</strong><span>🔍 放大</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 規劃與歷史時間軸 -->
+    <section id="sec-plan" class="block">
+      <div class="sec-kicker">2026 TOD Masterplan &amp; History</div>
+      <h2 class="sec-title">最新規劃調整亮點與基地發展沿革</h2>
+      <div class="grid-2" style="margin-bottom:16px;">
+        <div class="card bullet-card">
+          <h3>📐 2026/10 規劃調整五大關鍵變革</h3>
+          <ul>
+            <li>由過去純商辦「越南金融中心」調整為<strong>高層住宅結合商業服務複合社區</strong>。</li>
+            <li>高層主塔集中配置於東北側，朝周邊道路階梯式遞減樓高，保有天際線通透感。</li>
+            <li>導入 <strong>TOD 大眾運輸導向開發</strong>，直接接軌捷運 2 號線人流與商業動能。</li>
+            <li>大幅補強社福配套：新增<strong>雙學制學校、文化醫療設施、運動場館與 2 層地下停車空間</strong>。</li>
+            <li>規劃屋頂空中綠化花園，中庭開放廣場向南銜接越南國寺與和平劇院文化區。</li>
+          </ul>
+        </div>
+        <div class="media-card" data-zoom="../assets/projects/vinhomes-ky-hoa/masterplan.jpg" data-cap="Kỳ Hòa 基地早期總平面配置對照參考（新圖待正式核准後公布）">
+          <img src="../assets/projects/vinhomes-ky-hoa/masterplan.jpg" alt="歷史總平面參考">
+          <div class="media-cap"><strong>Kỳ Hòa 基地既有總平對照參考</strong><span>🔍 放大</span></div>
+        </div>
+      </div>
+
+      <div class="timeline">
+        <div class="tl-step"><div class="tl-date">2008 – 2011</div><strong>Berjaya 金融中心獲批</strong><p>原規劃約 8.12 公頃為越南金融中心（VFC），包含 5 棟 28–48 層商辦與 30 層飯店，後續多年未全面開發。</p></div>
+        <div class="tl-step"><div class="tl-date">2018</div><strong>Vinhomes 正式入主掌控</strong><p>Vinhomes 斥資逾 2 兆越盾取得 Berjaya VFC 控股權並逐步收購剩餘股權，納入 Vingroup 旗艦土地庫存。</p></div>
+        <div class="tl-step" style="border-color:var(--gold-400);"><div class="tl-date">2026 / 10</div><strong>Vingroup 提出 TOD 新案</strong><p>正式提報 1/500 局部調整草案，轉型最高 45 層高層住宅、1.5 公頃公園與雙學制校區。</p></div>
+        <div class="tl-step" style="border-color:var(--emerald);"><div class="tl-date">2026 / 12</div><strong>捷運 2 號線鄰站開挖</strong><p>民主圓環 ST03 站啟動圍籬施工，加速帶動第 10 郡 3/2 大道核心地段重估。</p></div>
+      </div>
+    </section>
+
+    <!-- 4. 公設 -->
+    <section id="sec-amenities" class="block">
+      <div class="sec-kicker">Vinhomes Ecosystem</div>
+      <h2 class="sec-title">1.5 公頃核心綠園・Vingroup 一站式生活圈</h2>
+      <div class="grid-3">
+        <div class="card bullet-card"><h3>🌳 內城罕見大型公園</h3><ul><li>規劃 <strong>1.5 公頃公共公園</strong>（佔比 18.4%）與建築屋頂綠化。</li><li>中央景觀廣場串聯各棟住宅，鬧中取靜。</li></ul></div>
+        <div class="card bullet-card"><h3>🎓 社區內雙學制名校</h3><ul><li>保留 <strong>9,394 ㎡ 教育用地</strong>，規劃幼兒園至國小／國中一貫校區。</li><li>搭配 Vingroup 體系商場、醫療與文體設施。</li></ul></div>
+        <div class="card bullet-card"><h3>🏊 全齡星級社區公設</h3><ul><li>度假泳池、健身中心、戶外運動場、兒童遊戲區與 BBQ 空間。</li><li><strong>2 層地下室停車</strong>＋24 小時智慧安防管理。</li></ul></div>
+      </div>
+    </section>
+
+    <!-- 5. 參考價格與法規提醒 -->
+    <section id="sec-pricing" class="block">
+      <div class="sec-kicker">Market Reference &amp; Legal Notice</div>
+      <h2 class="sec-title">市場參考預算區間與專業法規提醒</h2>
+      <div class="warn-banner">
+        <strong>⚠️ 江山不動產透明提醒：</strong>目前 Vinhomes Kỳ Hòa 尚處於 1/500 規劃調整審核階段，<strong>開發商尚未正式開盤、亦未公布官方售價</strong>。依《2023 年越南房地產經營法》，買家於建案具備合法銷售條件前，<strong>切勿隨意轉帳訂金或保留金</strong>。建議先免費登記早鳥追蹤，待官方正式公告再評估進場！
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="filter-pills" id="price-curr-tabs" style="margin-bottom:0;">
+          <button type="button" class="tab-pill active" data-pcurr="VND">🇻🇳 越南盾（億）</button>
+          <button type="button" class="tab-pill" data-pcurr="TWD">🇹🇼 約合台幣（萬）</button>
+          <button type="button" class="tab-pill" data-pcurr="USD">🇺🇸 約合美元（萬）</button>
+        </div>
+        <span id="fx-hint" style="font-size:0.78rem;color:var(--emerald);">匯率基準載入中…</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>預估規劃戶型</th><th>市場參考總價（非官方）</th><th>適合客群與定位</th></tr></thead>
+          <tbody id="price-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 6. 優勢與評估 -->
+    <section id="sec-eval" class="block">
+      <div class="sec-kicker">Investment Assessment</div>
+      <h2 class="sec-title">買家客觀評估：五大優勢 vs 三點須留意</h2>
+      <div class="grid-2">
+        <div class="card bullet-card">
+          <h3>💎 五大核心優勢</h3>
+          <ul>
+            <li><strong>絕版市心大地塊</strong>：第 1、3、10 郡老市區幾乎已無 8.2 公頃連片新開發土地。</li>
+            <li><strong>捷運 2 號線實質動工</strong>：TOD 樞紐直接受惠，大幅縮短往返檳城與西區時間。</li>
+            <li><strong>高綠覆率生活品質</strong>：1.5 公頃公園與完整學校、商場配套一次到位。</li>
+            <li><strong>Vinhomes 品牌號召力</strong>：二手流動性、物業管理與社區營運口碑領先市場。</li>
+            <li><strong>成熟生活機能免等待</strong>：周邊百貨、醫院、名校與傳統商圈皆已高度成熟。</li>
+          </ul>
+        </div>
+        <div class="card bullet-card">
+          <h3>⚖️ 三點進場前須考量</h3>
+          <ul>
+            <li><strong>規劃尚在審核期</strong>：樓高、建蔽率與戶型配比在正式核准前仍可能微調。</li>
+            <li><strong>開盤與交屋期程未定</strong>：適合中長線佈局與提前卡位資訊，不適合急需交屋者。</li>
+            <li><strong>市心高端定價門檻</strong>：因位處老市區精華角地，預期總價屬於高階精品門檻。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FAQ 與預約 -->
+    <section id="sec-faq" class="block">
+      <div class="sec-kicker">FAQ &amp; Priority Registration</div>
+      <h2 class="sec-title">常見問答與早鳥開盤追蹤登記</h2>
+      <div class="faq-list" id="faq-list" style="margin-bottom:24px;"></div>
+
+      <div class="consult-card">
+        <img src="../assets/icons/logo-transparent.png" alt="越南江山不動產" class="consult-logo">
+        <h2>免費登記 Vinhomes Kỳ Hòa 官方核准與開盤快訊</h2>
+        <p>立即加入越南江山不動產 LINE 官方帳號，一旦開發商取得規劃核准、釋出正式平面圖與外國人配額名額，我們將第一時間以繁體中文通知您！</p>
+        <div class="consult-actions">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 加入 LINE 官方帳號（@gsproperty）</a>
+          <button type="button" id="btn-copy-inquiry" class="btn-primary-gold">📋 複製早鳥登記訊息</button>
+          <a href="tel:+84359409139" target="_top" class="btn-outline-gold">📞 撥打 +84 359 409 139</a>
+          <a href="../index.html" class="btn-outline-gold js-back-map">🗺️ 回到胡志明公寓大地圖</a>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>免責聲明</strong>
+        本頁資訊整理自 2026 年 10–12 月公開新聞與規劃提案資料。Vinhomes Kỳ Hòa 尚未正式取得核准與開盤，所有樓高、面積、戶型與市場參考價格僅供前置研究參考，最終均以主管機關核定文件及開發商官方正式公告為準。
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <a href="../index.html" class="bb-btn">‹ 地圖</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=10.7712,106.6708" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
+      <a href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab js-grab-btn">🚗 Grab</a>
+      <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line">💬 LINE 早鳥登記</a>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" id="lb-close" class="lb-close" aria-label="關閉">✕</button>
+    <img id="lb-img" src="" alt=""><div id="lb-cap" class="lb-cap"></div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./project-shared.js"></script>
+  <script>
+    (function () {
+      let activeCurr = 'VND';
+      const ROWS = [
+        { type: '套房 Studio（預估）', minB: 6.0, maxB: 9.0, who: '市中心收租投資、單身菁英置產' },
+        { type: '1 房（預估）', minB: 10.0, maxB: 11.6, who: '商務外派主管、核心區保值資產' },
+        { type: '2 房（預估）', minB: 13.0, maxB: 17.6, who: '核心家庭自住、市場交易主力' },
+        { type: '3 房／裙樓店面', minB: null, maxB: null, who: '待開發商正式核准與開盤公布' }
+      ];
+
+      const shared = GSProjectShared.initCommon({
+        lat: 10.7712, lng: 106.6708, zoom: 15,
+        pinText: 'Vinhomes Kỳ Hòa',
+        pinSub: '238 號 3 Tháng 2 大道・第 10 郡核心',
+        grabTitle: '238 Duong 3 Thang 2 - Vinhomes Ky Hoa',
+        inquiryMsg: '您好，我在越南江山不動產網站看到「Vinhomes Kỳ Hòa（第10郡3/2大道）」專頁，想登記接收官方核准與開盤第一手通知！',
+        onRatesUpdate: () => renderTable()
+      });
+
+      function renderTable() {
+        document.getElementById('price-tbody').innerHTML = ROWS.map(r => `
+          <tr>
+            <td><strong>${r.type}</strong></td>
+            <td class="price-hl">${r.minB ? `${shared.fmtBillion(r.minB, activeCurr)} ～ ${shared.fmtBillion(r.maxB, activeCurr)}` : '依官方正式開盤更新'}</td>
+            <td style="color:var(--text-sub);">${r.who}</td>
+          </tr>
+        `).join('');
+        document.getElementById('fx-hint').textContent = `匯率基準：1 USD ≈ ${Math.round(shared.rates.VND).toLocaleString()} VND ｜ ${shared.rates.TWD.toFixed(1)} TWD`;
+      }
+
+      document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active'); activeCurr = btn.dataset.pcurr; renderTable();
+        });
+      });
+
+      const FAQS = [
+        ['Vinhomes Kỳ Hòa 的確切位置在哪裡？', '位於胡志明市第 10 郡 238 號 3 Tháng 2 大道，四面臨 3/2 大道、黎鴻豐街、高勝延伸段與黃余姜街，緊鄰越南國寺與 Vạn Hạnh Mall。'],
+        ['Vinhomes Kỳ Hòa 已經開盤或可以付訂金了嗎？', '尚未開盤！目前規劃調整案尚在主管機關審核與徵詢階段，開發商尚未公布售價。為保障客戶權益，請勿於官方公告前轉帳任何訂金。'],
+        ['建築高度與規模多大？', '基地面積約 8.2 公頃，規劃最高 45 層高層複合住宅與商辦裙樓，並內建約 1.5 公頃公共公園與 9,394㎡ 雙學制學校。'],
+        ['距離捷運站近嗎？', '非常近！本案採 TOD 軌道導向規劃，沿高勝街約 1 公里即抵達八月革命大道上的捷運 2 號線民主站（ST03，已於 2026 年 12 月動工）。'],
+        ['外國人未來能買嗎？', '依越南現行法規，Vinhomes 商業住宅項目通常會開放外國人配額（每棟最高 30%）；正式細節待建案取得銷售許可後由江山顧問第一時間為您確認。']
+      ];
+      document.getElementById('faq-list').innerHTML = FAQS.map(([q, a], i) => `<details class="faq-item" ${i === 0 ? 'open' : ''}><summary>${q}</summary><div class="faq-body">${a}</div></details>`).join('');
+      renderTable();
+    })();
+  </script>
+</body>
+</html>
