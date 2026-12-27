@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Vinhomes Golden River（第一郡巴松河岸・地鐵直通成屋大城）｜越南江山不動產</title>
+  <meta name="description" content="Vinhomes Golden River（第一郡巴松河岸・孫德勝 2 號）完整繁體中文介紹：Aqua 1–4 與 Lux 6 玻璃高塔、捷運 1 號線巴松站直達、二手行情與租金試算。">
+  <meta name="theme-color" content="#1b2444">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="./project-shared.css">
+  <script>
+    (function () {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        if (qs.get('embed') === '1' || window.self !== window.top) document.documentElement.classList.add('is-embedded');
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="../index.html" class="brand-link">
+        <img src="../assets/icons/logo-mark-transparent.png" alt="越南江山不動產" class="brand-mark">
+        <span class="brand-text"><strong>越南江山不動產</strong><small>GIANG SON PROPERTY・精選旗艦專頁</small></span>
+      </a>
+      <div class="header-actions">
+        <a href="../index.html" class="btn-back-map">‹ 返回公寓地圖</a>
+        <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-header-line">💬 LINE 預約看房</a>
+      </div>
+    </div>
+    <nav class="toc-bar" aria-label="章節導覽">
+      <div class="toc-inner">
+        <a href="#sec-overview" class="toc-pill active">總覽與規格</a>
+        <a href="#sec-gallery" class="toc-pill">實景圖集與棟別</a>
+        <a href="#sec-features" class="toc-pill">社區亮點與公設</a>
+        <a href="#sec-location" class="toc-pill">黃金區位地圖</a>
+        <a href="#sec-price" class="toc-pill">行情參考與租金</a>
+        <a href="#sec-faq" class="toc-pill">常見問答與預約</a>
+      </div>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="../assets/projects/vinhomes-golden-river/hero.jpg" alt="" class="hero-bg">
+    <div class="hero-overlay"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badges">
+          <span class="pill-gold">第一郡唯一河岸大城</span>
+          <span class="pill-navy">Vinhomes</span>
+          <span class="pill-navy">第 1 郡孫德勝街 2 號</span>
+          <span class="pill-navy">捷運 1 號線巴松站就在園區內</span>
+        </div>
+        <h1>Vinhomes Golden River<br>第一郡巴松・捷運直通河岸大城</h1>
+        <p class="hero-sub">胡志明市<strong>第一郡核心唯一 25.3 公頃臨河生態大城</strong>！坐落孫德勝大道 2 號（緊鄰 Grand Marina 萬豪豪宅），<strong>Aqua 1–4 與 Lux 6 五棟全玻璃帷幕成屋</strong>坐擁西貢河與動物園綠海，捷運 1 號線巴松站就在園區內。</p>
+        <div class="hero-metrics">
+          <div class="hero-metric">
+            <small>第一郡成屋參考單價</small>
+            <strong>約 135 – 210 百萬越盾 / ㎡</strong>
+          </div>
+          <div class="hero-metric">
+            <small>社區規模與地段</small>
+            <strong>Aqua 1–4・Lux 6・Vinschool・捷運巴松站</strong>
+          </div>
+        </div>
+        <div class="hero-ctas">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 LINE 索取最新釋出戶型</a>
+          <a href="https://maps.app.goo.gl/X9KV7Zy46RFTC6Dx6" target="_blank" rel="noopener" class="btn-outline-gold">🧭 Google 導航</a>
+          <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn">🚗 Grab 叫車看房</a>
+        </div>
+      </div>
+      <div class="hero-visual" data-zoom="../assets/projects/vinhomes-golden-river/hero.jpg" data-cap="Vinhomes Golden River 第一郡巴松河岸與玻璃帷幕摩天群實景">
+        <img src="../assets/projects/vinhomes-golden-river/hero.jpg" alt="Vinhomes Golden River（第一郡巴松河岸・地鐵直通成屋大城）">
+        <div class="hero-visual-cap">
+          <span>Vinhomes Golden River 第一郡巴松</span>
+          <span class="pill-navy" style="padding:2px 9px;">🔍 點擊放大</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <!-- 1. 總覽 -->
+    <section id="sec-overview" class="block">
+      <div class="sec-kicker">Vinhomes · District 1 Ba Son Waterfront</div>
+      <h2 class="sec-title">僅萬豪三分之一價格・同享第一郡巴松河岸與地鐵 1 號線紅利</h2>
+      <p class="sec-lead">Vinhomes Golden River 與身價逾 450M/㎡ 的 Grand Marina 萬豪豪宅共享同一塊歷史巴松河岸精華區、同一個捷運 1 號線巴松地下站與河濱公園，單價卻僅約 135–210M/㎡！是入主胡志明第一郡核心門牌最具性價比的黃金資產。</p>
+      <div class="kpi-grid">
+        <div class="kpi-box"><small>無可取代門牌</small><strong>第 1 郡孫德勝大道 2 號</strong><span>正第一郡濱義坊核心・雙面西貢河與運河</span></div>
+        <div class="kpi-box"><small>全玻璃住宅群</small><strong>Aqua 1–4・Lux 6（36–50F）</strong><span>全幅 Low-E 玻璃外牆・歐規 Bosch／Duravit 精裝</span></div>
+        <div class="kpi-box"><small>園區完整配套</small><strong>Vinschool＋遊艇碼頭＋捷運站</strong><span>步行直達捷運 1 號線 Ba Son 地下 3 號站</span></div>
+        <div class="kpi-box"><small>超高性價比</small><strong>比鄰居萬豪親切 60% 以上</strong><span>第一郡長租流動性極強・自住收租皆優</span></div>
+      </div>
+    </section>
+
+    <!-- 2. 實景圖集與棟別規格 -->
+    <section id="sec-gallery" class="block">
+      <div class="sec-kicker">Architecture &amp; Towers</div>
+      <h2 class="sec-title">建築實景與分棟規劃總覽</h2>
+      <p class="sec-lead">瀏覽 Vinhomes Golden River 第一郡巴松全玻璃高塔實景、夜景天際線與西貢河遊艇碼頭鳥瞰。</p>
+
+      <div class="grid-3" style="margin-bottom:18px;">
+        <div class="media-card" data-zoom="../assets/projects/vinhomes-golden-river/hero.jpg" data-cap="正對西貢河、巴松大橋與平盛郡地標天際線">
+          <img src="../assets/projects/vinhomes-golden-river/hero.jpg" alt="第一郡巴松河岸全玻璃高塔實景" loading="lazy">
+          <div class="media-cap"><strong>第一郡巴松河岸全玻璃高塔實景</strong><span>🔍 點擊放大</span></div>
+        </div>
+        <div class="media-card" data-zoom="../assets/projects/vinhomes-golden-river/aerial.jpg" data-cap="第一郡最耀眼的臨河摩天住宅聚落">
+          <img src="../assets/projects/vinhomes-golden-river/aerial.jpg" alt="Aqua 1–4 夜景天際線與巴松水岸" loading="lazy">
+          <div class="media-cap"><strong>Aqua 1–4 夜景天際線與巴松水岸</strong><span>🔍 點擊放大</span></div>
+        </div>
+        <div class="media-card" data-zoom="../assets/projects/vinhomes-golden-river/river.jpg" data-cap="結合綠意河岸步道、別墅區與第一郡頂級商辦">
+          <img src="../assets/projects/vinhomes-golden-river/river.jpg" alt="25.3 公頃巴松河濱公園與遊艇碼頭" loading="lazy">
+          <div class="media-cap"><strong>25.3 公頃巴松河濱公園與遊艇碼頭</strong><span>🔍 點擊放大</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 10px;color:var(--gold-300);font-size:1.04rem;">🏢 分棟樓高與配置一覽表</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>棟別／分區</th><th>樓高配置</th><th>產品與密度</th><th>核心景觀與特色</th></tr>
+            </thead>
+            <tbody>
+            <tr><td><strong>Aqua 1・Aqua 2（50 層河景雙塔）</strong></td><td>50 層</td><td>1–4 房（46–160㎡）與 Officetel</td><td>最臨西貢河與巴松水岸，飽覽地標 81 與河灣全景</td></tr>
+            <tr><td><strong>Aqua 3・Aqua 4（36–42 層）</strong></td><td>36 – 42 層</td><td>1–4 房・鄰近 Vinschool 與動物園綠景</td><td>靜謐綠海視野，深受外派家庭喜愛</td></tr>
+            <tr><td><strong>Luxury 6（Lux 6・50 層核心塔）</strong></td><td>50 層</td><td>1–4 房・最靠近捷運巴松站與 Grand Marina</td><td>商務動線極佳，步行直抵第一郡商辦群</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 社區亮點與公設 -->
+    <section id="sec-features" class="block">
+      <div class="sec-kicker">Lifestyle &amp; Amenities</div>
+      <h2 class="sec-title">核心優勢與專屬公設配套</h2>
+      <div class="grid-3">
+        <div class="card bullet-card">
+          <h3>🚇 捷運 1 號線巴松站就在社區內・1 站到歌劇院</h3>
+          <ul>
+            <li>步行數分鐘直達已通車的捷運 Ba Son 站，1 站直抵胡志明歌劇院、2 站抵濱城市場。</li>
+            <li>緊鄰 55 層 Marina Central Tower 甲級商辦與萬豪品牌住宅，商圈含金量持續飆升。</li>
+            <li>在第一郡能擁有「社區內 Vinschool 學校＋大型河濱公園」的項目絕無僅有。</li>
+          </ul>
+        </div>
+        <div class="card bullet-card">
+          <h3>💎 第一郡核心門牌・總價 60 億起即可入主</h3>
+          <ul>
+            <li>1 房／Officetel 約 50–85 億越盾、2 房約 85–140 億越盾，比周邊新案親民許多。</li>
+            <li>全棟採用 Low-E 玻璃帷幕＋Bosch 廚電＋Duravit 衛浴＋中央空調交屋。</li>
+            <li>長租客群以第一郡金融業、領事館人員與外商主管為主，租金穩定。</li>
+          </ul>
+        </div>
+        <div class="card bullet-card">
+          <h3>🌉 巴松大橋正旁邊・2 分鐘直通守添 IFC</h3>
+          <ul>
+            <li>左手第一郡傳統金融心臟、右手守添新國際金融中心，雙核心紅利全收。</li>
+            <li>江山不動產協助核實各棟住宅與 Officetel 產權細節，安心挑選最佳景觀戶。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 區位與互動地圖 -->
+    <section id="sec-location" class="block">
+      <div class="sec-kicker">Prime Location &amp; Transit</div>
+      <h2 class="sec-title">精準區位與周邊生活圈互動地圖</h2>
+      <p class="sec-lead">雄踞第一郡濱義坊孫德勝大道 2 號，捷運 1 號線巴松站與巴松大橋就在園區旁。</p>
+      <div class="loc-grid">
+        <div class="map-box">
+          <div id="loc-map"></div>
+          <div class="map-foot">
+            <span>📍 精準定位：10.786291, 106.710568</span>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <a href="https://maps.app.goo.gl/X9KV7Zy46RFTC6Dx6" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">🧭 開啟 Google 地圖</a>
+              <a href="#" target="_blank" rel="noopener" class="btn-primary-grab js-grab-btn" style="padding:6px 12px;font-size:0.78rem;">🚗 Grab 一鍵叫車</a>
+            </div>
+          </div>
+        </div>
+        <div class="card bullet-card">
+          <h3>🚗 核心通勤與生活機能</h3>
+          <ul>
+            <li><strong>步行 2～4 分鐘</strong> — 捷運 1 號線巴松站、西貢河濱公園、Vinschool 校園與 Marina 商辦。</li>
+            <li><strong>車程 3～4 分鐘</strong> — 胡志明歌劇院、同起精品街、阮惠步行街與草禽園。</li>
+            <li><strong>車程 3 分鐘</strong> — 過巴松橋直達守添新金融中心與 The Metropole。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 參考行情與租金試算 -->
+    <section id="sec-price" class="block">
+      <div class="sec-kicker">Market Price &amp; Rental Yield</div>
+      <h2 class="sec-title">各房型參考行情與全現金租金報酬試算</h2>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <div class="filter-pills" id="price-curr-tabs" style="margin:0;">
+          <button type="button" class="tab-pill active" data-pcurr="VND">🇻🇳 越南盾 VND</button>
+          <button type="button" class="tab-pill" data-pcurr="TWD">🇹🇼 新台幣 TWD</button>
+          <button type="button" class="tab-pill" data-pcurr="USD">🇺🇸 美元 USD</button>
+        </div>
+        <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:18px;">
+        <table>
+          <thead>
+            <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
+          </thead>
+          <tbody id="price-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
+        <div class="filter-pills" id="cf-tabs"></div>
+        <div class="cashflow-grid" id="cf-grid"></div>
+      </div>
+    </section>
+
+    <!-- 6. FAQ 與聯絡 -->
+    <section id="sec-faq" class="block">
+      <div class="sec-kicker">FAQ &amp; Consultation</div>
+      <h2 class="sec-title">外國人買房常見問答與專人預約</h2>
+      <div class="faq-list" id="faq-list" style="margin-bottom:24px;"></div>
+
+      <div class="consult-card">
+        <img src="../assets/icons/logo-transparent.png" alt="越南江山不動產" class="consult-logo">
+        <h2>預約賞屋「Vinhomes Golden River」・索取最新出售／出租精選清單</h2>
+        <p>由越南江山不動產一對一中文顧問為您篩選高樓景觀戶、確認外國人產權與買賣流程，並安排胡志明實地看房與後續物業代租代管。</p>
+        <div class="consult-actions">
+          <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line">💬 加入 LINE 官方帳號（@gsproperty）</a>
+          <button type="button" id="btn-copy-inquiry" class="btn-primary-gold">📋 複製預約詢問訊息</button>
+          <a href="tel:+84359409139" target="_top" class="btn-outline-gold">📞 撥打 +84 359 409 139</a>
+          <a href="../index.html" class="btn-outline-gold js-back-map">🗺️ 回到胡志明公寓大地圖</a>
+        </div>
+      </div>
+
+      <div class="disclaimer-box">
+        <strong>免責聲明</strong>
+        本頁所載「Vinhomes Golden River」之建築規格、參考面積、二手轉售／開發商行情價格與預估月租金係依現行市場公開資訊整理，僅供置產評估參考，不代表未來實際收益保證；實際售價、樓層景觀、裝潢條件、外國人配額與交易稅費悉以實際物件書面資料與正式買賣合約（SPA）為準。
+      </div>
+    </section>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <a href="../index.html" class="bb-btn">‹ 地圖</a>
+      <a href="https://maps.app.goo.gl/X9KV7Zy46RFTC6Dx6" target="_blank" rel="noopener" class="bb-btn">🧭 導航</a>
+      <a href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab js-grab-btn">🚗 Grab</a>
+      <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line">💬 LINE 預約看房</a>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" id="lb-close" class="lb-close" aria-label="關閉">✕</button>
+    <img id="lb-img" src="" alt=""><div id="lb-cap" class="lb-cap"></div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="./project-shared.js"></script>
+  <script>
+    (function () {
+      let activeCurr = 'VND';
+      const ROWS = [
+        { name: '1 房／Officetel', area: '46 – 54 ㎡', unitM: 148, minB: 5.5, maxB: 8.5, rentM: '18 – 26 百萬越盾', note: '第一郡門牌最親民收租入口' },
+        { name: '2 房景觀戶（2PN）', area: '68 – 90 ㎡', unitM: 158, minB: 8.8, maxB: 14.5, rentM: '28 – 40 百萬越盾', note: '主力交易戶型・近地鐵極好租' },
+        { name: '3 房河景戶（3PN）', area: '98 – 122 ㎡', unitM: 175, minB: 14.5, maxB: 24, rentM: '45 – 65 百萬越盾', note: '直望西貢河、地標 81 與動物園綠海' },
+        { name: '4 房大平層（4PN）', area: '155 – 160 ㎡', unitM: 195, minB: 26, maxB: 35, rentM: '75 – 95 百萬越盾', note: '第一郡稀有大尺度河景家庭戶' }
+      ];
+      const CF = [
+        { id: '1br', label: '1 房參考（約 72 億）', b: 7.2, rentM: 23 },
+        { id: '2br', label: '2 房參考（約 115 億）', b: 11.5, rentM: 34 },
+        { id: '3br', label: '3 房河景（約 185 億）', b: 18.5, rentM: 54 }
+      ];
+      let activeCf = '1br';
+
+      const shared = GSProjectShared.initCommon({
+        lat: 10.786291, lng: 106.710568, zoom: 15,
+        pinText: 'Vinhomes Golden River',
+        pinSub: '第 1 郡孫德勝街 2 號・巴松河岸＆捷運巴松站',
+        grabTitle: 'Vinhomes Golden River - Ba Son District 1',
+        rings: [{ meters: 900, color: '#dfc57b' }],
+        lines: [
+          { label: '🚇 捷運 1 號線（濱城－巴松－草田－安富・已通車）', color: '#38bdf8', dashed: false, points: [[10.772, 106.698], [10.7824, 106.7077], [10.7985, 106.7235], [10.8005, 106.7336], [10.8021, 106.7423], [10.8048, 106.7532]] }
+        ],
+        landmarks: [
+          { lat: 10.7824, lng: 106.7077, label: '🚇 捷運 1 號線巴松站', type: 'metro', desc: '第一郡核心地下捷運站' },
+          { lat: 10.7769, lng: 106.7032, label: '🎭 西貢歌劇院＆同起街', type: 'highlight', desc: '第一郡頂級精品商業核心' },
+          { lat: 10.795, lng: 106.7219, label: '🏙️ Landmark 81 商圈', type: 'highlight', desc: '越南第一高樓與 14 公頃河濱公園' },
+          { lat: 10.7795, lng: 106.7095, label: '🌉 巴松大橋（接守添）', desc: '2 分鐘直通守添新金融中心' }
+        ],
+        onRatesUpdate: () => { renderTable(); renderCf(); }
+      });
+
+      function renderTable() {
+        document.getElementById('price-tbody').innerHTML = ROWS.map(r => `
+          <tr>
+            <td><strong>${r.name}</strong></td>
+            <td>${r.area}</td>
+            <td class="price-hl">${shared.fmtMPerSqm(r.unitM, activeCurr)}</td>
+            <td class="green-hl">${shared.fmtBillion(r.minB, activeCurr)} ～ ${shared.fmtBillion(r.maxB, activeCurr)}</td>
+            <td style="color:var(--gold-300);font-weight:700;">${r.rentM}</td>
+            <td style="color:var(--text-sub);">${r.note}</td>
+          </tr>
+        `).join('');
+        document.getElementById('fx-hint').textContent = `匯率基準：1 USD ≈ ${Math.round(shared.rates.VND).toLocaleString()} VND ｜ ${shared.rates.TWD.toFixed(1)} TWD`;
+      }
+
+      function renderCf() {
+        const item = CF.find(x => x.id === activeCf) || CF[0];
+        const annualRentM = item.rentM * 12;
+        const grossYield = item.b > 0 ? ((annualRentM / (item.b * 1000)) * 100).toFixed(2) : '0.00';
+        const netYield = (parseFloat(grossYield) * 0.85).toFixed(2);
+        document.getElementById('cf-grid').innerHTML = `
+          <div class="cf-box"><small>參考全現金總價</small><strong>${shared.fmtBillion(item.b, 'VND')}</strong><span>${shared.fmtBillion(item.b, 'TWD')}</span></div>
+          <div class="cf-box gold"><small>市場預估月租金</small><strong>約 ${item.rentM} 百萬越盾 / 月</strong><span>年收約 ${(annualRentM / 100).toFixed(2)} 億越盾</span></div>
+          <div class="cf-box"><small>預估毛租金投報率</small><strong>${grossYield}% / 年</strong><span>依現行市場租金行情推算</span></div>
+          <div class="cf-box"><small>預估淨投報參考（扣 15% 稅費）</small><strong>約 ${netYield}% / 年</strong><span>實際依空置率與租約為準</span></div>
+        `;
+      }
+
+      document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#price-curr-tabs .tab-pill').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active'); activeCurr = btn.dataset.pcurr; renderTable();
+        });
+      });
+
+      function renderCfTabs() {
+        document.getElementById('cf-tabs').innerHTML = CF.map(c =>
+          `<button type="button" class="tab-pill ${c.id === activeCf ? 'active' : ''}" data-cf="${c.id}">${c.label}</button>`
+        ).join('');
+        document.querySelectorAll('#cf-tabs .tab-pill').forEach(btn => {
+          btn.addEventListener('click', () => { activeCf = btn.dataset.cf; renderCfTabs(); renderCf(); });
+        });
+      }
+
+      const FAQS = [
+        { q: 'Vinhomes Golden River 裡面有住宅跟 Officetel 怎麼分？', a: 'Aqua 1–4 與 Lux 6 皆混合規劃長期住宅公寓與 50 年商用 Officetel（部分樓層），Officetel 價格較便宜且可登記辦公室，住宅則具備長期產權與較高保值度，看屋前我們會標示清楚。' },
+        { q: '這裡跟 Grand Marina Saigon 是同一個社區嗎？', a: '兩者緊密相鄰於同一塊歷史巴松河岸，共享捷運巴松站與西貢河濱公園，Grand Marina 屬萬豪品牌超高價住宅，Golden River 則是高性價比的成熟成屋大城。' }
+      ];
+      document.getElementById('faq-list').innerHTML = FAQS.map((f, i) => `
+        <details class="faq-item" ${i === 0 ? 'open' : ''}>
+          <summary><span>${f.q}</span></summary>
+          <div class="faq-body">${f.a}</div>
+        </details>
+      `).join('');
+
+      document.getElementById('btn-copy-inquiry').addEventListener('click', () => {
+        shared.copyText('您好，我在越南江山不動產網站看到「Vinhomes Golden River」完整專頁，想了解最新釋出戶型、實價行情與看房預約資訊！', '已複製詢問訊息，可直接貼到 LINE 對話框！');
+      });
+
+      renderTable(); renderCfTabs(); renderCf();
+    })();
+  </script>
+</body>
+</html>

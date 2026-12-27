@@ -1405,7 +1405,2043 @@ window.GS_DATA = {
         { src: './assets/projects/vgp-the-opus-one/hero.jpg', caption: { tw: 'The Opus One 四塔流金立面', cn: 'The Opus One 四塔流金立面', en: 'The Opus One 4 Luxury Towers' } }
       ],
       disclaimer: { tw: '實際價格、付款方案與外國人配額依 Vinhomes × SAMTY 官方最新公告為準。', cn: '实际价格、付款方案与外国人配额依 Vinhomes × SAMTY 官方最新公告为准。', en: 'Pricing & payment terms subject to official Vinhomes × SAMTY release.' }
+    },
+    // === BATCH-37-START ===
+    {
+      id: 'empire-tilia',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🏛️ Empire · Tilia', cn: '🏛️ Empire · Tilia', en: '🏛️ Empire · Tilia' },
+      name: {
+        tw: 'Empire City – Tilia Residences（帝國城二期河景成屋）',
+        cn: 'Empire City – Tilia Residences（帝国城二期河景现房）',
+        en: 'Empire City – Tilia Residences'
+      },
+      developer: 'Keppel Land × Tiến Phước × Gaw Capital',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・守添帝國城 MU7・已交屋核發粉紅書',
+        cn: '胡志明市・第二郡・守添帝国城 MU7・已交房核发粉红书',
+        en: 'Tilia Residences - Empire City Thu Thiem, District 2, HCMC'
+      },
+      lat: 10.76926,
+      lng: 106.712537,
+      mapsUrl: 'https://maps.app.goo.gl/xYifdMwNwQaTboLN7',
+      embedDetailUrl: './projects/empire-tilia.html?embed=1',
+      detailPageUrl: './projects/empire-tilia.html',
+      unitPriceVnd: 185000000,
+      totalPriceMinVnd: 13500000000,
+      totalPriceMaxVnd: 48000000000,
+      areaMinSqm: 62,
+      areaMaxSqm: 155,
+      defaultCalcAreaSqm: 98,
+      defaultCalcRentVnd: 45000000,
+      handover: { tw: '成熟成屋（已交屋並核發粉紅書）', cn: '成熟现房（已交房并核发粉红书）', en: 'Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '2 棟 30 層・472 戶・已核發粉紅書', cn: '2 栋 30 层・472 户・已核发粉红书', en: 'Empire City – Tilia Residences — Keppel Land × Tiến Phước × Gaw Capital' },
+      unitTypes: { tw: '1 房 ～ 3 房／複式 Duplex', cn: '1 房 ～ 3 房／复式 Duplex', en: '62㎡ ～ 155㎡' },
+      areaRangeText: '62㎡ ～ 155㎡',
+      pricePerSqmText: { tw: '約 165 – 220 百萬越盾 / ㎡', cn: '约 165 – 220 百万越盾 / ㎡', en: 'Approx. 185M VND / sqm' },
+      totalPriceRangeText: { tw: '約 13.5 億 ～ 48 億越南盾', cn: '约 13.5 亿 ～ 48 亿越南盾', en: '13.5B – 48B VND' },
+      tags: {
+        tw: ['守添核心帝國城', '已核發粉紅書', '吉寶新加坡監製', '直望第一郡天際線'],
+        cn: ['守添核心帝国城', '已核发粉红书', '吉寶新加坡監製', '直望第一郡天际线'],
+        en: ['守添指標成屋・已發粉紅書', 'Keppel Land × Gaw Capital', '第 2 郡守添核心']
+      },
+      summary: {
+        tw: '守添新金融中心最具代表性的新加坡吉寶（Keppel Land）合資鉅作 Empire City 二期 Tilia。規劃 T1C（30F）與 T2C（30F）雙塔共 472 戶，鄰近西貢河與守添隧道，已完工交屋並核發粉紅書。',
+        cn: '守添新金融中心最具代表性的新加坡吉寶（Keppel Land）合资鉅作 Empire City 二期 Tilia。规划 T1C（30F）与 T2C（30F）双塔共 472 户，邻近西贡河与守添隧道，已完工交房並核发粉红书。',
+        en: 'Empire City – Tilia Residences by Keppel Land × Tiến Phước × Gaw Capital in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/empire-tilia/hero.webp', caption: { tw: 'Empire City – Tilia Residences', cn: 'Empire City – Tilia Residences', en: 'Empire City – Tilia Residences' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'empire-linden',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '🏢 Empire · Linden', cn: '🏢 Empire · Linden', en: '🏢 Empire · Linden' },
+      name: {
+        tw: 'Empire City – Linden Residences（帝國城一期經典成屋）',
+        cn: 'Empire City – Linden Residences（帝国城一期经典现房）',
+        en: 'Empire City – Linden Residences'
+      },
+      developer: 'Keppel Land × Tiến Phước × Gaw Capital',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・守添帝國城 MU4・首發經典成屋',
+        cn: '胡志明市・第二郡・守添帝国城 MU4・首发经典现房',
+        en: 'Linden Residences - Empire City Thu Thiem, District 2, HCMC'
+      },
+      lat: 10.769514,
+      lng: 106.713388,
+      mapsUrl: 'https://maps.app.goo.gl/7vcv4mCwTUyybNANA',
+      embedDetailUrl: './projects/empire-linden.html?embed=1',
+      detailPageUrl: './projects/empire-linden.html',
+      unitPriceVnd: 160000000,
+      totalPriceMinVnd: 11500000000,
+      totalPriceMaxVnd: 36000000000,
+      areaMinSqm: 63,
+      areaMaxSqm: 152,
+      defaultCalcAreaSqm: 93,
+      defaultCalcRentVnd: 40000000,
+      handover: { tw: '成熟成屋（2020 交屋・已核發粉紅書）', cn: '成熟现房（2020 交房・已核发粉红书）', en: 'Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '4 棟（34F / 7F）・510 戶・粉紅書', cn: '4 栋（34F / 7F）・510 户・粉红书', en: 'Empire City – Linden Residences — Keppel Land × Tiến Phước × Gaw Capital' },
+      unitTypes: { tw: '1 房 ～ 3 房／頂樓 Penthouse', cn: '1 房 ～ 3 房／顶楼 Penthouse', en: '63㎡ ～ 152㎡' },
+      areaRangeText: '63㎡ ～ 152㎡',
+      pricePerSqmText: { tw: '約 140 – 185 百萬越盾 / ㎡', cn: '约 140 – 185 百万越盾 / ㎡', en: 'Approx. 160M VND / sqm' },
+      totalPriceRangeText: { tw: '約 11.5 億 ～ 36 億越南盾', cn: '约 11.5 亿 ～ 36 亿越南盾', en: '11.5B – 36B VND' },
+      tags: {
+        tw: ['帝國城最高性價比', '2020成熟成屋', '已發粉紅書', '50米度假泳池'],
+        cn: ['帝国城最高性价比', '2020成熟现房', '已发粉红书', '50米度假泳池'],
+        en: ['守添經典成屋・粉紅書', 'Keppel Land × Gaw Capital', '第 2 郡守添核心']
+      },
+      summary: {
+        tw: '守添 Empire City 最先完工交屋（2020 年）的經典首發分區 Linden Residences。由 2 棟 34 層高塔與 2 棟 7 層低座組成共 510 戶，已全面核發粉紅書，為入主帝國城性價比最高的成屋門票。',
+        cn: '守添 Empire City 最先完工交房（2020 年）的经典首发分区 Linden Residences。由 2 栋 34 层高塔与 2 栋 7 层低座組成共 510 户，已全面核发粉红书，为入主帝国城性价比最高的现房门票。',
+        en: 'Empire City – Linden Residences by Keppel Land × Tiến Phước × Gaw Capital in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/empire-linden/hero.jpg', caption: { tw: 'Empire City – Linden Residences', cn: 'Empire City – Linden Residences', en: 'Empire City – Linden Residences' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'empire-cove',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '👑 Empire · Cove', cn: '👑 Empire · Cove', en: '👑 Empire · Cove' },
+      name: {
+        tw: 'Empire City – Cove Residences（西貢河首排超限量 136 戶）',
+        cn: 'Empire City – Cove Residences（西贡河首排超限量 136 户）',
+        en: 'Empire City – Cove Residences'
+      },
+      developer: 'Keppel Land × Tiến Phước × Gaw Capital',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・守添帝國城 MU11・西貢河正第一排限量 136 戶',
+        cn: '胡志明市・第二郡・守添帝国城 MU11・西贡河正第一排限量 136 户',
+        en: 'Cove Residences - Empire City Thu Thiem, District 2, HCMC'
+      },
+      lat: 10.767233,
+      lng: 106.712746,
+      mapsUrl: 'https://maps.app.goo.gl/GMSsbgayZjEvaffN6',
+      embedDetailUrl: './projects/empire-cove.html?embed=1',
+      detailPageUrl: './projects/empire-cove.html',
+      unitPriceVnd: 240000000,
+      totalPriceMinVnd: 21000000000,
+      totalPriceMaxVnd: 75000000000,
+      areaMinSqm: 83,
+      areaMaxSqm: 228,
+      defaultCalcAreaSqm: 155,
+      defaultCalcRentVnd: 95000000,
+      handover: { tw: '頂級成屋（已交屋並核發粉紅書）', cn: '顶级现房（已交房并核发粉红书）', en: 'Ultra-Luxury Ready (Pink Book)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '2 棟 16 層・僅 136 戶・私人電梯', cn: '2 栋 16 层・仅 136 户・私人电梯', en: 'Empire City – Cove Residences — Keppel Land × Tiến Phước × Gaw Capital' },
+      unitTypes: { tw: '2 房 ～ 4 房／Duplex／Penthouse', cn: '2 房 ～ 4 房／Duplex／Penthouse', en: '83㎡ ～ 228㎡+' },
+      areaRangeText: '83㎡ ～ 228㎡+',
+      pricePerSqmText: { tw: '約 210 – 280+ 百萬越盾 / ㎡', cn: '约 210 – 280+ 百万越盾 / ㎡', en: 'Approx. 240M VND / sqm' },
+      totalPriceRangeText: { tw: '約 21 億 ～ 75 億越南盾', cn: '约 21 亿 ～ 75 亿越南盾', en: '21B – 75B VND' },
+      tags: {
+        tw: ['西貢河正第一排', '限量僅136戶', '私人電梯大戶', '收藏級傳世豪宅'],
+        cn: ['西贡河正第一排', '限量仅136户', '私人电梯大户', '收藏级傳世豪宅'],
+        en: ['西貢河首排超豪宅', '限量僅 136 戶・私人電梯', '第 2 郡守添核心']
+      },
+      summary: {
+        tw: '守添 Empire City 最靠近西貢河的正第一排傳世豪宅！僅 2 棟 16 層低密建築、全區限量 136 戶（多數配置私人電梯直達玄關），正對第一郡 Bitexco 與無邊河景，已交屋並核發粉紅書。',
+        cn: '守添 Empire City 最靠近西贡河的正第一排傳世豪宅！仅 2 栋 16 层低密建築、全区限量 136 户（多数配置私人电梯直达玄关），正对第一郡 Bitexco 与无边河景，已交房並核发粉红书。',
+        en: 'Empire City – Cove Residences by Keppel Land × Tiến Phước × Gaw Capital in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/empire-cove/hero.jpg', caption: { tw: 'Empire City – Cove Residences 河岸首排', cn: 'Empire City – Cove Residences 河岸首排', en: 'Empire City – Cove Residences' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'lotte-eco-smart-city',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'presale',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '💎 Lotte Eco Smart', cn: '💎 Lotte Eco Smart', en: '💎 Lotte Eco Smart' },
+      name: {
+        tw: 'Lotte Eco Smart City Thủ Thiêm（韓國樂天守添 2A 超級智慧城）',
+        cn: 'Lotte Eco Smart City Thủ Thiêm（韩国乐天守添 2A 超级智慧城）',
+        en: 'Lotte Eco Smart City Thu Thiem'
+      },
+      developer: 'Lotte Group（韓國樂天集團）',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・守添功能區 2A 正核心・樂天 9 億美元智慧綜合體',
+        cn: '胡志明市・第二郡・守添功能区 2A 正核心・乐天 9 亿美元智慧綜合体',
+        en: 'Lotte Eco Smart City Thu Thiem, District 2, HCMC'
+      },
+      lat: 10.772301,
+      lng: 106.715521,
+      mapsUrl: 'https://maps.app.goo.gl/T5MgWB2N5J2xPjpT8',
+      embedDetailUrl: './projects/lotte-eco-smart-city.html?embed=1',
+      detailPageUrl: './projects/lotte-eco-smart-city.html',
+      unitPriceVnd: 250000000,
+      totalPriceMinVnd: 14000000000,
+      totalPriceMaxVnd: 50000000000,
+      areaMinSqm: 60,
+      areaMaxSqm: 180,
+      defaultCalcAreaSqm: 95,
+      defaultCalcRentVnd: 58000000,
+      handover: { tw: '籌備與推進中（依樂天集團正式開盤公告）', cn: '筹备与推进中（依乐天集团正式开盘公告）', en: 'Upcoming Flagship Launch (Lotte Group)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '7.45 公頃・11 棟（最高 50 層）', cn: '7.45 公頃・11 栋（最高 50 层）', en: 'Lotte Eco Smart City Thu Thiem — Lotte Group（韓國樂天集團）' },
+      unitTypes: { tw: '1 房 ～ 4 房豪宅・商辦・樂天百貨', cn: '1 房 ～ 4 房豪宅・商办・乐天百貨', en: '預計 60㎡ ～ 180㎡+' },
+      areaRangeText: '預計 60㎡ ～ 180㎡+',
+      pricePerSqmText: { tw: '預計約 220 – 320+ 百萬越盾 / ㎡', cn: '预计约 220 – 320+ 百万越盾 / ㎡', en: 'Approx. 250M VND / sqm' },
+      totalPriceRangeText: { tw: '約 14 億 ～ 50 億越南盾', cn: '约 14 亿 ～ 50 亿越南盾', en: '14B – 50B VND' },
+      tags: {
+        tw: ['韓國樂天9億美元鉅作', '守添2A金融心臟', '50層地標＋樂天百貨', '早鳥優先追蹤'],
+        cn: ['韩国乐天9亿美元鉅作', '守添2A金融心臟', '50层地标＋乐天百貨', '早鳥优先追蹤'],
+        en: ['守添核心 2A 預售矚目', 'Lotte Group 韓國樂天', '第 2 郡守添金融心臟']
+      },
+      summary: {
+        tw: '韓國五大財閥 Lotte 樂天集團斥資約 9 億美元（逾 20 兆越盾）於守添最核心功能區 2A 打造的智慧生態大城！集結 50 層摩天地標塔、樂天旗艦百貨商場、五星級飯店、甲級商辦與頂級河景住宅。',
+        cn: '韩国五大財閥 Lotte 乐天集团斥资约 9 亿美元（逾 20 兆越盾）於守添最核心功能区 2A 打造的智慧生态大城！集結 50 层摩天地标塔、乐天旗艦百貨商场、五星级飯店、甲级商办与顶级河景住宅。',
+        en: 'Lotte Eco Smart City Thu Thiem by Lotte Group（韓國樂天集團） in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/lotte-eco-smart-city/hero.jpg', caption: { tw: 'Lotte Eco Smart City 守添核心 2A', cn: 'Lotte Eco Smart City 守添核心 2A', en: 'Lotte Eco Smart City Thu Thiem' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'metropole-galleria',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🎨 Metropole · Galleria', cn: '🎨 Metropole · Galleria', en: '🎨 Metropole · Galleria' },
+      name: {
+        tw: 'The Metropole Thủ Thiêm – The Galleria Residence（巴松橋首發藝術豪宅）',
+        cn: 'The Metropole Thủ Thiêm – The Galleria Residence（巴松桥首发艺术豪宅）',
+        en: 'The Metropole – The Galleria Residence'
+      },
+      developer: 'SonKim Land × Quốc Lộc Phát',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・守添都會一號 1-16 地塊・已交屋核發粉紅書',
+        cn: '胡志明市・第二郡・守添都会一号 1-16 地塊・已交房核发粉红书',
+        en: 'The Galleria Residence - Metropole Thu Thiem, District 2, HCMC'
+      },
+      lat: 10.77952,
+      lng: 106.71321,
+      mapsUrl: 'https://maps.app.goo.gl/na3Z65aUfVqYWQ3u5',
+      embedDetailUrl: './projects/metropole-galleria.html?embed=1',
+      detailPageUrl: './projects/metropole-galleria.html',
+      unitPriceVnd: 260000000,
+      totalPriceMinVnd: 11500000000,
+      totalPriceMaxVnd: 45000000000,
+      areaMinSqm: 50,
+      areaMaxSqm: 170,
+      defaultCalcAreaSqm: 76,
+      defaultCalcRentVnd: 45000000,
+      handover: { tw: '成熟成屋（2021 交屋・已核發粉紅書）', cn: '成熟现房（2021 交房・已核发粉红书）', en: 'Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '3 棟 12 層・456 戶・已發粉紅書', cn: '3 栋 12 层・456 户・已发粉红书', en: 'The Metropole – The Galleria Residence — SonKim Land × Quốc Lộc Phát' },
+      unitTypes: { tw: '1 房 ～ 3 房／Loft／Penthouse', cn: '1 房 ～ 3 房／Loft／Penthouse', en: '50㎡ ～ 170㎡' },
+      areaRangeText: '50㎡ ～ 170㎡',
+      pricePerSqmText: { tw: '約 230 – 310 百萬越盾 / ㎡', cn: '约 230 – 310 百万越盾 / ㎡', en: 'Approx. 260M VND / sqm' },
+      totalPriceRangeText: { tw: '約 11.5 億 ～ 45 億越南盾', cn: '约 11.5 亿 ～ 45 亿越南盾', en: '11.5B – 45B VND' },
+      tags: {
+        tw: ['巴松橋頭2分進一郡', 'SonKim Land精裝', '已核發粉紅書', '低密度12層藝術宅'],
+        cn: ['巴松桥頭2分进一郡', 'SonKim Land精装', '已核发粉红书', '低密度12层艺术宅'],
+        en: ['守添橋頭頂級成屋', 'SonKim Land 山金地產', '第 2 郡守添巴松橋頭']
+      },
+      summary: {
+        tw: '胡志明頂級豪宅代名詞 The Metropole Thủ Thiêm 最先落成（2021 年交屋）且已核發粉紅書的藝術首發分區。3 棟 12 層低密度精品建築（Hermitage、Louvre、Prado 共 456 戶）坐落巴松大橋橋頭，過橋 2 分鐘直達第一郡。',
+        cn: '胡志明顶级豪宅代名詞 The Metropole Thủ Thiêm 最先落成（2021 年交房）且已核发粉红书的艺术首发分区。3 栋 12 层低密度精品建築（Hermitage、Louvre、Prado 共 456 户）坐落巴松大桥桥頭，过桥 2 分鐘直达第一郡。',
+        en: 'The Metropole – The Galleria Residence by SonKim Land × Quốc Lộc Phát in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/metropole-galleria/hero.jpg', caption: { tw: 'Metropole – The Galleria Residence', cn: 'Metropole – The Galleria Residence', en: 'The Metropole – The Galleria Residence' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'metropole-crest',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '✨ Metropole · Crest', cn: '✨ Metropole · Crest', en: '✨ Metropole · Crest' },
+      name: {
+        tw: 'The Metropole Thủ Thiêm – The Crest Residence（二期智能商務豪宅）',
+        cn: 'The Metropole Thủ Thiêm – The Crest Residence（二期智能商务豪宅）',
+        en: 'The Metropole – The Crest Residence'
+      },
+      developer: 'SonKim Land × Quốc Lộc Phát',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・守添都會一號 1-13 地塊・僅 240 戶智能豪宅',
+        cn: '胡志明市・第二郡・守添都会一号 1-13 地塊・仅 240 户智能豪宅',
+        en: 'The Crest Residence - Metropole Thu Thiem, District 2, HCMC'
+      },
+      lat: 10.778773,
+      lng: 106.713689,
+      mapsUrl: 'https://maps.app.goo.gl/na3Z65aUfVqYWQ3u5',
+      embedDetailUrl: './projects/metropole-crest.html?embed=1',
+      detailPageUrl: './projects/metropole-crest.html',
+      unitPriceVnd: 285000000,
+      totalPriceMinVnd: 13500000000,
+      totalPriceMaxVnd: 48000000000,
+      areaMinSqm: 47,
+      areaMaxSqm: 151,
+      defaultCalcAreaSqm: 85,
+      defaultCalcRentVnd: 52000000,
+      handover: { tw: '全新成屋（2023 年完工交屋）', cn: '全新现房（2023 年完工交房）', en: 'Ready (Handed Over 2023)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '1 棟 24 層・僅 240 戶・已完工交屋', cn: '1 栋 24 层・仅 240 户・已完工交房', en: 'The Metropole – The Crest Residence — SonKim Land × Quốc Lộc Phát' },
+      unitTypes: { tw: 'Studio・1 房 ～ 3 房智能豪宅', cn: 'Studio・1 房 ～ 3 房智能豪宅', en: '47㎡ ～ 151㎡' },
+      areaRangeText: '47㎡ ～ 151㎡',
+      pricePerSqmText: { tw: '約 260 – 340 百萬越盾 / ㎡', cn: '约 260 – 340 百万越盾 / ㎡', en: 'Approx. 285M VND / sqm' },
+      totalPriceRangeText: { tw: '約 13.5 億 ～ 48 億越南盾', cn: '约 13.5 亿 ～ 48 亿越南盾', en: '13.5B – 48B VND' },
+      tags: {
+        tw: ['僅240戶超低密', '360度懸空泳池', '全屋AI智能宅', '巴松橋2分進一郡'],
+        cn: ['仅240户超低密', '360度懸空泳池', '全屋AI智能宅', '巴松桥2分进一郡'],
+        en: ['智能科技成屋', 'SonKim Land 山金地產', '限量僅 240 戶']
+      },
+      summary: {
+        tw: 'Metropole 二期代表作 The Crest Residence（2023 年完工交屋），僅 1 棟 24 層住宅塔樓、限量 240 戶並整合雙棟甲級商辦大樓。主打 AI 智能居家、360° 懸空透明無邊際泳池與極致私密社群。',
+        cn: 'Metropole 二期代表作 The Crest Residence（2023 年完工交房），仅 1 栋 24 层住宅塔楼、限量 240 户並整合双栋甲级商办大楼。主打 AI 智能居家、360° 懸空透明无边际泳池与极致私密社群。',
+        en: 'The Metropole – The Crest Residence by SonKim Land × Quốc Lộc Phát in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/metropole-crest/hero.jpg', caption: { tw: 'Metropole – The Crest 懸空泳池', cn: 'Metropole – The Crest 懸空泳池', en: 'The Metropole – The Crest Residence' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'metropole-opera',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🎭 Metropole · Opera', cn: '🎭 Metropole · Opera', en: '🎭 Metropole · Opera' },
+      name: {
+        tw: 'The Metropole Thủ Thiêm – The Opera Residence（三期歌劇院河岸首排）',
+        cn: 'The Metropole Thủ Thiêm – The Opera Residence（三期歌剧院河岸首排）',
+        en: 'The Metropole – The Opera Residence'
+      },
+      developer: 'SonKim Land × Quốc Lộc Phát',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・守添都會一號 1-17 地塊・歌劇院＆西貢河正首排',
+        cn: '胡志明市・第二郡・守添都会一号 1-17 地塊・歌剧院＆西贡河正首排',
+        en: 'The Opera Residence - Metropole Thu Thiem, District 2, HCMC'
+      },
+      lat: 10.77772,
+      lng: 106.71325,
+      mapsUrl: 'https://maps.app.goo.gl/na3Z65aUfVqYWQ3u5',
+      embedDetailUrl: './projects/metropole-opera.html?embed=1',
+      detailPageUrl: './projects/metropole-opera.html',
+      unitPriceVnd: 360000000,
+      totalPriceMinVnd: 18000000000,
+      totalPriceMaxVnd: 78000000000,
+      areaMinSqm: 55,
+      areaMaxSqm: 180,
+      defaultCalcAreaSqm: 85,
+      defaultCalcRentVnd: 62000000,
+      handover: { tw: '全新旗艦成屋（2024 年完工交屋）', cn: '全新旗舰现房（2024 年完工交房）', en: 'Newly Ready (Handed Over 2024)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '2 棟 24 層・646 戶・2024 全新交屋', cn: '2 栋 24 层・646 户・2024 全新交房', en: 'The Metropole – The Opera Residence — SonKim Land × Quốc Lộc Phát' },
+      unitTypes: { tw: '1 房 ～ 4 房／Loft／Sky Villa', cn: '1 房 ～ 4 房／Loft／Sky Villa', en: '55㎡ ～ 180㎡+' },
+      areaRangeText: '55㎡ ～ 180㎡+',
+      pricePerSqmText: { tw: '約 320 – 410+ 百萬越盾 / ㎡', cn: '约 320 – 410+ 百万越盾 / ㎡', en: 'Approx. 360M VND / sqm' },
+      totalPriceRangeText: { tw: '約 18 億 ～ 78 億越南盾', cn: '约 18 亿 ～ 78 亿越南盾', en: '18B – 78B VND' },
+      tags: {
+        tw: ['全玻璃帷幕外牆', '西貢河＆歌劇院首排', '室內高爾夫＋溫泉', '2024全新交屋'],
+        cn: ['全玻璃帷幕外牆', '西贡河＆歌剧院首排', '室内高爾夫＋温泉', '2024全新交房'],
+        en: ['全玻璃帷幕頂級成屋', 'SonKim Land 山金地產', '正對西貢河＆歌劇院']
+      },
+      summary: {
+        tw: 'Metropole 最具視覺震撼的臨河正首排交響鉅作！Scala 與 Massimo 兩棟 24 層全玻璃帷幕高塔（646 戶），正對未來胡志明新歌劇院與西貢河，2024 年全新完工交屋，獨享超過 90% 戶型無遮蔽河景。',
+        cn: 'Metropole 最具视覺震撼的臨河正首排交響鉅作！Scala 与 Massimo 兩栋 24 层全玻璃帷幕高塔（646 户），正对未来胡志明新歌剧院与西贡河，2024 年全新完工交房，独享超过 90% 户型无遮蔽河景。',
+        en: 'The Metropole – The Opera Residence by SonKim Land × Quốc Lộc Phát in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/metropole-opera/hero.jpg', caption: { tw: 'Metropole – The Opera 河岸歌劇院首排', cn: 'Metropole – The Opera 河岸歌剧院首排', en: 'The Metropole – The Opera Residence' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'metropole-opusk',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'construction',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '👑 Metropole · OpusK', cn: '👑 Metropole · OpusK', en: '👑 Metropole · OpusK' },
+      name: {
+        tw: 'The Metropole Thủ Thiêm – The OpusK Residence（壓軸收官 190 戶超豪宅）',
+        cn: 'The Metropole Thủ Thiêm – The OpusK Residence（壓軸收官 190 户超豪宅）',
+        en: 'The Metropole – The OpusK Residence'
+      },
+      developer: 'SonKim Land × Quốc Lộc Phát',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・守添都會一號 1-14 地塊・限量 190 戶壓軸收官',
+        cn: '胡志明市・第二郡・守添都会一号 1-14 地塊・限量 190 户壓軸收官',
+        en: 'The OpusK Residence - Metropole Thu Thiem, District 2, HCMC'
+      },
+      lat: 10.77796,
+      lng: 106.71452,
+      mapsUrl: 'https://maps.app.goo.gl/na3Z65aUfVqYWQ3u5',
+      embedDetailUrl: './projects/metropole-opusk.html?embed=1',
+      detailPageUrl: './projects/metropole-opusk.html',
+      unitPriceVnd: 440000000,
+      totalPriceMinVnd: 33000000000,
+      totalPriceMaxVnd: 130000000000,
+      areaMinSqm: 85,
+      areaMaxSqm: 230,
+      defaultCalcAreaSqm: 110,
+      defaultCalcRentVnd: 95000000,
+      handover: { tw: '興建中（預計 2026–2027 年交屋）', cn: '兴建中（预计 2026–2027 年交房）', en: 'Under Construction (Est. 2026–2027)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '限量僅 190 戶・28–36 層地標', cn: '限量仅 190 户・28–36 层地标', en: 'The Metropole – The OpusK Residence — SonKim Land × Quốc Lộc Phát' },
+      unitTypes: { tw: '2 房 ～ 4 房頂級大平層（無小套房）', cn: '2 房 ～ 4 房顶级大平层（无小套房）', en: '85㎡ ～ 230㎡+' },
+      areaRangeText: '85㎡ ～ 230㎡+',
+      pricePerSqmText: { tw: '約 400 – 480+ 百萬越盾 / ㎡', cn: '约 400 – 480+ 百万越盾 / ㎡', en: 'Approx. 440M VND / sqm' },
+      totalPriceRangeText: { tw: '約 33 億 ～ 130 億越南盾', cn: '约 33 亿 ～ 130 亿越南盾', en: '33B – 130B VND' },
+      tags: {
+        tw: ['Metropole壓軸收官', '限量僅190戶', '純大坪數無套房', '守添最高身價地標'],
+        cn: ['Metropole壓軸收官', '限量仅190户', '純大坪数无套房', '守添最高身价地标'],
+        en: ['Metropole 壓軸收官・興建中', 'SonKim Land 山金地產', '限量僅 190 戶超豪宅']
+      },
+      summary: {
+        tw: 'The Metropole Thủ Thiêm 最後一塊、也是身價最高的皇冠收官鉅作！樓高 28–36 層結合頂級甲級商辦與限量僅 190 戶藝術級住宅（每戶皆享大尺度挑高與訂製奢華交屋），單價站上守添之巔。',
+        cn: 'The Metropole Thủ Thiêm 最後一塊、也是身价最高的皇冠收官鉅作！楼高 28–36 层結合顶级甲级商办与限量仅 190 户艺术级住宅（每户皆享大尺度挑高与订製奢华交房），单价站上守添之巔。',
+        en: 'The Metropole – The OpusK Residence by SonKim Land × Quốc Lộc Phát in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/metropole-opusk/hero.webp', caption: { tw: 'Metropole – The OpusK 壓軸收官', cn: 'Metropole – The OpusK 壓軸收官', en: 'The Metropole – The OpusK Residence' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'the-river-thu-thiem',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🌊 The River 守添', cn: '🌊 The River 守添', en: '🌊 The River 守添' },
+      name: {
+        tw: 'The River Thủ Thiêm（守添水岸靜謐度假成屋・已發粉紅書）',
+        cn: 'The River Thủ Thiêm（守添水岸静谧度假现房・已发粉红书）',
+        en: 'The River Thu Thiem'
+      },
+      developer: 'Refico × CII',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・守添 3.15 臨河地塊・守添一橋旁已發粉紅書',
+        cn: '胡志明市・第二郡・守添 3.15 臨河地塊・守添一桥旁已发粉红书',
+        en: 'The River Thu Thiem, District 2, HCMC'
+      },
+      lat: 10.782525,
+      lng: 106.719391,
+      mapsUrl: 'https://maps.app.goo.gl/wnBWdtVX3LoscvXE6',
+      embedDetailUrl: './projects/the-river-thu-thiem.html?embed=1',
+      detailPageUrl: './projects/the-river-thu-thiem.html',
+      unitPriceVnd: 225000000,
+      totalPriceMinVnd: 10500000000,
+      totalPriceMaxVnd: 48000000000,
+      areaMinSqm: 57,
+      areaMaxSqm: 185,
+      defaultCalcAreaSqm: 88,
+      defaultCalcRentVnd: 46000000,
+      handover: { tw: '成熟成屋（2022 交屋・已核發粉紅書）', cn: '成熟现房（2022 交房・已核发粉红书）', en: 'Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '3 棟（12–18F）・525 戶・粉紅書', cn: '3 栋（12–18F）・525 户・粉红书', en: 'The River Thu Thiem — Refico × CII' },
+      unitTypes: { tw: '1 房 ～ 4 房／Pool Villa／Penthouse', cn: '1 房 ～ 4 房／Pool Villa／Penthouse', en: '57㎡ ～ 185㎡+' },
+      areaRangeText: '57㎡ ～ 185㎡+',
+      pricePerSqmText: { tw: '約 190 – 280 百萬越盾 / ㎡', cn: '约 190 – 280 百万越盾 / ㎡', en: 'Approx. 225M VND / sqm' },
+      totalPriceRangeText: { tw: '約 10.5 億 ～ 48 億越南盾', cn: '约 10.5 亿 ～ 48 亿越南盾', en: '10.5B – 48B VND' },
+      tags: {
+        tw: ['3.7公頃河濱綠岸', '已核發粉紅書', '3-4房私人電梯', '守添一橋旁'],
+        cn: ['3.7公頃河滨绿岸', '已核发粉红书', '3-4房私人电梯', '守添一桥旁'],
+        en: ['河岸靜謐成屋・粉紅書', 'Refico 精品開發', '第 2 郡守添 3.15 區']
+      },
+      summary: {
+        tw: '由胡志明豪宅精品推手 Refico（City Garden 開發商）與 CII 打造，正對西貢河與 3.7 公頃河岸生態公園！規劃 Seine、Thames、Hudson 三棟 12–18 層低密豪宅共 525 戶，已交屋並核發粉紅書。',
+        cn: '由胡志明豪宅精品推手 Refico（City Garden 开发商）与 CII 打造，正对西贡河与 3.7 公頃河岸生态公园！规划 Seine、Thames、Hudson 三栋 12–18 层低密豪宅共 525 户，已交房並核发粉红书。',
+        en: 'The River Thu Thiem by Refico × CII in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/the-river-thu-thiem/hero.jpg', caption: { tw: 'The River Thủ Thiêm 臨河度假豪宅', cn: 'The River Thủ Thiêm 臨河度假豪宅', en: 'The River Thu Thiem' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'thu-thiem-zeit-river',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🇰🇷 Zeit River 守添', cn: '🇰🇷 Zeit River 守添', en: '🇰🇷 Zeit River 守添' },
+      name: {
+        tw: 'Thu Thiem Zeit River（韓國 GS E&C 守添全新韓系智慧豪宅）',
+        cn: 'Thu Thiem Zeit River（韩国 GS E&C 守添全新韩系智慧豪宅）',
+        en: 'Thu Thiem Zeit River'
+      },
+      developer: 'GS E&C（韓國 GS 建設集團）',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・守添 3.11 地塊・韓國 GS E&C 全新交屋',
+        cn: '胡志明市・第二郡・守添 3.11 地塊・韩国 GS E&C 全新交房',
+        en: 'Thu Thiem Zeit River, District 2, HCMC'
+      },
+      lat: 10.781265,
+      lng: 106.720126,
+      mapsUrl: 'https://maps.app.goo.gl/gfGHQuHxSEf2oKNm9',
+      embedDetailUrl: './projects/thu-thiem-zeit-river.html?embed=1',
+      detailPageUrl: './projects/thu-thiem-zeit-river.html',
+      unitPriceVnd: 250000000,
+      totalPriceMinVnd: 12000000000,
+      totalPriceMaxVnd: 48000000000,
+      areaMinSqm: 60,
+      areaMaxSqm: 200,
+      defaultCalcAreaSqm: 92,
+      defaultCalcRentVnd: 50000000,
+      handover: { tw: '全新成屋（2024 年底起完工交屋）', cn: '全新现房（2024 年底起完工交房）', en: 'Newly Ready (Handed Over 2024–2025)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '2 棟（25F / 32F）・300 戶・全新成屋', cn: '2 栋（25F / 32F）・300 户・全新现房', en: 'Thu Thiem Zeit River — GS E&C（韓國 GS 建設集團）' },
+      unitTypes: { tw: '1 房 ～ 4 房／Duplex／Townhouse', cn: '1 房 ～ 4 房／Duplex／Townhouse', en: '60㎡ ～ 200㎡+' },
+      areaRangeText: '60㎡ ～ 200㎡+',
+      pricePerSqmText: { tw: '約 220 – 300 百萬越盾 / ㎡', cn: '约 220 – 300 百万越盾 / ㎡', en: 'Approx. 250M VND / sqm' },
+      totalPriceRangeText: { tw: '約 12 億 ～ 48 億越南盾', cn: '约 12 亿 ～ 48 亿越南盾', en: '12B – 48B VND' },
+      tags: {
+        tw: ['韓國GS建設精工', '限量300戶全新成屋', '20F空中景觀泳池', '韓系尖端智慧宅'],
+        cn: ['韩国GS建设精工', '限量300户全新现房', '20F空中景观泳池', '韩系尖端智慧宅'],
+        en: ['全新完工成屋', '韓國 GS E&C', '第 2 郡守添 3.11 區']
+      },
+      summary: {
+        tw: '韓國頂尖建築巨擘 GS E&C（XI 品牌）進軍守添的首發代表作！一期 T1（25F）與 T2（32F）雙塔限量僅 300 戶（含低層 Townhouse 連棟別墅），已於 2024 年底起全新完工交屋，導入韓系尖端智慧家電與花瓣造型建築美學。',
+        cn: '韩国顶尖建築巨擘 GS E&C（XI 品牌）进軍守添的首发代表作！一期 T1（25F）与 T2（32F）双塔限量仅 300 户（含低层 Townhouse 连栋别墅），已於 2024 年底起全新完工交房，導入韩系尖端智慧家电与花瓣造型建築美学。',
+        en: 'Thu Thiem Zeit River by GS E&C（韓國 GS 建設集團） in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/thu-thiem-zeit-river/hero.jpg', caption: { tw: 'Thu Thiem Zeit River 韓系智慧豪宅', cn: 'Thu Thiem Zeit River 韩系智慧豪宅', en: 'Thu Thiem Zeit River' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'new-city-thu-thiem',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '🏙️ New City 守添', cn: '🏙️ New City 守添', en: '🏙️ New City 守添' },
+      name: {
+        tw: 'New City Thủ Thiêm（梅志壽大道成熟親民守添成屋）',
+        cn: 'New City Thủ Thiêm（梅志壽大道成熟亲民守添现房）',
+        en: 'New City Thu Thiem'
+      },
+      developer: 'Thuận Việt（順越建設）',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・17 梅志壽大道・守添親民成熟大社區',
+        cn: '胡志明市・第二郡・17 梅志壽大道・守添亲民成熟大社区',
+        en: 'New City Thu Thiem - Mai Chi Tho, District 2, HCMC'
+      },
+      lat: 10.78124,
+      lng: 106.735614,
+      mapsUrl: 'https://maps.app.goo.gl/75wokVme4R3ECHdj7',
+      embedDetailUrl: './projects/new-city-thu-thiem.html?embed=1',
+      detailPageUrl: './projects/new-city-thu-thiem.html',
+      unitPriceVnd: 96000000,
+      totalPriceMinVnd: 3500000000,
+      totalPriceMaxVnd: 12500000000,
+      areaMinSqm: 45,
+      areaMaxSqm: 105,
+      defaultCalcAreaSqm: 70,
+      defaultCalcRentVnd: 22000000,
+      handover: { tw: '成熟成屋（2018 交屋・社區滿住）', cn: '成熟现房（2018 交房・社区满住）', en: 'Mature Ready (Handed Over 2018)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '4 棟（25–28F）・1,229 戶成熟成屋', cn: '4 栋（25–28F）・1,229 户成熟现房', en: 'New City Thu Thiem — Thuận Việt（順越建設）' },
+      unitTypes: { tw: '1 房 ～ 3 房／Duplex 花園戶', cn: '1 房 ～ 3 房／Duplex 花园户', en: '45㎡ ～ 105㎡' },
+      areaRangeText: '45㎡ ～ 105㎡',
+      pricePerSqmText: { tw: '約 86 – 115 百萬越盾 / ㎡', cn: '约 86 – 115 百万越盾 / ㎡', en: 'Approx. 96M VND / sqm' },
+      totalPriceRangeText: { tw: '約 3.5 億 ～ 12.5 億越南盾', cn: '约 3.5 亿 ～ 12.5 亿越南盾', en: '3.5B – 12.5B VND' },
+      tags: {
+        tw: ['守添親民單價', '梅志壽大道正門面', '近守添車站TOD', '成熟高綠覆社區'],
+        cn: ['守添亲民单价', '梅志壽大道正门面', '近守添车站TOD', '成熟高绿覆社区'],
+        en: ['守添親民成熟成屋', 'Thuận Việt 順越建設', '第 2 郡梅志壽大道 17 號']
+      },
+      summary: {
+        tw: '坐落胡志明市第二郡梅志壽大道 17 號（緊鄰 Sala 與守添超級車站），由順越建設打造 4 棟 25–28 層共 1,229 戶成熟社區。以遠低於鄰近豪宅的親民單價入主守添，享大片中庭公園、河景與 7 分鐘直達第一郡優勢。',
+        cn: '坐落胡志明市第二郡梅志壽大道 17 号（紧邻 Sala 与守添超级车站），由順越建设打造 4 栋 25–28 层共 1,229 户成熟社区。以遠低於邻近豪宅的亲民单价入主守添，享大片中庭公园、河景与 7 分鐘直达第一郡优势。',
+        en: 'New City Thu Thiem by Thuận Việt（順越建設） in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/new-city-thu-thiem/hero.jpg', caption: { tw: 'New City Thủ Thiêm 梅志壽大道', cn: 'New City Thủ Thiêm 梅志壽大道', en: 'New City Thu Thiem' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'the-sun-avenue',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '☀️ The Sun Avenue', cn: '☀️ The Sun Avenue', en: '☀️ The Sun Avenue' },
+      name: {
+        tw: 'The Sun Avenue（梅志壽大道 500 米門面・8 棟成熟商業大城）',
+        cn: 'The Sun Avenue（梅志壽大道 500 米门面・8 栋成熟商业大城）',
+        en: 'The Sun Avenue'
+      },
+      developer: 'Novaland Group',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・28 梅志壽大道・安富核心 8 棟地標',
+        cn: '胡志明市・第二郡・28 梅志壽大道・安富核心 8 栋地标',
+        en: 'The Sun Avenue - 28 Mai Chi Tho, District 2, HCMC'
+      },
+      lat: 10.785474,
+      lng: 106.748144,
+      mapsUrl: 'https://maps.app.goo.gl/hiiDb7etorYvrbgSA',
+      embedDetailUrl: './projects/the-sun-avenue.html?embed=1',
+      detailPageUrl: './projects/the-sun-avenue.html',
+      unitPriceVnd: 90000000,
+      totalPriceMinVnd: 2900000000,
+      totalPriceMaxVnd: 9800000000,
+      areaMinSqm: 35,
+      areaMaxSqm: 109,
+      defaultCalcAreaSqm: 73,
+      defaultCalcRentVnd: 21000000,
+      handover: { tw: '成熟成屋（2018 交屋・陸續辦理粉紅書）', cn: '成熟现房（2018 交房・陆续办理粉红书）', en: 'Mature Ready (Handed Over 2018)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '8 棟（28–30F）・1,400+ 戶成熟營運', cn: '8 栋（28–30F）・1,400+ 户成熟营运', en: 'The Sun Avenue — Novaland Group' },
+      unitTypes: { tw: 'Officetel・1 房 ～ 3 房', cn: 'Officetel・1 房 ～ 3 房', en: '35㎡ ～ 109㎡' },
+      areaRangeText: '35㎡ ～ 109㎡',
+      pricePerSqmText: { tw: '約 85 – 98 百萬越盾 / ㎡', cn: '约 85 – 98 百万越盾 / ㎡', en: 'Approx. 90M VND / sqm' },
+      totalPriceRangeText: { tw: '約 2.9 億 ～ 9.8 億越南盾', cn: '约 2.9 亿 ～ 9.8 亿越南盾', en: '2.9B – 9.8B VND' },
+      tags: {
+        tw: ['500米大道門面', '緊鄰守添車站TOD', 'Officetel高投報', '8棟繁華底商街'],
+        cn: ['500米大道门面', '紧邻守添车站TOD', 'Officetel高投报', '8栋繁华底商街'],
+        en: ['安富成熟大城成屋', 'Novaland 開發', '第 2 郡梅志壽大道 28 號']
+      },
+      summary: {
+        tw: '沿第二郡梅志壽大道門牌 28 號一字排開長達 500 公尺的 8 棟 28–30 層成熟大城（SAV1–SAV8）。緊鄰 An Phú 交流道與未來守添超級車站，集住宅、Officetel 商住與繁華商舖街於一體，租金投報率表現亮眼。',
+        cn: '沿第二郡梅志壽大道门牌 28 号一字排开长达 500 公尺的 8 栋 28–30 层成熟大城（SAV1–SAV8）。紧邻 An Phú 交流道与未来守添超级车站，集住宅、Officetel 商住与繁华商舖街於一体，租金投报率表现亮眼。',
+        en: 'The Sun Avenue by Novaland Group in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/the-sun-avenue/hero.jpg', caption: { tw: 'The Sun Avenue 梅志壽 8 棟大城', cn: 'The Sun Avenue 梅志壽 8 栋大城', en: 'The Sun Avenue' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'estella-heights',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🌴 Estella Heights', cn: '🌴 Estella Heights', en: '🌴 Estella Heights' },
+      name: {
+        tw: 'Estella Heights（安富新加坡吉寶商場共構頂級成屋）',
+        cn: 'Estella Heights（安富新加坡吉寶商场共構顶级现房）',
+        en: 'Estella Heights'
+      },
+      developer: 'Keppel Land × Tiến Phước',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・88 平行大道・Estella Place 商場正樓上',
+        cn: '胡志明市・第二郡・88 平行大道・Estella Place 商场正楼上',
+        en: 'Estella Heights - 88 Song Hanh, District 2, HCMC'
+      },
+      lat: 10.801539,
+      lng: 106.748531,
+      mapsUrl: 'https://maps.app.goo.gl/NH34LtPdQ91dZo6U7',
+      embedDetailUrl: './projects/estella-heights.html?embed=1',
+      detailPageUrl: './projects/estella-heights.html',
+      unitPriceVnd: 148000000,
+      totalPriceMinVnd: 7200000000,
+      totalPriceMaxVnd: 31000000000,
+      areaMinSqm: 59,
+      areaMaxSqm: 180,
+      defaultCalcAreaSqm: 98,
+      defaultCalcRentVnd: 40000000,
+      handover: { tw: '成熟成屋（已核發粉紅書・口碑冠軍）', cn: '成熟现房（已核发粉红书・口碑冠军）', en: 'Mature Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '4 棟（33–34F）・872 戶・粉紅書', cn: '4 栋（33–34F）・872 户・粉红书', en: 'Estella Heights — Keppel Land × Tiến Phước' },
+      unitTypes: { tw: '1 房 ～ 4 房／特別版精裝', cn: '1 房 ～ 4 房／特别版精装', en: '59㎡ ～ 180㎡' },
+      areaRangeText: '59㎡ ～ 180㎡',
+      pricePerSqmText: { tw: '約 125 – 175 百萬越盾 / ㎡', cn: '约 125 – 175 百万越盾 / ㎡', en: 'Approx. 148M VND / sqm' },
+      totalPriceRangeText: { tw: '約 7.2 億 ～ 31 億越南盾', cn: '约 7.2 亿 ～ 31 亿越南盾', en: '7.2B – 31B VND' },
+      tags: {
+        tw: ['Estella商場樓上', '吉寶新加坡品質', '雙50m泳池＋漂漂河', '近捷運安富站'],
+        cn: ['Estella商场楼上', '吉寶新加坡品质', '双50m泳池＋漂漂河', '近地铁安富站'],
+        en: ['安富指名度第一成屋', 'Keppel Land 新加坡吉寶', '第 2 郡安富平行大道']
+      },
+      summary: {
+        tw: '胡志明第二郡外派家庭心目中的「零缺點神級成屋」！由新加坡 Keppel Land 打造 4 棟 33–34 層共 872 戶，下樓即是 Estella Place 五層精品商場，步行可達捷運 1 號線安富站，已全面核發粉紅書。',
+        cn: '胡志明第二郡外派家庭心目中的「零缺点神级现房」！由新加坡 Keppel Land 打造 4 栋 33–34 层共 872 户，下楼即是 Estella Place 五层精品商场，步行可达地铁 1 号线安富站，已全面核发粉红书。',
+        en: 'Estella Heights by Keppel Land × Tiến Phước in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/estella-heights/hero.jpg', caption: { tw: 'Estella Heights 商場共構豪宅', cn: 'Estella Heights 商场共構豪宅', en: 'Estella Heights' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'the-estella',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '🌳 The Estella', cn: '🌳 The Estella', en: '🌳 The Estella' },
+      name: {
+        tw: 'The Estella（安富吉寶一期・大坪數低密度成熟豪宅）',
+        cn: 'The Estella（安富吉寶一期・大坪数低密度成熟豪宅）',
+        en: 'The Estella An Phu'
+      },
+      developer: 'Keppel Land × Tiến Phước',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・88 平行大道・吉寶一期大面積粉紅書社區',
+        cn: '胡志明市・第二郡・88 平行大道・吉寶一期大面積粉红书社区',
+        en: 'The Estella - An Phu District 2, District 2, HCMC'
+      },
+      lat: 10.800326,
+      lng: 106.748725,
+      mapsUrl: 'https://maps.app.goo.gl/7P6Rji7fkkLdEzpYA',
+      embedDetailUrl: './projects/the-estella.html?embed=1',
+      detailPageUrl: './projects/the-estella.html',
+      unitPriceVnd: 112000000,
+      totalPriceMinVnd: 10500000000,
+      totalPriceMaxVnd: 26000000000,
+      areaMinSqm: 98,
+      areaMaxSqm: 171,
+      defaultCalcAreaSqm: 104,
+      defaultCalcRentVnd: 32000000,
+      handover: { tw: '成熟成屋（已全面核發粉紅書）', cn: '成熟现房（已全面核发粉红书）', en: 'Mature Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '8 棟連結 4 組團・719 戶・粉紅書', cn: '8 栋连結 4 組团・719 户・粉红书', en: 'The Estella An Phu — Keppel Land × Tiến Phước' },
+      unitTypes: { tw: '大 2 房・大 3 房・頂樓 Penthouse', cn: '大 2 房・大 3 房・顶楼 Penthouse', en: '98㎡ ～ 171㎡' },
+      areaRangeText: '98㎡ ～ 171㎡',
+      pricePerSqmText: { tw: '約 98 – 132 百萬越盾 / ㎡', cn: '约 98 – 132 百万越盾 / ㎡', en: 'Approx. 112M VND / sqm' },
+      totalPriceRangeText: { tw: '約 10.5 億 ～ 26 億越南盾', cn: '约 10.5 亿 ～ 26 亿越南盾', en: '10.5B – 26B VND' },
+      tags: {
+        tw: ['4.8公頃僅719戶', '98㎡起大坪數', '已核發粉紅書', '步行2分到商場'],
+        cn: ['4.8公頃仅719户', '98㎡起大坪数', '已核发粉红书', '步行2分到商场'],
+        en: ['大坪數成熟成屋・粉紅書', 'Keppel Land 新加坡吉寶', '第 2 郡安富平行大道']
+      },
+      summary: {
+        tw: '新加坡吉寶於第二郡安富奠定頂級口碑的經典一期！4.8 公頃大基地僅規劃 719 戶，戶戶從 98㎡ 大兩房起跳，緊鄰 Estella Place 商場與 7 公頃中央公園，全區已核發粉紅書，單價比二期親民許多。',
+        cn: '新加坡吉寶於第二郡安富奠定顶级口碑的经典一期！4.8 公頃大基地仅规划 719 户，户户從 98㎡ 大兩房起跳，紧邻 Estella Place 商场与 7 公頃中央公园，全区已核发粉红书，单价比二期亲民許多。',
+        en: 'The Estella An Phu by Keppel Land × Tiến Phước in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/the-estella/hero.webp', caption: { tw: 'The Estella 安富大尺度成屋', cn: 'The Estella 安富大尺度现房', en: 'The Estella An Phu' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'feliz-en-vista',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '💎 Feliz en Vista', cn: '💎 Feliz en Vista', en: '💎 Feliz en Vista' },
+      name: {
+        tw: 'Feliz en Vista（凱德集團盛美利百項公設旗艦成屋）',
+        cn: 'Feliz en Vista（凱德集团盛美利百项公设旗艦现房）',
+        en: 'Feliz en Vista'
+      },
+      developer: 'CapitaLand（新加坡凱德集團）',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・盛美利同文貢大道・凱德 100 項度假公設',
+        cn: '胡志明市・第二郡・盛美利同文贡大道・凱德 100 项度假公设',
+        en: 'Feliz en Vista - Thanh My Loi, District 2, HCMC'
+      },
+      lat: 10.777842,
+      lng: 106.755559,
+      mapsUrl: 'https://maps.app.goo.gl/ZujD4B87rut73aAt5',
+      embedDetailUrl: './projects/feliz-en-vista.html?embed=1',
+      detailPageUrl: './projects/feliz-en-vista.html',
+      unitPriceVnd: 106000000,
+      totalPriceMinVnd: 6800000000,
+      totalPriceMaxVnd: 26000000000,
+      areaMinSqm: 58,
+      areaMaxSqm: 240,
+      defaultCalcAreaSqm: 85,
+      defaultCalcRentVnd: 27000000,
+      handover: { tw: '成熟成屋（2020 交屋・已核發粉紅書）', cn: '成熟现房（2020 交房・已核发粉红书）', en: 'Mature Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '4 棟 34 層・960 戶・已發粉紅書', cn: '4 栋 34 层・960 户・已发粉红书', en: 'Feliz en Vista — CapitaLand（新加坡凱德集團）' },
+      unitTypes: { tw: '1 房 ～ 4 房／樓中樓 Duplex', cn: '1 房 ～ 4 房／楼中楼 Duplex', en: '58㎡ ～ 240㎡' },
+      areaRangeText: '58㎡ ～ 240㎡',
+      pricePerSqmText: { tw: '約 92 – 125 百萬越盾 / ㎡', cn: '约 92 – 125 百万越盾 / ㎡', en: 'Approx. 106M VND / sqm' },
+      totalPriceRangeText: { tw: '約 6.8 億 ～ 26 億越南盾', cn: '约 6.8 亿 ～ 26 亿越南盾', en: '6.8B – 26B VND' },
+      tags: {
+        tw: ['逾100項度假公設', '凱德新加坡品質', '熱門樓中樓Duplex', '已核發粉紅書'],
+        cn: ['逾100项度假公设', '凱德新加坡品质', '热门楼中楼Duplex', '已核发粉红书'],
+        en: ['盛美利冠軍成屋・粉紅書', 'CapitaLand 新加坡凱德', '第 2 郡盛美利行政區']
+      },
+      summary: {
+        tw: '新加坡不動產巨擘 CapitaLand（凱德集團）於第二郡盛美利打造的人氣代表作！規劃 Cruz、Berdaz、Altaz 與 Somerset 服務公寓共 4 棟 34 層，獨家打造 100 項五星度假公設（鹽水泳池、人工溫泉、露天影院），已全面核發粉紅書。',
+        cn: '新加坡不动产巨擘 CapitaLand（凱德集团）於第二郡盛美利打造的人气代表作！规划 Cruz、Berdaz、Altaz 与 Somerset 服务公寓共 4 栋 34 层，独家打造 100 项五星度假公设（盐水泳池、人工温泉、露天影院），已全面核发粉红书。',
+        en: 'Feliz en Vista by CapitaLand（新加坡凱德集團） in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/feliz-en-vista/hero.jpg', caption: { tw: 'Feliz en Vista 凱德百項公設豪宅', cn: 'Feliz en Vista 凱德百项公设豪宅', en: 'Feliz en Vista' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'vista-verde',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '🌿 Vista Verde', cn: '🌿 Vista Verde', en: '🌿 Vista Verde' },
+      name: {
+        tw: 'Vista Verde（凱德盛美利高綠覆水岸成屋・已發粉紅書）',
+        cn: 'Vista Verde（凱德盛美利高绿覆水岸现房・已发粉红书）',
+        en: 'Vista Verde'
+      },
+      developer: 'CapitaLand × Thiên Đức',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・盛美利 2 潘文當大道・凱德四塔綠意社區',
+        cn: '胡志明市・第二郡・盛美利 2 潘文当大道・凱德四塔绿意社区',
+        en: 'Vista Verde - Thanh My Loi, District 2, HCMC'
+      },
+      lat: 10.776697,
+      lng: 106.756407,
+      mapsUrl: 'https://maps.app.goo.gl/VojMRGNB8GJGHNPq7',
+      embedDetailUrl: './projects/vista-verde.html?embed=1',
+      detailPageUrl: './projects/vista-verde.html',
+      unitPriceVnd: 95000000,
+      totalPriceMinVnd: 4600000000,
+      totalPriceMaxVnd: 16500000000,
+      areaMinSqm: 45,
+      areaMaxSqm: 145,
+      defaultCalcAreaSqm: 85,
+      defaultCalcRentVnd: 23000000,
+      handover: { tw: '成熟成屋（已全面核發粉紅書）', cn: '成熟现房（已全面核发粉红书）', en: 'Mature Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '4 棟（30–35F）・1,152 戶・粉紅書', cn: '4 栋（30–35F）・1,152 户・粉红书', en: 'Vista Verde — CapitaLand × Thiên Đức' },
+      unitTypes: { tw: '1 房 ～ 3 房／Duplex 樓中樓', cn: '1 房 ～ 3 房／Duplex 楼中楼', en: '45㎡ ～ 145㎡' },
+      areaRangeText: '45㎡ ～ 145㎡',
+      pricePerSqmText: { tw: '約 82 – 115 百萬越盾 / ㎡', cn: '约 82 – 115 百万越盾 / ㎡', en: 'Approx. 95M VND / sqm' },
+      totalPriceRangeText: { tw: '約 4.6 億 ～ 16.5 億越南盾', cn: '约 4.6 亿 ～ 16.5 亿越南盾', en: '4.6B – 16.5B VND' },
+      tags: {
+        tw: ['盛美利最高性價比', '57項度假公設', '樓下Faifo商場', '已核發粉紅書'],
+        cn: ['盛美利最高性价比', '57项度假公设', '楼下Faifo商场', '已核发粉红书'],
+        en: ['盛美利超值成屋・粉紅書', 'CapitaLand 新加坡凱德', '第 2 郡盛美利行政區']
+      },
+      summary: {
+        tw: '新加坡凱德（CapitaLand）於第二郡盛美利打造的得獎綠建築！4 棟 30–35 層共 1,152 戶（含 Tower 1、2、Orchid、Lotus），配備 57 項度假公設與樓下 Faifo Lane 精品商業街，已全面核發粉紅書，價格親民實惠。',
+        cn: '新加坡凱德（CapitaLand）於第二郡盛美利打造的得獎绿建築！4 栋 30–35 层共 1,152 户（含 Tower 1、2、Orchid、Lotus），配备 57 项度假公设与楼下 Faifo Lane 精品商业街，已全面核发粉红书，价格亲民实惠。',
+        en: 'Vista Verde by CapitaLand × Thiên Đức in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/vista-verde/hero.jpg', caption: { tw: 'Vista Verde 凱德綠意度假社區', cn: 'Vista Verde 凱德绿意度假社区', en: 'Vista Verde' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'define',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '👑 DEFINE 摩納哥豪宅', cn: '👑 DEFINE 摩納哥豪宅', en: '👑 DEFINE 摩納哥豪宅' },
+      name: {
+        tw: 'DEFINE by CapitaLand（摩納哥奢華風格・限量 88 戶私人空中泳池豪宅）',
+        cn: 'DEFINE by CapitaLand（摩納哥奢华风格・限量 88 户私人空中泳池豪宅）',
+        en: 'DEFINE by CapitaLand'
+      },
+      developer: 'CapitaLand × Thiên Đức',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・盛美利 60-TML 街・限量 88 戶超頂級私人泳池豪宅',
+        cn: '胡志明市・第二郡・盛美利 60-TML 街・限量 88 户超顶级私人泳池豪宅',
+        en: 'DEFINE by CapitaLand - Thanh My Loi, District 2, HCMC'
+      },
+      lat: 10.775828,
+      lng: 106.758374,
+      mapsUrl: 'https://maps.app.goo.gl/kfkcf6AGENhk7ggp9',
+      embedDetailUrl: './projects/define.html?embed=1',
+      detailPageUrl: './projects/define.html',
+      unitPriceVnd: 180000000,
+      totalPriceMinVnd: 34500000000,
+      totalPriceMaxVnd: 72000000000,
+      areaMinSqm: 197,
+      areaMaxSqm: 325,
+      defaultCalcAreaSqm: 220,
+      defaultCalcRentVnd: 110000000,
+      handover: { tw: '全新頂級成屋（2024 年完工交屋）', cn: '全新顶级现房（2024 年完工交房）', en: 'Ultra-Luxury Ready (2024)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '1 棟 26 層・僅 88 戶・2024 已交屋', cn: '1 栋 26 层・仅 88 户・2024 已交房', en: 'DEFINE by CapitaLand — CapitaLand × Thiên Đức' },
+      unitTypes: { tw: '3 房空中花園・4 房私人泳池・Penthouse', cn: '3 房空中花园・4 房私人泳池・Penthouse', en: '197㎡ ～ 325㎡（Penthouse 570㎡）' },
+      areaRangeText: '197㎡ ～ 325㎡（Penthouse 570㎡）',
+      pricePerSqmText: { tw: '約 160 – 215+ 百萬越盾 / ㎡', cn: '约 160 – 215+ 百万越盾 / ㎡', en: 'Approx. 180M VND / sqm' },
+      totalPriceRangeText: { tw: '約 34.5 億 ～ 72 億越南盾', cn: '约 34.5 亿 ～ 72 亿越南盾', en: '34.5B – 72B VND' },
+      tags: {
+        tw: ['全棟限量僅88戶', '4房陽台私人泳池', '100%私人電梯', '越南首座超跑停車塔'],
+        cn: ['全栋限量仅88户', '4房阳台私人泳池', '100%私人电梯', '越南首座超跑停车塔'],
+        en: ['摩納哥級超豪宅・已交屋', 'CapitaLand 新加坡凱德', '全棟限量僅 88 戶']
+      },
+      summary: {
+        tw: '新加坡凱德集團於胡志明打造的最高殿堂級傳世鉅作！獨棟 26 層僅限量 88 戶（一層僅 4 戶），靈感源自摩納哥蒙地卡羅，3 房附空中花園、4 房更直接內建陽台私人泳池，並創越南首例導入全自動超跑停車庫，2024 年已交屋。',
+        cn: '新加坡凱德集团於胡志明打造的最高殿堂级傳世鉅作！独栋 26 层仅限量 88 户（一层仅 4 户），靈感源自摩納哥蒙地卡羅，3 房附空中花园、4 房更直接内建阳台私人泳池，並創越南首例導入全自动超跑停车庫，2024 年已交房。',
+        en: 'DEFINE by CapitaLand by CapitaLand × Thiên Đức in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/define/hero.jpg', caption: { tw: 'DEFINE 限量 88 戶私人泳池豪宅', cn: 'DEFINE 限量 88 户私人泳池豪宅', en: 'DEFINE by CapitaLand' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'sunwah-pearl',
+      cityId: 'hcmc',
+      zoneId: 'binhthanh',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '💎 Sunwah Pearl', cn: '💎 Sunwah Pearl', en: '💎 Sunwah Pearl' },
+      name: {
+        tw: 'Sunwah Pearl（香港新華集團・西貢河＆守添一橋旁頂級成屋）',
+        cn: 'Sunwah Pearl（香港新华集团・西贡河＆守添一桥旁顶级现房）',
+        en: 'Sunwah Pearl'
+      },
+      developer: 'Sunwah Group（香港新華集團）',
+      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh' },
+      locationText: {
+        tw: '胡志明市・平盛郡・90 阮友景大道・守添一橋旁臨河三塔',
+        cn: '胡志明市・平盛郡・90 阮友景大道・守添一桥旁臨河三塔',
+        en: 'Sunwah Pearl - 90 Nguyen Huu Canh, Binh Thanh, HCMC'
+      },
+      lat: 10.788255,
+      lng: 106.717986,
+      mapsUrl: 'https://maps.app.goo.gl/VVz5pCBFRtW8EKVA8',
+      embedDetailUrl: './projects/sunwah-pearl.html?embed=1',
+      detailPageUrl: './projects/sunwah-pearl.html',
+      unitPriceVnd: 175000000,
+      totalPriceMinVnd: 7900000000,
+      totalPriceMaxVnd: 31500000000,
+      areaMinSqm: 52,
+      areaMaxSqm: 133,
+      defaultCalcAreaSqm: 95,
+      defaultCalcRentVnd: 42000000,
+      handover: { tw: '成熟頂級成屋（2021 交屋・備受港台客愛戴）', cn: '成熟顶级现房（2021 交房・备受港台客爱戴）', en: 'Luxury Ready (Handed Over 2021)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '3 棟（45–50F）・約 1,342 戶成屋', cn: '3 栋（45–50F）・约 1,342 户现房', en: 'Sunwah Pearl — Sunwah Group（香港新華集團）' },
+      unitTypes: { tw: '1 房 ～ 3 房／Duplex 河景戶', cn: '1 房 ～ 3 房／Duplex 河景户', en: '52㎡ ～ 133㎡' },
+      areaRangeText: '52㎡ ～ 133㎡',
+      pricePerSqmText: { tw: '約 145 – 230 百萬越盾 / ㎡', cn: '约 145 – 230 百万越盾 / ㎡', en: 'Approx. 175M VND / sqm' },
+      totalPriceRangeText: { tw: '約 7.9 億 ～ 31.5 億越南盾', cn: '约 7.9 亿 ～ 31.5 亿越南盾', en: '7.9B – 31.5B VND' },
+      tags: {
+        tw: ['香港新華精工', '守添一橋旁3分進一郡', '永久無遮蔽河景', '1000㎡河景泳池'],
+        cn: ['香港新华精工', '守添一桥旁3分进一郡', '永久无遮蔽河景', '1000㎡河景泳池'],
+        en: ['臨河頂級成屋・港資精工', '香港新華集團 Sunwah', '平盛郡・第 1 郡交界']
+      },
+      summary: {
+        tw: '香港 60 年財團 Sunwah Group（新華集團）繼 Saigon Pearl 後傾力打造的頂級河岸旗艦！坐落阮友景大道 90 號、守添一橋旁，White House、Silver House、Golden House 三棟 45–50 層直望第一郡與守添全景，已完工交屋。',
+        cn: '香港 60 年財团 Sunwah Group（新华集团）繼 Saigon Pearl 後傾力打造的顶级河岸旗艦！坐落阮友景大道 90 号、守添一桥旁，White House、Silver House、Golden House 三栋 45–50 层直望第一郡与守添全景，已完工交房。',
+        en: 'Sunwah Pearl by Sunwah Group（香港新華集團） in Binh Thanh, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/sunwah-pearl/hero.jpg', caption: { tw: 'Sunwah Pearl 西貢河岸全景', cn: 'Sunwah Pearl 西贡河岸全景', en: 'Sunwah Pearl' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'vinhomes-golden-river',
+      cityId: 'hcmc',
+      zoneId: 'q1',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🌟 Vinhomes 巴松一郡', cn: '🌟 Vinhomes 巴松一郡', en: '🌟 Vinhomes 巴松一郡' },
+      name: {
+        tw: 'Vinhomes Golden River（第一郡巴松河岸・地鐵直通成屋大城）',
+        cn: 'Vinhomes Golden River（第一郡巴松河岸・地铁直通现房大城）',
+        en: 'Vinhomes Golden River (Ba Son)'
+      },
+      developer: 'Vinhomes (Vingroup)',
+      district: { tw: '第一郡', cn: '第一郡', en: 'District 1' },
+      locationText: {
+        tw: '胡志明市・第一郡・第 1 郡孫德勝街 2 號・巴松河岸＆捷運巴松站',
+        cn: '胡志明市・第一郡・第 1 郡孫德勝街 2 号・巴松河岸＆地铁巴松站',
+        en: 'Vinhomes Golden River - Ba Son District 1, District 1, HCMC'
+      },
+      lat: 10.786291,
+      lng: 106.710568,
+      mapsUrl: 'https://maps.app.goo.gl/X9KV7Zy46RFTC6Dx6',
+      embedDetailUrl: './projects/vinhomes-golden-river.html?embed=1',
+      detailPageUrl: './projects/vinhomes-golden-river.html',
+      unitPriceVnd: 160000000,
+      totalPriceMinVnd: 5800000000,
+      totalPriceMaxVnd: 35000000000,
+      areaMinSqm: 46,
+      areaMaxSqm: 160,
+      defaultCalcAreaSqm: 78,
+      defaultCalcRentVnd: 34000000,
+      handover: { tw: '成熟指標成屋（已全面營運・陸續核發粉紅書）', cn: '成熟指标现房（已全面运营・陆续核发粉红书）', en: 'Mature Ready (District 1 Ba Son)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: 'Aqua 1–4・Lux 6・Vinschool・捷運巴松站', cn: 'Aqua 1–4・Lux 6・Vinschool・地铁巴松站', en: 'Vinhomes Golden River (Ba Son) — Vinhomes (Vingroup)' },
+      unitTypes: { tw: '1 房 ～ 4 房／Officetel／別墅', cn: '1 房 ～ 4 房／Officetel／别墅', en: '46㎡ ～ 160㎡' },
+      areaRangeText: '46㎡ ～ 160㎡',
+      pricePerSqmText: { tw: '約 135 – 210 百萬越盾 / ㎡', cn: '约 135 – 210 百万越盾 / ㎡', en: 'Approx. 160M VND / sqm' },
+      totalPriceRangeText: { tw: '約 5.8 億 ～ 35 億越南盾', cn: '约 5.8 亿 ～ 35 亿越南盾', en: '5.8B – 35B VND' },
+      tags: {
+        tw: ['第一郡絕版河岸', '捷運巴松站園區內', '鄰近萬豪Grand Marina', 'Vinschool校園內'],
+        cn: ['第一郡絕版河岸', '地铁巴松站园区内', '邻近万豪Grand Marina', 'Vinschool校园内'],
+        en: ['第一郡唯一河岸大城', 'Vinhomes', '第 1 郡孫德勝街 2 號']
+      },
+      summary: {
+        tw: '胡志明市第一郡核心唯一 25.3 公頃臨河生態大城！坐落孫德勝大道 2 號（緊鄰 Grand Marina 萬豪豪宅），Aqua 1–4 與 Lux 6 五棟全玻璃帷幕成屋坐擁西貢河與動物園綠海，捷運 1 號線巴松站就在園區內。',
+        cn: '胡志明市第一郡核心唯一 25.3 公頃臨河生态大城！坐落孫德勝大道 2 号（紧邻 Grand Marina 万豪豪宅），Aqua 1–4 与 Lux 6 五栋全玻璃帷幕现房坐拥西贡河与动物园绿海，地铁 1 号线巴松站就在园区内。',
+        en: 'Vinhomes Golden River (Ba Son) by Vinhomes (Vingroup) in District 1, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/vinhomes-golden-river/hero.jpg', caption: { tw: 'Vinhomes Golden River 第一郡巴松', cn: 'Vinhomes Golden River 第一郡巴松', en: 'Vinhomes Golden River (Ba Son)' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'the-marq',
+      cityId: 'hcmc',
+      zoneId: 'q1',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '👑 The MarQ 一郡', cn: '👑 The MarQ 一郡', en: '👑 The MarQ 一郡' },
+      name: {
+        tw: 'The MarQ（香港置地第一郡多高坊・頂樓空中泳池奢華成屋）',
+        cn: 'The MarQ（香港置地第一郡多高坊・顶楼空中泳池奢华现房）',
+        en: 'The MarQ District 1'
+      },
+      developer: 'Hongkong Land（香港置地）× An Khang',
+      district: { tw: '第一郡', cn: '第一郡', en: 'District 1' },
+      locationText: {
+        tw: '胡志明市・第一郡・第 1 郡阮廷沼街 29B・香港置地已發粉紅書',
+        cn: '胡志明市・第一郡・第 1 郡阮廷沼街 29B・香港置地已发粉红书',
+        en: 'The MarQ - 29B Nguyen Dinh Chieu District 1, District 1, HCMC'
+      },
+      lat: 10.787393,
+      lng: 106.698845,
+      mapsUrl: 'https://maps.app.goo.gl/5SAF47eEY8dMzbtK9',
+      embedDetailUrl: './projects/the-marq.html?embed=1',
+      detailPageUrl: './projects/the-marq.html',
+      unitPriceVnd: 220000000,
+      totalPriceMinVnd: 9500000000,
+      totalPriceMaxVnd: 36000000000,
+      areaMinSqm: 45,
+      areaMaxSqm: 146,
+      defaultCalcAreaSqm: 78,
+      defaultCalcRentVnd: 44000000,
+      handover: { tw: '頂級成屋（2022 交屋・全面核發粉紅書）', cn: '顶级现房（2022 交房・全面核发粉红书）', en: 'Luxury Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '2 棟 26 層・515 戶・已發粉紅書', cn: '2 栋 26 层・515 户・已发粉红书', en: 'The MarQ District 1 — Hongkong Land（香港置地）× An Khang' },
+      unitTypes: { tw: '1 房 ～ 4 房（3–4 房私人電梯）', cn: '1 房 ～ 4 房（3–4 房私人电梯）', en: '45㎡ ～ 146㎡' },
+      areaRangeText: '45㎡ ～ 146㎡',
+      pricePerSqmText: { tw: '約 195 – 255 百萬越盾 / ㎡', cn: '约 195 – 255 百万越盾 / ㎡', en: 'Approx. 220M VND / sqm' },
+      totalPriceRangeText: { tw: '約 9.5 億 ～ 36 億越南盾', cn: '约 9.5 亿 ～ 36 亿越南盾', en: '9.5B – 36B VND' },
+      tags: {
+        tw: ['香港置地百年工藝', '第一郡領事館核心', '已核發粉紅書', '頂樓Sky Club泳池'],
+        cn: ['香港置地百年工艺', '第一郡領事馆核心', '已核发粉红书', '顶楼Sky Club泳池'],
+        en: ['第一郡領館區成屋・粉紅書', 'Hongkong Land 香港置地', '第 1 郡阮廷沼街 29B']
+      },
+      summary: {
+        tw: '百年香港頂級地產巨擘 Hongkong Land（香港置地）在胡志明第一郡核心門牌 29B 阮廷沼街打造的低調奢華傑作！雙塔 26 層共 515 戶，緊鄰各國領事館區，已全面完工交屋並核發粉紅書。',
+        cn: '百年香港顶级地产巨擘 Hongkong Land（香港置地）在胡志明第一郡核心门牌 29B 阮廷沼街打造的低調奢华傑作！双塔 26 层共 515 户，紧邻各国領事馆区，已全面完工交房並核发粉红书。',
+        en: 'The MarQ District 1 by Hongkong Land（香港置地）× An Khang in District 1, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/the-marq/hero.jpg', caption: { tw: 'The MarQ 第一郡香港置地豪宅', cn: 'The MarQ 第一郡香港置地豪宅', en: 'The MarQ District 1' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'thao-dien-pearl',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '🚇 草田珍珠 Pearl', cn: '🚇 草田珍珠 Pearl', en: '🚇 草田珍珠 Pearl' },
+      name: {
+        tw: 'Thảo Điền Pearl（草田珍珠・天橋直通捷運草田站成屋）',
+        cn: 'Thảo Điền Pearl（草田珍珠・天桥直通地铁草田站现房）',
+        en: 'Thao Dien Pearl'
+      },
+      developer: 'SSG Group',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・12 國香街・天橋直連捷運 1 號線草田站',
+        cn: '胡志明市・第二郡・12 国香街・天桥直连地铁 1 号线草田站',
+        en: 'Thao Dien Pearl - 12 Quoc Huong, District 2, HCMC'
+      },
+      lat: 10.801492,
+      lng: 106.733181,
+      mapsUrl: 'https://maps.app.goo.gl/3rGuATJdRPWKu8ZJA',
+      embedDetailUrl: './projects/thao-dien-pearl.html?embed=1',
+      detailPageUrl: './projects/thao-dien-pearl.html',
+      unitPriceVnd: 86000000,
+      totalPriceMinVnd: 7200000000,
+      totalPriceMaxVnd: 13500000000,
+      areaMinSqm: 95,
+      areaMaxSqm: 136,
+      defaultCalcAreaSqm: 105,
+      defaultCalcRentVnd: 25000000,
+      handover: { tw: '成熟成屋（已核發粉紅書・捷運通車受惠）', cn: '成熟现房（已核发粉红书・捷运通车受惠）', en: 'Mature Ready (Direct Metro Link)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '2 棟 33 層・466 戶・已發粉紅書', cn: '2 栋 33 层・466 户・已发粉红书', en: 'Thao Dien Pearl — SSG Group' },
+      unitTypes: { tw: '大 2 房（95–122㎡）・大 3 房（132–136㎡）', cn: '大 2 房（95–122㎡）・大 3 房（132–136㎡）', en: '95㎡ ～ 136㎡' },
+      areaRangeText: '95㎡ ～ 136㎡',
+      pricePerSqmText: { tw: '約 78 – 96 百萬越盾 / ㎡', cn: '约 78 – 96 百万越盾 / ㎡', en: 'Approx. 86M VND / sqm' },
+      totalPriceRangeText: { tw: '約 7.2 億 ～ 13.5 億越南盾', cn: '约 7.2 亿 ～ 13.5 亿越南盾', en: '7.2B – 13.5B VND' },
+      tags: {
+        tw: ['直連捷運草田站', '草田最低單價', '樓下商場影城超市', '已核發粉紅書'],
+        cn: ['直连地铁草田站', '草田最低单价', '楼下商场影城超市', '已核发粉红书'],
+        en: ['捷運直通草田成屋', 'SSG Group', '第 2 郡草田國香街 12 號']
+      },
+      summary: {
+        tw: '坐落草田富人區最熱鬧的國香街 12 號門戶！擁有胡志明極罕見的「專屬天橋直通捷運 1 號線草田站（Thảo Điền）」優勢，樓下就是購物商場、超市與電影院，大坪數 95–136㎡ 且單價不到周邊新案六折！',
+        cn: '坐落草田富人区最热鬧的国香街 12 号门户！拥有胡志明极罕見的「专属天桥直通地铁 1 号线草田站（Thảo Điền）」优势，楼下就是購物商场、超市与电影院，大坪数 95–136㎡ 且单价不到周边新案六折！',
+        en: 'Thao Dien Pearl by SSG Group in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/thao-dien-pearl/hero.jpg', caption: { tw: 'Thảo Điền Pearl 捷運直通成屋', cn: 'Thảo Điền Pearl 地铁直通现房', en: 'Thao Dien Pearl' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'masteri-thao-dien',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🛍️ Masteri 草田', cn: '🛍️ Masteri 草田', en: '🛍️ Masteri 草田' },
+      name: {
+        tw: 'Masteri Thảo Điền（草田最強人流成屋・Vincom 商場＋捷運安富站直通）',
+        cn: 'Masteri Thảo Điền（草田最強人流现房・Vincom 商场＋地铁安富站直通）',
+        en: 'Masteri Thao Dien'
+      },
+      developer: 'Masterise Homes®',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・159 武元甲大道・Vincom 商場＋捷運安富站旁',
+        cn: '胡志明市・第二郡・159 武元甲大道・Vincom 商场＋地铁安富站旁',
+        en: 'Masteri Thao Dien - District 2, District 2, HCMC'
+      },
+      lat: 10.802273,
+      lng: 106.741039,
+      mapsUrl: 'https://maps.app.goo.gl/Q2Nra22qXeft6TPX8',
+      embedDetailUrl: './projects/masteri-thao-dien.html?embed=1',
+      detailPageUrl: './projects/masteri-thao-dien.html',
+      unitPriceVnd: 110000000,
+      totalPriceMinVnd: 5200000000,
+      totalPriceMaxVnd: 19500000000,
+      areaMinSqm: 45,
+      areaMaxSqm: 148,
+      defaultCalcAreaSqm: 68,
+      defaultCalcRentVnd: 24000000,
+      handover: { tw: '超成熟成屋（全面粉紅書・成交最熱絡）', cn: '超成熟现房（全面粉红书・成交最热络）', en: 'Mature Ready (Top Liquidity)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '5 棟（41–45F）・逾 3,000 戶・粉紅書', cn: '5 栋（41–45F）・逾 3,000 户・粉红书', en: 'Masteri Thao Dien — Masterise Homes®' },
+      unitTypes: { tw: '1 房 ～ 3 房／Duplex／Penthouse', cn: '1 房 ～ 3 房／Duplex／Penthouse', en: '45㎡ ～ 148㎡' },
+      areaRangeText: '45㎡ ～ 148㎡',
+      pricePerSqmText: { tw: '約 96 – 126 百萬越盾 / ㎡', cn: '约 96 – 126 百万越盾 / ㎡', en: 'Approx. 110M VND / sqm' },
+      totalPriceRangeText: { tw: '約 5.2 億 ～ 19.5 億越南盾', cn: '约 5.2 亿 ～ 19.5 亿越南盾', en: '5.2B – 19.5B VND' },
+      tags: {
+        tw: ['正對捷運安富站', '樓下Vincom大商場', '草田成交量冠軍', '已核發粉紅書'],
+        cn: ['正对地铁安富站', '楼下Vincom大商场', '草田成交量冠軍', '已核发粉红书'],
+        en: ['草田流動性冠軍成屋', 'Masterise Homes®', 'Vincom 商場＆捷運安富站']
+      },
+      summary: {
+        tw: 'Masterise Homes 打響全越南名號的經典起家旗艦！8 公頃大基地、5 棟 41–45 層高塔（T1–T5）直接結合 Vincom Mega Mall 草田旗艦商場並正對 捷運 1 號線安富站，是胡志明二手買賣與出租成交量最龐大的明星社區。',
+        cn: 'Masterise Homes 打響全越南名号的经典起家旗艦！8 公頃大基地、5 栋 41–45 层高塔（T1–T5）直接結合 Vincom Mega Mall 草田旗艦商场並正对 地铁 1 号线安富站，是胡志明二手买卖与出租成交量最龐大的明星社区。',
+        en: 'Masteri Thao Dien by Masterise Homes® in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/masteri-thao-dien/hero.webp', caption: { tw: 'Masteri Thảo Điền 商場捷運大城', cn: 'Masteri Thảo Điền 商场地铁大城', en: 'Masteri Thao Dien' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'masteri-an-phu',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '🏡 Masteri 安富', cn: '🏡 Masteri 安富', en: '🏡 Masteri 安富' },
+      name: {
+        tw: 'Masteri An Phú（安富雙塔精品成屋・緊鄰捷運安富站與草田）',
+        cn: 'Masteri An Phú（安富双塔精品现房・紧邻地铁安富站与草田）',
+        en: 'Masteri An Phu'
+      },
+      developer: 'Masterise Homes®',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・179 武元甲大道・捷運安富站旁精巧雙塔',
+        cn: '胡志明市・第二郡・179 武元甲大道・地铁安富站旁精巧双塔',
+        en: 'Masteri An Phu - 179 Vo Nguyen Giap, District 2, HCMC'
+      },
+      lat: 10.803581,
+      lng: 106.747109,
+      mapsUrl: 'https://maps.app.goo.gl/xkD6DKPKqjLSK7Ci9',
+      embedDetailUrl: './projects/masteri-an-phu.html?embed=1',
+      detailPageUrl: './projects/masteri-an-phu.html',
+      unitPriceVnd: 92000000,
+      totalPriceMinVnd: 4600000000,
+      totalPriceMaxVnd: 9800000000,
+      areaMinSqm: 48,
+      areaMaxSqm: 100,
+      defaultCalcAreaSqm: 70,
+      defaultCalcRentVnd: 21000000,
+      handover: { tw: '成熟成屋（2019 交屋・社區單純靜謐）', cn: '成熟现房（2019 交房・社区单纯静谧）', en: 'Mature Ready (Handed Over 2019)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '2 棟 33 層・1,100 戶・近捷運安富站', cn: '2 栋 33 层・1,100 户・近地铁安富站', en: 'Masteri An Phu — Masterise Homes®' },
+      unitTypes: { tw: '1 房 ～ 3 房／Penthouse', cn: '1 房 ～ 3 房／Penthouse', en: '48㎡ ～ 100㎡' },
+      areaRangeText: '48㎡ ～ 100㎡',
+      pricePerSqmText: { tw: '約 78 – 105 百萬越盾 / ㎡', cn: '约 78 – 105 百万越盾 / ㎡', en: 'Approx. 92M VND / sqm' },
+      totalPriceRangeText: { tw: '約 4.6 億 ～ 9.8 億越南盾', cn: '约 4.6 亿 ～ 9.8 亿越南盾', en: '4.6B – 9.8B VND' },
+      tags: {
+        tw: ['草田安富最親民', '步行3分捷運安富站', '雙塔單純靜謐', '高投報收租優選'],
+        cn: ['草田安富最亲民', '步行3分地铁安富站', '双塔单純静谧', '高投报收租优选'],
+        en: ['安富高 CP 值成屋', 'Masterise Homes®', '第 2 郡武元甲大道 179 號']
+      },
+      summary: {
+        tw: '緊鄰 Masteri Thảo Điền 與 LUMIÈRE Riverside 的精巧雙塔成屋！由 Masterise Homes 打造 Rio 與 Sol 兩棟 33 層高塔（約 1,100 戶），步行 3 分鐘即達捷運 1 號線安富站與 Vincom 商場，單價卻是全草田安富軸線最親民！',
+        cn: '紧邻 Masteri Thảo Điền 与 LUMIÈRE Riverside 的精巧双塔现房！由 Masterise Homes 打造 Rio 与 Sol 兩栋 33 层高塔（约 1,100 户），步行 3 分鐘即达地铁 1 号线安富站与 Vincom 商场，单价卻是全草田安富軸线最亲民！',
+        en: 'Masteri An Phu by Masterise Homes® in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/masteri-an-phu/hero.jpg', caption: { tw: 'Masteri An Phú 安富精品雙塔', cn: 'Masteri An Phú 安富精品双塔', en: 'Masteri An Phu' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'gateway-thao-dien',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '✨ Gateway 草田', cn: '✨ Gateway 草田', en: '✨ Gateway 草田' },
+      name: {
+        tw: 'Gateway Thảo Điền（山金地產草田核心精品豪宅・已發粉紅書）',
+        cn: 'Gateway Thảo Điền（山金地产草田核心精品豪宅・已发粉红书）',
+        en: 'Gateway Thao Dien'
+      },
+      developer: 'SonKim Land × Hamon Developments',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・草田黎尺街 2 號・山金地產精品粉紅書豪宅',
+        cn: '胡志明市・第二郡・草田黎尺街 2 号・山金地产精品粉红书豪宅',
+        en: 'Gateway Thao Dien - 2 Le Thuoc, District 2, HCMC'
+      },
+      lat: 10.803467,
+      lng: 106.746046,
+      mapsUrl: 'https://maps.app.goo.gl/gWxpbWL6mYxYbq6CA',
+      embedDetailUrl: './projects/gateway-thao-dien.html?embed=1',
+      detailPageUrl: './projects/gateway-thao-dien.html',
+      unitPriceVnd: 142000000,
+      totalPriceMinVnd: 7200000000,
+      totalPriceMaxVnd: 25000000000,
+      areaMinSqm: 51,
+      areaMaxSqm: 143,
+      defaultCalcAreaSqm: 92,
+      defaultCalcRentVnd: 38000000,
+      handover: { tw: '成熟精品成屋（已核發粉紅書）', cn: '成熟精品现房（已核发粉红书）', en: 'Luxury Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '2 棟住宅（36–42F）・439 戶・粉紅書', cn: '2 栋住宅（36–42F）・439 户・粉红书', en: 'Gateway Thao Dien — SonKim Land × Hamon Developments' },
+      unitTypes: { tw: '1 房 ～ 4 房／Garden Villa／Sky Villa', cn: '1 房 ～ 4 房／Garden Villa／Sky Villa', en: '51㎡ ～ 143㎡' },
+      areaRangeText: '51㎡ ～ 143㎡',
+      pricePerSqmText: { tw: '約 125 – 168 百萬越盾 / ㎡', cn: '约 125 – 168 百万越盾 / ㎡', en: 'Approx. 142M VND / sqm' },
+      totalPriceRangeText: { tw: '約 7.2 億 ～ 25 億越南盾', cn: '约 7.2 亿 ～ 25 亿越南盾', en: '7.2B – 25B VND' },
+      tags: {
+        tw: ['山金地產品質保證', '草田核心靜謐巷', '已核發粉紅書', '近捷運安富站'],
+        cn: ['山金地产品质保证', '草田核心静谧巷', '已核发粉红书', '近地铁安富站'],
+        en: ['草田核心高端成屋・粉紅書', 'SonKim Land 山金地產', '第 2 郡草田黎尺街 2 號']
+      },
+      summary: {
+        tw: '由頂級豪宅開發商 SonKim Land（Metropole 開發商）攜手英國 Hamon 打造的草田指標名邸！規劃 Madison（36F）與 Aspen（42F）雙住宅塔＋Berkley 服務公寓（共 439 戶住宅），大面玻璃景觀與歐式美學深受外派高管喜愛，已核發粉紅書。',
+        cn: '由顶级豪宅开发商 SonKim Land（Metropole 开发商）攜手英国 Hamon 打造的草田指标名邸！规划 Madison（36F）与 Aspen（42F）双住宅塔＋Berkley 服务公寓（共 439 户住宅），大面玻璃景观与欧式美学深受外派高管喜愛，已核发粉红书。',
+        en: 'Gateway Thao Dien by SonKim Land × Hamon Developments in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/gateway-thao-dien/hero.jpg', caption: { tw: 'Gateway Thảo Điền 精品度假泳池', cn: 'Gateway Thảo Điền 精品度假泳池', en: 'Gateway Thao Dien' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'the-vista-an-phu',
+      cityId: 'hcmc',
+      zoneId: 'q2',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '🌿 The Vista 安富', cn: '🌿 The Vista 安富', en: '🌿 The Vista 安富' },
+      name: {
+        tw: 'The Vista An Phú（凱德安富大坪數經典成屋・捷運安富站旁）',
+        cn: 'The Vista An Phú（凱德安富大坪数经典现房・地铁安富站旁）',
+        en: 'The Vista An Phu'
+      },
+      developer: 'CapitaLand（新加坡凱德集團）',
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      locationText: {
+        tw: '胡志明市・第二郡・628C 武元甲大道・凱德大坪數經典社區',
+        cn: '胡志明市・第二郡・628C 武元甲大道・凱德大坪数经典社区',
+        en: 'The Vista An Phu - 628C Vo Nguyen Giap, District 2, HCMC'
+      },
+      lat: 10.805321,
+      lng: 106.751137,
+      mapsUrl: 'https://maps.app.goo.gl/zytdEcTbgdezhkB77',
+      embedDetailUrl: './projects/the-vista-an-phu.html?embed=1',
+      detailPageUrl: './projects/the-vista-an-phu.html',
+      unitPriceVnd: 95000000,
+      totalPriceMinVnd: 8500000000,
+      totalPriceMaxVnd: 18000000000,
+      areaMinSqm: 101,
+      areaMaxSqm: 173,
+      defaultCalcAreaSqm: 101,
+      defaultCalcRentVnd: 26000000,
+      handover: { tw: '成熟經典成屋（全面粉紅書・大坪數）', cn: '成熟经典现房（全面粉红书・大坪数）', en: 'Mature Ready (Spacious Layouts)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '5 棟 28 層・750 戶・全面粉紅書', cn: '5 栋 28 层・750 户・全面粉红书', en: 'The Vista An Phu — CapitaLand（新加坡凱德集團）' },
+      unitTypes: { tw: '大 2 房（101㎡）・大 3 房（135–142㎡）・4 房', cn: '大 2 房（101㎡）・大 3 房（135–142㎡）・4 房', en: '101㎡ ～ 173㎡' },
+      areaRangeText: '101㎡ ～ 173㎡',
+      pricePerSqmText: { tw: '約 85 – 112 百萬越盾 / ㎡', cn: '约 85 – 112 百万越盾 / ㎡', en: 'Approx. 95M VND / sqm' },
+      totalPriceRangeText: { tw: '約 8.5 億 ～ 18 億越南盾', cn: '约 8.5 亿 ～ 18 亿越南盾', en: '8.5B – 18B VND' },
+      tags: {
+        tw: ['101㎡起超大格局', '凱德新加坡精工', '全面核發粉紅書', '近捷運安富站'],
+        cn: ['101㎡起超大格局', '凱德新加坡精工', '全面核发粉红书', '近地铁安富站'],
+        en: ['安富大坪數經典・粉紅書', 'CapitaLand 新加坡凱德', '第 2 郡武元甲大道 628C']
+      },
+      summary: {
+        tw: '新加坡凱德（CapitaLand）進軍胡志明市的開山代表作！5 棟 28 層共 750 戶（另含 Somerset Vista 服務公寓），每戶從 101㎡ 大兩房起跳，配 50m 泳池、網球場與樓下 Vista Walk 商場，全區已核發粉紅書，單價極具親和力。',
+        cn: '新加坡凱德（CapitaLand）进軍胡志明市的开山代表作！5 栋 28 层共 750 户（另含 Somerset Vista 服务公寓），每户從 101㎡ 大兩房起跳，配 50m 泳池、网球场与楼下 Vista Walk 商场，全区已核发粉红书，单价极具亲和力。',
+        en: 'The Vista An Phu by CapitaLand（新加坡凱德集團） in District 2, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/the-vista-an-phu/hero.jpg', caption: { tw: 'The Vista An Phú 凱德經典成屋', cn: 'The Vista An Phú 凱德经典现房', en: 'The Vista An Phu' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'q7-saigon-riverside',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '🌊 Q7 Riverside', cn: '🌊 Q7 Riverside', en: '🌊 Q7 Riverside' },
+      name: {
+        tw: 'Q7 Saigon Riverside Complex（第七郡陶智河岸大社區成屋）',
+        cn: 'Q7 Saigon Riverside Complex（第七郡陶智河岸大社区现房）',
+        en: 'Q7 Saigon Riverside Complex'
+      },
+      developer: 'Hưng Thịnh Land',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・第七郡陶智大道 4 號・正臨西貢河寬闊河面',
+        cn: '胡志明市・第七郡・第七郡陶智大道 4 号・正臨西贡河宽闊河面',
+        en: 'Q7 Saigon Riverside Complex - Dao Tri D7, District 7, HCMC'
+      },
+      lat: 10.722147,
+      lng: 106.742245,
+      mapsUrl: 'https://maps.app.goo.gl/Ei3gwNG1tXTecqfZ9',
+      embedDetailUrl: './projects/q7-saigon-riverside.html?embed=1',
+      detailPageUrl: './projects/q7-saigon-riverside.html',
+      unitPriceVnd: 54000000,
+      totalPriceMinVnd: 2700000000,
+      totalPriceMaxVnd: 5400000000,
+      areaMinSqm: 53,
+      areaMaxSqm: 86,
+      defaultCalcAreaSqm: 67,
+      defaultCalcRentVnd: 13000000,
+      handover: { tw: '成熟人氣成屋（高入住率・外國人友善）', cn: '成熟人气现房（高入住率・外国人友善）', en: 'Mature Ready (High Occupancy)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '4 棟 34 層（Uranus・Saturn・Mercury・Venus）・3,580 戶', cn: '4 栋 34 层（Uranus・Saturn・Mercury・Venus）・3,580 户', en: 'Q7 Saigon Riverside Complex — Hưng Thịnh Land' },
+      unitTypes: { tw: '1 房・2 房・3 房・商業店面', cn: '1 房・2 房・3 房・商业店面', en: '53㎡ ～ 86㎡' },
+      areaRangeText: '53㎡ ～ 86㎡',
+      pricePerSqmText: { tw: '約 48 – 60 百萬越盾 / ㎡', cn: '约 48 – 60 百万越盾 / ㎡', en: 'Approx. 54M VND / sqm' },
+      totalPriceRangeText: { tw: '約 2.7 億 ～ 5.4 億越南盾', cn: '约 2.7 亿 ～ 5.4 亿越南盾', en: '2.7B – 5.4B VND' },
+      tags: {
+        tw: ['正臨西貢河大河景', '富美興旁一半單價', '50+項中庭公設', '高投報入門首選'],
+        cn: ['正臨西贡河大河景', '富美兴旁一半单价', '50+项中庭公设', '高投报入门首选'],
+        en: ['高性價比河景成屋', 'Hưng Thịnh Land', '第 7 郡陶智臨河大道']
+      },
+      summary: {
+        tw: '第七郡陶智路最具人氣的臨河大社區！佔地 7.52 公頃、規劃 4 棟 34 層高塔，正對 1.5 公里寬闊西貢河灣，坐擁 50+ 項水景廣場與無邊際泳池公設，僅需富美興約一半單價即可入手大河景成屋。',
+        cn: '第七郡陶智路最具人气的臨河大社区！佔地 7.52 公頃、规划 4 栋 34 层高塔，正对 1.5 公里宽闊西贡河湾，坐拥 50+ 项水景广场与无边际泳池公设，仅需富美兴约一半单价即可入手大河景现房。',
+        en: 'Q7 Saigon Riverside Complex by Hưng Thịnh Land in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/q7-saigon-riverside/hero.webp', caption: { tw: 'Q7 Saigon Riverside 河岸大社區', cn: 'Q7 Saigon Riverside 河岸大社区', en: 'Q7 Saigon Riverside Complex' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'an-gia-riverside',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '🌿 An Gia Riverside', cn: '🌿 An Gia Riverside', en: '🌿 An Gia Riverside' },
+      name: {
+        tw: 'An Gia Riverside（安嘉日越合資・246 戶精質粉紅書河景社區）',
+        cn: 'An Gia Riverside（安嘉日越合资・246 户精质粉红书河景社区）',
+        en: 'An Gia Riverside'
+      },
+      developer: 'An Gia × Creed Group (日本)',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・第七郡陶智 × 黃晉發交口・低密度粉紅書社區',
+        cn: '胡志明市・第七郡・第七郡陶智 × 黃晉发交口・低密度粉红书社区',
+        en: 'An Gia Riverside - District 7, District 7, HCMC'
+      },
+      lat: 10.715078,
+      lng: 106.742859,
+      mapsUrl: 'https://maps.app.goo.gl/oSPhPov6hHtate3j8',
+      embedDetailUrl: './projects/an-gia-riverside.html?embed=1',
+      detailPageUrl: './projects/an-gia-riverside.html',
+      unitPriceVnd: 50000000,
+      totalPriceMinVnd: 2450000000,
+      totalPriceMaxVnd: 5600000000,
+      areaMinSqm: 51,
+      areaMaxSqm: 115,
+      defaultCalcAreaSqm: 69,
+      defaultCalcRentVnd: 12500000,
+      handover: { tw: '成熟成屋（已核發粉紅書）', cn: '成熟现房（已核发粉红书）', en: 'Mature Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '單棟 25 層・僅 246 戶・已發粉紅書', cn: '单栋 25 层・仅 246 户・已发粉红书', en: 'An Gia Riverside — An Gia × Creed Group (日本)' },
+      unitTypes: { tw: '2 房・3 房（多為角間雙採光）', cn: '2 房・3 房（多为角間双采光）', en: '51㎡ ～ 115㎡' },
+      areaRangeText: '51㎡ ～ 115㎡',
+      pricePerSqmText: { tw: '約 46 – 56 百萬越盾 / ㎡', cn: '约 46 – 56 百万越盾 / ㎡', en: 'Approx. 50M VND / sqm' },
+      totalPriceRangeText: { tw: '約 2.45 億 ～ 5.6 億越南盾', cn: '约 2.45 亿 ～ 5.6 亿越南盾', en: '2.45B – 5.6B VND' },
+      tags: {
+        tw: ['已核發粉紅書', '僅246戶超單純', '日本Creed合資', '5分鐘達富美興'],
+        cn: ['已核发粉红书', '仅246户超单純', '日本Creed合资', '5分鐘达富美兴'],
+        en: ['已核發粉紅書・單棟精質', 'An Gia × 日本 Creed', '第 7 郡陶智河岸生活圈']
+      },
+      summary: {
+        tw: 'An Gia 與日本 Creed Group 聯手打造的口碑成屋！坐落陶智河岸核心，全棟僅 246 戶超單純規劃、擁 2 樓寬闊景觀泳池與迎賓大廳，已全面核發粉紅書，建築品質與安靜居住氛圍備受肯定。',
+        cn: 'An Gia 与日本 Creed Group 联手打造的口碑现房！坐落陶智河岸核心，全栋仅 246 户超单純规划、拥 2 楼宽闊景观泳池与迎賓大厅，已全面核发粉红书，建築品质与安静居住氛圍备受肯定。',
+        en: 'An Gia Riverside by An Gia × Creed Group (日本) in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/an-gia-riverside/hero.jpg', caption: { tw: 'An Gia Riverside 精質河景成屋', cn: 'An Gia Riverside 精质河景现房', en: 'An Gia Riverside' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'an-gia-sky89',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '✨ An Gia Sky89', cn: '✨ An Gia Sky89', en: '✨ An Gia Sky89' },
+      name: {
+        tw: 'An Gia Sky89（第七郡頂樓無邊際泳池＋私人影院旗艦成屋）',
+        cn: 'An Gia Sky89（第七郡顶楼无边际泳池＋私人影院旗艦现房）',
+        en: 'An Gia Sky89'
+      },
+      developer: 'An Gia × Creed Group (日本)',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・第七郡陶智 89 號・安嘉系列最頂級旗艦之作',
+        cn: '胡志明市・第七郡・第七郡陶智 89 号・安嘉系列最顶级旗艦之作',
+        en: 'An Gia Sky89 - 89 Hoang Quoc Viet D7, District 7, HCMC'
+      },
+      lat: 10.714576,
+      lng: 106.742356,
+      mapsUrl: 'https://maps.app.goo.gl/4o9emDmZdyk3ur9e6',
+      embedDetailUrl: './projects/an-gia-sky89.html?embed=1',
+      detailPageUrl: './projects/an-gia-sky89.html',
+      unitPriceVnd: 60000000,
+      totalPriceMinVnd: 3100000000,
+      totalPriceMaxVnd: 7800000000,
+      areaMinSqm: 55,
+      areaMaxSqm: 114,
+      defaultCalcAreaSqm: 72,
+      defaultCalcRentVnd: 15500000,
+      handover: { tw: '精品成屋（五星飯店公設・已發粉紅書）', cn: '精品现房（五星酒店公设・已发粉红书）', en: 'Boutique Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '35 層・430 戶・已核發粉紅書', cn: '35 层・430 户・已核发粉红书', en: 'An Gia Sky89 — An Gia × Creed Group (日本)' },
+      unitTypes: { tw: '1 房+・2 房・3 房河景大戶', cn: '1 房+・2 房・3 房河景大户', en: '55㎡ ～ 114㎡' },
+      areaRangeText: '55㎡ ～ 114㎡',
+      pricePerSqmText: { tw: '約 54 – 68 百萬越盾 / ㎡', cn: '约 54 – 68 百万越盾 / ㎡', en: 'Approx. 60M VND / sqm' },
+      totalPriceRangeText: { tw: '約 3.1 億 ～ 7.8 億越南盾', cn: '约 3.1 亿 ～ 7.8 亿越南盾', en: '3.1B – 7.8B VND' },
+      tags: {
+        tw: ['35樓頂樓無邊際泳池', '住戶專屬私人電影院', '五星飯店級迎賓大廳', '已核發粉紅書'],
+        cn: ['35楼顶楼无边际泳池', '住户专属私人电影院', '五星飯店级迎賓大厅', '已核发粉红书'],
+        en: ['安嘉系列最頂級旗艦', 'An Gia × 日本 Creed', '第 7 郡陶智 89 號']
+      },
+      summary: {
+        tw: 'An Gia 攜手日本 Creed Group 在第七郡打造的「最高規五星飯店式住宅」！樓高 35 層共 430 戶，配備 400㎡ 豪華五星大廳、私人電影院、KTV 室、水療三溫暖與 35 樓西貢河景無邊際泳池。',
+        cn: 'An Gia 攜手日本 Creed Group 在第七郡打造的「最高规五星飯店式住宅」！楼高 35 层共 430 户，配备 400㎡ 豪华五星大厅、私人电影院、KTV 室、水療三温暖与 35 楼西贡河景无边际泳池。',
+        en: 'An Gia Sky89 by An Gia × Creed Group (日本) in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/an-gia-sky89/hero.jpg', caption: { tw: 'An Gia Sky89 頂級公設成屋', cn: 'An Gia Sky89 顶级公设现房', en: 'An Gia Sky89' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'an-gia-river-panorama',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: false,
+      isFlagship: true,
+      pinLabel: { tw: '🏊 River Panorama', cn: '🏊 River Panorama', en: '🏊 River Panorama' },
+      name: {
+        tw: 'An Gia River Panorama（135 公尺高空無邊際泳池河景成屋）',
+        cn: 'An Gia River Panorama（135 公尺高空无边际泳池河景现房）',
+        en: 'An Gia River Panorama'
+      },
+      developer: 'An Gia × Creed Group (日本)',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・第七郡黃國越 × 陶智・35 樓超長空中無邊際泳池',
+        cn: '胡志明市・第七郡・第七郡黃国越 × 陶智・35 楼超长空中无边际泳池',
+        en: 'River Panorama - Hoang Quoc Viet D7, District 7, HCMC'
+      },
+      lat: 10.715101,
+      lng: 106.741396,
+      mapsUrl: 'https://maps.app.goo.gl/2a7AV99JnYdc54499',
+      embedDetailUrl: './projects/an-gia-river-panorama.html?embed=1',
+      detailPageUrl: './projects/an-gia-river-panorama.html',
+      unitPriceVnd: 53000000,
+      totalPriceMinVnd: 2750000000,
+      totalPriceMaxVnd: 6800000000,
+      areaMinSqm: 55,
+      areaMaxSqm: 114,
+      defaultCalcAreaSqm: 65,
+      defaultCalcRentVnd: 13500000,
+      handover: { tw: '成熟精品成屋（高入住率）', cn: '成熟精品现房（高入住率）', en: 'Mature Ready (High Occupancy)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '2 棟（RP1・RP2）35 層・1,006 戶', cn: '2 栋（RP1・RP2）35 层・1,006 户', en: 'An Gia River Panorama — An Gia × Creed Group (日本)' },
+      unitTypes: { tw: '2 房 1 衛・2 房 2 衛・3 房大景觀戶', cn: '2 房 1 卫・2 房 2 卫・3 房大景观户', en: '55㎡ ～ 114㎡' },
+      areaRangeText: '55㎡ ～ 114㎡',
+      pricePerSqmText: { tw: '約 48 – 60 百萬越盾 / ㎡', cn: '约 48 – 60 百万越盾 / ㎡', en: 'Approx. 53M VND / sqm' },
+      totalPriceRangeText: { tw: '約 2.75 億 ～ 6.8 億越南盾', cn: '约 2.75 亿 ～ 6.8 亿越南盾', en: '2.75B – 6.8B VND' },
+      tags: {
+        tw: ['35樓頂樓超長無邊際泳池', '1樓整層開放迎賓水景', '日本Creed合資', '5分鐘達富美興'],
+        cn: ['35楼顶楼超长无边际泳池', '1楼整层开放迎賓水景', '日本Creed合资', '5分鐘达富美兴'],
+        en: ['135m 高空泳池地標', 'An Gia × 日本 Creed', '第 7 郡黃國越×陶智']
+      },
+      summary: {
+        tw: '以「新加坡濱海灣金沙式頂樓泳池」爆紅第七郡的質感成屋！由 An Gia × 日本 Creed Group 打造 2 棟 35 層共 1,006 戶，一樓整層捨棄店面改為 3,000㎡ 飯店度假迎賓水景廣場，頂樓坐擁超長面河空中無邊際泳池。',
+        cn: '以「新加坡滨海湾金沙式顶楼泳池」爆红第七郡的质感现房！由 An Gia × 日本 Creed Group 打造 2 栋 35 层共 1,006 户，一楼整层捨棄店面改为 3,000㎡ 飯店度假迎賓水景广场，顶楼坐拥超长面河空中无边际泳池。',
+        en: 'An Gia River Panorama by An Gia × Creed Group (日本) in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/an-gia-river-panorama/hero.jpg', caption: { tw: 'An Gia River Panorama 空中泳池宅', cn: 'An Gia River Panorama 空中泳池宅', en: 'An Gia River Panorama' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'midtown-grande',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🌸 Midtown Grande', cn: '🌸 Midtown Grande', en: '🌸 Midtown Grande' },
+      name: {
+        tw: 'Midtown – The Grande（富美興櫻花公園首發日越合資豪宅・M5 棟）',
+        cn: 'Midtown – The Grande（富美兴樱花公园首发日越合资豪宅・M5 栋）',
+        en: 'Phu My Hung Midtown – The Grande (M5)'
+      },
+      developer: '富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・富美興 Midtown M5 棟・櫻花公園北端首發分區',
+        cn: '胡志明市・第七郡・富美兴 Midtown M5 栋・樱花公园北端首发分区',
+        en: 'The Grande Midtown Phu My Hung, District 7, HCMC'
+      },
+      lat: 10.72535,
+      lng: 106.72672,
+      mapsUrl: 'https://maps.app.goo.gl/UvZh9aVUM4e5mDiE7',
+      embedDetailUrl: './projects/midtown-grande.html?embed=1',
+      detailPageUrl: './projects/midtown-grande.html',
+      unitPriceVnd: 98000000,
+      totalPriceMinVnd: 6200000000,
+      totalPriceMaxVnd: 24000000000,
+      areaMinSqm: 69,
+      areaMaxSqm: 249,
+      defaultCalcAreaSqm: 85,
+      defaultCalcRentVnd: 28000000,
+      handover: { tw: '頂級成屋（已全面核發粉紅書）', cn: '顶级现房（已全面核发粉红书）', en: 'Luxury Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: 'M5 單棟 26 層・僅 309 戶・粉紅書', cn: 'M5 单栋 26 层・仅 309 户・粉红书', en: 'Phu My Hung Midtown – The Grande (M5) — 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）' },
+      unitTypes: { tw: '1 房・2 房・3 房・頂樓 Penthouse', cn: '1 房・2 房・3 房・顶楼 Penthouse', en: '69㎡ ～ 249㎡' },
+      areaRangeText: '69㎡ ～ 249㎡',
+      pricePerSqmText: { tw: '約 88 – 115 百萬越盾 / ㎡', cn: '约 88 – 115 百万越盾 / ㎡', en: 'Approx. 98M VND / sqm' },
+      totalPriceRangeText: { tw: '約 6.2 億 ～ 24 億越南盾', cn: '约 6.2 亿 ～ 24 亿越南盾', en: '6.2B – 24B VND' },
+      tags: {
+        tw: ['日本三大地產聯手', 'Sakura Park櫻花公園', '已核發粉紅書', '台日韓外派首選'],
+        cn: ['日本三大地产联手', 'Sakura Park樱花公园', '已核发粉红书', '台日韩外派首选'],
+        en: ['富美興四大名宅・M5 首發', '富美興 × 日本三大巨頭', '第 7 郡富美興櫻花公園']
+      },
+      summary: {
+        tw: '胡志明富美興最具代表性的「日本東京中城式」頂級河岸大城！由富美興攜手日本 Daiwa House、Nomura Real Estate、Sumitomo Forestry 聯手打造，The Grande（M5 棟）作為四大分區首發作，樓高 26 層僅 309 戶，下樓即漫步 Sakura Park 櫻花公園，已核發粉紅書。',
+        cn: '胡志明富美兴最具代表性的「日本东京中城式」顶级河岸大城！由富美兴攜手日本 Daiwa House、Nomura Real Estate、Sumitomo Forestry 联手打造，The Grande（M5 栋）作为四大分区首发作，楼高 26 层仅 309 户，下楼即漫步 Sakura Park 樱花公园，已核发粉红书。',
+        en: 'Phu My Hung Midtown – The Grande (M5) by 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo） in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/midtown-grande/hero.jpg', caption: { tw: 'Midtown The Grande 實景', cn: 'Midtown The Grande 实景', en: 'Phu My Hung Midtown – The Grande (M5)' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'midtown-symphony',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🎼 Midtown Symphony', cn: '🎼 Midtown Symphony', en: '🎼 Midtown Symphony' },
+      name: {
+        tw: 'Midtown – The Symphony（富美興國際學區旁・黃金雙塔 M6 棟）',
+        cn: 'Midtown – The Symphony（富美兴国际学区旁・黃金双塔 M6 栋）',
+        en: 'Phu My Hung Midtown – The Symphony (M6)'
+      },
+      developer: '富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・富美興 Midtown M6 棟・緊鄰日本韓國台北國際學區',
+        cn: '胡志明市・第七郡・富美兴 Midtown M6 栋・紧邻日本韩国台北国际学区',
+        en: 'The Symphony Midtown Phu My Hung, District 7, HCMC'
+      },
+      lat: 10.72462,
+      lng: 106.72731,
+      mapsUrl: 'https://maps.app.goo.gl/UvZh9aVUM4e5mDiE7',
+      embedDetailUrl: './projects/midtown-symphony.html?embed=1',
+      detailPageUrl: './projects/midtown-symphony.html',
+      unitPriceVnd: 104000000,
+      totalPriceMinVnd: 5600000000,
+      totalPriceMaxVnd: 22000000000,
+      areaMinSqm: 60,
+      areaMaxSqm: 238,
+      defaultCalcAreaSqm: 80,
+      defaultCalcRentVnd: 29000000,
+      handover: { tw: '頂級成屋（已全面核發粉紅書）', cn: '顶级现房（已全面核发粉红书）', en: 'Luxury Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: 'M6 四座連結（9–20F）・319 戶・粉紅書', cn: 'M6 四座连結（9–20F）・319 户・粉红书', en: 'Phu My Hung Midtown – The Symphony (M6) — 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）' },
+      unitTypes: { tw: '1 房・2 房・3 房・河景大戶', cn: '1 房・2 房・3 房・河景大户', en: '60㎡ ～ 238㎡' },
+      areaRangeText: '60㎡ ～ 238㎡',
+      pricePerSqmText: { tw: '約 92 – 120 百萬越盾 / ㎡', cn: '约 92 – 120 百万越盾 / ㎡', en: 'Approx. 104M VND / sqm' },
+      totalPriceRangeText: { tw: '約 5.6 億 ～ 22 億越南盾', cn: '约 5.6 亿 ～ 22 亿越南盾', en: '5.6B – 22B VND' },
+      tags: {
+        tw: ['步行2分達國際學校', '櫻花公園正對面', '319戶精緻低密', '已核發粉紅書'],
+        cn: ['步行2分达国际学校', '樱花公园正对面', '319户精緻低密', '已核发粉红书'],
+        en: ['富美興四大名宅・M6 學區首選', '富美興 × 日本三大巨頭', '第 7 郡富美興櫻花公園']
+      },
+      summary: {
+        tw: 'Midtown 第二分區 The Symphony（M6）坐擁最迷人的「低層 9–14 層＋高層 20 層」錯落建築韻律，僅 319 戶，正對櫻花公園並緊鄰日本、韓國與台北國際學校，是外派家庭租賃指名率最高的黃金分區。',
+        cn: 'Midtown 第二分区 The Symphony（M6）坐拥最迷人的「低层 9–14 层＋高层 20 层」錯落建築韻律，仅 319 户，正对樱花公园並紧邻日本、韩国与台北国际学校，是外派家庭租赁指名率最高的黃金分区。',
+        en: 'Phu My Hung Midtown – The Symphony (M6) by 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo） in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/midtown-symphony/hero.jpg', caption: { tw: 'Midtown The Symphony 實景', cn: 'Midtown The Symphony 实景', en: 'Phu My Hung Midtown – The Symphony (M6)' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'midtown-signature',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🍃 Midtown Signature', cn: '🍃 Midtown Signature', en: '🍃 Midtown Signature' },
+      name: {
+        tw: 'Midtown – The Signature（櫻花公園正中軸・葉片天橋地標 M7 棟）',
+        cn: 'Midtown – The Signature（樱花公园正中軸・葉片天桥地标 M7 栋）',
+        en: 'Phu My Hung Midtown – The Signature (M7)'
+      },
+      developer: '富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・富美興 Midtown M7 正核心・標誌性葉片空中會館',
+        cn: '胡志明市・第七郡・富美兴 Midtown M7 正核心・标誌性葉片空中会馆',
+        en: 'The Signature Midtown Phu My Hung, District 7, HCMC'
+      },
+      lat: 10.724033,
+      lng: 106.72767,
+      mapsUrl: 'https://maps.app.goo.gl/UvZh9aVUM4e5mDiE7',
+      embedDetailUrl: './projects/midtown-signature.html?embed=1',
+      detailPageUrl: './projects/midtown-signature.html',
+      unitPriceVnd: 112000000,
+      totalPriceMinVnd: 7800000000,
+      totalPriceMaxVnd: 28000000000,
+      areaMinSqm: 73,
+      areaMaxSqm: 259,
+      defaultCalcAreaSqm: 95,
+      defaultCalcRentVnd: 34000000,
+      handover: { tw: '頂級成屋（已全面核發粉紅書）', cn: '顶级现房（已全面核发粉红书）', en: 'Luxury Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: 'M7 雙塔（18F・27F）＋獨立葉片會館・516 戶', cn: 'M7 双塔（18F・27F）＋独立葉片会馆・516 户', en: 'Phu My Hung Midtown – The Signature (M7) — 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）' },
+      unitTypes: { tw: '2 房・3 房・大平層・頂樓 Penthouse', cn: '2 房・3 房・大平层・顶楼 Penthouse', en: '73㎡ ～ 259㎡' },
+      areaRangeText: '73㎡ ～ 259㎡',
+      pricePerSqmText: { tw: '約 98 – 130 百萬越盾 / ㎡', cn: '约 98 – 130 百万越盾 / ㎡', en: 'Approx. 112M VND / sqm' },
+      totalPriceRangeText: { tw: '約 7.8 億 ～ 28 億越南盾', cn: '约 7.8 亿 ～ 28 亿越南盾', en: '7.8B – 28B VND' },
+      tags: {
+        tw: ['葉片空中會館地標', '櫻花公園正中央', '空橋串聯無邊際泳池', '已核發粉紅書'],
+        cn: ['葉片空中会馆地标', '樱花公园正中央', '空桥串联无边际泳池', '已核发粉红书'],
+        en: ['富美興四大名宅・M7 中軸心臟', '富美興 × 日本三大巨頭', '第 7 郡富美興櫻花公園']
+      },
+      summary: {
+        tw: '坐落整個 Midtown 大城正中央的建築靈魂 The Signature（M7）！以凌空漂浮的「綠葉造型空中餐飲會館（F&B Building）」與四層立體空中天橋聞名全越南，樓高 18–27 層共 516 戶，正對 Sakura Park 櫻花公園最美主廣場。',
+        cn: '坐落整个 Midtown 大城正中央的建築靈魂 The Signature（M7）！以凌空漂浮的「绿葉造型空中餐飲会馆（F&B Building）」与四层立体空中天桥聞名全越南，楼高 18–27 层共 516 户，正对 Sakura Park 樱花公园最美主广场。',
+        en: 'Phu My Hung Midtown – The Signature (M7) by 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo） in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/midtown-signature/hero.jpg', caption: { tw: 'Midtown The Signature 地標實景', cn: 'Midtown The Signature 地标实景', en: 'Phu My Hung Midtown – The Signature (M7)' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'midtown-peak',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '👑 Midtown Peak', cn: '👑 Midtown Peak', en: '👑 Midtown Peak' },
+      name: {
+        tw: 'Midtown – The Peak（富美興壓軸最高規豪宅・M8 雙基地旗艦）',
+        cn: 'Midtown – The Peak（富美兴壓軸最高规豪宅・M8 双基地旗艦）',
+        en: 'Phu My Hung Midtown – The Peak (M8)'
+      },
+      developer: '富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・富美興 Midtown M8 壓軸旗艦・社區內藏壯麗人造瀑布',
+        cn: '胡志明市・第七郡・富美兴 Midtown M8 壓軸旗艦・社区内藏壯丽人造瀑布',
+        en: 'The Peak Midtown Phu My Hung, District 7, HCMC'
+      },
+      lat: 10.72295,
+      lng: 106.72852,
+      mapsUrl: 'https://maps.app.goo.gl/UvZh9aVUM4e5mDiE7',
+      embedDetailUrl: './projects/midtown-peak.html?embed=1',
+      detailPageUrl: './projects/midtown-peak.html',
+      unitPriceVnd: 125000000,
+      totalPriceMinVnd: 8500000000,
+      totalPriceMaxVnd: 45000000000,
+      areaMinSqm: 70,
+      areaMaxSqm: 300,
+      defaultCalcAreaSqm: 95,
+      defaultCalcRentVnd: 38000000,
+      handover: { tw: '頂級旗艦成屋（已核發粉紅書・2021–2022 完工）', cn: '顶级旗舰现房（已核发粉红书・2021–2022 完工）', en: 'Ultra-Luxury Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: 'M8A＋M8B（9–30F）・981 戶・已發粉紅書', cn: 'M8A＋M8B（9–30F）・981 户・已发粉红书', en: 'Phu My Hung Midtown – The Peak (M8) — 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）' },
+      unitTypes: { tw: '2 房・3 房・大平層・頂級 Tophouse', cn: '2 房・3 房・大平层・顶级 Tophouse', en: '70㎡ ～ 300㎡' },
+      areaRangeText: '70㎡ ～ 300㎡',
+      pricePerSqmText: { tw: '約 108 – 150 百萬越盾 / ㎡', cn: '约 108 – 150 百万越盾 / ㎡', en: 'Approx. 125M VND / sqm' },
+      totalPriceRangeText: { tw: '約 8.5 億 ～ 45 億越南盾', cn: '约 8.5 亿 ～ 45 亿越南盾', en: '8.5B – 45B VND' },
+      tags: {
+        tw: ['Midtown最高規旗艦', '樓內壯麗人造瀑布', '雙基地無邊際泳池', '已核發粉紅書'],
+        cn: ['Midtown最高规旗艦', '楼内壯丽人造瀑布', '双基地无边际泳池', '已核发粉红书'],
+        en: ['富美興 Midtown 最頂級壓軸', '富美興 × 日本三大巨頭', '第 7 郡富美興櫻花公園']
+      },
+      summary: {
+        tw: '富美興 × 日本三大地產歷時數年淬鍊的「最頂級收官皇冠」！The Peak（M8）坐擁最靠近河灣彎道的風水寶地，分為 M8A・M8B 雙基地共 981 戶，社區內竟大手筆雕琢出多層次壯麗人造瀑布與水景森園，配備頂級歐洲進口石材與廚衛，是富美興公認第一豪宅。',
+        cn: '富美兴 × 日本三大地产历時数年淬鍊的「最顶级收官皇冠」！The Peak（M8）坐拥最靠近河湾彎道的风水寶地，分为 M8A・M8B 双基地共 981 户，社区内竟大手筆雕琢出多层次壯丽人造瀑布与水景森园，配备顶级欧洲进口石材与厨卫，是富美兴公認第一豪宅。',
+        en: 'Phu My Hung Midtown – The Peak (M8) by 富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo） in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/midtown-peak/hero.jpg', caption: { tw: 'Midtown The Peak 壓軸旗艦', cn: 'Midtown The Peak 壓軸旗艦', en: 'Phu My Hung Midtown – The Peak (M8)' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'riviera-point',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🏖️ Riviera Point', cn: '🏖️ Riviera Point', en: '🏖️ Riviera Point' },
+      name: {
+        tw: 'Riviera Point（新加坡吉寶第七郡河岸地標・粉紅書大社區）',
+        cn: 'Riviera Point（新加坡吉寶第七郡河岸地标・粉红书大社区）',
+        en: 'Riviera Point – Keppel Land'
+      },
+      developer: 'Keppel Land (新加坡) × Tấn Trường',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・第七郡阮文想 2 號・一橋之隔直入富美興核心',
+        cn: '胡志明市・第七郡・第七郡阮文想 2 号・一桥之隔直入富美兴核心',
+        en: 'Riviera Point - 2 Nguyen Van Tuong D7, District 7, HCMC'
+      },
+      lat: 10.731717,
+      lng: 106.728846,
+      mapsUrl: 'https://maps.app.goo.gl/uoQYQniyXERDeKVD9',
+      embedDetailUrl: './projects/riviera-point.html?embed=1',
+      detailPageUrl: './projects/riviera-point.html',
+      unitPriceVnd: 74000000,
+      totalPriceMinVnd: 5800000000,
+      totalPriceMaxVnd: 16500000000,
+      areaMinSqm: 90,
+      areaMaxSqm: 188,
+      defaultCalcAreaSqm: 100,
+      defaultCalcRentVnd: 25000000,
+      handover: { tw: '成熟頂級成屋（已核發粉紅書）', cn: '成熟顶级现房（已核发粉红书）', en: 'Mature Ready (Pink Book Issued)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '1A 期（T3–T5）＋1B 期 The View（T6–T8）・已發粉紅書', cn: '1A 期（T3–T5）＋1B 期 The View（T6–T8）・已发粉红书', en: 'Riviera Point – Keppel Land — Keppel Land (新加坡) × Tấn Trường' },
+      unitTypes: { tw: '大 2 房（91㎡ 起）・大 3 房・樓中樓 Duplex', cn: '大 2 房（91㎡ 起）・大 3 房・楼中楼 Duplex', en: '90㎡ ～ 188㎡' },
+      areaRangeText: '90㎡ ～ 188㎡',
+      pricePerSqmText: { tw: '約 66 – 85 百萬越盾 / ㎡', cn: '约 66 – 85 百万越盾 / ㎡', en: 'Approx. 74M VND / sqm' },
+      totalPriceRangeText: { tw: '約 5.8 億 ～ 16.5 億越南盾', cn: '约 5.8 亿 ～ 16.5 亿越南盾', en: '5.8B – 16.5B VND' },
+      tags: {
+        tw: ['新加坡吉寶物業', '富美興一橋之隔', '已核發粉紅書', '雙50m度假泳池'],
+        cn: ['新加坡吉寶物业', '富美兴一桥之隔', '已核发粉红书', '双50m度假泳池'],
+        en: ['新加坡吉寶・已核發粉紅書', 'Keppel Land (新加坡)', '第 7 郡富美興一橋之隔']
+      },
+      summary: {
+        tw: '新加坡 Keppel Land 深耕胡志明第七郡最成功的旗艦河岸大城！佔地 12 公頃、沿 Cả Cấm 河綿延 400 公尺私人河濱步道，經專屬富順橋 3 分鐘步行直達富美興，擁有雙座 50m 度假泳池與 The View 空中花園，已核發粉紅書。',
+        cn: '新加坡 Keppel Land 深耕胡志明第七郡最成功的旗艦河岸大城！佔地 12 公頃、沿 Cả Cấm 河綿延 400 公尺私人河滨步道，经专属富順桥 3 分鐘步行直达富美兴，拥有双座 50m 度假泳池与 The View 空中花园，已核发粉红书。',
+        en: 'Riviera Point – Keppel Land by Keppel Land (新加坡) × Tấn Trường in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/riviera-point/hero.jpg', caption: { tw: 'Riviera Point 吉寶臨河成屋', cn: 'Riviera Point 吉寶臨河现房', en: 'Riviera Point – Keppel Land' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'the-infiniti',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🌺 The Infiniti', cn: '🌺 The Infiniti', en: '🌺 The Infiniti' },
+      name: {
+        tw: 'The Infiniti（新加坡吉寶夏威夷水上樂園豪宅・全新交屋成屋）',
+        cn: 'The Infiniti（新加坡吉寶夏威夷水上乐园豪宅・全新交房现房）',
+        en: 'The Infiniti at Riviera Point'
+      },
+      developer: 'Keppel Land (新加坡) × Tấn Trường',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・第七郡阮文想 2 號・吉寶 1C 期夏威夷主題全新旗艦',
+        cn: '胡志明市・第七郡・第七郡阮文想 2 号・吉寶 1C 期夏威夷主题全新旗艦',
+        en: 'The Infiniti Riviera Point - District 7, District 7, HCMC'
+      },
+      lat: 10.733834,
+      lng: 106.728161,
+      mapsUrl: 'https://maps.app.goo.gl/fwD8gYLVoHKAv9s58',
+      embedDetailUrl: './projects/the-infiniti.html?embed=1',
+      detailPageUrl: './projects/the-infiniti.html',
+      unitPriceVnd: 98000000,
+      totalPriceMinVnd: 5200000000,
+      totalPriceMaxVnd: 22000000000,
+      areaMinSqm: 54.6,
+      areaMaxSqm: 177.6,
+      defaultCalcAreaSqm: 85,
+      defaultCalcRentVnd: 30000000,
+      handover: { tw: '全新完工交屋成屋（屋齡最新・設施最頂級）', cn: '全新完工交房现房（屋龄最新・设施最顶级）', en: 'Brand New Ready (Latest Phase 1C)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '4 棟（T9–T12）39–40 層・801 戶・全新成屋', cn: '4 栋（T9–T12）39–40 层・801 户・全新现房', en: 'The Infiniti at Riviera Point — Keppel Land (新加坡) × Tấn Trường' },
+      unitTypes: { tw: '1 房・2 房・3 房・雙層 Duplex', cn: '1 房・2 房・3 房・双层 Duplex', en: '54.6㎡ ～ 177.6㎡' },
+      areaRangeText: '54.6㎡ ～ 177.6㎡',
+      pricePerSqmText: { tw: '約 88 – 115 百萬越盾 / ㎡', cn: '约 88 – 115 百万越盾 / ㎡', en: 'Approx. 98M VND / sqm' },
+      totalPriceRangeText: { tw: '約 5.2 億 ～ 22 億越南盾', cn: '约 5.2 亿 ～ 22 亿越南盾', en: '5.2B – 22B VND' },
+      tags: {
+        tw: ['南區最大私人水上樂園', '50m無氯鹽水無邊際池', '新加坡吉寶最新旗艦', '一橋直通富美興'],
+        cn: ['南区最大私人水上乐园', '50m无氯盐水无边际池', '新加坡吉寶最新旗艦', '一桥直通富美兴'],
+        en: ['全新完工・夏威夷水上樂園', 'Keppel Land (新加坡)', '第 7 郡富美興一橋之隔']
+      },
+      summary: {
+        tw: '新加坡 Keppel Land 傾力打造的南西貢最新頂級巨作！以「夏威夷火山與熱帶雨林水上樂園」為靈感，規劃 4 棟 39–40 層共 801 戶，社區內建有南胡志明最大私人水上戲水樂園、20 公尺人工瀑布、50m 鹽水泳池與 6 層立體空中樹屋花園。',
+        cn: '新加坡 Keppel Land 傾力打造的南西贡最新顶级巨作！以「夏威夷火山与热帶雨林水上乐园」为靈感，规划 4 栋 39–40 层共 801 户，社区内建有南胡志明最大私人水上戲水乐园、20 公尺人工瀑布、50m 盐水泳池与 6 层立体空中树屋花园。',
+        en: 'The Infiniti at Riviera Point by Keppel Land (新加坡) × Tấn Trường in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/the-infiniti/hero.jpg', caption: { tw: 'The Infiniti 夏威夷度假成屋', cn: 'The Infiniti 夏威夷度假现房', en: 'The Infiniti at Riviera Point' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'sunshine-sky-city',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '✨ Sunshine Sky City', cn: '✨ Sunshine Sky City', en: '✨ Sunshine Sky City' },
+      name: {
+        tw: 'Sunshine Sky City（第七郡全玻璃幕牆 4.0 智慧豪宅大城）',
+        cn: 'Sunshine Sky City（第七郡全玻璃幕牆 4.0 智慧豪宅大城）',
+        en: 'Sunshine Sky City – District 7'
+      },
+      developer: 'Sunshine Group',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・第七郡富順街 23 號・全棟 Low-E 玻璃與智慧家居大城',
+        cn: '胡志明市・第七郡・第七郡富順街 23 号・全栋 Low-E 玻璃与智慧家居大城',
+        en: 'Sunshine Sky City - Phu Thuan D7, District 7, HCMC'
+      },
+      lat: 10.729569,
+      lng: 106.729854,
+      mapsUrl: 'https://maps.app.goo.gl/8AJXpFHtzvzSGnRC8',
+      embedDetailUrl: './projects/sunshine-sky-city.html?embed=1',
+      detailPageUrl: './projects/sunshine-sky-city.html',
+      unitPriceVnd: 85000000,
+      totalPriceMinVnd: 5200000000,
+      totalPriceMaxVnd: 15500000000,
+      areaMinSqm: 68,
+      areaMaxSqm: 130,
+      defaultCalcAreaSqm: 78,
+      defaultCalcRentVnd: 22000000,
+      handover: { tw: 'S1–S4 已交屋成屋（S1 已發粉紅書）＋新塔開發中', cn: 'S1–S4 已交房现房（S1 已发粉红书）＋新塔开发中', en: 'S1–S4 Ready (S1 Pink Book) + New Towers' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '9.9 公頃・9 棟（26–38F）・S1–S4 成屋＋新分期', cn: '9.9 公頃・9 栋（26–38F）・S1–S4 现房＋新分期', en: 'Sunshine Sky City – District 7 — Sunshine Group' },
+      unitTypes: { tw: '2 房・3 房・4 房・Sky Villa 空中別墅', cn: '2 房・3 房・4 房・Sky Villa 空中别墅', en: '68㎡ ～ 130㎡' },
+      areaRangeText: '68㎡ ～ 130㎡',
+      pricePerSqmText: { tw: '約 75 – 98 百萬越盾 / ㎡', cn: '约 75 – 98 百万越盾 / ㎡', en: 'Approx. 85M VND / sqm' },
+      totalPriceRangeText: { tw: '約 5.2 億 ～ 15.5 億越南盾', cn: '约 5.2 亿 ～ 15.5 亿越南盾', en: '5.2B – 15.5B VND' },
+      tags: {
+        tw: ['全棟Low-E玻璃幕牆', '德國鍍金衛浴精裝', '12,000㎡水岸園林', '富美興旁3分鐘'],
+        cn: ['全栋Low-E玻璃幕牆', '德国鍍金卫浴精装', '12,000㎡水岸园林', '富美兴旁3分鐘'],
+        en: ['全玻璃幕牆 4.0 智慧豪宅', 'Sunshine Group', '第 7 郡富順街（近富美興）']
+      },
+      summary: {
+        tw: '第七郡視覺辨識度最高的「全棟雙層 Low-E 玻璃幕牆」奢華大城！佔地 9.9 公頃、規劃 9 座 26–38 層流金高塔，緊鄰富美興與 Cả Cấm 河畔，交屋豪配 德國 Duravit 鍍金衛浴、Häfele 廚具與全戶 4.0 智慧控制（S1 棟已發粉紅書、S2–S4 陸續交屋）。',
+        cn: '第七郡视覺辨識度最高的「全栋双层 Low-E 玻璃幕牆」奢华大城！佔地 9.9 公頃、规划 9 座 26–38 层流金高塔，紧邻富美兴与 Cả Cấm 河畔，交房豪配 德国 Duravit 鍍金卫浴、Häfele 厨具与全户 4.0 智慧控制（S1 栋已发粉红书、S2–S4 陆續交房）。',
+        en: 'Sunshine Sky City – District 7 by Sunshine Group in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/sunshine-sky-city/hero.jpg', caption: { tw: 'Sunshine Sky City 玻璃幕牆豪宅', cn: 'Sunshine Sky City 玻璃幕牆豪宅', en: 'Sunshine Sky City – District 7' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
+    },
+
+    {
+      id: 'eco-green-saigon',
+      cityId: 'hcmc',
+      zoneId: 'q7',
+      status: 'ready',
+      featured: true,
+      isFlagship: true,
+      pinLabel: { tw: '🌳 Eco Green Saigon', cn: '🌳 Eco Green Saigon', en: '🌳 Eco Green Saigon' },
+      name: {
+        tw: 'Eco Green Sài Gòn（第七郡門戶 14.36 公頃・22 公頃雙公園成屋大城）',
+        cn: 'Eco Green Sài Gòn（第七郡门户 14.36 公頃・22 公頃双公园现房大城）',
+        en: 'Eco Green Saigon'
+      },
+      developer: 'Xuân Mai Sài Gòn',
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      locationText: {
+        tw: '胡志明市・第七郡・第七郡阮文靈大道 107 號・10 分鐘直達第一郡門戶',
+        cn: '胡志明市・第七郡・第七郡阮文靈大道 107 号・10 分鐘直达第一郡门户',
+        en: 'Eco Green Saigon - 107 Nguyen Van Linh D7, District 7, HCMC'
+      },
+      lat: 10.748652,
+      lng: 106.723404,
+      mapsUrl: 'https://maps.app.goo.gl/3uQzhQLtQPNM2XVZ8',
+      embedDetailUrl: './projects/eco-green-saigon.html?embed=1',
+      detailPageUrl: './projects/eco-green-saigon.html',
+      unitPriceVnd: 74000000,
+      totalPriceMinVnd: 3500000000,
+      totalPriceMaxVnd: 9500000000,
+      areaMinSqm: 44,
+      areaMaxSqm: 95,
+      defaultCalcAreaSqm: 65,
+      defaultCalcRentVnd: 17500000,
+      handover: { tw: '成熟高人氣成屋（HR1・HR2・HR3・M2 均已交屋）', cn: '成熟高人气现房（HR1・HR2・HR3・M2 均已交房）', en: 'Mature Ready (HR1, HR2, HR3 & M2 Completed)' },
+      ownership: { tw: '越南公民長期產權；外國人配額適用 50 年。', cn: '越南公民长期产权；外国人配额适用 50 年。', en: 'Freehold (VN) / 50-year foreign quota.' },
+      scale: { tw: '14.36 公頃・HR1 / HR2 / HR3 / M2 已交屋成屋', cn: '14.36 公頃・HR1 / HR2 / HR3 / M2 已交房现房', en: 'Eco Green Saigon — Xuân Mai Sài Gòn' },
+      unitTypes: { tw: '1 房・2 房（52–75㎡）・3 房大角間（80–95㎡）', cn: '1 房・2 房（52–75㎡）・3 房大角間（80–95㎡）', en: '44㎡ ～ 95㎡' },
+      areaRangeText: '44㎡ ～ 95㎡',
+      pricePerSqmText: { tw: '約 66 – 85 百萬越盾 / ㎡', cn: '约 66 – 85 百万越盾 / ㎡', en: 'Approx. 74M VND / sqm' },
+      totalPriceRangeText: { tw: '約 3.5 億 ～ 9.5 億越南盾', cn: '约 3.5 亿 ～ 9.5 亿越南盾', en: '3.5B – 9.5B VND' },
+      tags: {
+        tw: ['10分鐘直達第一郡', '22公頃香草公園旁', '90%雙面採光角間', '內設小學與凱悅飯店規劃'],
+        cn: ['10分鐘直达第一郡', '22公頃香草公园旁', '90%双面采光角間', '内设小学与凱悅飯店规划'],
+        en: ['離第一郡最近第七郡大城', 'Xuân Mai Sài Gòn', '第 7 郡阮文靈大道 107 號']
+      },
+      summary: {
+        tw: '坐落第七郡最靠近第一郡的黃金門戶——阮文靈大道 107 號！佔地 14.36 公頃並直接坐擁 22 公頃香草中央公園＋3.5 公頃社區內公園雙綠肺，建築採獨特「三翼風車扇形設計」讓 90% 戶型都是雙面採光角間，配備德國／日本一線品牌精裝，車程 10 分鐘直達第一郡濱城！',
+        cn: '坐落第七郡最靠近第一郡的黃金门户——阮文靈大道 107 号！佔地 14.36 公頃並直接坐拥 22 公頃香草中央公园＋3.5 公頃社区内公园双绿肺，建築采独特「三翼风车扇形设计」让 90% 户型都是双面采光角間，配备德国／日本一线品牌精装，车程 10 分鐘直达第一郡滨城！',
+        en: 'Eco Green Saigon by Xuân Mai Sài Gòn in District 7, HCMC.'
+      },
+      images: [
+        { src: './assets/projects/eco-green-saigon/hero.webp', caption: { tw: 'Eco Green Sài Gòn 雙公園大城', cn: 'Eco Green Sài Gòn 双公园大城', en: 'Eco Green Saigon' } }
+      ],
+      disclaimer: { tw: '市場行情與租金依 2025–2026 現況整理，實際價格與外國人配額以最新成交與合約為準。', cn: '市场行情与租金依 2025–2026 现况整理，实际价格与外国人配额以最新成交与合同为准。', en: 'Market estimates based on 2025–2026 listings; subject to actual unit & contract.' }
     }
+    // === BATCH-37-END ===
   ],
 
   // 4. 最新建案動態／優惠快訊（顯示於「買房指南」上方）
