@@ -4,10 +4,16 @@
  * 有網路時永遠載入您最新更新的建案資料；無網路時仍可正常開啟使用。
  */
 
-const CACHE_NAME = 'giang-son-v23';
+const CACHE_NAME = 'giang-son-v24';
 const APP_SHELL = [
   './',
   './index.html',
+  './ebooks/ebook-shared.css',
+  './ebooks/ebook-shared.js',
+  './ebooks/hcmc-property-guide-2026.html',
+  './ebooks/vietnam-tax-legal-guide.html',
+  './assets/ebooks/cover-guide-2026.jpg',
+  './assets/ebooks/cover-tax-legal.jpg',
   './projects/project-shared.css',
   './projects/project-shared.js',
   './projects/masteri-ct2.html',

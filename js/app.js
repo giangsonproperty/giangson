@@ -812,7 +812,7 @@
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=23`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=24`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
@@ -871,7 +871,7 @@
         peekEl.hidden = true;
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=23`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=24`;
         peekEl.hidden = false;
         peekEl.innerHTML = `
           <img src="${cover}" alt="${Ltext(target.name)}">
@@ -1081,7 +1081,7 @@
     const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&v=23`;
+    const safeUrl = `${baseEmbed}&v=24`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1308,6 +1308,9 @@
     window.addEventListener('message', (e) => {
       if (e && e.data && e.data.type === 'GS_CLOSE_MODAL') {
         closeProjectModal();
+      } else if (e && e.data && e.data.type === 'GS_JUMP_TAB' && e.data.tab) {
+        closeProjectModal();
+        if (window._gsSwitchTab) window._gsSwitchTab(e.data.tab);
       }
     });
 
@@ -1663,9 +1666,126 @@
   }
 
   // =========================================================================
-  // 7. 買房須知／稅費與法規指南
+  // 7. 買房須知／稅費與法規指南（含江山精品電子書雙書架）
   // =========================================================================
+  const GS_EBOOKS = [
+    {
+      id: 'hcmc-guide-2026',
+      url: './ebooks/hcmc-property-guide-2026.html',
+      cover: './assets/ebooks/cover-guide-2026.jpg',
+      miniTag: '2026–2027 旗艦版',
+      miniTitle: '胡志明市置產<br>入門完全指南',
+      title: {
+        tw: '胡志明市置產入門完全指南 2026–2027',
+        cn: '胡志明市置产入门完全指南 2026–2027',
+        en: 'Ho Chi Minh City Property Guide 2026–2027 (ZH)'
+      },
+      pills: {
+        tw: ['10 大章節＋詞彙表', '約 15–20 分鐘', '免費全文'],
+        cn: ['10 大章节＋词汇表', '约 15–20 分钟', '免费全文'],
+        en: ['10 Chapters + Glossary', '15–20 min read', 'Free']
+      },
+      desc: {
+        tw: '涵蓋胡志明六大板塊單價圖表、外國人 30% 配額、資金合規匯出入、真實淨投報公式與買房實戰 8 步驟。',
+        cn: '涵盖胡志明六大板块单价图表、外国人 30% 配额、资金合规汇出入、真实净投报公式与买房实战 8 步骤。',
+        en: 'Full market breakdown across 6 core HCMC districts, foreign quota rules, net ROI formula, and 8 buying steps.'
+      }
+    },
+    {
+      id: 'vietnam-tax-legal',
+      url: './ebooks/vietnam-tax-legal-guide.html',
+      cover: './assets/ebooks/cover-tax-legal.jpg',
+      miniTag: '法規避坑必讀',
+      miniTitle: '越南置產稅費與<br>法律合規手冊',
+      title: {
+        tw: '越南置產稅費、法規與合規避坑手冊',
+        cn: '越南置产税费、法规与合规避坑手册',
+        en: 'Vietnam Property Tax & Legal Handbook (ZH)'
+      },
+      pills: {
+        tw: ['9 大圖卡章節', '約 8–10 分鐘', '速讀必備'],
+        cn: ['9 大图卡章节', '约 8–10 分钟', '速读必备'],
+        en: ['9 Visual Chapters', '8–10 min read', 'Quick Read']
+      },
+      desc: {
+        tw: '10 分鐘秒懂 30% 配額圖解、全週期稅費表、銀行水單生命線、嚴防人頭借名紅線與粉紅書 4 項盡調清單。',
+        cn: '10 分钟秒懂 30% 配额图解、全周期税费表、银行水单生命线、严防人头借名红线与粉红书 4 项尽调清单。',
+        en: 'Visual quick-reference covering 30% foreign quota, full tax schedule, remittance rules, and Pink Book due diligence.'
+      }
+    }
+  ];
+
+  function openEbookModal(eb) {
+    const sheet = $('#project-modal .modal-sheet');
+    if (sheet) sheet.classList.add('modal-sheet-embed');
+    const backLabel = t('guide.ebookBackBtn') || '返回買房須知';
+    const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
+    const embedUrl = `${eb.url}?embed=1&v=24`;
+    const standaloneUrl = `${eb.url}?openExternalBrowser=1`;
+
+    $('#modal-body').innerHTML = `
+      <div class="modal-backbar">
+        <button type="button" id="modal-back-btn" class="modal-back-btn">‹ ${backLabel}</button>
+        <span class="modal-back-title">📚 ${Ltext(eb.title)}</span>
+        <a href="${standaloneUrl}" target="_blank" rel="noopener" class="modal-back-btn modal-back-btn-sub">↗ ${openNewLabel}</a>
+      </div>
+      <iframe id="modal-embed-frame" class="embed-brochure-frame" src="${embedUrl}" title="${Ltext(eb.title)}"></iframe>
+    `;
+    const backBtn = $('#modal-back-btn');
+    if (backBtn) backBtn.addEventListener('click', closeProjectModal);
+    $('#project-modal').hidden = false;
+  }
+
   function renderGuideSection() {
+    // 江山精品電子書雙書架
+    const shelfEl = $('#ebooks-shelf');
+    if (shelfEl) {
+      shelfEl.innerHTML = GS_EBOOKS.map((eb) => {
+        const pills = eb.pills[state.lang] || eb.pills.tw;
+        return `
+          <article class="ebook-shelf-card">
+            <div class="ebook-mini-cover" data-open-ebook="${eb.id}" role="button" tabindex="0" aria-label="${Ltext(eb.title)}">
+              <img src="${eb.cover}?v=24" alt="${Ltext(eb.title)}" loading="lazy">
+              <div class="ebook-mini-overlay">
+                <span class="ebook-mini-tag">${eb.miniTag}</span>
+                <div class="ebook-mini-title">${eb.miniTitle}</div>
+              </div>
+            </div>
+            <div class="ebook-card-body">
+              <div>
+                <div class="ebook-card-pills">
+                  ${pills.map((p) => `<span class="ebook-pill">${p}</span>`).join('')}
+                </div>
+                <h4>${Ltext(eb.title)}</h4>
+                <p>${Ltext(eb.desc)}</p>
+              </div>
+              <div class="ebook-card-actions">
+                <button type="button" class="ebook-btn-read" data-open-ebook="${eb.id}">📖 ${t('guide.ebookReadBtn')}</button>
+                <button type="button" class="ebook-btn-share" data-share-ebook="${eb.id}">🔗 ${t('guide.ebookShareBtn')}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      shelfEl.querySelectorAll('[data-open-ebook]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const eb = GS_EBOOKS.find((x) => x.id === el.dataset.openEbook);
+          if (eb) openEbookModal(eb);
+        });
+      });
+      shelfEl.querySelectorAll('[data-share-ebook]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const eb = GS_EBOOKS.find((x) => x.id === btn.dataset.shareEbook);
+          if (!eb) return;
+          const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
+          const cleanBase = base.endsWith('/') ? base : `${base}/`;
+          const shareUrl = `${cleanBase}${eb.url.replace(/^\.\//, '')}?openExternalBrowser=1`;
+          copyText(shareUrl, t('guide.ebookCopied'));
+        });
+      });
+    }
+
     // 最新建案動態
     $('#updates-list').innerHTML = DATA.updates.map((u) => `
       <article class="update-card">
@@ -1740,7 +1860,7 @@
         <div class="about-story-grid">
           <article class="about-story-card">
             <div class="about-story-media">
-              <img src="./assets/about/office-story.jpg?v=23" alt="${a.originTitle}" loading="lazy">
+              <img src="./assets/about/office-story.jpg?v=24" alt="${a.originTitle}" loading="lazy">
             </div>
             <div class="about-story-body">
               <span class="about-kicker">OUR ORIGIN</span>

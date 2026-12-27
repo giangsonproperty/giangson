@@ -2564,7 +2564,158 @@ input[type="range"] {
   .modal-actions-grid { grid-template-columns: 1fr 1fr; }
 }
 
+/* ---------- 買房須知：江山精品電子書雙書架 ---------- */
+.ebooks-shelf {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.ebook-shelf-card {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  background: linear-gradient(155deg, rgba(31, 43, 82, 0.94), rgba(16, 23, 44, 0.98));
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 15px;
+  box-shadow: 0 14px 34px rgba(4, 8, 20, 0.42);
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+.ebook-shelf-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-300);
+}
+.ebook-mini-cover {
+  position: relative;
+  width: 126px;
+  height: 168px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(223, 197, 123, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.48);
+  cursor: pointer;
+  background: #0e172d;
+  flex: none;
+}
+.ebook-mini-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ebook-mini-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 17, 36, 0.72) 0%, rgba(10, 17, 36, 0.16) 45%, rgba(10, 17, 36, 0.92) 100%);
+  padding: 9px 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.ebook-mini-tag {
+  align-self: flex-start;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #131a31;
+  background: var(--gold-grad);
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+.ebook-mini-title {
+  font-family: var(--font-serif);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75);
+}
+.ebook-card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+.ebook-card-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+.ebook-pill {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold-300);
+  background: rgba(223, 197, 123, 0.14);
+  border: 1px solid rgba(223, 197, 123, 0.34);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+.ebook-card-body h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.38;
+  color: var(--gold-200, #f5e2a8);
+}
+.ebook-card-body p {
+  margin: 0 0 12px;
+  font-size: 0.82rem;
+  line-height: 1.58;
+  color: var(--text-sub);
+}
+.ebook-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ebook-btn-read {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  color: #131a31;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.ebook-btn-share {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 11px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .ebooks-shelf { grid-template-columns: 1fr; }
+}
 @media (max-width: 480px) {
+  .ebook-shelf-card {
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    padding: 12px;
+  }
+  .ebook-mini-cover {
+    width: 96px;
+    height: 128px;
+  }
+  .ebook-mini-title { font-size: 0.74rem; }
+  .ebook-card-body h4 { font-size: 0.94rem; }
+  .ebook-card-body p { font-size: 0.79rem; margin-bottom: 10px; }
   .topbar { padding-inline: 10px; }
   .topbar-titles h1 { font-size: 0.96rem; }
   .topbar-titles small { font-size: 0.68rem; }
@@ -2826,6 +2977,9 @@ input[type="range"] {
           <h2 data-i18n="guide.title">越南買房須知・稅費與法規指南</h2>
           <p data-i18n="guide.subtitle">為台灣、中國及海外置產客戶整理的實務重點與最新建案動態。</p>
         </div>
+
+        <h3 class="section-subtitle" data-i18n="guide.ebookHeading">📚 江山精品電子書（免費線上全文閱讀）</h3>
+        <div id="ebooks-shelf" class="ebooks-shelf"></div>
 
         <h3 class="section-subtitle" data-i18n="guide.newsHeading">最新建案動態</h3>
         <div id="updates-list" class="updates-list"></div>
@@ -7162,6 +7316,12 @@ window.GS_I18N = {
     guide: {
       title: '越南買房須知・稅費與法規指南',
       subtitle: '為台灣、中國及海外置產客戶整理的實務重點與最新建案動態。',
+      ebookHeading: '📚 江山精品電子書（免費線上全文閱讀）',
+      ebookReadBtn: '立即線上閱讀',
+      ebookShareBtn: '複製分享連結',
+      ebookCopied: '已複製電子書專屬 LINE 分享連結！',
+      ebookBackBtn: '返回買房須知',
+      ebookOpenNew: '獨立視窗開啟',
       newsHeading: '最新建案動態',
       viewProject: '在地圖中查看',
       faqHeading: '外國人置產核心攻略',
@@ -7428,6 +7588,12 @@ window.GS_I18N = {
     guide: {
       title: '越南买房须知・税费与法规指南',
       subtitle: '为台湾、中国及海外置产客户整理的实务重点与最新楼盘动态。',
+      ebookHeading: '📚 江山精品电子书（免费在线全文阅读）',
+      ebookReadBtn: '立即在线阅读',
+      ebookShareBtn: '复制分享链接',
+      ebookCopied: '已复制电子书专属 LINE 分享链接！',
+      ebookBackBtn: '返回买房须知',
+      ebookOpenNew: '独立窗口打开',
       newsHeading: '最新楼盘动态',
       viewProject: '在地图中查看',
       faqHeading: '外国人置产核心攻略',
@@ -7694,6 +7860,12 @@ window.GS_I18N = {
     guide: {
       title: 'Vietnam Property Buying Guide & Taxes',
       subtitle: 'Essential rules, taxes, and latest project news for overseas buyers.',
+      ebookHeading: '📚 Giang Son Digital eBooks (Free Full Read)',
+      ebookReadBtn: 'Read Online Now',
+      ebookShareBtn: 'Copy Share Link',
+      ebookCopied: 'eBook share link copied!',
+      ebookBackBtn: 'Back to Guide',
+      ebookOpenNew: 'Open Full Tab',
       newsHeading: 'Latest Project Updates',
       viewProject: 'View on Map',
       faqHeading: 'Foreign Buyer Essentials',
@@ -8597,7 +8769,7 @@ window.GS_I18N = {
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=23`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=24`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
@@ -8656,7 +8828,7 @@ window.GS_I18N = {
         peekEl.hidden = true;
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=23`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=24`;
         peekEl.hidden = false;
         peekEl.innerHTML = `
           <img src="${cover}" alt="${Ltext(target.name)}">
@@ -8866,7 +9038,7 @@ window.GS_I18N = {
     const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&v=23`;
+    const safeUrl = `${baseEmbed}&v=24`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -9093,6 +9265,9 @@ window.GS_I18N = {
     window.addEventListener('message', (e) => {
       if (e && e.data && e.data.type === 'GS_CLOSE_MODAL') {
         closeProjectModal();
+      } else if (e && e.data && e.data.type === 'GS_JUMP_TAB' && e.data.tab) {
+        closeProjectModal();
+        if (window._gsSwitchTab) window._gsSwitchTab(e.data.tab);
       }
     });
 
@@ -9448,9 +9623,126 @@ window.GS_I18N = {
   }
 
   // =========================================================================
-  // 7. 買房須知／稅費與法規指南
+  // 7. 買房須知／稅費與法規指南（含江山精品電子書雙書架）
   // =========================================================================
+  const GS_EBOOKS = [
+    {
+      id: 'hcmc-guide-2026',
+      url: './ebooks/hcmc-property-guide-2026.html',
+      cover: './assets/ebooks/cover-guide-2026.jpg',
+      miniTag: '2026–2027 旗艦版',
+      miniTitle: '胡志明市置產<br>入門完全指南',
+      title: {
+        tw: '胡志明市置產入門完全指南 2026–2027',
+        cn: '胡志明市置产入门完全指南 2026–2027',
+        en: 'Ho Chi Minh City Property Guide 2026–2027 (ZH)'
+      },
+      pills: {
+        tw: ['10 大章節＋詞彙表', '約 15–20 分鐘', '免費全文'],
+        cn: ['10 大章节＋词汇表', '约 15–20 分钟', '免费全文'],
+        en: ['10 Chapters + Glossary', '15–20 min read', 'Free']
+      },
+      desc: {
+        tw: '涵蓋胡志明六大板塊單價圖表、外國人 30% 配額、資金合規匯出入、真實淨投報公式與買房實戰 8 步驟。',
+        cn: '涵盖胡志明六大板块单价图表、外国人 30% 配额、资金合规汇出入、真实净投报公式与买房实战 8 步骤。',
+        en: 'Full market breakdown across 6 core HCMC districts, foreign quota rules, net ROI formula, and 8 buying steps.'
+      }
+    },
+    {
+      id: 'vietnam-tax-legal',
+      url: './ebooks/vietnam-tax-legal-guide.html',
+      cover: './assets/ebooks/cover-tax-legal.jpg',
+      miniTag: '法規避坑必讀',
+      miniTitle: '越南置產稅費與<br>法律合規手冊',
+      title: {
+        tw: '越南置產稅費、法規與合規避坑手冊',
+        cn: '越南置产税费、法规与合规避坑手册',
+        en: 'Vietnam Property Tax & Legal Handbook (ZH)'
+      },
+      pills: {
+        tw: ['9 大圖卡章節', '約 8–10 分鐘', '速讀必備'],
+        cn: ['9 大图卡章节', '约 8–10 分钟', '速读必备'],
+        en: ['9 Visual Chapters', '8–10 min read', 'Quick Read']
+      },
+      desc: {
+        tw: '10 分鐘秒懂 30% 配額圖解、全週期稅費表、銀行水單生命線、嚴防人頭借名紅線與粉紅書 4 項盡調清單。',
+        cn: '10 分钟秒懂 30% 配额图解、全周期税费表、银行水单生命线、严防人头借名红线与粉红书 4 项尽调清单。',
+        en: 'Visual quick-reference covering 30% foreign quota, full tax schedule, remittance rules, and Pink Book due diligence.'
+      }
+    }
+  ];
+
+  function openEbookModal(eb) {
+    const sheet = $('#project-modal .modal-sheet');
+    if (sheet) sheet.classList.add('modal-sheet-embed');
+    const backLabel = t('guide.ebookBackBtn') || '返回買房須知';
+    const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
+    const embedUrl = `${eb.url}?embed=1&v=24`;
+    const standaloneUrl = `${eb.url}?openExternalBrowser=1`;
+
+    $('#modal-body').innerHTML = `
+      <div class="modal-backbar">
+        <button type="button" id="modal-back-btn" class="modal-back-btn">‹ ${backLabel}</button>
+        <span class="modal-back-title">📚 ${Ltext(eb.title)}</span>
+        <a href="${standaloneUrl}" target="_blank" rel="noopener" class="modal-back-btn modal-back-btn-sub">↗ ${openNewLabel}</a>
+      </div>
+      <iframe id="modal-embed-frame" class="embed-brochure-frame" src="${embedUrl}" title="${Ltext(eb.title)}"></iframe>
+    `;
+    const backBtn = $('#modal-back-btn');
+    if (backBtn) backBtn.addEventListener('click', closeProjectModal);
+    $('#project-modal').hidden = false;
+  }
+
   function renderGuideSection() {
+    // 江山精品電子書雙書架
+    const shelfEl = $('#ebooks-shelf');
+    if (shelfEl) {
+      shelfEl.innerHTML = GS_EBOOKS.map((eb) => {
+        const pills = eb.pills[state.lang] || eb.pills.tw;
+        return `
+          <article class="ebook-shelf-card">
+            <div class="ebook-mini-cover" data-open-ebook="${eb.id}" role="button" tabindex="0" aria-label="${Ltext(eb.title)}">
+              <img src="${eb.cover}?v=24" alt="${Ltext(eb.title)}" loading="lazy">
+              <div class="ebook-mini-overlay">
+                <span class="ebook-mini-tag">${eb.miniTag}</span>
+                <div class="ebook-mini-title">${eb.miniTitle}</div>
+              </div>
+            </div>
+            <div class="ebook-card-body">
+              <div>
+                <div class="ebook-card-pills">
+                  ${pills.map((p) => `<span class="ebook-pill">${p}</span>`).join('')}
+                </div>
+                <h4>${Ltext(eb.title)}</h4>
+                <p>${Ltext(eb.desc)}</p>
+              </div>
+              <div class="ebook-card-actions">
+                <button type="button" class="ebook-btn-read" data-open-ebook="${eb.id}">📖 ${t('guide.ebookReadBtn')}</button>
+                <button type="button" class="ebook-btn-share" data-share-ebook="${eb.id}">🔗 ${t('guide.ebookShareBtn')}</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      shelfEl.querySelectorAll('[data-open-ebook]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const eb = GS_EBOOKS.find((x) => x.id === el.dataset.openEbook);
+          if (eb) openEbookModal(eb);
+        });
+      });
+      shelfEl.querySelectorAll('[data-share-ebook]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const eb = GS_EBOOKS.find((x) => x.id === btn.dataset.shareEbook);
+          if (!eb) return;
+          const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
+          const cleanBase = base.endsWith('/') ? base : `${base}/`;
+          const shareUrl = `${cleanBase}${eb.url.replace(/^\.\//, '')}?openExternalBrowser=1`;
+          copyText(shareUrl, t('guide.ebookCopied'));
+        });
+      });
+    }
+
     // 最新建案動態
     $('#updates-list').innerHTML = DATA.updates.map((u) => `
       <article class="update-card">
@@ -9525,7 +9817,7 @@ window.GS_I18N = {
         <div class="about-story-grid">
           <article class="about-story-card">
             <div class="about-story-media">
-              <img src="./assets/about/office-story.jpg?v=23" alt="${a.originTitle}" loading="lazy">
+              <img src="./assets/about/office-story.jpg?v=24" alt="${a.originTitle}" loading="lazy">
             </div>
             <div class="about-story-body">
               <span class="about-kicker">OUR ORIGIN</span>
