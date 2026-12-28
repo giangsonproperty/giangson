@@ -220,7 +220,7 @@ window.GS_I18N = {
             '增值稅（VAT）：房價的 10%（購屋時通常已內含或依合約條款列示）。',
             '大樓維修基金（Sinking Fund）：未稅房價的 2%，於交屋時一次性繳交予管委會專戶。',
             '產權登記費（契稅）：約房價的 0.5%，辦理粉紅書時繳納。',
-            '出租稅費：年租金超過法規門檻時，綜合增值稅與個人所得稅約為租金收入的 10%。',
+            '出租稅費：年租金超過 10 億越盾才課徵，包含增值稅 5%（全額）＋個人所得稅 5%（超額部分）；非稅務居民請向會計師確認。',
             '未來轉售稅費：轉售合約總價的 2% 個人所得稅（PIT），另加公證手續費。'
           ]
         },
@@ -492,7 +492,7 @@ window.GS_I18N = {
             '增值税（VAT）：房价的 10%（购房时通常已内含或依合同条款列示）。',
             '大楼维修基金（Sinking Fund）：未税房价的 2%，于交房时一次性缴交予管委会专户。',
             '产权登记费（契税）：约房价的 0.5%，办理粉红书时缴纳。',
-            '出租税费：年租金超过法规门槛时，综合增值税与个人所得税约为租金收入的 10%。',
+            '出租税费：年租金超过 10 亿越盾才课征，包含增值税 5%（全额）＋个人所得税 5%（超额部分）；非税务居民请向会计师确认。',
             '未来转售税费：转售合同总价的 2% 个人所得税（PIT），另加公证手续费。'
           ]
         },
@@ -764,7 +764,7 @@ window.GS_I18N = {
             'VAT: 10% Value Added Tax on property price.',
             'Sinking Fund: 2% of pre-tax price, payable once at handover for building maintenance.',
             'Registration Fee: ~0.5% upon Pink Book title registration.',
-            'Rental Tax: ~10% combined VAT & PIT on rental income above the statutory threshold.',
+            'Rental Tax: Applies when annual rent exceeds 1B VND — 5% VAT (full amount) + 5% PIT (excess portion); non-residents should consult a tax advisor.',
             'Resale Tax: 2% Personal Income Tax (PIT) on resale contract value plus notary fees.'
           ]
         },

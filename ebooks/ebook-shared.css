@@ -1226,6 +1226,44 @@ html.is-embedded .fab-stack { bottom: 18px; }
   .bar-row { grid-template-columns: 1fr; gap: 4px; }
   .bar-val { text-align: left; }
   .eb-cta-gold, .eb-cta-line, .eb-cta-outline { width: 100%; }
+  .tbl-wrap { overflow-x: visible; border: none; background: transparent; box-shadow: none; }
+  .tbl, .tbl tbody, .tbl tr, .tbl td { display: block; width: 100%; }
+  .tbl thead { display: none; }
+  .tbl tr {
+    background: var(--surface);
+    border: 1px solid var(--bd);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+  }
+  .tbl td {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dashed var(--bd);
+    font-size: 0.86rem;
+  }
+  .tbl td:last-child {
+    display: block;
+    border-bottom: none;
+    padding-bottom: 0;
+    color: var(--ink-sub);
+  }
+  .tbl td::before {
+    content: attr(data-label);
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--ink-mute);
+    flex: none;
+  }
+  .tbl td:last-child::before {
+    display: block;
+    margin-bottom: 3px;
+  }
+  .tbl td.num { white-space: normal; text-align: right; }
 }
 
 /* 專屬 A4 列印／另存 PDF 美化樣式 */

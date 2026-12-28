@@ -812,7 +812,7 @@
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=28`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=29`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
@@ -871,7 +871,7 @@
         peekEl.hidden = true;
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=28`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=29`;
         peekEl.hidden = false;
         peekEl.innerHTML = `
           <img src="${cover}" alt="${Ltext(target.name)}">
@@ -1081,7 +1081,7 @@
     const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&v=28`;
+    const safeUrl = `${baseEmbed}&v=29`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1723,8 +1723,8 @@
     if (sheet) sheet.classList.add('modal-sheet-embed');
     const backLabel = t('guide.ebookBackBtn') || '返回買房須知';
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
-    const embedUrl = `${eb.url}?embed=1&v=28`;
-    const standaloneUrl = `${eb.url}?openExternalBrowser=1&v=28`;
+    const embedUrl = `${eb.url}?embed=1&v=29`;
+    const standaloneUrl = `${eb.url}?openExternalBrowser=1&v=29`;
     document.title = `${Ltext(eb.title)}｜越南江山不動產`;
 
     $('#modal-body').innerHTML = `
@@ -1749,7 +1749,7 @@
         return `
           <article class="ebook-shelf-card">
             <div class="ebook-mini-cover" data-open-ebook="${eb.id}" role="button" tabindex="0" aria-label="${Ltext(eb.title)}">
-              <img src="${eb.cover}?v=28" alt="${Ltext(eb.title)}" loading="lazy">
+              <img src="${eb.cover}?v=29" alt="${Ltext(eb.title)}" loading="lazy">
               <div class="ebook-mini-overlay">
                 <span class="ebook-mini-tag">${eb.miniTag}</span>
                 <div class="ebook-mini-title">${eb.miniTitle}</div>
@@ -1784,7 +1784,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${eb.url.replace(/^\.\//, '')}?openExternalBrowser=1&v=28`;
+          const shareUrl = `${cleanBase}${eb.url.replace(/^\.\//, '')}?openExternalBrowser=1&v=29`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
@@ -1864,7 +1864,7 @@
         <div class="about-story-grid">
           <article class="about-story-card">
             <div class="about-story-media">
-              <img src="./assets/about/office-story.jpg?v=28" alt="${a.originTitle}" loading="lazy">
+              <img src="./assets/about/office-story.jpg?v=29" alt="${a.originTitle}" loading="lazy">
             </div>
             <div class="about-story-body">
               <span class="about-kicker">OUR ORIGIN</span>

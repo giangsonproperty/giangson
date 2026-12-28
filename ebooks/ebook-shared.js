@@ -30,6 +30,16 @@
   }
 
   function init() {
+    // 0. 手機版表格自動標記欄位名稱，轉為免左右滑動卡片
+    document.querySelectorAll('.tbl').forEach((tbl) => {
+      const ths = Array.from(tbl.querySelectorAll('thead th')).map((th) => th.textContent.trim());
+      tbl.querySelectorAll('tbody tr').forEach((tr) => {
+        Array.from(tr.children).forEach((td, i) => {
+          if (ths[i]) td.setAttribute('data-label', ths[i]);
+        });
+      });
+    });
+
     // 1. 頂部閱讀進度條 + 目錄章節高亮
     const progBar = document.querySelector('.rprog i');
     const chapters = Array.from(document.querySelectorAll('section.ch[id]'));
@@ -104,7 +114,7 @@
     // 5. 複製 LINE 分享連結
     document.querySelectorAll('.js-share-ebook').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cleanUrl = window.location.origin + window.location.pathname + '?openExternalBrowser=1&v=28';
+        const cleanUrl = window.location.origin + window.location.pathname + '?openExternalBrowser=1&v=29';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(cleanUrl).then(() => showToast('已複製電子書專屬分享連結，可直接貼到 LINE！'));
         } else {
@@ -152,7 +162,7 @@
       document.querySelectorAll('a[href$=".html"]').forEach((a) => {
         const href = a.getAttribute('href') || '';
         if (href.startsWith('./') && !href.includes('embed=1')) {
-          a.setAttribute('href', `${href}?embed=1&v=28`);
+          a.setAttribute('href', `${href}?embed=1&v=29`);
         }
       });
     }

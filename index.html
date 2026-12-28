@@ -7354,7 +7354,7 @@ window.GS_I18N = {
             '增值稅（VAT）：房價的 10%（購屋時通常已內含或依合約條款列示）。',
             '大樓維修基金（Sinking Fund）：未稅房價的 2%，於交屋時一次性繳交予管委會專戶。',
             '產權登記費（契稅）：約房價的 0.5%，辦理粉紅書時繳納。',
-            '出租稅費：年租金超過法規門檻時，綜合增值稅與個人所得稅約為租金收入的 10%。',
+            '出租稅費：年租金超過 10 億越盾才課徵，包含增值稅 5%（全額）＋個人所得稅 5%（超額部分）；非稅務居民請向會計師確認。',
             '未來轉售稅費：轉售合約總價的 2% 個人所得稅（PIT），另加公證手續費。'
           ]
         },
@@ -7626,7 +7626,7 @@ window.GS_I18N = {
             '增值税（VAT）：房价的 10%（购房时通常已内含或依合同条款列示）。',
             '大楼维修基金（Sinking Fund）：未税房价的 2%，于交房时一次性缴交予管委会专户。',
             '产权登记费（契税）：约房价的 0.5%，办理粉红书时缴纳。',
-            '出租税费：年租金超过法规门槛时，综合增值税与个人所得税约为租金收入的 10%。',
+            '出租税费：年租金超过 10 亿越盾才课征，包含增值税 5%（全额）＋个人所得税 5%（超额部分）；非税务居民请向会计师确认。',
             '未来转售税费：转售合同总价的 2% 个人所得税（PIT），另加公证手续费。'
           ]
         },
@@ -7898,7 +7898,7 @@ window.GS_I18N = {
             'VAT: 10% Value Added Tax on property price.',
             'Sinking Fund: 2% of pre-tax price, payable once at handover for building maintenance.',
             'Registration Fee: ~0.5% upon Pink Book title registration.',
-            'Rental Tax: ~10% combined VAT & PIT on rental income above the statutory threshold.',
+            'Rental Tax: Applies when annual rent exceeds 1B VND — 5% VAT (full amount) + 5% PIT (excess portion); non-residents should consult a tax advisor.',
             'Resale Tax: 2% Personal Income Tax (PIT) on resale contract value plus notary fees.'
           ]
         },
@@ -8769,7 +8769,7 @@ window.GS_I18N = {
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=28`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=29`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
@@ -8828,7 +8828,7 @@ window.GS_I18N = {
         peekEl.hidden = true;
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=28`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=29`;
         peekEl.hidden = false;
         peekEl.innerHTML = `
           <img src="${cover}" alt="${Ltext(target.name)}">
@@ -9038,7 +9038,7 @@ window.GS_I18N = {
     const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&v=28`;
+    const safeUrl = `${baseEmbed}&v=29`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -9680,8 +9680,8 @@ window.GS_I18N = {
     if (sheet) sheet.classList.add('modal-sheet-embed');
     const backLabel = t('guide.ebookBackBtn') || '返回買房須知';
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
-    const embedUrl = `${eb.url}?embed=1&v=28`;
-    const standaloneUrl = `${eb.url}?openExternalBrowser=1&v=28`;
+    const embedUrl = `${eb.url}?embed=1&v=29`;
+    const standaloneUrl = `${eb.url}?openExternalBrowser=1&v=29`;
     document.title = `${Ltext(eb.title)}｜越南江山不動產`;
 
     $('#modal-body').innerHTML = `
@@ -9706,7 +9706,7 @@ window.GS_I18N = {
         return `
           <article class="ebook-shelf-card">
             <div class="ebook-mini-cover" data-open-ebook="${eb.id}" role="button" tabindex="0" aria-label="${Ltext(eb.title)}">
-              <img src="${eb.cover}?v=28" alt="${Ltext(eb.title)}" loading="lazy">
+              <img src="${eb.cover}?v=29" alt="${Ltext(eb.title)}" loading="lazy">
               <div class="ebook-mini-overlay">
                 <span class="ebook-mini-tag">${eb.miniTag}</span>
                 <div class="ebook-mini-title">${eb.miniTitle}</div>
@@ -9741,7 +9741,7 @@ window.GS_I18N = {
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${eb.url.replace(/^\.\//, '')}?openExternalBrowser=1&v=28`;
+          const shareUrl = `${cleanBase}${eb.url.replace(/^\.\//, '')}?openExternalBrowser=1&v=29`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
@@ -9821,7 +9821,7 @@ window.GS_I18N = {
         <div class="about-story-grid">
           <article class="about-story-card">
             <div class="about-story-media">
-              <img src="./assets/about/office-story.jpg?v=28" alt="${a.originTitle}" loading="lazy">
+              <img src="./assets/about/office-story.jpg?v=29" alt="${a.originTitle}" loading="lazy">
             </div>
             <div class="about-story-body">
               <span class="about-kicker">OUR ORIGIN</span>
