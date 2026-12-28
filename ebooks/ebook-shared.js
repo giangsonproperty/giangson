@@ -87,9 +87,15 @@
       showToast(next ? '字體已放大，閱讀更輕鬆' : '已恢復標準閱讀字體');
     });
 
-    // 4. 一鍵列印 / 另存 PDF
+    // 4. 一鍵列印 / 另存 PDF（同步通知父層切換網頁標題，讓內嵌存 PDF 檔名即為正確書名）
+    if (isEmbedded) {
+      try { window.parent.postMessage({ type: 'GS_SET_TITLE', title: document.title }, '*'); } catch (_) {}
+    }
     document.querySelectorAll('.js-print-pdf').forEach((btn) => {
       btn.addEventListener('click', () => {
+        if (isEmbedded) {
+          try { window.parent.postMessage({ type: 'GS_SET_TITLE', title: document.title }, '*'); } catch (_) {}
+        }
         showToast('即將開啟列印視窗，目的地選「另存為 PDF」即可保存！');
         setTimeout(() => window.print(), 220);
       });
@@ -98,7 +104,7 @@
     // 5. 複製 LINE 分享連結
     document.querySelectorAll('.js-share-ebook').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cleanUrl = window.location.origin + window.location.pathname + '?openExternalBrowser=1';
+        const cleanUrl = window.location.origin + window.location.pathname + '?openExternalBrowser=1&v=28';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(cleanUrl).then(() => showToast('已複製電子書專屬分享連結，可直接貼到 LINE！'));
         } else {
@@ -141,6 +147,13 @@
           const tab = el.dataset.jumpTab;
           try { window.parent.postMessage({ type: 'GS_JUMP_TAB', tab }, '*'); } catch (_) {}
         });
+      });
+      // 內嵌模式下點「續讀另一本電子書」保留 embed=1 與最新版號，避免跑出獨立頁
+      document.querySelectorAll('a[href$=".html"]').forEach((a) => {
+        const href = a.getAttribute('href') || '';
+        if (href.startsWith('./') && !href.includes('embed=1')) {
+          a.setAttribute('href', `${href}?embed=1&v=28`);
+        }
       });
     }
   }

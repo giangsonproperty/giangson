@@ -4,7 +4,7 @@
  * 有網路時永遠載入您最新更新的建案資料；無網路時仍可正常開啟使用。
  */
 
-const CACHE_NAME = 'giang-son-v27';
+const CACHE_NAME = 'giang-son-v28';
 const APP_SHELL = [
   './',
   './index.html',
@@ -62,8 +62,11 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
+  const isDocOrCode = req.mode === 'navigate' || /\.(html|js|css)$/i.test(url.pathname) || url.pathname.endsWith('/');
+  const netReq = isDocOrCode ? new Request(req, { cache: 'no-cache' }) : req;
+
   event.respondWith(
-    fetch(req)
+    fetch(netReq)
       .then((res) => {
         if (res && res.status === 200) {
           const copy = res.clone();
