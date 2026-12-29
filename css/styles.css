@@ -2462,10 +2462,10 @@ input[type="range"] {
     gap: 8px;
     background: #1d2647;
   }
-  .topbar-logo { width: 38px; height: 30px; border-radius: 0; }
-  .topbar-titles h1 { font-size: 0.96rem; }
-  .topbar-titles small { font-size: 0.68rem; }
-  .lang-btn { padding: 4px 8px; font-size: 0.74rem; }
+  .topbar-logo { width: 36px; height: 28px; border-radius: 0; }
+  .topbar-titles h1 { font-size: 0.94rem; }
+  .topbar-titles small { font-size: 0.66rem; }
+  .lang-btn { padding: 4px 6px; font-size: 0.71rem; }
 
   .workspace {
     top: var(--topbar-total);

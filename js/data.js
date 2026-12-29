@@ -12,14 +12,16 @@ window.GS_DATA = {
     name: {
       tw: '越南江山不動產',
       cn: '越南江山不动产',
-      en: 'Giang Son Property'
+      en: 'Giang Son Property',
+      vi: 'Bất Động Sản Giang Sơn'
     },
     legalName: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
     shortName: '越南江山',
     tagline: {
       tw: '越南精選公寓・海外置產顧問',
       cn: '越南精选公寓・海外置产顾问',
-      en: 'Premier Property Viet Nam'
+      en: 'Premier Property Viet Nam',
+      vi: 'Tư vấn & Đầu tư BĐS TP.HCM'
     },
     lineUrl: 'https://lin.ee/85DWcn0',
     lineId: '@gsproperty',
@@ -29,12 +31,14 @@ window.GS_DATA = {
       name: {
         tw: '江山不動產 辦公室（Citilight Tower）',
         cn: '江山不动产 办公室（Citilight Tower）',
-        en: 'Giang Son Office (Citilight Tower)'
+        en: 'Giang Son Office (Citilight Tower)',
+        vi: 'Văn phòng Giang Sơn (Citilight Tower)'
       },
       address: {
         tw: 'Citilight Tower・胡志明市第 1 郡',
         cn: 'Citilight Tower・胡志明市第 1 郡',
-        en: 'Citilight Tower, District 1, Ho Chi Minh City'
+        en: 'Citilight Tower, District 1, Ho Chi Minh City',
+        vi: 'Citilight Tower, Quận 1, TP. Hồ Chí Minh'
       },
       lat: 10.7902778,
       lng: 106.6947222,
@@ -46,13 +50,13 @@ window.GS_DATA = {
   cities: [
     {
       id: 'hcmc',
-      name: { tw: '胡志明市', cn: '胡志明市', en: 'Ho Chi Minh City' },
+      name: { tw: '胡志明市', cn: '胡志明市', en: 'Ho Chi Minh City', vi: 'TP. Hồ Chí Minh' },
       center: [10.7955, 106.732],
       zoom: 12
     },
     {
       id: 'hanoi',
-      name: { tw: '河內', cn: '河内', en: 'Hanoi' },
+      name: { tw: '河內', cn: '河内', en: 'Hanoi', vi: 'Hà Nội' },
       center: [21.0285, 105.8542],
       zoom: 12
     }
@@ -81,7 +85,7 @@ window.GS_DATA = {
       district: {
         tw: '第二郡',
         cn: '第二郡',
-        en: 'District 2'
+        en: 'District 2', vi: 'Quận 2'
       },
       locationText: {
         tw: '胡志明市・第 2 郡 The Global City',
@@ -177,7 +181,7 @@ window.GS_DATA = {
       district: {
         tw: '第二郡',
         cn: '第二郡',
-        en: 'District 2'
+        en: 'District 2', vi: 'Quận 2'
       },
       locationText: {
         tw: '胡志明市・第 2 郡 守添 Sala 都會區（梅志壽大道）',
@@ -273,7 +277,7 @@ window.GS_DATA = {
       district: {
         tw: '第二郡',
         cn: '第二郡',
-        en: 'District 2'
+        en: 'District 2', vi: 'Quận 2'
       },
       locationText: {
         tw: '胡志明市・第 2 郡 守添車站 TOD 5.0（梅志壽大道）',
@@ -369,7 +373,7 @@ window.GS_DATA = {
       district: {
         tw: '第二郡',
         cn: '第二郡',
-        en: 'District 2'
+        en: 'District 2', vi: 'Quận 2'
       },
       locationText: {
         tw: '胡志明市・第 2 郡 The Global City（臨河・SOLA 半島旁）',
@@ -465,7 +469,7 @@ window.GS_DATA = {
       district: {
         tw: '芽皮縣',
         cn: '芽皮县',
-        en: 'Nha Be'
+        en: 'Nha Be', vi: 'H. Nhà Bè'
       },
       locationText: {
         tw: '胡志明市・南西貢陶師績大道（Phước Kiển・近富美興 3 分鐘）',
@@ -561,7 +565,7 @@ window.GS_DATA = {
       district: {
         tw: '芽皮縣',
         cn: '芽皮县',
-        en: 'Nha Be'
+        en: 'Nha Be', vi: 'H. Nhà Bè'
       },
       locationText: {
         tw: '胡志明市・南西貢 阮友壽大道（近富美興 5 分鐘）',
@@ -657,7 +661,7 @@ window.GS_DATA = {
       district: {
         tw: '第十郡',
         cn: '第十郡',
-        en: 'District 10'
+        en: 'District 10', vi: 'Quận 10'
       },
       locationText: {
         tw: '胡志明市・第 10 郡 238 號 3 Tháng 2 大道',
@@ -747,7 +751,7 @@ window.GS_DATA = {
         en: 'LUMIÈRE Riverside – Thao Dien Green Towers'
       },
       developer: 'Masterise Homes®',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第 2 郡 Thảo Điền 草田門戶（近捷運 1 號線安富站）',
         cn: '胡志明市・第 2 郡 Thảo Điền 草田门户（近捷运 1 号线安富站）',
@@ -802,7 +806,7 @@ window.GS_DATA = {
         en: 'Grand Marina, Saigon – Marriott Branded Residences'
       },
       developer: 'Masterise Homes® × Marriott',
-      district: { tw: '第一郡', cn: '第一郡', en: 'District 1' },
+      district: { tw: '第一郡', cn: '第一郡', en: 'District 1', vi: 'Quận 1' },
       locationText: {
         tw: '胡志明市・第 1 郡孫德勝街 2 號（巴松河岸・捷運巴松站直通）',
         cn: '胡志明市・第 1 郡孙德胜街 2 号（巴松河岸・捷运巴松站直通）',
@@ -857,7 +861,7 @@ window.GS_DATA = {
         en: 'Vinhomes Central Park – The Central (C1–C3)'
       },
       developer: 'Vinhomes (Vingroup)',
-      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh' },
+      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh', vi: 'Q. Bình Thạnh' },
       locationText: {
         tw: '胡志明市・平盛郡 208 阮友景大道（西側門戶・Vinschool／Vinmec 旁）',
         cn: '胡志明市・平盛郡 208 阮友景大道（西侧门户・Vinschool／Vinmec 旁）',
@@ -912,7 +916,7 @@ window.GS_DATA = {
         en: 'Vinhomes Central Park – The Park (P1–P7)'
       },
       developer: 'Vinhomes (Vingroup)',
-      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh' },
+      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh', vi: 'Q. Bình Thạnh' },
       locationText: {
         tw: '胡志明市・平盛郡 VCP 14 公頃河濱公園第一排（P1–P7 棟）',
         cn: '胡志明市・平盛郡 VCP 14 公顷河滨公园第一排（P1–P7 栋）',
@@ -967,7 +971,7 @@ window.GS_DATA = {
         en: 'Vinhomes Central Park – The Landmark (L1–L6 & LP)'
       },
       developer: 'Vinhomes (Vingroup)',
-      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh' },
+      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh', vi: 'Q. Bình Thạnh' },
       locationText: {
         tw: '胡志明市・平盛郡 VCP 商圈正核心（環繞 Landmark 81 與 Vincom）',
         cn: '胡志明市・平盛郡 VCP 商圈正核心（环绕 Landmark 81 与 Vincom）',
@@ -1022,7 +1026,7 @@ window.GS_DATA = {
         en: 'Landmark 81 – Vietnam’s Tallest Skyscraper Residences'
       },
       developer: 'Vinhomes × Atkins',
-      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh' },
+      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh', vi: 'Q. Bình Thạnh' },
       locationText: {
         tw: '胡志明市・平盛郡 720A 奠邊府大道（461.2 公尺越南第一高樓）',
         cn: '胡志明市・平盛郡 720A 奠边府大道（461.2 米越南第一高楼）',
@@ -1077,7 +1081,7 @@ window.GS_DATA = {
         en: 'Vinhomes Grand Park – The Rainbow (S1–S5)'
       },
       developer: 'Vinhomes (Vingroup)',
-      district: { tw: '第九郡', cn: '第九郡', en: 'District 9' },
+      district: { tw: '第九郡', cn: '第九郡', en: 'District 9', vi: 'Quận 9' },
       locationText: {
         tw: '胡志明市・第 9 郡（守德市）VGP 西側門戶・S1–S5 彩虹區',
         cn: '胡志明市・第 9 郡（守德市）VGP 西侧门户・S1–S5 彩虹区',
@@ -1132,7 +1136,7 @@ window.GS_DATA = {
         en: 'Vinhomes Grand Park – The Origami (S6–S10)'
       },
       developer: 'Vinhomes × Mitsubishi',
-      district: { tw: '第九郡', cn: '第九郡', en: 'District 9' },
+      district: { tw: '第九郡', cn: '第九郡', en: 'District 9', vi: 'Quận 9' },
       locationText: {
         tw: '胡志明市・第 9 郡 VGP 雙日式庭園摺紙區（S6–S10 共 21 棟）',
         cn: '胡志明市・第 9 郡 VGP 双日式庭园折纸区（S6–S10 共 21 栋）',
@@ -1187,7 +1191,7 @@ window.GS_DATA = {
         en: 'Vinhomes Grand Park – The Beverly Solari'
       },
       developer: 'Vinhomes × Mitsubishi',
-      district: { tw: '第九郡', cn: '第九郡', en: 'District 9' },
+      district: { tw: '第九郡', cn: '第九郡', en: 'District 9', vi: 'Quận 9' },
       locationText: {
         tw: '胡志明市・第 9 郡 VGP 黃金老鷹廣場＆Rodeo 商業街旁（13 棟）',
         cn: '胡志明市・第 9 郡 VGP 黄金老鹰广场＆Rodeo 商业街旁（13 栋）',
@@ -1242,7 +1246,7 @@ window.GS_DATA = {
         en: 'Vinhomes Grand Park – The Beverly'
       },
       developer: 'Vinhomes (Vingroup)',
-      district: { tw: '第九郡', cn: '第九郡', en: 'District 9' },
+      district: { tw: '第九郡', cn: '第九郡', en: 'District 9', vi: 'Quận 9' },
       locationText: {
         tw: '胡志明市・第 9 郡 VGP 36 公頃大公園與同奈河第一排（BE1–BE10）',
         cn: '胡志明市・第 9 郡 VGP 36 公顷大公园与同奈河第一排（BE1–BE10）',
@@ -1297,7 +1301,7 @@ window.GS_DATA = {
         en: 'Vinhomes Grand Park – Glory Heights'
       },
       developer: 'Vinhomes × Mitsubishi',
-      district: { tw: '第九郡', cn: '第九郡', en: 'District 9' },
+      district: { tw: '第九郡', cn: '第九郡', en: 'District 9', vi: 'Quận 9' },
       locationText: {
         tw: '胡志明市・第 9 郡 VGP Rodeo 購物大道・Vincom Mega Mall 正對面',
         cn: '胡志明市・第 9 郡 VGP Rodeo 购物大道・Vincom Mega Mall 正对面',
@@ -1352,7 +1356,7 @@ window.GS_DATA = {
         en: 'Masteri Centre Point – Private Compound in VGP'
       },
       developer: 'Masterise Homes®',
-      district: { tw: '第九郡', cn: '第九郡', en: 'District 9' },
+      district: { tw: '第九郡', cn: '第九郡', en: 'District 9', vi: 'Quận 9' },
       locationText: {
         tw: '胡志明市・第 9 郡 VGP 正中央（Masterise 5 棟封閉式 Compound）',
         cn: '胡志明市・第 9 郡 VGP 正中央（Masterise 5 栋封闭式 Compound）',
@@ -1407,7 +1411,7 @@ window.GS_DATA = {
         en: 'LUMIÈRE Boulevard – 3D Vertical Green Compound'
       },
       developer: 'Masterise Homes®',
-      district: { tw: '第九郡', cn: '第九郡', en: 'District 9' },
+      district: { tw: '第九郡', cn: '第九郡', en: 'District 9', vi: 'Quận 9' },
       locationText: {
         tw: '胡志明市・第 9 郡 VGP 核心西側（24 座立體空中花園）',
         cn: '胡志明市・第 9 郡 VGP 核心西侧（24 座立体空中花园）',
@@ -1462,7 +1466,7 @@ window.GS_DATA = {
         en: 'The Opus One – VGP TOP 1 Flagship (Vinhomes × SAMTY)'
       },
       developer: 'Vinhomes × SAMTY (日本)',
-      district: { tw: '第九郡', cn: '第九郡', en: 'District 9' },
+      district: { tw: '第九郡', cn: '第九郡', en: 'District 9', vi: 'Quận 9' },
       locationText: {
         tw: '胡志明市・第 9 郡 VGP 鑽石正核心（Vincom 商場與 36 公頃公園旁）',
         cn: '胡志明市・第 9 郡 VGP 钻石正核心（Vincom 商场与 36 公顷公园旁）',
@@ -1517,7 +1521,7 @@ window.GS_DATA = {
         en: 'Empire City – Tilia Residences'
       },
       developer: 'Keppel Land × Tiến Phước × Gaw Capital',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・守添帝國城 MU7・已交屋核發粉紅書',
         cn: '胡志明市・第二郡・守添帝国城 MU7・已交房核发粉红书',
@@ -1572,7 +1576,7 @@ window.GS_DATA = {
         en: 'Empire City – Linden Residences'
       },
       developer: 'Keppel Land × Tiến Phước × Gaw Capital',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・守添帝國城 MU4・首發經典成屋',
         cn: '胡志明市・第二郡・守添帝国城 MU4・首发经典现房',
@@ -1627,7 +1631,7 @@ window.GS_DATA = {
         en: 'Empire City – Cove Residences'
       },
       developer: 'Keppel Land × Tiến Phước × Gaw Capital',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・守添帝國城 MU11・西貢河正第一排限量 136 戶',
         cn: '胡志明市・第二郡・守添帝国城 MU11・西贡河正第一排限量 136 户',
@@ -1682,7 +1686,7 @@ window.GS_DATA = {
         en: 'Lotte Eco Smart City Thu Thiem'
       },
       developer: 'Lotte Group（韓國樂天集團）',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・守添功能區 2A 正核心・樂天 9 億美元智慧綜合體',
         cn: '胡志明市・第二郡・守添功能区 2A 正核心・乐天 9 亿美元智慧綜合体',
@@ -1737,7 +1741,7 @@ window.GS_DATA = {
         en: 'The Metropole – The Galleria Residence'
       },
       developer: 'SonKim Land × Quốc Lộc Phát',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・守添都會一號 1-16 地塊・已交屋核發粉紅書',
         cn: '胡志明市・第二郡・守添都会一号 1-16 地塊・已交房核发粉红书',
@@ -1792,7 +1796,7 @@ window.GS_DATA = {
         en: 'The Metropole – The Crest Residence'
       },
       developer: 'SonKim Land × Quốc Lộc Phát',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・守添都會一號 1-13 地塊・僅 240 戶智能豪宅',
         cn: '胡志明市・第二郡・守添都会一号 1-13 地塊・仅 240 户智能豪宅',
@@ -1847,7 +1851,7 @@ window.GS_DATA = {
         en: 'The Metropole – The Opera Residence'
       },
       developer: 'SonKim Land × Quốc Lộc Phát',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・守添都會一號 1-17 地塊・歌劇院＆西貢河正首排',
         cn: '胡志明市・第二郡・守添都会一号 1-17 地塊・歌剧院＆西贡河正首排',
@@ -1902,7 +1906,7 @@ window.GS_DATA = {
         en: 'The Metropole – The OpusK Residence'
       },
       developer: 'SonKim Land × Quốc Lộc Phát',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・守添都會一號 1-14 地塊・限量 190 戶壓軸收官',
         cn: '胡志明市・第二郡・守添都会一号 1-14 地塊・限量 190 户壓軸收官',
@@ -1957,7 +1961,7 @@ window.GS_DATA = {
         en: 'The River Thu Thiem'
       },
       developer: 'Refico × CII',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・守添 3.15 臨河地塊・守添一橋旁已發粉紅書',
         cn: '胡志明市・第二郡・守添 3.15 臨河地塊・守添一桥旁已发粉红书',
@@ -2012,7 +2016,7 @@ window.GS_DATA = {
         en: 'Thu Thiem Zeit River'
       },
       developer: 'GS E&C（韓國 GS 建設集團）',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・守添 3.11 地塊・韓國 GS E&C 全新交屋',
         cn: '胡志明市・第二郡・守添 3.11 地塊・韩国 GS E&C 全新交房',
@@ -2067,7 +2071,7 @@ window.GS_DATA = {
         en: 'New City Thu Thiem'
       },
       developer: 'Thuận Việt（順越建設）',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・17 梅志壽大道・守添親民成熟大社區',
         cn: '胡志明市・第二郡・17 梅志壽大道・守添亲民成熟大社区',
@@ -2122,7 +2126,7 @@ window.GS_DATA = {
         en: 'The Sun Avenue'
       },
       developer: 'Novaland Group',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・28 梅志壽大道・安富核心 8 棟地標',
         cn: '胡志明市・第二郡・28 梅志壽大道・安富核心 8 栋地标',
@@ -2177,7 +2181,7 @@ window.GS_DATA = {
         en: 'Estella Heights'
       },
       developer: 'Keppel Land × Tiến Phước',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・88 平行大道・Estella Place 商場正樓上',
         cn: '胡志明市・第二郡・88 平行大道・Estella Place 商场正楼上',
@@ -2232,7 +2236,7 @@ window.GS_DATA = {
         en: 'The Estella An Phu'
       },
       developer: 'Keppel Land × Tiến Phước',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・88 平行大道・吉寶一期大面積粉紅書社區',
         cn: '胡志明市・第二郡・88 平行大道・吉寶一期大面積粉红书社区',
@@ -2287,7 +2291,7 @@ window.GS_DATA = {
         en: 'Feliz en Vista'
       },
       developer: 'CapitaLand（新加坡凱德集團）',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・盛美利同文貢大道・凱德 100 項度假公設',
         cn: '胡志明市・第二郡・盛美利同文贡大道・凱德 100 项度假公设',
@@ -2342,7 +2346,7 @@ window.GS_DATA = {
         en: 'Vista Verde'
       },
       developer: 'CapitaLand × Thiên Đức',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・盛美利 2 潘文當大道・凱德四塔綠意社區',
         cn: '胡志明市・第二郡・盛美利 2 潘文当大道・凱德四塔绿意社区',
@@ -2397,7 +2401,7 @@ window.GS_DATA = {
         en: 'DEFINE by CapitaLand'
       },
       developer: 'CapitaLand × Thiên Đức',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・盛美利 60-TML 街・限量 88 戶超頂級私人泳池豪宅',
         cn: '胡志明市・第二郡・盛美利 60-TML 街・限量 88 户超顶级私人泳池豪宅',
@@ -2452,7 +2456,7 @@ window.GS_DATA = {
         en: 'Sunwah Pearl'
       },
       developer: 'Sunwah Group（香港新華集團）',
-      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh' },
+      district: { tw: '平盛郡', cn: '平盛郡', en: 'Binh Thanh', vi: 'Q. Bình Thạnh' },
       locationText: {
         tw: '胡志明市・平盛郡・90 阮友景大道・守添一橋旁臨河三塔',
         cn: '胡志明市・平盛郡・90 阮友景大道・守添一桥旁臨河三塔',
@@ -2507,7 +2511,7 @@ window.GS_DATA = {
         en: 'Vinhomes Golden River (Ba Son)'
       },
       developer: 'Vinhomes (Vingroup)',
-      district: { tw: '第一郡', cn: '第一郡', en: 'District 1' },
+      district: { tw: '第一郡', cn: '第一郡', en: 'District 1', vi: 'Quận 1' },
       locationText: {
         tw: '胡志明市・第一郡・第 1 郡孫德勝街 2 號・巴松河岸＆捷運巴松站',
         cn: '胡志明市・第一郡・第 1 郡孫德勝街 2 号・巴松河岸＆地铁巴松站',
@@ -2562,7 +2566,7 @@ window.GS_DATA = {
         en: 'The MarQ District 1'
       },
       developer: 'Hongkong Land（香港置地）× An Khang',
-      district: { tw: '第一郡', cn: '第一郡', en: 'District 1' },
+      district: { tw: '第一郡', cn: '第一郡', en: 'District 1', vi: 'Quận 1' },
       locationText: {
         tw: '胡志明市・第一郡・第 1 郡阮廷沼街 29B・香港置地已發粉紅書',
         cn: '胡志明市・第一郡・第 1 郡阮廷沼街 29B・香港置地已发粉红书',
@@ -2617,7 +2621,7 @@ window.GS_DATA = {
         en: 'Thao Dien Pearl'
       },
       developer: 'SSG Group',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・12 國香街・天橋直連捷運 1 號線草田站',
         cn: '胡志明市・第二郡・12 国香街・天桥直连地铁 1 号线草田站',
@@ -2672,7 +2676,7 @@ window.GS_DATA = {
         en: 'Masteri Thao Dien'
       },
       developer: 'Masterise Homes®',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・159 武元甲大道・Vincom 商場＋捷運安富站旁',
         cn: '胡志明市・第二郡・159 武元甲大道・Vincom 商场＋地铁安富站旁',
@@ -2727,7 +2731,7 @@ window.GS_DATA = {
         en: 'Masteri An Phu'
       },
       developer: 'Masterise Homes®',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・179 武元甲大道・捷運安富站旁精巧雙塔',
         cn: '胡志明市・第二郡・179 武元甲大道・地铁安富站旁精巧双塔',
@@ -2782,7 +2786,7 @@ window.GS_DATA = {
         en: 'Gateway Thao Dien'
       },
       developer: 'SonKim Land × Hamon Developments',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・草田黎尺街 2 號・山金地產精品粉紅書豪宅',
         cn: '胡志明市・第二郡・草田黎尺街 2 号・山金地产精品粉红书豪宅',
@@ -2837,7 +2841,7 @@ window.GS_DATA = {
         en: 'The Vista An Phu'
       },
       developer: 'CapitaLand（新加坡凱德集團）',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・628C 武元甲大道・凱德大坪數經典社區',
         cn: '胡志明市・第二郡・628C 武元甲大道・凱德大坪数经典社区',
@@ -2892,7 +2896,7 @@ window.GS_DATA = {
         en: 'Q7 Saigon Riverside Complex'
       },
       developer: 'Hưng Thịnh Land',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・第七郡陶智大道 4 號・正臨西貢河寬闊河面',
         cn: '胡志明市・第七郡・第七郡陶智大道 4 号・正臨西贡河宽闊河面',
@@ -2947,7 +2951,7 @@ window.GS_DATA = {
         en: 'An Gia Riverside'
       },
       developer: 'An Gia × Creed Group (日本)',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・第七郡陶智 × 黃晉發交口・低密度粉紅書社區',
         cn: '胡志明市・第七郡・第七郡陶智 × 黃晉发交口・低密度粉红书社区',
@@ -3002,7 +3006,7 @@ window.GS_DATA = {
         en: 'An Gia Sky89'
       },
       developer: 'An Gia × Creed Group (日本)',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・第七郡陶智 89 號・安嘉系列最頂級旗艦之作',
         cn: '胡志明市・第七郡・第七郡陶智 89 号・安嘉系列最顶级旗艦之作',
@@ -3057,7 +3061,7 @@ window.GS_DATA = {
         en: 'An Gia River Panorama'
       },
       developer: 'An Gia × Creed Group (日本)',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・第七郡黃國越 × 陶智・35 樓超長空中無邊際泳池',
         cn: '胡志明市・第七郡・第七郡黃国越 × 陶智・35 楼超长空中无边际泳池',
@@ -3112,7 +3116,7 @@ window.GS_DATA = {
         en: 'Phu My Hung Midtown – The Grande (M5)'
       },
       developer: '富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・富美興 Midtown M5 棟・櫻花公園北端首發分區',
         cn: '胡志明市・第七郡・富美兴 Midtown M5 栋・樱花公园北端首发分区',
@@ -3167,7 +3171,7 @@ window.GS_DATA = {
         en: 'Phu My Hung Midtown – The Symphony (M6)'
       },
       developer: '富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・富美興 Midtown M6 棟・緊鄰日本韓國台北國際學區',
         cn: '胡志明市・第七郡・富美兴 Midtown M6 栋・紧邻日本韩国台北国际学区',
@@ -3222,7 +3226,7 @@ window.GS_DATA = {
         en: 'Phu My Hung Midtown – The Signature (M7)'
       },
       developer: '富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・富美興 Midtown M7 正核心・標誌性葉片空中會館',
         cn: '胡志明市・第七郡・富美兴 Midtown M7 正核心・标誌性葉片空中会馆',
@@ -3277,7 +3281,7 @@ window.GS_DATA = {
         en: 'Phu My Hung Midtown – The Peak (M8)'
       },
       developer: '富美興 × 日本三大地產（Daiwa・Nomura・Sumitomo）',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・富美興 Midtown M8 壓軸旗艦・社區內藏壯麗人造瀑布',
         cn: '胡志明市・第七郡・富美兴 Midtown M8 壓軸旗艦・社区内藏壯丽人造瀑布',
@@ -3332,7 +3336,7 @@ window.GS_DATA = {
         en: 'Riviera Point – Keppel Land'
       },
       developer: 'Keppel Land (新加坡) × Tấn Trường',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・第七郡阮文想 2 號・一橋之隔直入富美興核心',
         cn: '胡志明市・第七郡・第七郡阮文想 2 号・一桥之隔直入富美兴核心',
@@ -3387,7 +3391,7 @@ window.GS_DATA = {
         en: 'The Infiniti at Riviera Point'
       },
       developer: 'Keppel Land (新加坡) × Tấn Trường',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・第七郡阮文想 2 號・吉寶 1C 期夏威夷主題全新旗艦',
         cn: '胡志明市・第七郡・第七郡阮文想 2 号・吉寶 1C 期夏威夷主题全新旗艦',
@@ -3442,7 +3446,7 @@ window.GS_DATA = {
         en: 'Sunshine Sky City – District 7'
       },
       developer: 'Sunshine Group',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・第七郡富順街 23 號・全棟 Low-E 玻璃與智慧家居大城',
         cn: '胡志明市・第七郡・第七郡富順街 23 号・全栋 Low-E 玻璃与智慧家居大城',
@@ -3497,7 +3501,7 @@ window.GS_DATA = {
         en: 'Eco Green Saigon'
       },
       developer: 'Xuân Mai Sài Gòn',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・第七郡阮文靈大道 107 號・10 分鐘直達第一郡門戶',
         cn: '胡志明市・第七郡・第七郡阮文靈大道 107 号・10 分鐘直达第一郡门户',
@@ -3552,7 +3556,7 @@ window.GS_DATA = {
         en: 'Diamond Island – District 2'
       },
       developer: 'Kusto Home（新加坡）',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・第二郡盛美利 104 號・三面環河 8 公頃天然獨立島嶼',
         cn: '胡志明市・第二郡・第二郡盛美利 104 号・三面环河 8 公頃天然独立岛嶼',
@@ -3607,7 +3611,7 @@ window.GS_DATA = {
         en: 'Imperia Sensa Park – MIK Group'
       },
       developer: 'MIK Group',
-      district: { tw: '第九郡', cn: '第九郡', en: 'District 9' },
+      district: { tw: '第九郡', cn: '第九郡', en: 'District 9', vi: 'Quận 9' },
       locationText: {
         tw: '胡志明市・第九郡・守德市武志公大道（近 The Global City 與高科技園區）',
         cn: '胡志明市・第九郡・守德市武志公大道（近 The Global City 与高科技园区）',
@@ -3662,7 +3666,7 @@ window.GS_DATA = {
         en: 'Vlasta Premier Phu Thuan – District 7'
       },
       developer: 'Văn Phú – Invest（文富投資）',
-      district: { tw: '第七郡', cn: '第七郡', en: 'District 7' },
+      district: { tw: '第七郡', cn: '第七郡', en: 'District 7', vi: 'Quận 7' },
       locationText: {
         tw: '胡志明市・第七郡・第七郡富順大道・鄰近富美興與陶智西貢河岸',
         cn: '胡志明市・第七郡・第七郡富順大道・邻近富美兴与陶智西贡河岸',
@@ -3717,7 +3721,7 @@ window.GS_DATA = {
         en: 'Masteri Cosmo Central – The Global City'
       },
       developer: 'Masterise Homes®',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・The Global City 正核心 CT3+CT4（四面臨路・運河與商場旁）',
         cn: '胡志明市・第二郡・The Global City 正核心 CT3+CT4（四面臨路・运河与商场旁）',
@@ -3772,7 +3776,7 @@ window.GS_DATA = {
         en: 'LUMIÈRE Midtown – The Global City'
       },
       developer: 'Masterise Homes®',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・The Global City 60m 聯坊大道首排・正對 12.3 萬㎡ 大商場',
         cn: '胡志明市・第二郡・The Global City 60m 联坊大道首排・正对 12.3 万㎡ 大商场',
@@ -3827,7 +3831,7 @@ window.GS_DATA = {
         en: 'The Privé – District 2'
       },
       developer: 'Đất Xanh Group × BlueMarQ（和平總包）',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・第二郡安富南迪芝半島・三面環河 12 棟低密社區',
         cn: '胡志明市・第二郡・第二郡安富南迪芝半岛・三面环河 12 栋低密社区',
@@ -3882,7 +3886,7 @@ window.GS_DATA = {
         en: 'The 9 Stellars – SonKim Land'
       },
       developer: 'SonKim Land（山金地產）× Ngân Thạnh',
-      district: { tw: '第九郡', cn: '第九郡', en: 'District 9' },
+      district: { tw: '第九郡', cn: '第九郡', en: 'District 9', vi: 'Quận 9' },
       locationText: {
         tw: '胡志明市・第九郡・第九郡仙泉捷運 1 號線終點站旁・胡志明首座 TOD 智慧大城',
         cn: '胡志明市・第九郡・第九郡仙泉地铁 1 号线終点站旁・胡志明首座 TOD 智慧大城',
@@ -3937,7 +3941,7 @@ window.GS_DATA = {
         en: 'Masteri Grand View – The Global City'
       },
       developer: 'Masterise Homes®',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・The Global City 杜春合×聯坊雙大道首排・首發完工雙塔',
         cn: '胡志明市・第二郡・The Global City 杜春合×联坊双大道首排・首发完工双塔',
@@ -3992,7 +3996,7 @@ window.GS_DATA = {
         en: 'Eaton Park – Gamuda Land (Mai Chi Tho)'
       },
       developer: 'Gamuda Land（馬來西亞上市集團）',
-      district: { tw: '第二郡', cn: '第二郡', en: 'District 2' },
+      district: { tw: '第二郡', cn: '第二郡', en: 'District 2', vi: 'Quận 2' },
       locationText: {
         tw: '胡志明市・第二郡・第二郡安富梅志壽大道首排・正對迪芝國家體育園區',
         cn: '胡志明市・第二郡・第二郡安富梅志壽大道首排・正对迪芝国家体育园区',

@@ -1,15 +1,15 @@
 /**
  * 越南江山不動產 — 多語系介面文案 (i18n.js)
- * 支援：tw (繁體中文) / cn (簡體中文) / en (English)
+ * 支援：tw (繁體中文) / cn (簡體中文) / en (English) / vi (Tiếng Việt)
  */
 
 window.GS_I18N = {
   tw: {
-    appTitle: '越南江山不動產｜精選公寓地圖與置產工具',
-    loading: '載入精選公寓地圖…',
+    appTitle: '越南江山不動產｜精選項目地圖與置產工具',
+    loading: '載入精選項目地圖…',
     tabs: {
       about: '關於江山',
-      map: '公寓地圖',
+      map: '項目地圖',
       rate: '匯率換算',
       roi: '投報試算',
       guide: '買房須知',
@@ -19,7 +19,7 @@ window.GS_I18N = {
       eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
       heroTitle: '越南江山不動產',
       heroSubtitle: '真正站在買方立場・嚴格審核法規安全・越南房產一站式管家',
-      ctaMap: '探索胡志明精選公寓地圖',
+      ctaMap: '探索胡志明精選項目地圖',
       ctaLine: 'LINE 官方顧問諮詢',
       badges: ['精耕越南房產', '嚴審法規零孤兒', '中.英.越三語團隊'],
       originTitle: '江山緣起',
@@ -60,7 +60,7 @@ window.GS_I18N = {
         '提供中文、英文、越文等多國語言專屬顧問無障礙服務'
       ],
       ctaBannerTitle: '準備好開始您的越南置產之旅了嗎？',
-      ctaBannerDesc: '先打開胡志明精選公寓地圖比較各大重劃區與最新旗艦建案，或直接加 LINE 與江山第一郡團隊一對一討論！',
+      ctaBannerDesc: '先打開胡志明精選項目地圖比較各大重劃區與最新旗艦建案，或直接加 LINE 與江山團隊一對一討論！',
       ctaOffice: '導航至第一郡辦公室'
     },
     status: {
@@ -73,8 +73,8 @@ window.GS_I18N = {
       searchPlaceholder: '搜尋建案名稱、開發商、區域或特色…',
       allCities: '全部城市',
       allDistricts: '全部區域',
-      projectsCount: '共 {n} 個公寓項目',
-      noResults: '找不到符合條件的公寓項目',
+      projectsCount: '共 {n} 個精選項目',
+      noResults: '找不到符合條件的項目',
       noResultsSub: '請嘗試清除篩選條件，或直接透過 LINE 詢問未公開物件。',
       resetFilters: '重設篩選',
       viewList: '列表',
@@ -324,11 +324,11 @@ window.GS_I18N = {
   },
 
   cn: {
-    appTitle: '越南江山不动产｜精选公寓地图与置产工具',
-    loading: '载入精选公寓地图…',
+    appTitle: '越南江山不动产｜精选项目地图与置产工具',
+    loading: '载入精选项目地图…',
     tabs: {
       about: '关于江山',
-      map: '公寓地图',
+      map: '项目地图',
       rate: '汇率换算',
       roi: '投报试算',
       guide: '买房须知',
@@ -338,7 +338,7 @@ window.GS_I18N = {
       eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
       heroTitle: '越南江山不动产',
       heroSubtitle: '真正站在买方立场・严格审核法规安全・越南房产一站式管家',
-      ctaMap: '探索胡志明精选公寓地图',
+      ctaMap: '探索胡志明精选项目地图',
       ctaLine: 'LINE 官方顾问咨询',
       badges: ['精耕越南房产', '严审法规零孤儿', '中.英.越三语团队'],
       originTitle: '江山缘起',
@@ -379,7 +379,7 @@ window.GS_I18N = {
         '提供中文、英文、越文等多国语言专属服务'
       ],
       ctaBannerTitle: '准备好开始您的越南置产之旅了吗？',
-      ctaBannerDesc: '先打开胡志明精选公寓地图比较各大重划区与旗舰楼盘，或直接加 LINE 与江山第一郡团队一对一交流！',
+      ctaBannerDesc: '先打开胡志明精选项目地图比较各大重划区与旗舰楼盘，或直接加 LINE 与江山团队一对一交流！',
       ctaOffice: '导航至第一郡办公室'
     },
     status: {
@@ -392,8 +392,8 @@ window.GS_I18N = {
       searchPlaceholder: '搜索楼盘名称、开发商、区域或特色…',
       allCities: '全部城市',
       allDistricts: '全部区域',
-      projectsCount: '共 {n} 个公寓项目',
-      noResults: '找不到符合条件的公寓项目',
+      projectsCount: '共 {n} 个精选项目',
+      noResults: '找不到符合条件的项目',
       noResultsSub: '请尝试清除筛选条件，或直接通过 LINE 询问未公开房源。',
       resetFilters: '重置筛选',
       viewList: '列表',
@@ -643,11 +643,11 @@ window.GS_I18N = {
   },
 
   en: {
-    appTitle: 'Giang Son Property | Vietnam Condo Map & Investment Toolkit',
-    loading: 'Loading Premier Condo Map…',
+    appTitle: 'Giang Son Property | Vietnam Projects Map & Investment Toolkit',
+    loading: 'Loading Premier Projects Map…',
     tabs: {
       about: 'About Us',
-      map: 'Condo Map',
+      map: 'Projects Map',
       rate: 'Currency',
       roi: 'ROI Calc',
       guide: 'Buyer Guide',
@@ -657,7 +657,7 @@ window.GS_I18N = {
       eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
       heroTitle: 'Giang Son Property Vietnam',
       heroSubtitle: 'Buyer-First Integrity • Rigorous Legal Due Diligence • One-Stop Vietnam Property Concierge',
-      ctaMap: 'Explore HCMC Condo Map',
+      ctaMap: 'Explore HCMC Projects Map',
       ctaLine: 'Consult via LINE',
       badges: ['Vietnam Real Estate Specialists', 'Strict Legal Vetting', 'CN / EN / VN Team'],
       originTitle: 'Our Origin',
@@ -698,7 +698,7 @@ window.GS_I18N = {
         'Dedicated trilingual advisory in Chinese, English, and Vietnamese'
       ],
       ctaBannerTitle: 'Ready to Explore Ho Chi Minh City Real Estate?',
-      ctaBannerDesc: 'Browse our interactive condo map to compare prime districts and flagship projects, or message our District 1 advisors directly on LINE.',
+      ctaBannerDesc: 'Browse our interactive projects map to compare prime districts and flagship developments, or message our advisors directly on LINE.',
       ctaOffice: 'Navigate to District 1 Office'
     },
     status: {
@@ -711,8 +711,8 @@ window.GS_I18N = {
       searchPlaceholder: 'Search project, developer, district, or features…',
       allCities: 'All Cities',
       allDistricts: 'All Districts',
-      projectsCount: '{n} Condo Project(s)',
-      noResults: 'No matching condo projects found',
+      projectsCount: '{n} Project(s)',
+      noResults: 'No matching projects found',
       noResultsSub: 'Try clearing filters or contact us on LINE for off-market units.',
       resetFilters: 'Reset Filters',
       viewList: 'List',
@@ -958,6 +958,325 @@ window.GS_I18N = {
       shareDesc: 'Includes ?openExternalBrowser=1 so clients open directly in Safari/Chrome for full GPS & install support.',
       copyShareBtn: 'Copy LINE Share Link',
       copiedShare: 'LINE share link copied!'
+    }
+  },
+
+  vi: {
+    appTitle: 'Bất Động Sản Giang Sơn | Bản Đồ Dự Án & Công Cụ Đầu Tư',
+    loading: 'Đang tải bản đồ dự án…',
+    tabs: {
+      about: 'Về Giang Sơn',
+      map: 'Bản đồ dự án',
+      rate: 'Quy đổi tỷ giá',
+      roi: 'Tính ROI',
+      guide: 'Cẩm nang mua nhà',
+      contact: 'Liên hệ'
+    },
+    about: {
+      eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
+      heroTitle: 'Bất Động Sản Giang Sơn',
+      heroSubtitle: 'Đứng Về Phía Người Mua • Thẩm Định Pháp Lý Nghiêm Ngặt • Quản Gia BĐS Việt Nam Trọn Gói',
+      ctaMap: 'Khám phá Bản đồ dự án TP.HCM',
+      ctaLine: 'Tư vấn trực tiếp qua LINE',
+      badges: ['Am hiểu BĐS Việt Nam', 'Thẩm định pháp lý chuẩn', 'Đội ngũ Trung • Anh • Việt'],
+      originTitle: 'Khởi Nguồn Giang Sơn',
+      originSubtitle: 'Bảo vệ an toàn cho nhà đầu tư quốc tế, đồng hành trọn vòng đời tài sản',
+      originBody: 'Trong giai đoạn thị trường BĐS Việt Nam phát triển nóng, nhiều đơn vị môi giới xuất hiện ồ ạt rồi rút lui khi thị trường biến động, khiến không ít khách hàng quốc tế rơi vào cảnh thiếu hỗ trợ hậu mãi. Với quy định pháp lý phức tạp, người mua từ nước ngoài thường ở thế bất lợi. Giang Sơn được thành lập để thực sự đứng về phía người mua — bảo vệ quyền lợi khách hàng và đảm bảo mọi giao dịch đều minh bạch, an toàn, đúng pháp luật.',
+      meetTitle: 'Về Chúng Tôi',
+      meetSubtitle: 'Đội ngũ nhà đầu tư thực chiến • Văn phòng tại Quận 1, TP.HCM',
+      meetBody: 'Được sáng lập bởi đội ngũ nhà đầu tư có nhiều năm kinh nghiệm thực chiến tại Việt Nam, chúng tôi thấu hiểu sâu sắc thị trường địa phương và cung cấp dịch vụ quản gia BĐS trọn gói chuyên nghiệp. Văn phòng đặt tại Citilight Tower (Quận 1, TP.HCM), sẵn sàng đồng hành xem nhà thực tế và quản lý cho thuê dài hạn.',
+      teamCaption: 'Đội ngũ cố vấn chuyên nghiệp BĐS Giang Sơn',
+      valuesKicker: 'CORE VALUES',
+      valuesTitle: 'Giá Trị Cốt Lõi & Triết Lý Hoạt Động',
+      values: [
+        { num: '01', title: 'Thẩm định chuyên sâu', desc: 'Rà soát chặt chẽ hồ sơ pháp lý chủ đầu tư, tiến độ xây dựng và điều kiện sở hữu để giảm thiểu tối đa rủi ro cho khách hàng.' },
+        { num: '02', title: 'Không ngừng đổi mới', desc: 'Liên tục nâng cao năng lực đội ngũ và mở rộng hệ sinh thái dịch vụ giúp khách hàng đưa ra quyết định đầu tư sáng suốt nhất.' },
+        { num: '03', title: 'Chính trực minh bạch', desc: 'Trung thực và chuẩn mực trong từng số liệu thị trường, từng khâu tư vấn để xây dựng niềm tin bền vững dài lâu.' },
+        { num: '04', title: 'Đồng hành cùng phát triển', desc: 'Chú trọng chất lượng dịch vụ cả trước và sau bán hàng, giải quyết vấn đề từ góc nhìn khách hàng để gia tăng giá trị tài sản bền vững.' }
+      ],
+      scopeKicker: 'SERVICE SCOPE',
+      scopeTitle: 'Phạm Vi Dịch Vụ Bất Động Sản',
+      scopeDesc: 'Giang Sơn cung cấp danh mục sản phẩm đa dạng tại Việt Nam, đáp ứng trọn vẹn nhu cầu an cư và đầu tư:',
+      scopeItems: [
+        { ico: '🏙️', name: 'Căn hộ chung cư', sub: 'Dự án mở bán & bàn giao TP.HCM' },
+        { ico: '🏪', name: 'Shophouse thương mại', sub: 'Mặt bằng kinh doanh vị trí lõi' },
+        { ico: '🏢', name: 'Văn phòng cho thuê', sub: 'Tài sản doanh nghiệp & dòng tiền' },
+        { ico: '🗺️', name: 'Dự án đất nền', sub: 'Đánh giá quỹ đất khu đô thị mới' },
+        { ico: '🏛️', name: 'Tòa nhà nguyên căn', sub: 'Danh mục tài sản khách hàng VIP' }
+      ],
+      conciergeKicker: 'ONE-STOP CONCIERGE',
+      conciergeTitle: 'Quản Gia Trọn Gói • 7 Dịch Vụ Đầu Tư Thảnh Thơi',
+      conciergeSub: 'Hỗ trợ trọn quy trình từ chọn dự án, mở tài khoản ngân hàng đến nhận bàn giao và cho thuê:',
+      services: [
+        'Tư vấn miễn phí & chọn lọc dự án phù hợp ngân sách và mục tiêu đầu tư',
+        'Dẫn tham quan dự án thực tế tại TP.HCM & hỗ trợ làm việc với ngân hàng mở tài khoản',
+        'Hỗ trợ hoàn tất hợp đồng mua bán (SPA) và hồ sơ pháp lý dành cho người nước ngoài',
+        'Nhắc tiến độ thanh toán, hỗ trợ chuyển tiền hợp lệ và nghiệm thu nhận bàn giao nhà',
+        'Sắp xếp thiết kế nội thất, tìm khách thuê và quản lý vận hành tài sản dài hạn',
+        'Cập nhật định kỳ giá thị trường và hỗ trợ chuyển nhượng khi đạt mục tiêu lợi nhuận',
+        'Đội ngũ cố vấn đa ngôn ngữ Trung – Anh – Việt phục vụ xuyên suốt không rào cản'
+      ],
+      ctaBannerTitle: 'Sẵn sàng khám phá cơ hội đầu tư BĐS Việt Nam?',
+      ctaBannerDesc: 'Mở ngay Bản đồ dự án TP.HCM để so sánh các khu đô thị trọng điểm và 67 dự án tiêu biểu, hoặc nhắn tin LINE để được đội ngũ Giang Sơn tư vấn 1-1!',
+      ctaOffice: 'Chỉ đường đến văn phòng Quận 1'
+    },
+    status: {
+      all: 'Tất cả trạng thái',
+      presale: 'Mở bán',
+      construction: 'Đang xây dựng',
+      ready: 'Đã bàn giao'
+    },
+    map: {
+      searchPlaceholder: 'Tìm tên dự án, chủ đầu tư, quận hoặc tiện ích…',
+      allCities: 'Tất cả thành phố',
+      allDistricts: 'Tất cả khu vực',
+      projectsCount: 'Tổng {n} dự án',
+      noResults: 'Không tìm thấy dự án phù hợp',
+      noResultsSub: 'Hãy thử xóa bộ lọc hoặc nhắn LINE để nhận giỏ hàng chuyển nhượng mới nhất.',
+      resetFilters: 'Đặt lại bộ lọc',
+      viewList: 'Danh sách',
+      viewMap: 'Bản đồ',
+      nearest: 'Gần tôi nhất',
+      office: 'Văn phòng',
+      layers: 'Lớp bản đồ',
+      layersTitle: 'Lớp bản đồ & Quy hoạch giao thông',
+      layerZones: 'Ranh giới Quận / Huyện (gồm Cần Giờ / Bình Dương / Đồng Nai)',
+      layerInvestZones: '9 Khu đô thị & Vùng phát triển trọng điểm',
+      layerInvestQuick: 'Di chuyển nhanh đến khu vực trọng điểm',
+      layerAirports: 'Chợ Bến Thành • Sân bay Long Thành & Tân Sơn Nhất',
+      layerMetroGroup: 'Tuyến Metro & Đường sắt tốc độ cao (Tọa độ thực tế)',
+      layerRingGroup: 'Các tuyến Vành đai TP.HCM (Tọa độ thực tế)',
+      viewCityZoom: 'Góc nhìn trung tâm TP.HCM',
+      viewRegionZoom: 'Toàn vùng + Cần Giờ + Sân bay Long Thành',
+      zoneCountTip: '{n} dự án',
+      zoneFilterOn: 'Đang lọc: {name}',
+      mapThemeDark: 'Bản đồ tối',
+      mapThemeLight: 'Bản đồ sáng',
+      locating: 'Đang xác định vị trí của bạn…',
+      locationDenied: 'Không thể truy cập vị trí. Vui lòng bật định vị GPS trên trình duyệt.',
+      nearestDone: 'Đã sắp xếp theo khoảng cách. Gần nhất: {name}',
+      distanceKm: 'Cách bạn {d} km',
+      detailBtn: 'Xem chi tiết',
+      pricePerSqm: 'Đơn giá tham khảo',
+      totalPrice: 'Khoảng giá tham khảo',
+      area: 'Diện tích',
+      handover: 'Dự kiến bàn giao',
+      developer: 'Chủ đầu tư',
+      district: 'Khu vực',
+      unitTypes: 'Loại hình căn hộ',
+      ownership: 'Pháp lý sở hữu',
+      scale: 'Quy mô dự án',
+      highlights: 'Điểm nổi bật',
+      intro: 'Tổng quan dự án',
+      gallery: 'Thư viện ảnh (Nhấn để phóng to)',
+      disclaimerTitle: 'Lưu ý miễn trừ trách nhiệm',
+      approxConvert: 'Tương đương khoảng NT${twd}M / US${usd}k (theo tỷ giá hiện tại)',
+      btnNavigate: 'Chỉ đường Google',
+      btnGrab: 'Đặt xe Grab',
+      btnCalc: 'Tính ROI dự án',
+      btnFullPage: 'Xem trang chi tiết dự án',
+      btnLine: 'Đặt lịch xem nhà LINE',
+      btnCopyInquiry: 'Sao chép lời nhắn',
+      copiedInquiry: 'Đã sao chép lời nhắn! Bạn có thể dán trực tiếp vào LINE.',
+      inquiryTemplate: 'Xin chào BĐS Giang Sơn, tôi quan tâm dự án "{name}" và muốn nhận bảng giá, mặt bằng cùng lịch xem nhà mới nhất.',
+      officePopupTitle: 'Văn phòng BĐS Giang Sơn',
+      officePopupSub: 'Đặt lịch hẹn tư vấn đầu tư & tham quan dự án tại TP.HCM',
+      cityEmptyTip: 'Dữ liệu thành phố này đang được cập nhật. Nhắn LINE để nhận thông tin mới nhất.'
+    },
+    rate: {
+      title: 'Công Cụ Quy Đổi Tỷ Giá BĐS',
+      subtitle: 'Thiết kế riêng cho giao dịch BĐS xuyên biên giới — nhập bất kỳ loại tiền tệ nào để quy đổi tức thì.',
+      liveBadge: 'Đã cập nhật tỷ giá tham khảo trực tuyến',
+      fallbackBadge: 'Đang dùng tỷ giá tham khảo ngoại tuyến',
+      customBadge: 'Đang dùng tỷ giá tùy chỉnh',
+      refresh: 'Cập nhật lại',
+      editMode: 'Tùy chỉnh tỷ giá',
+      resetRate: 'Khôi phục mặc định',
+      quickPresets: 'Mức giá BĐS thường dùng',
+      presetLabels: [
+        { label: '100 Triệu VNĐ', code: 'VND', val: 100000000 },
+        { label: '3 Tỷ VNĐ', code: 'VND', val: 3000000000 },
+        { label: '5 Tỷ VNĐ', code: 'VND', val: 5000000000 },
+        { label: '10 Tỷ VNĐ', code: 'VND', val: 10000000000 },
+        { label: '100k USD', code: 'USD', val: 100000 },
+        { label: '300k USD', code: 'USD', val: 300000 }
+      ],
+      currencies: {
+        VND: { name: 'Việt Nam Đồng', symbol: '₫', unitHint: 'Tỷ VNĐ' },
+        TWD: { name: 'Đài tệ (TWD)', symbol: 'NT$', unitHint: 'TWD' },
+        CNY: { name: 'Nhân dân tệ (CNY)', symbol: '¥', unitHint: 'CNY' },
+        USD: { name: 'Đô la Mỹ (USD)', symbol: 'US$', unitHint: 'USD' },
+        HKD: { name: 'Đô la Hồng Kông', symbol: 'HK$', unitHint: 'HKD' }
+      },
+      readableVnd: '≈ {n} Tỷ VNĐ',
+      readableWan: '≈ {n}0k',
+      rateNote: '※ Tỷ giá chỉ mang tính tham khảo ước tính ngân sách, giao dịch thực tế áp dụng theo tỷ giá ngân hàng từng thời điểm.'
+    },
+    roi: {
+      title: 'Tính Giá Bán & Tỷ Suất Cho Thuê (ROI)',
+      subtitle: 'Ước tính nhanh đơn giá/m², quy đổi ngoại tệ và tỷ suất lợi nhuận cho thuê gộp/ròng (mua thanh toán 100% tiền mặt).',
+      loadFromProject: 'Áp dụng thông số dự án:',
+      totalPriceBillionVnd: 'Tổng giá căn hộ (đơn vị: 100 Triệu VNĐ — VD: 50 = 5 Tỷ)',
+      areaSqm: 'Diện tích tham khảo (m²)',
+      monthlyRentMillionVnd: 'Giá thuê dự kiến (đơn vị: 10 Nghìn VNĐ — VD: 2000 = 20 Triệu/tháng)',
+      expensePct: 'Chi phí vận hành & thuế năm (% doanh thu thuê)',
+      expenseHint: 'Thường ước tính 12%–18% (gồm môi giới, trống phòng, bảo trì & thuế nếu có)',
+      resultsTitle: 'Tổng Quan Kết Quả Tính Toán',
+      grossYield: 'Tỷ suất thuê gộp',
+      netYield: 'Tỷ suất thuê ròng ước tính',
+      annualNetIncome: 'Thu nhập thuê ròng / năm',
+      paybackYears: 'Thời gian hoàn vốn dự kiến',
+      unitPriceSqm: 'Đơn giá mỗi m²',
+      unitPricePing: 'Quy đổi mỗi Bình (3,3m²)',
+      monthlyNetCashflow: 'Thu nhập thuê ròng / tháng',
+      yearsUnit: 'năm',
+      billionVnd: 'Tỷ VNĐ',
+      millionVnd: 'Triệu VNĐ',
+      wanTwd: 'Vạn TWD',
+      usd: 'USD',
+      disclaimer: 'Lưu ý miễn trừ trách nhiệm:\n※ Công cụ chỉ mang tính tham khảo đánh giá đầu tư, chưa bao gồm VAT, quỹ bảo trì 2%, chi phí nội thất và biến động tỷ giá; tổng giá thực tế theo hợp đồng chủ đầu tư.\n※ Giá thuê và tỷ suất ROI được ước tính theo mặt bằng thị trường hiện hành, không đảm bảo lợi nhuận thực tế trong tương lai. Vui lòng cân nhắc kỹ rủi ro trước khi đầu tư.'
+    },
+    guide: {
+      title: 'Cẩm Nang Mua Nhà Việt Nam • Thuế & Pháp Lý',
+      subtitle: 'Tổng hợp quy định thực tiễn, thuế phí và tin tức dự án mới nhất dành cho người mua quốc tế.',
+      ebookHeading: '📚 Sách Điện Tử Giang Sơn (Đọc Trực Tuyến Miễn Phí)',
+      ebookReadBtn: 'Đọc ngay trực tuyến',
+      ebookShareBtn: 'Sao chép liên kết',
+      ebookCopied: 'Đã sao chép liên kết chia sẻ eBook!',
+      ebookBackBtn: 'Quay lại Cẩm nang',
+      ebookOpenNew: 'Mở tab mới',
+      newsHeading: 'Cập Nhật Dự Án Mới Nhất',
+      viewProject: 'Xem trên bản đồ',
+      faqHeading: '6 Câu Hỏi Thường Gặp Của Người Mua Quốc Tế (FAQ)',
+      faqSub: 'Giải đáp nhanh 6 vấn đề cốt lõi nhất trong 1 phút; nhấn ngay bên dưới mỗi câu để mở chương tương ứng trong eBook.',
+      items: [
+        {
+          tag: 'Q1',
+          icon: '🛂',
+          title: 'Người nước ngoài dùng visa du lịch có mua được nhà không? Có mua được biệt thự hay nhận thẻ cư trú không?',
+          lead: 'Người nước ngoài nhập cảnh hợp pháp bằng hộ chiếu còn hạn có thể mua căn hộ chung cư thương mại; mua nhà không đồng nghĩa được cấp visa hay thẻ cư trú.',
+          bullets: [
+            'Hạn mức & thời hạn sở hữu: Tối đa 30% tổng số căn hộ trong một tòa chung cư cho người nước ngoài, thời hạn 50 năm (được gia hạn 1 lần tối đa 50 năm); kết hôn với công dân Việt Nam và sinh sống tại Việt Nam được sở hữu ổn định lâu dài.',
+            'Quy định Luật Nhà ở 2026 (hiệu lực 01/07/2027): Từ 01/07/2027, người nước ngoài chỉ được mua mới căn hộ chung cư, không mở mua mới biệt thự/nhà phố dự án (các trường hợp đã sở hữu hoặc ký hợp đồng hợp pháp trước 01/07/2027 được áp dụng điều khoản chuyển tiếp). Nghiêm cấm mua đất nền riêng lẻ.'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch2',
+          ebookLabel: 'Đọc eBook: Sổ tay Thuế & Pháp lý Chương 2–3 (Phạm vi sở hữu & Quota 30%)'
+        },
+        {
+          tag: 'Q2',
+          icon: '🔄',
+          title: 'Người nước ngoài có mua lại căn hộ từ chủ nhà Việt Nam được không? Sau này bán lại có dễ không?',
+          lead: 'Người nước ngoài không được mua trực tiếp căn hộ của chủ nhà Việt Nam; nhưng khi bán lại có thể bán cho cả người Việt lẫn người nước ngoài.',
+          bullets: [
+            'Nguyên tắc mua nhà thứ cấp: Dù căn hộ của chủ Việt Nam đã có Sổ Hồng hay chưa, người nước ngoài đều không được mua trực tiếp; cần giao dịch các căn thuộc suất người nước ngoài (Foreign Quota).',
+            'Linh hoạt khi bán lại: Bán cho khách Việt Nam sẽ tự động chuyển về sở hữu lâu dài nên thanh khoản rộng; bán cho khách nước ngoài sẽ kế thừa thời hạn sở hữu còn lại và được xin gia hạn theo luật.'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch3',
+          ebookLabel: 'Đọc eBook: Sổ tay Thuế & Pháp lý Chương 3 (Hạn mức 30% & Chuyển nhượng)'
+        },
+        {
+          tag: 'Q3',
+          icon: '💳',
+          title: 'Người nước ngoài có vay ngân hàng được không? Thanh toán dự án hình thành trong tương lai có an toàn không?',
+          lead: 'Trên thực tế người mua nước ngoài thanh toán bằng vốn tự có (100% tiền mặt); nhà hình thành trong tương lai được trả theo tiến độ với trần thu tiền luật định.',
+          bullets: [
+            'Giãn dòng tiền theo tiến độ: Dự án mở bán thường chia nhiều đợt thanh toán trong 2–4 năm theo tiến độ thi công.',
+            'Trần thanh toán theo Luật Kinh doanh BĐS 2023: Đặt cọc tối đa 5%; đợt đầu gồm cọc tối đa 30%; trước bàn giao tối đa 70% (chủ đầu tư vốn ngoại tối đa 50%); trước khi cấp Sổ Hồng tối đa 95%.'
+          ],
+          ebookId: 'hcmc-guide-2026',
+          ebookHash: '#ch9',
+          ebookLabel: 'Đọc eBook: Cẩm nang Đầu tư TP.HCM Chương 9 (8 Bước mua nhà thực tế)'
+        },
+        {
+          tag: 'Q4',
+          icon: '💰',
+          title: 'Mua nhà, cho thuê và bán lại cần đóng những loại thuế phí nào?',
+          lead: 'Việt Nam hiện không áp thuế nắm giữ nhà hàng năm cao; thuế mua bán và cho thuê minh bạch, dễ dự toán.',
+          bullets: [
+            'Khi mua: Thuế GTGT (VAT) 10%, Quỹ bảo trì 2% (trên giá trước thuế khi nhận nhà), lệ phí trước bạ cấp sổ khoảng 0,5%.',
+            'Khi nắm giữ & cho thuê: Thuế sử dụng đất phi nông nghiệp từ 0,03% theo bảng giá đất (rất thấp đối với chung cư). Thuế cho thuê áp dụng khi doanh thu trên 1 tỷ VNĐ/năm: 5% VAT (toàn bộ) + 5% TNCN (phần vượt); cá nhân không cư trú thuế cần kiểm tra thêm với kế toán.',
+            'Khi chuyển nhượng: Thuế TNCN 2% trên giá trị hợp đồng công chứng, cộng phí công chứng.'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch5',
+          ebookLabel: 'Đọc eBook: Sổ tay Thuế & Pháp lý Chương 5–6 (Bảng thuế & chi phí vận hành)'
+        },
+        {
+          tag: 'Q5',
+          icon: '🏦',
+          title: 'Chuyển tiền mua nhà vào Việt Nam thế nào? Tiền thuê và tiền bán nhà có chuyển ra nước ngoài hợp pháp được không?',
+          lead: 'Chuyển khoản qua hệ thống ngân hàng chính ngạch và lưu giữ đầy đủ chứng từ sẽ giúp chuyển tiền thuê và tiền bán nhà ra nước ngoài hợp pháp.',
+          bullets: [
+            'Dòng tiền hợp chuẩn: Chuyển trực tiếp từ tài khoản cá nhân ở nước ngoài vào tài khoản chủ đầu tư hoặc qua tài khoản ngân hàng mở hợp pháp tại Việt Nam (việc mở tài khoản tùy thuộc thẩm định của từng ngân hàng).',
+            'Lưu giữ trọn bộ chứng từ: Điện chuyển tiền (Swift/MT103), Hợp đồng mua bán (SPA), hóa đơn VAT và biên lai nộp thuế. Tuyệt đối không dùng kênh đổi tiền chui để tránh rủi ro không chứng minh được nguồn gốc dòng tiền.'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch4',
+          ebookLabel: 'Đọc eBook: Sổ tay Thuế & Pháp lý Chương 4 (Dòng tiền hợp pháp & Ngân hàng)'
+        },
+        {
+          tag: 'Q6',
+          icon: '📕',
+          title: 'Sổ Hồng là gì? Trước khi có sổ có an toàn không và làm sao tránh rủi ro pháp lý?',
+          lead: 'Sổ Hồng là Giấy chứng nhận quyền sở hữu nhà ở do hệ thống Sở Nông nghiệp và Môi trường TP.HCM cấp; thẩm định pháp lý trước khi xuống tiền là bước quan trọng nhất.',
+          bullets: [
+            'Quyền lợi trước khi có sổ: Hợp đồng mua bán (SPA) ký kết đúng luật là cơ sở pháp lý bảo vệ người mua trong quá trình xây dựng. Thời gian ra sổ thường mất 1–3 năm+ tùy chủ đầu tư và tiến độ thẩm định.',
+            'Nguyên tắc tránh rủi ro: Tuyệt đối không nhờ người Việt đứng tên hộ, không nhầm lẫn hợp đồng hợp tác hoặc hợp đồng thuê dài hạn (LTLA) là quyền sở hữu. Cần kiểm tra quy hoạch 1/500, giấy phép xây dựng, văn bản đủ điều kiện mở bán và hạn mức 30% trước khi ký.'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch8',
+          ebookLabel: 'Đọc eBook: Sổ tay Thuế & Pháp lý Chương 7–8 (Cảnh báo rủi ro & Kiểm tra Sổ Hồng)'
+        }
+      ],
+      faqCta: {
+        badge: '📚 Đọc Sách Điện Tử Miễn Phí',
+        title: 'Muốn xem trọn bộ biểu đồ giá 6 khu vực, bảng tính thuế và checklist mua nhà?',
+        desc: 'Cả 2 cuốn eBook của Giang Sơn đều đọc trực tuyến miễn phí, hỗ trợ phóng to chữ, chế độ ban đêm và lưu PDF.',
+        btnGuide: '📖 Mở Cẩm nang Đầu tư TP.HCM',
+        btnTax: '⚖️ Mở Sổ tay Thuế & Pháp lý',
+        btnLine: '💬 Có trường hợp riêng? Hỏi cố vấn LINE'
+      },
+      legalNote: '※ Thông tin pháp lý và thuế phí được tổng hợp theo Luật Nhà ở, Luật Đất đai và thực tiễn thị trường Việt Nam tính đến tháng 12/2026 nhằm mục đích tham khảo chung. Quy định và chính sách ngân hàng có thể thay đổi; vui lòng liên hệ cố vấn BĐS Giang Sơn và căn cứ hợp đồng chính thức.'
+    },
+    contact: {
+      title: 'Liên Hệ Bất Động Sản Giang Sơn',
+      subtitle: 'Tư vấn dự án mở bán, chuyển nhượng thứ cấp, quản lý cho thuê hoặc đặt lịch xem nhà thực tế tại TP.HCM.',
+      lineBtn: 'Kết bạn LINE chính thức',
+      copyLineId: 'Sao chép ID: @gsproperty',
+      copiedLineId: 'Đã sao chép LINE ID: @gsproperty',
+      callBtn: 'Gọi điện tư vấn',
+      officeTitle: 'Địa chỉ văn phòng',
+      navOffice: 'Chỉ đường Google đến văn phòng',
+      grabOffice: 'Đặt xe Grab đến văn phòng',
+      pwaTitle: 'Thêm "Giang Sơn" vào màn hình chính',
+      pwaDesc: 'Sử dụng tiện lợi như ứng dụng riêng: tra cứu bản đồ dự án, tỷ giá và tính ROI mọi lúc!',
+      pwaInstallBtn: 'Cài đặt lên màn hình điện thoại',
+      pwaAlreadyInstalled: 'Ứng dụng Giang Sơn đã được cài đặt trên điện thoại của bạn!',
+      pwaLineWarnTitle: 'Vui lòng mở bằng Safari hoặc Chrome trước',
+      pwaLineWarnBody: 'Bạn đang mở trong trình duyệt nội bộ của LINE. Hãy nhấn nút "⋯" → chọn "Mở bằng trình duyệt mặc định" (Safari / Chrome), sau đó nhấn lại nút cài đặt!',
+      pwaIosGuideTitle: 'Thêm vào màn hình chính iPhone (3 bước)',
+      pwaIosGuideBody: 'Trên trình duyệt Safari:<br><br>1️⃣ Nhấn biểu tượng <b>Chia sẻ (ô vuông có mũi tên lên ⬆️)</b> ở giữa cạnh dưới<br>2️⃣ Cuộn xuống chọn <b>"Thêm vào MH chính"</b><br>3️⃣ Nhấn <b>"Thêm"</b> ở góc trên bên phải!',
+      pwaAndroidGuideTitle: 'Thêm vào màn hình chính Android (3 bước)',
+      pwaAndroidGuideBody: 'Trên trình duyệt Chrome:<br><br>1️⃣ Nhấn biểu tượng <b>"⋮"</b> ở góc trên bên phải<br>2️⃣ Chọn <b>"Thêm vào màn hình chính"</b> hoặc <b>"Cài đặt ứng dụng"</b><br>3️⃣ Xác nhận để hoàn tất!',
+      pwaGuideClose: 'Đã hiểu',
+      iosStepsTitle: 'Hướng dẫn trên iPhone (Safari)',
+      iosSteps: [
+        'Mở trang web này bằng trình duyệt Safari.',
+        'Nhấn biểu tượng Chia sẻ ở giữa cạnh dưới màn hình.',
+        'Chọn "Thêm vào MH chính" rồi nhấn "Thêm" ở góc phải.'
+      ],
+      androidStepsTitle: 'Hướng dẫn trên Android (Chrome)',
+      androidSteps: [
+        'Mở trang web này bằng trình duyệt Chrome.',
+        'Nhấn biểu tượng "⋮" ở góc trên bên phải, chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".',
+        'Xác nhận để thêm biểu tượng "越南江山" ra màn hình chính.'
+      ],
+      shareTitle: 'Chia sẻ cho khách hàng qua LINE',
+      shareDesc: 'Liên kết đã gắn tham số mở trình duyệt ngoài để định vị GPS và thêm vào màn hình mượt mà hơn.',
+      copyShareBtn: 'Sao chép liên kết LINE',
+      copiedShare: 'Đã sao chép liên kết chia sẻ LINE!'
     }
   }
 };

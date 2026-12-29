@@ -17,7 +17,13 @@
 
   // 應用程式狀態
   const state = {
-    lang: localStorage.getItem('gs_lang') || 'tw',
+    lang: (function () {
+      try {
+        const ql = new URLSearchParams(window.location.search).get('lang');
+        if (ql && ['tw', 'cn', 'en', 'vi'].includes(ql)) return ql;
+      } catch (_) {}
+      return localStorage.getItem('gs_lang') || 'tw';
+    })(),
     activeTab: 'map',
     search: '',
     cityId: 'all',
@@ -80,6 +86,7 @@
   function Ltext(obj) {
     if (!obj) return '';
     if (typeof obj === 'string') return obj;
+    if (state.lang === 'vi') return obj.vi || obj.en || obj.tw || '';
     return obj[state.lang] || obj.tw || obj.en || '';
   }
 
@@ -135,6 +142,9 @@
   }
 
   function formatVndShort(vnd) {
+    if (state.lang === 'vi') {
+      return `${Math.round(vnd / 1e6)} triệu`;
+    }
     if (state.lang === 'en') {
       return `${Math.round(vnd / 1e6)}M VND`;
     }
@@ -185,7 +195,10 @@
   }
 
   function applyLanguage() {
-    document.documentElement.lang = state.lang === 'en' ? 'en' : state.lang === 'cn' ? 'zh-Hans' : 'zh-Hant';
+    document.documentElement.lang =
+      state.lang === 'en' ? 'en' :
+      state.lang === 'vi' ? 'vi' :
+      state.lang === 'cn' ? 'zh-Hans' : 'zh-Hant';
     document.title = t('appTitle');
 
     $('#brand-name').textContent = Ltext(DATA.brand.name);
@@ -450,7 +463,8 @@
 
       const shortTag = ring.id === 'ring2' ? '二環線' : ring.id === 'ring3' ? '三環線' : '四環線';
       const shortTagEn = ring.id === 'ring2' ? 'Ring 2' : ring.id === 'ring3' ? 'Ring 3' : 'Ring 4';
-      const tagText = state.lang === 'en' ? shortTagEn : (state.lang === 'cn' ? shortTag.replace('環', '环').replace('線', '线') : shortTag);
+      const shortTagVi = ring.id === 'ring2' ? 'Vành đai 2' : ring.id === 'ring3' ? 'Vành đai 3' : 'Vành đai 4';
+      const tagText = state.lang === 'vi' ? shortTagVi : (state.lang === 'en' ? shortTagEn : (state.lang === 'cn' ? shortTag.replace('環', '环').replace('線', '线') : shortTag));
       (ring.badges || []).forEach((pt) => {
         const badgeIcon = L.divIcon({
           className: 'route-badge-wrap',
@@ -509,14 +523,14 @@
       const badgePt = lineObj.badgeAt || (lineObj.stations && lineObj.stations[Math.floor(lineObj.stations.length / 2)] ? [lineObj.stations[Math.floor(lineObj.stations.length / 2)].lat, lineObj.stations[Math.floor(lineObj.stations.length / 2)].lng] : null);
       if (badgePt) {
         const shortLbl = lineObj.id === 'metro1'
-          ? (state.lang === 'en' ? 'Metro 1' : (state.lang === 'cn' ? '捷运1号线' : '捷運1號線'))
+          ? (state.lang === 'vi' ? 'Metro số 1' : state.lang === 'en' ? 'Metro 1' : (state.lang === 'cn' ? '捷运1号线' : '捷運1號線'))
           : lineObj.id === 'metro2'
-            ? (state.lang === 'en' ? 'Metro 2' : (state.lang === 'cn' ? '捷运2号线' : '捷運2號線'))
+            ? (state.lang === 'vi' ? 'Metro số 2' : state.lang === 'en' ? 'Metro 2' : (state.lang === 'cn' ? '捷运2号线' : '捷運2號線'))
             : lineObj.id === 'metro4'
-              ? (state.lang === 'en' ? 'Metro 4' : (state.lang === 'cn' ? '捷运4号线' : '捷運4號線'))
+              ? (state.lang === 'vi' ? 'Metro số 4' : state.lang === 'en' ? 'Metro 4' : (state.lang === 'cn' ? '捷运4号线' : '捷運4號線'))
               : lineObj.id === 'cangio-hsr'
-                ? (state.lang === 'en' ? 'Can Gio HSR' : (state.lang === 'cn' ? '槟城-芹蒢高铁' : '檳城-芹蒢高鐵'))
-                : (state.lang === 'en' ? 'Airport Rail' : (state.lang === 'cn' ? '守添-隆城机场捷运' : '守添-隆城機場捷運'));
+                ? (state.lang === 'vi' ? 'ĐSCT Cần Giờ' : state.lang === 'en' ? 'Can Gio HSR' : (state.lang === 'cn' ? '槟城-芹蒢高铁' : '檳城-芹蒢高鐵'))
+                : (state.lang === 'vi' ? 'Metro Sân bay' : state.lang === 'en' ? 'Airport Rail' : (state.lang === 'cn' ? '守添-隆城机场捷运' : '守添-隆城機場捷運'));
         const badgeIcon = L.divIcon({
           className: 'route-badge-wrap',
           html: `<span class="route-badge" style="--rc:${lineObj.color}">${shortLbl}</span>`,
@@ -812,11 +826,11 @@
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=32`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=33`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
-        const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
-        const tags = (p.tags[state.lang] || p.tags.tw || []).slice(0, 3);
+        const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'vi' ? '✨ Chi tiết' : state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
+        const tags = (p.tags[state.lang] || (state.lang === 'vi' ? p.tags.en : null) || p.tags.tw || []).slice(0, 3);
 
         return `
           <button type="button" class="project-card ${p.isFlagship ? 'is-flagship' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}" data-id="${p.id}">
@@ -871,7 +885,7 @@
         peekEl.hidden = true;
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=32`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=33`;
         peekEl.hidden = false;
         peekEl.innerHTML = `
           <img src="${cover}" alt="${Ltext(target.name)}">
@@ -895,7 +909,7 @@
     if (!list || list.length === 0) return;
 
     const zoom = map.getZoom();
-    const unitWord = state.lang === 'en' ? '' : (state.lang === 'cn' ? '案' : '案');
+    const unitWord = (state.lang === 'en' || state.lang === 'vi') ? '' : '案';
 
     const addSinglePin = (p, compact) => {
       const pinText = p.pinLabel ? Ltext(p.pinLabel) : `🏢 ${Ltext(p.name).split('–')[0].trim()}`;
@@ -947,7 +961,7 @@
           const distArr = Array.from(distSet);
           const singleDist = distArr.length === 1 ? distArr[0] : '';
           const sizeCls = group.length >= 20 ? 'is-lg' : (group.length >= 8 ? 'is-md' : 'is-sm');
-          const subTxt = singleDist || (state.lang === 'en' ? 'condos' : '案');
+          const subTxt = singleDist || (state.lang === 'vi' ? 'dự án' : state.lang === 'en' ? 'projects' : '案');
           const icon = L.divIcon({
             className: 'gs-cluster-wrap',
             html: `<div class="gs-cluster-ball ${sizeCls}" title="${group.map((x) => Ltext(x.name)).join(' / ')}"><strong>${group.length}</strong><span>${subTxt}</span></div>`,
@@ -1078,10 +1092,10 @@
   function openEmbeddedBrochure(p, url) {
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.add('modal-sheet-embed');
-    const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
-    const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
+    const backLabel = state.lang === 'vi' ? 'Bản đồ' : state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
+    const roiLabel = state.lang === 'vi' ? 'Tính ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&v=31`;
+    const safeUrl = `${baseEmbed}&v=33`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1125,7 +1139,7 @@
 
     // 以目前匯率換算參考最低總價
     const usdMin = p.totalPriceMinVnd / state.rates.VND;
-    const approxText = state.lang === 'en'
+    const approxText = (state.lang === 'en' || state.lang === 'vi')
       ? t('map.approxConvert', {
           twd: ((usdMin * state.rates.TWD) / 1e6).toFixed(2),
           usd: Math.round(usdMin / 1000).toLocaleString()
@@ -1135,9 +1149,9 @@
           usd: (usdMin / 10000).toFixed(1)
         });
 
-    const tags = p.tags[state.lang] || p.tags.tw || [];
+    const tags = p.tags[state.lang] || (state.lang === 'vi' ? p.tags.en : null) || p.tags.tw || [];
 
-    const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
+    const backLabel = state.lang === 'vi' ? 'Bản đồ' : state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
         <button type="button" id="modal-back-btn" class="modal-back-btn">‹ ${backLabel}</button>
@@ -1388,12 +1402,12 @@
   function formatReadableUnit(code, amount) {
     if (!isFinite(amount) || amount <= 0) return '';
     if (code === 'VND') {
-      if (state.lang === 'en') {
+      if (state.lang === 'en' || state.lang === 'vi') {
         return t('rate.readableVnd', { n: (amount / 1e9).toFixed(2) });
       }
       return t('rate.readableVnd', { n: (amount / 1e8).toFixed(2) });
     }
-    if (state.lang !== 'en' && amount >= 10000) {
+    if (state.lang !== 'en' && state.lang !== 'vi' && amount >= 10000) {
       return `${t('rate.readableWan', { n: (amount / 10000).toFixed(1) })} ${t(`rate.currencies.${code}.name`)}`;
     }
     return '';
@@ -1518,10 +1532,14 @@
     const container = $('#roi-project-presets');
     if (!container) return;
 
-    const searchPlaceholder = state.lang === 'en'
+    const searchPlaceholder = state.lang === 'vi'
+      ? 'Tìm nhanh tên dự án hoặc quận (VD: Midtown, Eaton)…'
+      : state.lang === 'en'
       ? 'Search project name or district...'
       : (state.lang === 'cn' ? '输入关键字快速筛选建案（如 Midtown、Eaton）' : '輸入關鍵字快速篩選建案（如 Midtown、Eaton）');
-    const selectPlaceholder = state.lang === 'en'
+    const selectPlaceholder = state.lang === 'vi'
+      ? `— Chọn dự án để áp dụng (${DATA.projects.length} dự án) —`
+      : state.lang === 'en'
       ? `— Select from ${DATA.projects.length} projects —`
       : (state.lang === 'cn' ? `— 请选择要套用的建案（共 ${DATA.projects.length} 案）—` : `— 請選擇要套用的建案（共 ${DATA.projects.length} 案）—`);
 
@@ -1559,7 +1577,9 @@
       byDist.forEach((items, dist) => {
         html += `<optgroup label="📍 ${dist}（${items.length}）">`;
         items.forEach((p) => {
-          const priceShort = state.lang === 'en'
+          const priceShort = state.lang === 'vi'
+            ? `${Math.round(p.unitPriceVnd / 1e6)} tr/m²`
+            : state.lang === 'en'
             ? `${Math.round(p.unitPriceVnd / 1e6)}M/㎡`
             : `${Math.round(p.unitPriceVnd / 1e4)}${state.lang === 'cn' ? '万' : '萬'}/㎡`;
           html += `<option value="${p.id}">${Ltext(p.name)}（${priceShort}）</option>`;
@@ -1607,8 +1627,10 @@
     const totalTwdWan = (totalUsd * state.rates.TWD) / 10000;
     const totalCnyWan = (totalUsd * state.rates.CNY) / 10000;
     const wanChar = state.lang === 'cn' ? '万' : '萬';
-    const pingChar = state.lang === 'en' ? 'ping' : '坪';
-    $('#roi-price-fx').textContent = state.lang === 'en'
+    const pingChar = state.lang === 'vi' ? 'bình' : state.lang === 'en' ? 'ping' : '坪';
+    $('#roi-price-fx').textContent = state.lang === 'vi'
+      ? `= ${Number((totalVnd / 1e9).toFixed(2))} Tỷ VNĐ ｜ ≈ US$ ${Math.round(totalUsd).toLocaleString()} ｜ NT$ ${(totalTwdWan / 100).toFixed(2)}M`
+      : state.lang === 'en'
       ? `≈ US$ ${Math.round(totalUsd).toLocaleString()} | NT$ ${(totalTwdWan / 100).toFixed(2)}M | ¥ ${(totalCnyWan / 100).toFixed(2)}M`
       : `≈ NT$ ${Math.round(totalTwdWan).toLocaleString()} ${wanChar} ｜ ¥ ${Math.round(totalCnyWan).toLocaleString()} ${wanChar} ｜ US$ ${Math.round(totalUsd).toLocaleString()}`;
 
@@ -1632,19 +1654,25 @@
 
     const annualNetTwdWan = ((annualNetVnd / state.rates.VND) * state.rates.TWD) / 10000;
     const annualNetUsd = annualNetVnd / state.rates.VND;
-    $('#res-annual-net').textContent = state.lang === 'en'
+    $('#res-annual-net').textContent = state.lang === 'vi'
+      ? `${Number((annualNetVnd / 1e6).toFixed(1))} Triệu VNĐ (≈ $${Math.round(annualNetUsd).toLocaleString()})`
+      : state.lang === 'en'
       ? `${Number((annualNetVnd / 1e9).toFixed(2))}B VND (≈ $${Math.round(annualNetUsd).toLocaleString()})`
       : `${Number((annualNetVnd / 1e8).toFixed(2))} ${t('roi.billionVnd')}（≈ NT$${Number(annualNetTwdWan.toFixed(1))}${wanChar} / $${Math.round(annualNetUsd).toLocaleString()}）`;
     $('#res-payback').textContent = payback > 0 ? `${Number(payback.toFixed(1))} ${t('roi.yearsUnit')}` : '-';
-    $('#res-unit-sqm').textContent = `${Math.round(pricePerSqmVnd / 1e4)} ${t('roi.millionVnd')} / ㎡`;
-    $('#res-unit-ping').textContent = state.lang === 'en'
+    $('#res-unit-sqm').textContent = state.lang === 'vi'
+      ? `${Math.round(pricePerSqmVnd / 1e6)} Triệu VNĐ / m²`
+      : `${Math.round(pricePerSqmVnd / 1e4)} ${t('roi.millionVnd')} / ㎡`;
+    $('#res-unit-ping').textContent = (state.lang === 'en' || state.lang === 'vi')
       ? `≈ NT$ ${Math.round(pricePerPingTwdWan * 10000).toLocaleString()} / ${pingChar}`
       : `≈ NT$ ${Number(pricePerPingTwdWan.toFixed(1))} ${t('roi.wanTwd')} / ${pingChar}`;
 
     const cfTwd = ((monthlyNetCashflowVnd / state.rates.VND) * state.rates.TWD);
     const cfUsd = monthlyNetCashflowVnd / state.rates.VND;
     const cfWan = Math.round(monthlyNetCashflowVnd / 1e4);
-    $('#res-cashflow').textContent = state.lang === 'en'
+    $('#res-cashflow').textContent = state.lang === 'vi'
+      ? `${Number((monthlyNetCashflowVnd / 1e6).toFixed(1))} Triệu VNĐ (≈ $${Math.round(cfUsd).toLocaleString()})`
+      : state.lang === 'en'
       ? `${cfWan.toLocaleString()} ${t('roi.millionVnd')} (≈ $${Math.round(cfUsd).toLocaleString()})`
       : `${cfWan} ${t('roi.millionVnd')}（≈ NT$${Math.round(cfTwd).toLocaleString()}）`;
   }
@@ -1678,20 +1706,23 @@
       cover: './assets/ebooks/cover-guide-2026.jpg',
       miniTag: '2026–2027 旗艦版',
       miniTitle: '胡志明市置產<br>入門完全指南',
-      title: {
+        title: {
         tw: '胡志明市置產入門完全指南 2026–2027',
         cn: '胡志明市置产入门完全指南 2026–2027',
-        en: 'Ho Chi Minh City Property Guide 2026–2027 (ZH)'
+        en: 'Ho Chi Minh City Property Guide 2026–2027 (ZH)',
+        vi: 'Cẩm Nang Đầu Tư BĐS TP.HCM 2026–2027 (Bản Hoa)'
       },
       pills: {
         tw: ['10 大章節＋詞彙表', '約 15–20 分鐘', '免費全文'],
         cn: ['10 大章节＋词汇表', '约 15–20 分钟', '免费全文'],
-        en: ['10 Chapters + Glossary', '15–20 min read', 'Free']
+        en: ['10 Chapters + Glossary', '15–20 min read', 'Free'],
+        vi: ['10 Chương + Thuật ngữ', '15–20 phút đọc', 'Miễn phí']
       },
       desc: {
         tw: '涵蓋胡志明六大板塊單價圖表、外國人 30% 配額、資金合規匯出入、真實淨投報公式與買房實戰 8 步驟。',
         cn: '涵盖胡志明六大板块单价图表、外国人 30% 配额、资金合规汇出入、真实净投报公式与买房实战 8 步骤。',
-        en: 'Full market breakdown across 6 core HCMC districts, foreign quota rules, net ROI formula, and 8 buying steps.'
+        en: 'Full market breakdown across 6 core HCMC districts, foreign quota rules, net ROI formula, and 8 buying steps.',
+        vi: 'Phân tích mặt bằng giá 6 khu vực trọng điểm TP.HCM, hạn mức 30%, công thức tính ROI ròng và quy trình mua nhà 8 bước.'
       }
     },
     {
@@ -1703,17 +1734,20 @@
       title: {
         tw: '越南置產稅費、法規與合規避坑手冊',
         cn: '越南置产税费、法规与合规避坑手册',
-        en: 'Vietnam Property Tax & Legal Handbook (ZH)'
+        en: 'Vietnam Property Tax & Legal Handbook (ZH)',
+        vi: 'Sổ Tay Thuế, Pháp Lý & Phòng Tránh Rủi Ro BĐS (Bản Hoa)'
       },
       pills: {
         tw: ['9 大圖卡章節', '約 8–10 分鐘', '速讀必備'],
         cn: ['9 大图卡章节', '约 8–10 分钟', '速读必备'],
-        en: ['9 Visual Chapters', '8–10 min read', 'Quick Read']
+        en: ['9 Visual Chapters', '8–10 min read', 'Quick Read'],
+        vi: ['9 Chương trực quan', '8–10 phút đọc', 'Đọc nhanh']
       },
       desc: {
         tw: '10 分鐘秒懂 30% 配額圖解、全週期稅費表、銀行水單生命線、嚴防人頭借名紅線與粉紅書 4 項盡調清單。',
         cn: '10 分钟秒懂 30% 配额图解、全周期税费表、银行水单生命线、严防人头借名红线与粉红书 4 项尽调清单。',
-        en: 'Visual quick-reference covering 30% foreign quota, full tax schedule, remittance rules, and Pink Book due diligence.'
+        en: 'Visual quick-reference covering 30% foreign quota, full tax schedule, remittance rules, and Pink Book due diligence.',
+        vi: 'Tóm tắt trực quan hạn mức 30% người nước ngoài, biểu thuế trọn vòng đời, quy chuẩn chuyển tiền ngân hàng và 4 bước kiểm tra Sổ Hồng.'
       }
     }
   ];
@@ -1724,8 +1758,8 @@
     const backLabel = t('guide.ebookBackBtn') || '返回買房須知';
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
-    const embedUrl = `${eb.url}?embed=1&v=31${cleanHash}`;
-    const standaloneUrl = `${eb.url}?openExternalBrowser=1&v=31${cleanHash}`;
+    const embedUrl = `${eb.url}?embed=1&v=33${cleanHash}`;
+    const standaloneUrl = `${eb.url}?openExternalBrowser=1&v=33${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜越南江山不動產`;
 
     $('#modal-body').innerHTML = `
@@ -1746,11 +1780,11 @@
     const shelfEl = $('#ebooks-shelf');
     if (shelfEl) {
       shelfEl.innerHTML = GS_EBOOKS.map((eb) => {
-        const pills = eb.pills[state.lang] || eb.pills.tw;
+        const pills = eb.pills[state.lang] || (state.lang === 'vi' ? eb.pills.en : null) || eb.pills.tw;
         return `
           <article class="ebook-shelf-card">
             <div class="ebook-mini-cover" data-open-ebook="${eb.id}" role="button" tabindex="0" aria-label="${Ltext(eb.title)}">
-              <img src="${eb.cover}?v=32" alt="${Ltext(eb.title)}" loading="lazy">
+              <img src="${eb.cover}?v=33" alt="${Ltext(eb.title)}" loading="lazy">
               <div class="ebook-mini-overlay">
                 <span class="ebook-mini-tag">${eb.miniTag}</span>
                 <div class="ebook-mini-title">${eb.miniTitle}</div>
@@ -1861,9 +1895,9 @@
         ` : ''}
       `;
 
-      // 更新英文 / 簡體版的快答標籤文字
+      // 更新英文 / 簡體 / 越南文版的快答標籤文字
       if (state.lang !== 'tw') {
-        const prefix = state.lang === 'en' ? '💡 Quick Answer: ' : '💡 重点快答：';
+        const prefix = state.lang === 'vi' ? '💡 Giải đáp nhanh: ' : state.lang === 'en' ? '💡 Quick Answer: ' : '💡 重点快答：';
         accEl.querySelectorAll('.faq-answer-lead strong').forEach((el) => { el.textContent = prefix; });
       }
 
@@ -1912,7 +1946,7 @@
         <div class="about-story-grid">
           <article class="about-story-card">
             <div class="about-story-media">
-              <img src="./assets/about/office-story.jpg?v=32" alt="${a.originTitle}" loading="lazy">
+              <img src="./assets/about/office-story.jpg?v=33" alt="${a.originTitle}" loading="lazy">
             </div>
             <div class="about-story-body">
               <span class="about-kicker">OUR ORIGIN</span>

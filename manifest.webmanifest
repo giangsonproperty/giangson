@@ -1,7 +1,7 @@
 {
-  "name": "越南江山不動產｜精選公寓地圖",
+  "name": "越南江山不動產｜精選項目地圖",
   "short_name": "越南江山",
-  "description": "越南江山不動產（Giang Son Property）精選公寓地圖、匯率換算、房價與租金投報試算、越南買房稅費與法規指南。",
+  "description": "越南江山不動產（Giang Son Property）精選項目地圖、匯率換算、房價與租金投報試算、越南買房稅費與法規指南。",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
