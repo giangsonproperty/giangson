@@ -114,7 +114,7 @@
     // 5. 複製 LINE 分享連結
     document.querySelectorAll('.js-share-ebook').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cleanUrl = window.location.origin + window.location.pathname + '?openExternalBrowser=1&v=29';
+        const cleanUrl = window.location.origin + window.location.pathname + '?openExternalBrowser=1&v=30';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(cleanUrl).then(() => showToast('已複製電子書專屬分享連結，可直接貼到 LINE！'));
         } else {
@@ -162,7 +162,7 @@
       document.querySelectorAll('a[href$=".html"]').forEach((a) => {
         const href = a.getAttribute('href') || '';
         if (href.startsWith('./') && !href.includes('embed=1')) {
-          a.setAttribute('href', `${href}?embed=1&v=29`);
+          a.setAttribute('href', `${href}?embed=1&v=30`);
         }
       });
     }

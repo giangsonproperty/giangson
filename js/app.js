@@ -812,7 +812,7 @@
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=29`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=30`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
@@ -871,7 +871,7 @@
         peekEl.hidden = true;
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=29`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=30`;
         peekEl.hidden = false;
         peekEl.innerHTML = `
           <img src="${cover}" alt="${Ltext(target.name)}">
@@ -1081,7 +1081,7 @@
     const backLabel = state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&v=29`;
+    const safeUrl = `${baseEmbed}&v=30`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1718,13 +1718,14 @@
     }
   ];
 
-  function openEbookModal(eb) {
+  function openEbookModal(eb, hash = '') {
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.add('modal-sheet-embed');
     const backLabel = t('guide.ebookBackBtn') || '返回買房須知';
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
-    const embedUrl = `${eb.url}?embed=1&v=29`;
-    const standaloneUrl = `${eb.url}?openExternalBrowser=1&v=29`;
+    const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
+    const embedUrl = `${eb.url}?embed=1&v=30${cleanHash}`;
+    const standaloneUrl = `${eb.url}?openExternalBrowser=1&v=30${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜越南江山不動產`;
 
     $('#modal-body').innerHTML = `
@@ -1749,7 +1750,7 @@
         return `
           <article class="ebook-shelf-card">
             <div class="ebook-mini-cover" data-open-ebook="${eb.id}" role="button" tabindex="0" aria-label="${Ltext(eb.title)}">
-              <img src="${eb.cover}?v=29" alt="${Ltext(eb.title)}" loading="lazy">
+              <img src="${eb.cover}?v=30" alt="${Ltext(eb.title)}" loading="lazy">
               <div class="ebook-mini-overlay">
                 <span class="ebook-mini-tag">${eb.miniTag}</span>
                 <div class="ebook-mini-title">${eb.miniTitle}</div>
@@ -1784,7 +1785,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${eb.url.replace(/^\.\//, '')}?openExternalBrowser=1&v=29`;
+          const shareUrl = `${cleanBase}${eb.url.replace(/^\.\//, '')}?openExternalBrowser=1&v=30`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
@@ -1814,18 +1815,65 @@
       });
     });
 
-    // 外國人買房核心攻略手風琴
+    // 買家最常問 6 大快問快答 FAQ ＋ 導讀電子書
     const items = t('guide.items') || [];
-    $('#guide-accordion').innerHTML = items.map((item, idx) => `
-      <details class="accordion-item" ${idx === 0 ? 'open' : ''}>
-        <summary><span>${item.icon} ${item.title}</span></summary>
-        <div class="accordion-body">
-          <ul>
-            ${item.bullets.map((b) => `<li>${b}</li>`).join('')}
-          </ul>
-        </div>
-      </details>
-    `).join('');
+    const faqSub = t('guide.faqSub') || '';
+    const faqCta = t('guide.faqCta') || null;
+    const accEl = $('#guide-accordion');
+    if (accEl) {
+      accEl.innerHTML = `
+        ${faqSub ? `<p class="faq-intro">${faqSub}</p>` : ''}
+        ${items.map((item, idx) => `
+          <details class="accordion-item faq-item" ${idx === 0 ? 'open' : ''}>
+            <summary>
+              <span class="faq-q-wrap">
+                ${item.tag ? `<span class="faq-q-badge">${item.tag}</span>` : ''}
+                <span class="faq-q-title">${item.icon ? `${item.icon} ` : ''}${item.title}</span>
+              </span>
+            </summary>
+            <div class="accordion-body">
+              ${item.lead ? `<p class="faq-answer-lead"><strong>💡 重點快答：</strong>${item.lead}</p>` : ''}
+              <ul>
+                ${(item.bullets || []).map((b) => `<li>${b}</li>`).join('')}
+              </ul>
+              ${item.ebookId ? `
+                <div class="faq-ebook-row">
+                  <button type="button" class="faq-ebook-link" data-open-ebook="${item.ebookId}" data-ebook-hash="${item.ebookHash || ''}">
+                    <span>📖 ${item.ebookLabel}</span>
+                    <span class="faq-ebook-arrow">→</span>
+                  </button>
+                </div>
+              ` : ''}
+            </div>
+          </details>
+        `).join('')}
+        ${faqCta ? `
+          <div class="faq-ebook-banner">
+            <span class="faq-banner-badge">${faqCta.badge}</span>
+            <h4>${faqCta.title}</h4>
+            <p>${faqCta.desc}</p>
+            <div class="faq-banner-actions">
+              <button type="button" class="ebook-btn-read" data-open-ebook="hcmc-guide-2026">${faqCta.btnGuide}</button>
+              <button type="button" class="ebook-btn-read faq-btn-secondary" data-open-ebook="vietnam-tax-legal">${faqCta.btnTax}</button>
+              <a href="${DATA.brand.lineUrl}" target="_blank" rel="noopener" class="faq-btn-line">${faqCta.btnLine}</a>
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      // 更新英文 / 簡體版的快答標籤文字
+      if (state.lang !== 'tw') {
+        const prefix = state.lang === 'en' ? '💡 Quick Answer: ' : '💡 重点快答：';
+        accEl.querySelectorAll('.faq-answer-lead strong').forEach((el) => { el.textContent = prefix; });
+      }
+
+      accEl.querySelectorAll('[data-open-ebook]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const eb = GS_EBOOKS.find((x) => x.id === el.dataset.openEbook);
+          if (eb) openEbookModal(eb, el.dataset.ebookHash || '');
+        });
+      });
+    }
   }
 
   // =========================================================================
@@ -1864,7 +1912,7 @@
         <div class="about-story-grid">
           <article class="about-story-card">
             <div class="about-story-media">
-              <img src="./assets/about/office-story.jpg?v=29" alt="${a.originTitle}" loading="lazy">
+              <img src="./assets/about/office-story.jpg?v=30" alt="${a.originTitle}" loading="lazy">
             </div>
             <div class="about-story-body">
               <span class="about-kicker">OUR ORIGIN</span>

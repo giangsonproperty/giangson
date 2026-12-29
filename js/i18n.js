@@ -190,51 +190,98 @@ window.GS_I18N = {
       ebookOpenNew: '獨立視窗開啟',
       newsHeading: '最新建案動態',
       viewProject: '在地圖中查看',
-      faqHeading: '外國人置產核心攻略',
+      faqHeading: '買家最常問 6 大快問快答（FAQ）',
+      faqSub: '1 分鐘快速釐清最關鍵的置產疑問；每題下方皆可一鍵開啟電子書對應章節深入閱讀。',
       items: [
         {
+          tag: 'Q1',
           icon: '🛂',
-          title: '外國人買房資格與 30% 配額規定',
+          title: '外國人持觀光簽證就能買房嗎？可以買別墅或透天嗎？買房會送居留權嗎？',
+          lead: '持有效護照合法入境即可購買商業住宅公寓；買房不等於取得越南簽證或居留權。',
           bullets: [
-            '資格單純：只要持有效護照合法入境越南（不限商務或旅遊簽證），皆具外國人置產資格。',
-            '外國人配額：每棟住宅公寓大樓，外國人合計可購買上限為該棟總戶數的 30%。',
-            '產權年限：外國人持有產權為 50 年（自核發粉紅書起算），期滿前可依法申請續期；若配偶為越南籍，則可享有與越南公民相同之長期所有權。',
-            '自由處分：持有期間可合法出租、轉售給越南籍或外國買家（轉售給越南人後即恢復長期產權）。'
-          ]
+            '可買物件與年限：每棟合法住宅公寓外國人配額上限 30%，產權 50 年（期滿可申請續期一次，最長 50 年）；與越南公民結婚且在越南居住者可享長期所有權。',
+            '2027 新法紅線：依《2026 年住宅法》（2027/07/01 施行），外國人未來僅限新購公寓，不再開放新購開發商別墅／透天等獨棟住宅（2027/07/01 前已合法持有或簽約者適用過渡條款）；單獨土地與街邊透天一律禁止購買。'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch2',
+          ebookLabel: '導讀電子書：《稅費與合規手冊》第 2–3 章（物件邊界與 30% 配額）'
         },
         {
-          icon: '📋',
-          title: '預售屋標準購屋流程（5 步驟）',
+          tag: 'Q2',
+          icon: '🔄',
+          title: '成屋二手屋可以跟越南屋主買嗎？以後賣房子容易嗎？',
+          lead: '外國人不能直接向越南屋主購買公寓；但日後轉售時，賣給越南人或外國人皆可。',
           bullets: [
-            '1. 挑選建案與戶型：確認外國人配額、景觀、面積（GSA/NSA）與付款方案。',
-            '2. 預約選戶與訂金：支付訂金鎖定戶號並簽署訂購確認書。',
-            '3. 簽訂買賣合約（SPA）：開發商通知簽署正式買賣合約（通常需支付至總價約 10%～30%）。',
-            '4. 依工程進度分期付款：預售屋可按建商工程期程分期繳款，減輕初期資金壓力（交屋前累計通常不超過 70%）。',
-            '5. 驗屋交屋與辦證：建案完工通知驗屋，繳清尾款與 2% 維修基金後領鑰匙，並排程辦理粉紅書（Pink Book）。'
-          ]
+            '成屋關鍵紅線：越南屋主持有的公寓，不論是否已取得粉紅書，外國人都不能直接購買；買成屋必須承接「外國人名額釋出戶」。',
+            '未來轉售彈性：您將房子轉售給越南籍買家，過戶後即自動恢復長期所有權，接手客群較廣；轉售給外國買家則承接剩餘產權年限並可依法申請續期。'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch3',
+          ebookLabel: '導讀電子書：《稅費與合規手冊》第 3 章（30% 配額與二手轉售圖解）'
         },
         {
+          tag: 'Q3',
+          icon: '💳',
+          title: '外國人買房可以貸款嗎？預售屋付款怎麼分期、資金安全嗎？',
+          lead: '實務上外國人皆採全現金購屋；預售屋依工程進度分期繳款，且受法定收款上限保護。',
+          bullets: [
+            '分期減輕壓力：預售屋一般隨施工進度分 2～4 年分期付款，無須一次拿出全部房款。',
+            '法定付款上限（依《2023 年不動產經營法》）：訂金最多 5%；首期含訂金最多 30%；交屋前累計最多 70%（外資建商最多 50%）；領到粉紅書前最多收 95%。'
+          ],
+          ebookId: 'hcmc-guide-2026',
+          ebookHash: '#ch9',
+          ebookLabel: '導讀電子書：《胡志明置產完全指南》第 9 章（買房實戰 8 步驟）'
+        },
+        {
+          tag: 'Q4',
           icon: '💰',
-          title: '越南買房與持有常見稅費一覽',
+          title: '買房、出租與轉售要繳哪些稅費？有高額年度房產稅嗎？',
+          lead: '越南目前無高額年度房屋持有稅，買入、出租與轉售稅率透明單純。',
           bullets: [
-            '增值稅（VAT）：房價的 10%（購屋時通常已內含或依合約條款列示）。',
-            '大樓維修基金（Sinking Fund）：未稅房價的 2%，於交屋時一次性繳交予管委會專戶。',
-            '產權登記費（契稅）：約房價的 0.5%，辦理粉紅書時繳納。',
-            '出租稅費：年租金超過 10 億越盾才課徵，包含增值稅 5%（全額）＋個人所得稅 5%（超額部分）；非稅務居民請向會計師確認。',
-            '未來轉售稅費：轉售合約總價的 2% 個人所得稅（PIT），另加公證手續費。'
-          ]
+            '買入稅費：增值稅（VAT）10%、交屋維修基金（未稅價 2%）、辦證契稅約 0.5%（若報價為未稅價，預算建議多抓約 12%～12.5%）。',
+            '持有與出租：非農業用地使用稅依官方地價表 0.03% 起（一般公寓稅額極低）；年租金超過 10 億越盾才課出租稅：增值稅 5%（全額）＋個人所得稅 5%（超額部分）（非稅務居民請向會計師確認）。',
+            '轉售稅費：按公證合約總價課徵 2% 個人所得稅（PIT），另加公證手續費。'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch5',
+          ebookLabel: '導讀電子書：《稅費與合規手冊》第 5–6 章（全週期稅費與日常成本）'
         },
         {
+          tag: 'Q5',
           icon: '🏦',
-          title: '資金匯款合規與安全提醒',
+          title: '資金要怎麼匯進越南？以後收租或賣房，錢匯得回海外嗎？',
+          lead: '透過正規銀行匯款並留存完整憑證，日後租金與售屋款皆可依法辦理匯出。',
           bullets: [
-            '務必透過銀行正式跨國匯款管道，將購屋款項直接匯入開發商指定帳戶，或先匯入本人於越南開設的合法外幣／越盾帳戶。',
-            '完整保留所有銀行匯款水單、買賣合約（SPA）、發票與完稅證明，作為日後租金或售屋款項合法匯出海外的重要憑證。',
-            '切勿使用來路不明的地下換匯管道支付房款，以免影響未來資金匯回權益。'
-          ]
+            '合規資金路徑：請由本人海外銀行帳戶直匯開發商專戶，或先匯入本人於越南開設之合法銀行帳戶（能否開戶與所需文件依銀行審核為準）。',
+            '必留生命線文件：妥善保存每一筆銀行匯款水單、買賣合約（SPA）、發票與完稅證明；切勿使用地下換匯，以免日後資金無法證明來源而影響匯回權益。'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch4',
+          ebookLabel: '導讀電子書：《稅費與合規手冊》第 4 章（資金進出生命線與開戶）'
+        },
+        {
+          tag: 'Q6',
+          icon: '📕',
+          title: '什麼是「粉紅書」？領證前安全嗎？怎麼避開人頭與爛尾坑？',
+          lead: '粉紅書（Sổ Hồng）即官方所有權狀，由胡志明市農業與環境廳體系核發；下訂前做好盡調最關鍵。',
+          bullets: [
+            '領證前權利保障：預售期依法簽署的正式 SPA（買賣合約）即為權利依據；領證常需 1～3 年以上視建商與審核進度而定，篩選財務穩健的開發商至關重要。',
+            '嚴守避坑紅線：切勿以越南親友名義借名買房、不把無照「合作協議」或「長期租約（LTLA）」當成產權買；簽約前務必核查 1/500 規劃、施工許可、預售許可與 30% 配額。'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch8',
+          ebookLabel: '導讀電子書：《稅費與合規手冊》第 7–8 章（避坑紅線與粉紅書盡調）'
         }
       ],
-      legalNote: '※ 以上法規與稅費整理僅供一般置產觀念參考，越南住宅法及施行細則可能隨政策調整，實際交易細節請諮詢越南江山不動產顧問並以正式合約為準。'
+      faqCta: {
+        badge: '📚 免費電子書深度導讀',
+        title: '想看完整六大板塊行情、稅費試算表與買房檢核清單？',
+        desc: '兩本江山精品電子書皆免費全文線上閱讀，支援字體放大、夜間模式與一鍵存 PDF。',
+        btnGuide: '📖 翻閱《胡志明置產完全指南》',
+        btnTax: '⚖️ 翻閱《稅費與合規避坑手冊》',
+        btnLine: '💬 有個案疑問？直接問 LINE 顧問'
+      },
+      legalNote: '※ 以上法規與稅費口徑依截至 2026 年 12 月之越南住宅法、土地法與實務整理，僅供一般置產觀念參考；法規與銀行審核可能隨政策調整，實際交易與售後代管條件請諮詢越南江山不動產顧問並以正式合約為準。'
     },
     contact: {
       title: '聯絡越南江山不動產',
@@ -462,51 +509,98 @@ window.GS_I18N = {
       ebookOpenNew: '独立窗口打开',
       newsHeading: '最新楼盘动态',
       viewProject: '在地图中查看',
-      faqHeading: '外国人置产核心攻略',
+      faqHeading: '买家最常问 6 大快问快答（FAQ）',
+      faqSub: '1 分钟快速厘清最关键的置产疑问；每题下方皆可一键打开电子书对应章节深入阅读。',
       items: [
         {
+          tag: 'Q1',
           icon: '🛂',
-          title: '外国人买房资格与 30% 配额规定',
+          title: '外国人持观光签证就能买房吗？可以买别墅或独栋吗？买房会送居留权吗？',
+          lead: '持有效护照合法入境即可购买商业住宅公寓；买房不等于取得越南签证或居留权。',
           bullets: [
-            '资格单纯：只要持有效护照合法入境越南（不限商务或旅游签证），皆具外国人置产资格。',
-            '外国人配额：每栋住宅公寓大楼，外国人合计可购买上限为该栋总户数的 30%。',
-            '产权年限：外国人持有产权为 50 年（自核发粉红书起算），期满前可依法申请续期；若配偶为越南籍，则可享有与越南公民相同之长期所有权。',
-            '自由处分：持有期间可合法出租、转售给越南籍或外国买家（转售给越南人后即恢复长期产权）。'
-          ]
+            '可买物件与年限：每栋合法住宅公寓外国人配额上限 30%，产权 50 年（期满可申请续期一次，最长 50 年）；与越南公民结婚且在越南居住者可享长期所有权。',
+            '2027 新法红线：依《2026 年住宅法》（2027/07/01 施行），外国人未来仅限新购公寓，不再开放新购开发商别墅／独栋住宅（2027/07/01 前已合法持有或签约者适用过渡条款）；单独土地与街边独栋一律禁止购买。'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch2',
+          ebookLabel: '导读电子书：《税费与合规手册》第 2–3 章（物件边界与 30% 配额）'
         },
         {
-          icon: '📋',
-          title: '期房标准购房流程（5 步骤）',
+          tag: 'Q2',
+          icon: '🔄',
+          title: '现房二手房可以跟越南业主买吗？以后卖房子容易吗？',
+          lead: '外国人不能直接向越南业主购买公寓；但日后转售时，卖给越南人或外国人皆可。',
           bullets: [
-            '1. 挑选楼盘与户型：确认外国人配额、景观、面积（GSA/NSA）与付款方案。',
-            '2. 预约选房与定金：支付定金锁定房号并签署认购确认书。',
-            '3. 签订买卖合同（SPA）：开发商通知签署正式买卖合同（通常需支付至总价约 10%～30%）。',
-            '4. 按工程进度分期付款：期房可按开发商工程期程分期缴款，减轻初期资金压力（交房前累计通常不超过 70%）。',
-            '5. 验房交房与办证：楼盘完工通知验房，缴清尾款与 2% 维修基金后领钥匙，并排程办理粉红书（Pink Book）。'
-          ]
+            '现房关键红线：越南业主持有的公寓，不论是否已取得粉红书，外国人都不能直接购买；买现房必须承接“外国人名额释出户”。',
+            '未来转售弹性：您将房子转售给越南籍买家，过户后即自动恢复长期所有权，接手客群较广；转售给外国买家则承接剩余产权年限并可依法申请续期。'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch3',
+          ebookLabel: '导读电子书：《税费与合规手册》第 3 章（30% 配额与二手转售图解）'
         },
         {
+          tag: 'Q3',
+          icon: '💳',
+          title: '外国人买房可以贷款吗？期房付款怎么分期、资金安全吗？',
+          lead: '实务上外国人皆采全现金购房；期房按工程进度分期缴款，且受法定收款上限保护。',
+          bullets: [
+            '分期减轻压力：期房一般随施工进度分 2～4 年分期付款，无须一次拿出全部房款。',
+            '法定付款上限（依《2023 年不动产经营法》）：定金最多 5%；首期含定金最多 30%；交房前累计最多 70%（外资开发商最多 50%）；领到粉红书前最多收 95%。'
+          ],
+          ebookId: 'hcmc-guide-2026',
+          ebookHash: '#ch9',
+          ebookLabel: '导读电子书：《胡志明置产完全指南》第 9 章（买房实战 8 步骤）'
+        },
+        {
+          tag: 'Q4',
           icon: '💰',
-          title: '越南买房与持有常见税费一览',
+          title: '买房、出租与转售要缴哪些税费？有高额年度房产税吗？',
+          lead: '越南目前无高额年度房屋持有税，买入、出租与转售税率透明单纯。',
           bullets: [
-            '增值税（VAT）：房价的 10%（购房时通常已内含或依合同条款列示）。',
-            '大楼维修基金（Sinking Fund）：未税房价的 2%，于交房时一次性缴交予管委会专户。',
-            '产权登记费（契税）：约房价的 0.5%，办理粉红书时缴纳。',
-            '出租税费：年租金超过 10 亿越盾才课征，包含增值税 5%（全额）＋个人所得税 5%（超额部分）；非税务居民请向会计师确认。',
-            '未来转售税费：转售合同总价的 2% 个人所得税（PIT），另加公证手续费。'
-          ]
+            '买入税费：增值税（VAT）10%、交房维修基金（未税价 2%）、办证契税约 0.5%（若报价为未税价，预算建议多抓约 12%～12.5%）。',
+            '持有与出租：非农业用地使用税依官方地价表 0.03% 起（一般公寓税额极低）；年租金超过 10 亿越盾才课出租税：增值税 5%（全额）＋个人所得税 5%（超额部分）（非税务居民请向会计师确认）。',
+            '转售税费：按公证合同总价课征 2% 个人所得税（PIT），另加公证手续费。'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch5',
+          ebookLabel: '导读电子书：《税费与合规手册》第 5–6 章（全周期税费与日常成本）'
         },
         {
+          tag: 'Q5',
           icon: '🏦',
-          title: '资金汇款合规与安全提醒',
+          title: '资金要怎么汇进越南？以后收租或卖房，钱汇得回海外吗？',
+          lead: '通过正规银行汇款并留存完整凭证，日后租金与售房款皆可依法办理汇出。',
           bullets: [
-            '务必通过银行正式跨国汇款渠道，将购房款项直接汇入开发商指定账户，或先汇入本人于越南开设的合法外币／越盾账户。',
-            '完整保留所有银行汇款水单、买卖合同（SPA）、发票与完税证明，作为日后租金或售房款项合法汇出海外的重要凭证。',
-            '切勿使用来路不明的地下换汇渠道支付房款，以免影响未来资金汇回权益。'
-          ]
+            '合规资金路径：请由本人海外银行账户直汇开发商专户，或先汇入本人于越南开设之合法银行账户（能否开户与所需文件依银行审核为准）。',
+            '必留生命线文件：妥善保存每一笔银行汇款水单、买卖合同（SPA）、发票与完税证明；切勿使用地下换汇，以免日后资金无法证明来源而影响汇回权益。'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch4',
+          ebookLabel: '导读电子书：《税费与合规手册》第 4 章（资金进出生命线与开户）'
+        },
+        {
+          tag: 'Q6',
+          icon: '📕',
+          title: '什么是“粉红书”？领证前安全吗？怎么避开代持与烂尾坑？',
+          lead: '粉红书（Sổ Hồng）即官方所有权证，由胡志明市农业与环境厅体系核发；下订前做好尽调最关键。',
+          bullets: [
+            '领证前权利保障：预售期依法签署的正式 SPA（买卖合同）即为权利依据；领证常需 1～3 年以上视开发商与审核进度而定，筛选财务稳健的开发商至关重要。',
+            '严守避坑红线：切勿以越南亲友名义借名买房、不把无照“合作协议”或“长期租约（LTLA）”当成产权买；签约前务必核查 1/500 规划、施工许可、预售许可与 30% 配额。'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch8',
+          ebookLabel: '导读电子书：《税费与合规手册》第 7–8 章（避坑红线与粉红书尽调）'
         }
       ],
-      legalNote: '※ 以上法规与税费整理仅供一般置产观念参考，越南住宅法及施行细则可能随政策调整，实际交易细节请咨询越南江山不动产顾问并以正式合同为准。'
+      faqCta: {
+        badge: '📚 免费电子书深度导读',
+        title: '想看完整六大板块行情、税费试算表与买房检核清单？',
+        desc: '两本江山精品电子书皆免费全文在线阅读，支持字体放大、夜间模式与一键存 PDF。',
+        btnGuide: '📖 翻阅《胡志明置产完全指南》',
+        btnTax: '⚖️ 翻阅《税费与合规避坑手册》',
+        btnLine: '💬 有个案疑问？直接问 LINE 顾问'
+      },
+      legalNote: '※ 以上法规与税费口径依截至 2026 年 12 月之越南住宅法、土地法与实务整理，仅供一般置产观念参考；法规与银行审核可能随政策调整，实际交易与售后托管条件请咨询越南江山不动产顾问并以正式合同为准。'
     },
     contact: {
       title: '联系越南江山不动产',
@@ -734,50 +828,98 @@ window.GS_I18N = {
       ebookOpenNew: 'Open Full Tab',
       newsHeading: 'Latest Project Updates',
       viewProject: 'View on Map',
-      faqHeading: 'Foreign Buyer Essentials',
+      faqHeading: 'Top 6 Overseas Buyer FAQs',
+      faqSub: 'Quick answers to the 6 most common buyer questions, with one-click deep links to our free eBook chapters.',
       items: [
         {
+          tag: 'Q1',
           icon: '🛂',
-          title: 'Foreign Buyer Eligibility & 30% Quota',
+          title: 'Can foreigners buy with a tourist visa? Are villas allowed? Does buying grant residency?',
+          lead: 'Any foreigner legally entering Vietnam with a valid passport may buy commercial condos; buying property does not grant a visa or residency.',
           bullets: [
-            'Simple eligibility: Any foreign individual legally entering Vietnam with a valid passport can purchase residential apartments.',
-            '30% Quota: Foreign buyers may own up to 30% of the total units within a single condominium building.',
-            'Tenure: Foreign ownership is 50 years (from Pink Book issuance), renewable under Vietnam housing law; foreigners married to Vietnamese citizens may hold freehold.',
-            'Flexibility: Owners may legally lease or resell units to Vietnamese or foreign buyers.'
-          ]
+            'Condo quota & tenure: Up to 30% foreign ownership per residential apartment building with a 50-year term (renewable once for up to 50 years); foreigners married to Vietnamese citizens living in Vietnam may hold long-term ownership.',
+            '2027 Housing Law update: Under the 2026 Housing Law (effective July 1, 2027), new foreign purchases will be limited to apartments only—new developer villas/landed homes will no longer be open to foreign buyers (existing legal owners/contracts before July 1, 2027 remain protected under transitional rules). Standalone land is strictly prohibited.'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch2',
+          ebookLabel: 'Read eBook: Tax & Legal Handbook Ch. 2–3 (Eligible Properties & 30% Quota)'
         },
         {
-          icon: '📋',
-          title: 'Standard Presale Purchase Steps',
+          tag: 'Q2',
+          icon: '🔄',
+          title: 'Can foreigners buy resale condos from Vietnamese owners? Is reselling easy?',
+          lead: 'Foreigners cannot buy apartments directly from Vietnamese owners; however, you may resell to either Vietnamese or foreign buyers.',
           bullets: [
-            '1. Select Project & Unit: Verify foreign quota, layout (GSA/NSA), view, and payment schedule.',
-            '2. Booking Deposit: Reserve your preferred unit with a booking deposit.',
-            '3. Sign SPA: Execute the official Sale & Purchase Agreement with the developer (typically 10%–30% paid).',
-            '4. Progressive Installments: Pay in stages aligned with construction milestones (typically capped at 70% before handover).',
-            '5. Handover & Pink Book: Inspect unit upon completion, settle balance + 2% sinking fund, receive keys, and apply for the Pink Book.'
-          ]
+            'Resale red line: Regardless of whether a Pink Book has been issued, foreigners cannot directly purchase condos owned by Vietnamese individuals—resale purchases must come from existing foreign-quota units.',
+            'Resale liquidity: Selling to a Vietnamese buyer restores long-term freehold ownership, widening your exit market; selling to a foreign buyer transfers the remaining 50-year tenure (eligible for renewal).'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch3',
+          ebookLabel: 'Read eBook: Tax & Legal Handbook Ch. 3 (30% Quota & Resale Rules)'
         },
         {
+          tag: 'Q3',
+          icon: '💳',
+          title: 'Can foreigners get a mortgage? How do presale installment payments work?',
+          lead: 'Foreign buyers purchase all-cash in practice, while presales split payments across construction milestones under strict statutory caps.',
+          bullets: [
+            'Staged cash flow: Presale apartments typically stretch installments over 2–4 years according to construction milestones.',
+            'Statutory payment caps (2023 Law on Real Estate Business): Deposit max 5%; initial SPA payment (incl. deposit) max 30%; cumulative before handover max 70% (50% for foreign-invested developers); max 95% prior to Pink Book issuance.'
+          ],
+          ebookId: 'hcmc-guide-2026',
+          ebookHash: '#ch9',
+          ebookLabel: 'Read eBook: HCMC Property Guide Ch. 9 (8 Practical Buying Steps)'
+        },
+        {
+          tag: 'Q4',
           icon: '💰',
-          title: 'Key Taxes & Fees Overview',
+          title: 'What taxes & fees apply to buying, renting, and reselling? Is there heavy annual property tax?',
+          lead: 'Vietnam has no heavy annual property tax, and transaction/rental tax rules are transparent.',
           bullets: [
-            'VAT: 10% Value Added Tax on property price.',
-            'Sinking Fund: 2% of pre-tax price, payable once at handover for building maintenance.',
-            'Registration Fee: ~0.5% upon Pink Book title registration.',
-            'Rental Tax: Applies when annual rent exceeds 1B VND — 5% VAT (full amount) + 5% PIT (excess portion); non-residents should consult a tax advisor.',
-            'Resale Tax: 2% Personal Income Tax (PIT) on resale contract value plus notary fees.'
-          ]
+            'Purchase taxes & fees: 10% VAT, 2% Sinking Fund (on pre-tax price, paid at handover), and ~0.5% registration fee upon Pink Book issuance.',
+            'Holding & rental tax: Non-agricultural land use tax starts at 0.03% of the official land tariff (minimal for condos). Rental tax applies only when annual rent exceeds 1B VND: 5% VAT (full amount) + 5% PIT (excess portion); non-tax residents should verify with a CPA.',
+            'Resale tax: 2% Personal Income Tax (PIT) on the notarized resale contract value, plus notary fees.'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch5',
+          ebookLabel: 'Read eBook: Tax & Legal Handbook Ch. 5–6 (Full Tax & Holding Cost Table)'
         },
         {
+          tag: 'Q5',
           icon: '🏦',
-          title: 'Remittance & Fund Repatriation Tips',
+          title: 'How do I remit purchase funds, and can rental or resale proceeds be sent abroad?',
+          lead: 'Use official bank remittance channels and retain full documentation so future rental and resale proceeds can be legally repatriated.',
           bullets: [
-            'Always remit purchase funds through official bank channels directly to the developer account or your own legal bank account in Vietnam.',
-            'Keep all bank remittance slips, SPA, VAT invoices, and tax receipts to ensure smooth legal repatriation of rental income or resale proceeds.'
-          ]
+            'Compliant transfer path: Wire funds from your own overseas bank account directly to the developer account, or via your own legal Vietnam bank account (account opening is subject to bank approval).',
+            'Keep every document: Retain all wire slips, SPA, VAT invoices, and tax receipts. Never use informal or underground money changers, which can block legal fund repatriation.'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch4',
+          ebookLabel: 'Read eBook: Tax & Legal Handbook Ch. 4 (Remittance Lifeline & Banking)'
+        },
+        {
+          tag: 'Q6',
+          icon: '📕',
+          title: 'What is a Pink Book, and how do I avoid nominee or unfinished-project risks?',
+          lead: 'The Pink Book (Sổ Hồng) is the official ownership certificate issued by the HCMC Department of Agriculture and Environment; due diligence before booking is essential.',
+          bullets: [
+            'Before Pink Book issuance: A legally executed SPA protects your buyer rights during construction. Pink Book processing often takes 1–3+ years depending on the developer and authority review, making developer credibility vital.',
+            'Avoid legal red lines: Never buy under a Vietnamese nominee’s name, and do not mistake unlicensed cooperation agreements or Long-Term Lease Agreements (LTLA) for ownership. Verify 1/500 approval, construction permit, sales eligibility, and the 30% quota before signing.'
+          ],
+          ebookId: 'vietnam-tax-legal',
+          ebookHash: '#ch8',
+          ebookLabel: 'Read eBook: Tax & Legal Handbook Ch. 7–8 (Red Lines & Pink Book Checklist)'
         }
       ],
-      legalNote: '※ For general reference only. Regulations may change; consult Giang Son Property advisors and refer to official legal documents.'
+      faqCta: {
+        badge: '📚 Free Full eBook Guides',
+        title: 'Want full district price charts, tax tables, and our due diligence checklist?',
+        desc: 'Both Giang Son digital eBooks are free to read online with dark mode, large text, and one-click PDF export.',
+        btnGuide: '📖 Open HCMC Property Guide',
+        btnTax: '⚖️ Open Tax & Legal Handbook',
+        btnLine: '💬 Specific Case? Ask on LINE'
+      },
+      legalNote: '※ Regulations and tax summaries reflect Vietnam’s housing/land laws and market practice as of Dec 2026 for general reference only. Policies and bank approvals may change; consult Giang Son Property advisors and refer to official contracts.'
     },
     contact: {
       title: 'Contact Giang Son Property',

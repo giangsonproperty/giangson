@@ -3981,8 +3981,8 @@ window.GS_DATA = {
         en: 'Celesta Gold – 5% SPA & 20% Until Handover by Keppel & Nomura'
       },
       desc: {
-        tw: '南西貢阮友壽大道緊鄰富美興 5 分鐘，參考單價約 98M/㎡，快付享 7% 回饋並贈 2 年管理費。',
-        cn: '南西贡阮友寿大道紧邻富美兴 5 分钟，参考单价约 98M/㎡，快付享 7% 回馈并赠 2 年管理费。',
+        tw: '南西貢阮友壽大道緊鄰富美興 5 分鐘，參考單價約 9800 萬越盾/㎡，快付享 7% 回饋並贈 2 年管理費。',
+        cn: '南西贡阮友寿大道紧邻富美兴 5 分钟，参考单价约 9800 万越盾/㎡，快付享 7% 回馈并赠 2 年管理费。',
         en: '5 min from Phu My Hung, 50+ amenities, 98M VND/sqm est., 7% fast-payment rebate.'
       }
     }

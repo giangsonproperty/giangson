@@ -1854,6 +1854,154 @@ input[type="range"] {
   font-size: 0.9rem;
 }
 
+/* ---------- 買家最常問 6 大快問快答 FAQ ＋ 導讀電子書 ---------- */
+.faq-intro {
+  margin: -4px 0 6px;
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+.faq-item[open] {
+  border-color: var(--border-strong);
+  box-shadow: 0 10px 26px rgba(6, 10, 22, 0.34);
+}
+.faq-q-wrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+.faq-q-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--gold-grad);
+  color: #131a31;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  margin-top: 2px;
+}
+.faq-q-title {
+  line-height: 1.48;
+  color: var(--gold-300);
+}
+.faq-answer-lead {
+  margin: 13px 0 0;
+  padding: 10px 13px;
+  border-radius: 10px;
+  background: rgba(223, 197, 123, 0.1);
+  border-left: 3px solid var(--gold-400);
+  color: var(--text-main);
+  font-size: 0.92rem;
+  line-height: 1.62;
+}
+.faq-answer-lead strong {
+  color: var(--gold-300);
+}
+.faq-ebook-row {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(223, 197, 123, 0.22);
+}
+.faq-ebook-link {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(223, 197, 123, 0.08);
+  border: 1px solid rgba(223, 197, 123, 0.32);
+  color: var(--gold-300);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-align: left;
+  line-height: 1.45;
+  transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+.faq-ebook-link:hover {
+  background: rgba(223, 197, 123, 0.16);
+  border-color: var(--gold-300);
+  transform: translateY(-1px);
+}
+.faq-ebook-arrow {
+  flex: none;
+  font-size: 1rem;
+  color: var(--gold-400);
+}
+.faq-ebook-banner {
+  margin-top: 8px;
+  padding: 20px 18px;
+  border-radius: var(--radius);
+  background: linear-gradient(145deg, rgba(34, 46, 86, 0.92), rgba(16, 23, 45, 0.98));
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 12px 28px rgba(5, 9, 20, 0.35);
+}
+.faq-banner-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(223, 197, 123, 0.16);
+  border: 1px solid rgba(223, 197, 123, 0.35);
+  color: var(--gold-300);
+  font-size: 0.74rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.faq-ebook-banner h4 {
+  margin: 0 0 6px;
+  font-family: var(--font-serif);
+  font-size: 1.06rem;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+.faq-ebook-banner p {
+  margin: 0 0 14px;
+  color: var(--text-sub);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.faq-banner-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.faq-banner-actions .ebook-btn-read {
+  padding: 10px 12px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.35;
+}
+.faq-btn-secondary {
+  background: rgba(223, 197, 123, 0.15) !important;
+  border: 1px solid var(--border-strong) !important;
+  color: var(--gold-300) !important;
+}
+.faq-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: rgba(6, 199, 85, 0.16);
+  border: 1px solid rgba(6, 199, 85, 0.48);
+  color: #8bf5b5;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.35;
+}
+.faq-btn-line:hover {
+  background: rgba(6, 199, 85, 0.24);
+}
+
 /* ---------- 分頁 0：關於江山精品專頁 ---------- */
 .about-hero {
   position: relative;
@@ -2668,8 +2816,15 @@ input[type="range"] {
 
 @media (max-width: 860px) {
   .ebooks-shelf { grid-template-columns: 1fr; }
+  .faq-banner-actions { grid-template-columns: 1fr; }
 }
 @media (max-width: 480px) {
+  .faq-item summary { padding: 13px 14px; }
+  .accordion-body { padding: 0 14px 14px 15px; }
+  .faq-q-title { font-size: 0.92rem; }
+  .faq-answer-lead { font-size: 0.86rem; padding: 9px 11px; }
+  .faq-ebook-link { font-size: 0.8rem; padding: 9px 11px; }
+  .faq-ebook-banner { padding: 16px 14px; }
   .ebook-shelf-card {
     grid-template-columns: 96px minmax(0, 1fr);
     gap: 12px;
