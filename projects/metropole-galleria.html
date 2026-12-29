@@ -211,7 +211,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -219,6 +219,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -273,14 +274,14 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房藝術套房（1PN）', area: '50 – 52 ㎡', unitM: 250, minB: 11.5, maxB: 14, rentM: '3200 – 4200 萬越盾', note: '入主 Metropole 最易入手門檻' },
-        { name: '2 房精品戶（2PN）', area: '70 – 77 ㎡', unitM: 260, minB: 17.5, maxB: 22.5, rentM: '4500 – 5800 萬越盾', note: '跨國白領最愛・空置率極低' },
-        { name: '3 房河景戶（3PN）', area: '103 – 111 ㎡', unitM: 285, minB: 28, maxB: 36, rentM: '7000 – 9500 萬越盾', note: '俯瞰巴松橋與西貢河夜景' }
+        { name: '1 房藝術套房（1PN）', area: '50 – 52 ㎡', unitM: 250, minB: 11.5, maxB: 14, rentM: '2900 – 3900 萬越盾', note: '入主 Metropole 最易入手門檻' },
+        { name: '2 房精品戶（2PN）', area: '70 – 77 ㎡', unitM: 260, minB: 17.5, maxB: 22.5, rentM: '4100 – 5600 萬越盾', note: '跨國白領最愛・空置率極低' },
+        { name: '3 房河景戶（3PN）', area: '103 – 111 ㎡', unitM: 285, minB: 28, maxB: 36, rentM: '6000 – 9150 萬越盾', note: '俯瞰巴松橋與西貢河夜景' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 125 億）', b: 12.5, rentM: 36 },
-        { id: '2br', label: '2 房參考（約 195 億）', b: 19.5, rentM: 50 },
-        { id: '3br', label: '3 房河景（約 315 億）', b: 31.5, rentM: 80 }
+        { id: '1br', label: '1 房參考（約 125 億）', b: 12.5, rentM: 34 },
+        { id: '2br', label: '2 房參考（約 195 億）', b: 19.5, rentM: 46.5 },
+        { id: '3br', label: '3 房河景（約 315 億）', b: 31.5, rentM: 75 }
       ];
       let activeCf = '1br';
 

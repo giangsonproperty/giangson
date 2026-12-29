@@ -199,7 +199,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -207,6 +207,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -261,14 +262,14 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房精巧戶（1PN）', area: '53 ㎡', unitM: 52, minB: 2.7, maxB: 3.1, rentM: '900 – 1100 萬越盾', note: '低總價輕鬆收租' },
-        { name: '2 房 2 衛主力（2PN）', area: '66 – 73 ㎡', unitM: 54, minB: 3.5, maxB: 4.3, rentM: '1200 – 1500 萬越盾', note: '最熱銷・自住出租兩相宜' },
-        { name: '3 房河景家庭戶（3PN）', area: '85 – 86 ㎡', unitM: 57, minB: 4.6, maxB: 5.5, rentM: '1600 – 2000 萬越盾', note: '三面採光大河景角間' }
+        { name: '1 房精巧戶（1PN）', area: '53 ㎡', unitM: 52, minB: 2.7, maxB: 3.1, rentM: '950 – 1200 萬越盾', note: '低總價輕鬆收租' },
+        { name: '2 房 2 衛主力（2PN）', area: '66 – 73 ㎡', unitM: 54, minB: 3.5, maxB: 4.3, rentM: '1200 – 1400 萬越盾', note: '最熱銷・自住出租兩相宜' },
+        { name: '3 房河景家庭戶（3PN）', area: '85 – 86 ㎡', unitM: 57, minB: 4.6, maxB: 5.5, rentM: '1700 – 2000 萬越盾', note: '三面採光大河景角間' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 28.5 億）', b: 2.85, rentM: 10 },
+        { id: '1br', label: '1 房參考（約 28.5 億）', b: 2.85, rentM: 10.5 },
         { id: '2br', label: '2 房參考（約 38 億）', b: 3.8, rentM: 13 },
-        { id: '3br', label: '3 房參考（約 50 億）', b: 5, rentM: 18 }
+        { id: '3br', label: '3 房參考（約 50 億）', b: 5, rentM: 18.5 }
       ];
       let activeCf = '1br';
 

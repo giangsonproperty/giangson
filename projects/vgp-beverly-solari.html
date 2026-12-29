@@ -217,6 +217,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p class="rent-market-note" style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -271,15 +272,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: 'Studio 套房', area: '30 – 35 ㎡', unitM: 55, minB: 1.95, maxB: 2.35, rentM: '700 – 900 萬越盾', note: '近商場高顏值套房・年輕租客最愛' },
-        { name: '1 房＋1（1PN+）', area: '46 – 52 ㎡', unitM: 52, minB: 2.45, maxB: 3.05, rentM: '850 – 1150 萬越盾', note: '多一間彈性書房／次臥・超值首選' },
-        { name: '2 房公寓（2PN／2PN+）', area: '59 – 80 ㎡', unitM: 52, minB: 3.15, maxB: 4.3, rentM: '1100 – 1500 萬越盾', note: '面泳池或老鷹廣場・家庭自住主力' },
-        { name: '3 房邊間（3PN）', area: '81 – 108 ㎡', unitM: 54, minB: 4.4, maxB: 5.9, rentM: '1500 – 2100 萬越盾', note: '大尺度角戶・三代同堂首選' }
+        { name: 'Studio 套房', area: '30 – 35 ㎡', unitM: 55, minB: 1.95, maxB: 2.35, rentM: '650 – 750 萬越盾', note: '近商場高顏值套房・年輕租客最愛' },
+        { name: '1 房＋1（1PN+）', area: '46 – 52 ㎡', unitM: 52, minB: 2.45, maxB: 3.05, rentM: '750 – 920 萬越盾', note: '多一間彈性書房／次臥・超值首選' },
+        { name: '2 房公寓（2PN／2PN+）', area: '59 – 80 ㎡', unitM: 52, minB: 3.15, maxB: 4.3, rentM: '980 – 1250 萬越盾', note: '面泳池或老鷹廣場・家庭自住主力' },
+        { name: '3 房邊間（3PN）', area: '81 – 108 ㎡', unitM: 54, minB: 4.4, maxB: 5.9, rentM: '1400 – 1750 萬越盾', note: '大尺度角戶・三代同堂首選' }
       ];
       const CF = [
-        { id: 'studio', label: 'Studio 參考（約 21 億）', b: 2.1, rentM: 8 },
-        { id: '1br', label: '1PN+ 參考（約 27 億）', b: 2.7, rentM: 10 },
-        { id: '2br', label: '2 房參考（約 36 億）', b: 3.6, rentM: 13 }
+        { id: 'studio', label: 'Studio 參考（約 21 億）', b: 2.1, rentM: 7 },
+        { id: '1br', label: '1PN+ 參考（約 27 億）', b: 2.7, rentM: 8.4 },
+        { id: '2br', label: '2 房參考（約 36 億）', b: 3.6, rentM: 10.8 }
       ];
       let activeCf = 'studio';
 

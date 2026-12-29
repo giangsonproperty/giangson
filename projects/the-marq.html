@@ -205,7 +205,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -213,6 +213,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -267,15 +268,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房奢華套房（1PN）', area: '45 – 53 ㎡', unitM: 205, minB: 9.5, maxB: 11.2, rentM: '2800 – 3600 萬越盾', note: '入主香港置地第一郡粉紅書門票' },
+        { name: '1 房奢華套房（1PN）', area: '45 – 53 ㎡', unitM: 205, minB: 9.5, maxB: 11.2, rentM: '2600 – 3600 萬越盾', note: '入主香港置地第一郡粉紅書門票' },
         { name: '2 房精品戶（2PN）', area: '72 – 85 ㎡', unitM: 215, minB: 14.5, maxB: 18, rentM: '4000 – 5200 萬越盾', note: '大理石精裝・外交官與高管熱租' },
-        { name: '3 房私梯豪宅（3PN）', area: '110 – 129 ㎡', unitM: 230, minB: 23, maxB: 31, rentM: '6500 – 8500 萬越盾', note: '附專屬私人電梯或雙層挑高客廳' },
-        { name: '4 房頂規行館（4PN）', area: '144 – 146 ㎡', unitM: 245, minB: 32, maxB: 38, rentM: '8500 – 11500 萬越盾', note: '私人電梯直達・第一郡收藏大戶' }
+        { name: '3 房私梯豪宅（3PN）', area: '110 – 129 ㎡', unitM: 230, minB: 23, maxB: 31, rentM: '6000 – 8600 萬越盾', note: '附專屬私人電梯或雙層挑高客廳' },
+        { name: '4 房頂規行館（4PN）', area: '144 – 146 ㎡', unitM: 245, minB: 32, maxB: 38, rentM: '8600 – 11500 萬越盾', note: '私人電梯直達・第一郡收藏大戶' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 102 億）', b: 10.2, rentM: 32 },
-        { id: '2br', label: '2 房參考（約 160 億）', b: 16, rentM: 46 },
-        { id: '3br', label: '3 房私梯（約 265 億）', b: 26.5, rentM: 74 }
+        { id: '1br', label: '1 房參考（約 102 億）', b: 10.2, rentM: 31 },
+        { id: '2br', label: '2 房參考（約 160 億）', b: 16, rentM: 45 },
+        { id: '3br', label: '3 房私梯（約 265 億）', b: 26.5, rentM: 73 }
       ];
       let activeCf = '1br';
 

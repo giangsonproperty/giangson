@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>二手市場參考單價</small>
-            <strong>約 9200 – 12500 萬越盾 / ㎡</strong>
+            <strong>約 11000 – 13500 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>社區規模與產權</small>
@@ -208,7 +208,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -216,6 +216,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -270,15 +271,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房公寓（1PN）', area: '58 ㎡', unitM: 115, minB: 6.5, maxB: 7.5, rentM: '1800 – 2300 萬越盾', note: '稀有小坪數・收租穩定' },
-        { name: '2 房公寓（2PN）', area: '84 – 88 ㎡', unitM: 106, minB: 8.5, maxB: 9.8, rentM: '2400 – 3000 萬越盾', note: '格局方正雙陽台・自住主力' },
-        { name: '樓中樓 Duplex（Berdaz）', area: '103 ㎡', unitM: 112, minB: 10.8, maxB: 13, rentM: '3000 – 4000 萬越盾', note: '挑高樓中樓明星戶・超搶手' },
-        { name: '3–4 房私梯（Altaz）', area: '133 – 240 ㎡', unitM: 118, minB: 14.5, maxB: 27, rentM: '4500 – 7500 萬越盾', note: '私人電梯直達・河景大平層' }
+        { name: '1 房公寓（1PN）', area: '58 ㎡', unitM: 128, minB: 7.3, maxB: 7.8, rentM: '1950 – 2400 萬越盾', note: '稀有小坪數・收租穩定' },
+        { name: '2 房公寓（2PN）', area: '84 – 88 ㎡', unitM: 120, minB: 9.5, maxB: 11, rentM: '2700 – 3250 萬越盾', note: '格局方正雙陽台・自住主力' },
+        { name: '樓中樓 Duplex（Berdaz）', area: '103 ㎡', unitM: 122, minB: 11.5, maxB: 14, rentM: '3450 – 4300 萬越盾', note: '挑高樓中樓明星戶・超搶手' },
+        { name: '3–4 房私梯（Altaz）', area: '133 – 240 ㎡', unitM: 118, minB: 12.5, maxB: 24, rentM: '4100 – 6500 萬越盾', note: '私人電梯直達・河景大平層' }
       ];
       const CF = [
-        { id: '2br', label: '2 房參考（約 90 億）', b: 9, rentM: 27 },
-        { id: 'dup', label: '樓中樓 Duplex（約 118 億）', b: 11.8, rentM: 35 },
-        { id: '3br', label: '3 房私梯（約 165 億）', b: 16.5, rentM: 48 }
+        { id: '2br', label: '2 房參考（約 102 億）', b: 10.2, rentM: 29.5 },
+        { id: 'dup', label: '樓中樓 Duplex（約 128 億）', b: 12.8, rentM: 39 },
+        { id: '3br', label: '3 房私梯（約 155 億）', b: 15.5, rentM: 50 }
       ];
       let activeCf = '2br';
 

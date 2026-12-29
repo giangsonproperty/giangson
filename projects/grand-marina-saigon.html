@@ -218,6 +218,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p class="rent-market-note" style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -272,15 +273,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: 'Studio / 1 房（Lake／Sea）', area: '45 – 65 ㎡', unitM: 435, minB: 18.5, maxB: 31.5, rentM: '6000 – 9500 萬越盾', note: '萬豪全配精裝・跨國總裁差旅最愛' },
-        { name: '2 房河景豪宅（2PN）', area: '70 – 115 ㎡', unitM: 450, minB: 29, maxB: 52, rentM: '9500 – 15000 萬越盾', note: '主力收藏戶型・盡覽西貢河與巴松橋' },
-        { name: '3 房／Dual Key', area: '125 – 170 ㎡', unitM: 465, minB: 53, maxB: 78, rentM: '16000 – 23000 萬越盾', note: '雙景觀邊間・私密玄關與頂級廚衛' },
+        { name: 'Studio / 1 房（Lake／Sea）', area: '45 – 65 ㎡', unitM: 435, minB: 18.5, maxB: 31.5, rentM: '3800 – 5100 萬越盾', note: '萬豪全配精裝・跨國總裁差旅最愛' },
+        { name: '2 房河景豪宅（2PN）', area: '70 – 115 ㎡', unitM: 450, minB: 29, maxB: 52, rentM: '6000 – 8200 萬越盾', note: '主力收藏戶型・盡覽西貢河與巴松橋' },
+        { name: '3 房／Dual Key', area: '125 – 170 ㎡', unitM: 465, minB: 53, maxB: 78, rentM: '10800 – 16200 萬越盾', note: '雙景觀邊間・私密玄關與頂級廚衛' },
         { name: '頂樓豪宅 Penthouse', area: '250 – 350+ ㎡', unitM: 550, minB: 150, maxB: 180, rentM: '專案評估', note: '越南最頂級傳世資產・限量珍藏' }
       ];
       const CF = [
-        { id: '1br', label: '1 房收藏戶（約 240 億）', b: 24, rentM: 78 },
-        { id: '2br', label: '2 房河景戶（約 380 億）', b: 38, rentM: 120 },
-        { id: '3br', label: '3 房旗艦戶（約 650 億）', b: 65, rentM: 195 }
+        { id: '1br', label: '1 房收藏戶（約 240 億）', b: 24, rentM: 45 },
+        { id: '2br', label: '2 房河景戶（約 380 億）', b: 38, rentM: 70 },
+        { id: '3br', label: '3 房旗艦戶（約 650 億）', b: 65, rentM: 135 }
       ];
       let activeCf = '1br';
 

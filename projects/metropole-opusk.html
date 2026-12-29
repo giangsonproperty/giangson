@@ -206,7 +206,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -214,6 +214,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 預估月租係依周邊同級成屋全套家具（Full nội thất）實查行情推估；買賣報價依現行市場開價與轉讓資訊整理，實際以開發商合約與交屋時市場行情為準。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -268,13 +269,13 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '2 房藝術大戶（2PN）', area: '約 85 – 95 ㎡', unitM: 430, minB: 33, maxB: 43, rentM: '預估 7500 – 9500 萬', note: '純大戶門票・限量珍藏' },
-        { name: '3 房河景大平層（3PN）', area: '約 135 – 160 ㎡', unitM: 450, minB: 58, maxB: 75, rentM: '預估 13000 – 17000 萬', note: '專屬私梯・俯瞰第一郡天際線' },
+        { name: '2 房藝術大戶（2PN）', area: '約 85 – 95 ㎡', unitM: 430, minB: 33, maxB: 43, rentM: '預估 6450 – 8600 萬', note: '純大戶門票・限量珍藏' },
+        { name: '3 房河景大平層（3PN）', area: '約 135 – 160 ㎡', unitM: 450, minB: 58, maxB: 75, rentM: '預估 10800 – 16200 萬', note: '專屬私梯・俯瞰第一郡天際線' },
         { name: '4 房億萬傳世戶（4PN）', area: '約 215 – 230 ㎡', unitM: 500, minB: 105, maxB: 130, rentM: '專案評估', note: '極少量收官層峰行館' }
       ];
       const CF = [
-        { id: '2br', label: '2 房參考（約 380 億）', b: 38, rentM: 85 },
-        { id: '3br', label: '3 房參考（約 660 億）', b: 66, rentM: 150 }
+        { id: '2br', label: '2 房參考（約 380 億）', b: 38, rentM: 75.5 },
+        { id: '3br', label: '3 房參考（約 660 億）', b: 66, rentM: 135 }
       ];
       let activeCf = '2br';
 

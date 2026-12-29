@@ -211,7 +211,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -219,6 +219,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -273,14 +274,14 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房公寓（1PN）', area: '45 – 54 ㎡', unitM: 112, minB: 5.2, maxB: 7.4, rentM: '1600 – 2100 萬越盾', note: '收租神戶・周轉率全草田第一' },
-        { name: '2 房公寓（2PN）', area: '58 – 77 ㎡', unitM: 110, minB: 6.8, maxB: 10.8, rentM: '2000 – 2800 萬越盾', note: '市場成交最大宗・自住收租皆宜' },
-        { name: '3 房景觀戶（3PN）', area: '86 – 148 ㎡', unitM: 112, minB: 9.5, maxB: 18.5, rentM: '3000 – 4500 萬越盾', note: 'T5 棟面河景與寬敞家庭格局' }
+        { name: '1 房公寓（1PN）', area: '45 – 54 ㎡', unitM: 112, minB: 5.2, maxB: 7.4, rentM: '1700 – 2050 萬越盾', note: '收租神戶・周轉率全草田第一' },
+        { name: '2 房公寓（2PN）', area: '58 – 77 ㎡', unitM: 110, minB: 6.8, maxB: 10.8, rentM: '2050 – 2700 萬越盾', note: '市場成交最大宗・自住收租皆宜' },
+        { name: '3 房景觀戶（3PN）', area: '86 – 148 ㎡', unitM: 112, minB: 9.5, maxB: 18.5, rentM: '3000 – 3900 萬越盾', note: 'T5 棟面河景與寬敞家庭格局' }
       ];
       const CF = [
-        { id: '1br', label: '1 房收租（約 60 億）', b: 6, rentM: 18.5 },
-        { id: '2br', label: '2 房主力（約 82 億）', b: 8.2, rentM: 24 },
-        { id: '3br', label: '3 房家庭（約 120 億）', b: 12, rentM: 35 }
+        { id: '1br', label: '1 房收租（約 60 億）', b: 6, rentM: 19 },
+        { id: '2br', label: '2 房主力（約 82 億）', b: 8.2, rentM: 23.5 },
+        { id: '3br', label: '3 房家庭（約 120 億）', b: 12, rentM: 34.5 }
       ];
       let activeCf = '1br';
 

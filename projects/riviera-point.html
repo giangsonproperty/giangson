@@ -198,7 +198,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -206,6 +206,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -260,13 +261,13 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '大 2 房主力戶（2PN）', area: '91 – 105 ㎡', unitM: 72, minB: 5.8, maxB: 7.8, rentM: '2200 – 2800 萬越盾', note: '超大兩房尺度・外派家庭最愛' },
-        { name: '大 3 房河景戶（3PN）', area: '121 – 148 ㎡', unitM: 77, minB: 8.6, maxB: 11.8, rentM: '3000 – 4000 萬越盾', note: '三面採光・家庭長期自住首選' },
-        { name: '樓中樓豪宅（Duplex）', area: '160 – 188 ㎡', unitM: 84, minB: 12.8, maxB: 16.5, rentM: '4500 – 5800 萬越盾', note: '稀有挑高空中別墅格局' }
+        { name: '大 2 房主力戶（2PN）', area: '91 – 105 ㎡', unitM: 72, minB: 5.8, maxB: 7.8, rentM: '2050 – 2700 萬越盾', note: '超大兩房尺度・外派家庭最愛' },
+        { name: '大 3 房河景戶（3PN）', area: '121 – 148 ㎡', unitM: 77, minB: 8.6, maxB: 11.8, rentM: '3250 – 4300 萬越盾', note: '三面採光・家庭長期自住首選' },
+        { name: '樓中樓豪宅（Duplex）', area: '160 – 188 ㎡', unitM: 84, minB: 12.8, maxB: 16.5, rentM: '4550 – 5950 萬越盾', note: '稀有挑高空中別墅格局' }
       ];
       const CF = [
-        { id: '2br', label: '大 2 房參考（約 68 億）', b: 6.8, rentM: 25 },
-        { id: '3br', label: '大 3 房參考（約 100 億）', b: 10, rentM: 35 }
+        { id: '2br', label: '大 2 房參考（約 68 億）', b: 6.8, rentM: 24 },
+        { id: '3br', label: '大 3 房參考（約 100 億）', b: 10, rentM: 38 }
       ];
       let activeCf = '2br';
 

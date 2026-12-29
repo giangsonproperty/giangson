@@ -206,7 +206,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -214,6 +214,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -268,13 +269,13 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '大 2 房（2PN）', area: '98 – 104 ㎡', unitM: 112, minB: 10.5, maxB: 12.5, rentM: '2800 – 3600 萬越盾', note: '超大室內空間・CP 值最高主力戶' },
-        { name: '大 3 房（3PN）', area: '124 – 171 ㎡', unitM: 115, minB: 13, maxB: 19.8, rentM: '3800 – 5500 萬越盾', note: '三代同堂與外籍家庭最愛大三房' },
+        { name: '大 2 房（2PN）', area: '98 – 104 ㎡', unitM: 112, minB: 10.5, maxB: 12.5, rentM: '2700 – 3450 萬越盾', note: '超大室內空間・CP 值最高主力戶' },
+        { name: '大 3 房（3PN）', area: '124 – 171 ㎡', unitM: 115, minB: 13, maxB: 19.8, rentM: '3800 – 5400 萬越盾', note: '三代同堂與外籍家庭最愛大三房' },
         { name: '頂樓豪宅 Penthouse', area: '250+ ㎡', unitM: 125, minB: 26, maxB: 36, rentM: '專案評估', note: '極少量釋出・超大空中露台' }
       ];
       const CF = [
-        { id: '2br', label: '大 2 房（約 112 億）', b: 11.2, rentM: 32 },
-        { id: '3br', label: '大 3 房（約 155 億）', b: 15.5, rentM: 45 }
+        { id: '2br', label: '大 2 房（約 112 億）', b: 11.2, rentM: 30.5 },
+        { id: '3br', label: '大 3 房（約 155 億）', b: 15.5, rentM: 46 }
       ];
       let activeCf = '2br';
 

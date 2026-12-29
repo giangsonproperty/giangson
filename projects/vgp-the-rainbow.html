@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>成屋二手參考單價</small>
-            <strong>約 3800 – 4600 萬越盾 / ㎡</strong>
+            <strong>約 4200 – 5200 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>分區規模與狀態</small>
@@ -218,6 +218,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p class="rent-market-note" style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -272,15 +273,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: 'Studio 套房', area: '28 – 33 ㎡', unitM: 46, minB: 1.45, maxB: 1.75, rentM: '550 – 750 萬越盾', note: '總價最親民・年輕工程師搶租首選' },
-        { name: '1 房＋1 彈性空間（1PN+）', area: '43 – 48 ㎡', unitM: 43, minB: 1.85, maxB: 2.25, rentM: '700 – 900 萬越盾', note: '可規劃書房或小次臥・最高性價比' },
-        { name: '2 房公寓（2PN／2PN+）', area: '59 – 69 ㎡', unitM: 42, minB: 2.35, maxB: 3.1, rentM: '850 – 1200 萬越盾', note: '小家庭自住主力・雙衛浴設計' },
-        { name: '3 房邊間（3PN）', area: '75 – 82 ㎡', unitM: 41, minB: 3.1, maxB: 3.8, rentM: '1150 – 1500 萬越盾', note: '三房稀有親民價・適合親子家庭' }
+        { name: 'Studio 套房', area: '28 – 33 ㎡', unitM: 48, minB: 1.4, maxB: 1.6, rentM: '600 – 700 萬越盾', note: '總價最親民・年輕工程師搶租首選' },
+        { name: '1 房＋1 彈性空間（1PN+）', area: '43 – 48 ㎡', unitM: 46, minB: 1.6, maxB: 1.9, rentM: '700 – 800 萬越盾', note: '可規劃書房或小次臥・最高性價比' },
+        { name: '2 房公寓（2PN／2PN+）', area: '59 – 69 ㎡', unitM: 45, minB: 2.2, maxB: 2.6, rentM: '850 – 1050 萬越盾', note: '小家庭自住主力・雙衛浴設計' },
+        { name: '3 房邊間（3PN）', area: '75 – 82 ㎡', unitM: 42, minB: 2.8, maxB: 3.4, rentM: '1150 – 1350 萬越盾', note: '三房稀有親民價・適合親子家庭' }
       ];
       const CF = [
-        { id: 'studio', label: 'Studio 套房（約 16 億）', b: 1.6, rentM: 6.5 },
-        { id: '1br', label: '1PN+ 熱門戶（約 20.5 億）', b: 2.05, rentM: 8 },
-        { id: '2br', label: '2 房家庭戶（約 27 億）', b: 2.7, rentM: 10.5 }
+        { id: 'studio', label: 'Studio 套房（約 15 億）', b: 1.5, rentM: 6.5 },
+        { id: '1br', label: '1PN+ 熱門戶（約 18 億）', b: 1.8, rentM: 7.5 },
+        { id: '2br', label: '2 房家庭戶（約 24 億）', b: 2.4, rentM: 9.2 }
       ];
       let activeCf = 'studio';
 

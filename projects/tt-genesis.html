@@ -62,7 +62,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>市場公開參考單價（階段參考）</small>
-            <strong>約 6900 萬越盾 / ㎡起</strong>
+            <strong>約 6900 – 8000 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>建築與公設規模</small>
@@ -293,6 +293,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p class="rent-market-note" style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 預估月租係依周邊同級成屋全套家具（Full nội thất）實查行情推估；買賣報價依現行市場開價與轉讓資訊整理，實際以開發商合約與交屋時市場行情為準。</p>
 
       <div class="card">
         <h3 style="margin:0 0 10px;color:var(--gold-200);">🧮 外國人全現金置產・快速租金投報試算</h3>
@@ -350,13 +351,13 @@
       let activeCf = '2br';
 
       const LAYOUTS = [
-        { id: 'studio', label: '套房 Studio（35.24㎡）', img: '../assets/projects/tt-genesis/layout-studio.webp', gsa: '35.24 ㎡', nsa: '31.82 ㎡', count: 'LUCIS 單層 1 戶（稀缺）', price: '約 24 – 27 億越盾', desc: '極致精煉的日式一體化空間規劃，動線流暢並配有獨立洗衣陽台與完整書桌工作區，總價門檻最親民、最受單身白領與小資收租族青睞。' },
-        { id: '1br', label: '1 房 1 衛（52.92㎡）', img: '../assets/projects/tt-genesis/layout-1br.webp', gsa: '52.92 ㎡', nsa: '48.99 ㎡', count: 'LUCIS 單層 2 戶', price: '約 36 – 40 億越盾', desc: '客餐廳與獨立臥室格局方正，雙陽台設計兼顧景觀採光與家務晾曬，適合富美興周邊外派單身主管與新婚夫妻。' },
-        { id: '2br-basic', label: '2 房標準（69.00㎡）', img: '../assets/projects/tt-genesis/layout-2br-basic.webp', gsa: '69.00 ㎡', nsa: '63.42 ㎡', count: 'LUCIS 主力（單層 12 戶）', price: '約 47 – 53 億越盾', desc: '全案最核心主力交易房型！兩房兩衛採客廳居中、主次臥分列兩側的零走道浪費設計，兼具家庭隱私與極佳轉手流動性。' },
-        { id: '2br-corner', label: '2 房邊間（71.92㎡）', img: '../assets/projects/tt-genesis/layout-2br-corner.webp', gsa: '71.92 ㎡', nsa: '66.77 ㎡', count: 'LUCIS 單層 1 戶（限量角戶）', price: '約 50 – 56 億越盾', desc: '坐擁雙面採光與開闊轉角視野，主臥與次臥均享明亮自然光，廚房緊鄰獨立工作陽台，排油煙與通風效果極佳。' },
-        { id: '2br-plus', label: '2 房＋（73.96㎡）', img: '../assets/projects/tt-genesis/layout-2br-plus.webp', gsa: '73.96 ㎡', nsa: '68.34 ㎡', count: 'LUCIS 單層 4 戶', price: '約 51 – 58 億越盾', desc: '在標準兩房兩衛基礎上額外規劃「＋1 彈性書房／居家辦公區」，特別適合重視在家工作或育兒收納的小家庭。' },
-        { id: '3br-basic', label: '3 房標準（94.55㎡）', img: '../assets/projects/tt-genesis/layout-3br-basic.webp', gsa: '94.55 ㎡', nsa: '88.83 ㎡', count: 'LUCIS 單層 4 戶（邊間大戶）', price: '約 66 – 74 億越盾', desc: '寬敞大三房兩衛配置，客餐廳尺度大器並串聯寬幅景觀陽台，滿足多人口自住與外派高管家庭長住需求。' },
-        { id: '3br-plus', label: '3 房＋大戶（119.57㎡）', img: '../assets/projects/tt-genesis/layout-3br-plus.webp', gsa: '119.57 ㎡', nsa: '113.16 ㎡', count: 'LUCIS 單層 1 戶（旗艦收藏）', price: '約 84 – 95 億越盾', desc: '每層僅 1 戶的頂級雙面採光邊間大平層！配備中島吧台式廚房、超大橫廳與雙開闊陽台；28–29 樓另規劃限量空中花園戶（108.20 / 111.07 ㎡）。' }
+        { id: 'studio', label: '套房 Studio（35.24㎡）', img: '../assets/projects/tt-genesis/layout-studio.webp', gsa: '35.24 ㎡', nsa: '31.82 ㎡', count: 'LUCIS 單層 1 戶（稀缺）', price: '約 25 – 28 億越盾', desc: '極致精煉的日式一體化空間規劃，動線流暢並配有獨立洗衣陽台與完整書桌工作區，總價門檻最親民、最受單身白領與小資收租族青睞。' },
+        { id: '1br', label: '1 房 1 衛（52.92㎡）', img: '../assets/projects/tt-genesis/layout-1br.webp', gsa: '52.92 ㎡', nsa: '48.99 ㎡', count: 'LUCIS 單層 2 戶', price: '約 35 – 39 億越盾', desc: '客餐廳與獨立臥室格局方正，雙陽台設計兼顧景觀採光與家務晾曬，適合富美興周邊外派單身主管與新婚夫妻。' },
+        { id: '2br-basic', label: '2 房標準（69.00㎡）', img: '../assets/projects/tt-genesis/layout-2br-basic.webp', gsa: '69.00 ㎡', nsa: '63.42 ㎡', count: 'LUCIS 主力（單層 12 戶）', price: '約 50 – 56 億越盾', desc: '全案最核心主力交易房型！兩房兩衛採客廳居中、主次臥分列兩側的零走道浪費設計，兼具家庭隱私與極佳轉手流動性。' },
+        { id: '2br-corner', label: '2 房邊間（71.92㎡）', img: '../assets/projects/tt-genesis/layout-2br-corner.webp', gsa: '71.92 ㎡', nsa: '66.77 ㎡', count: 'LUCIS 單層 1 戶（限量角戶）', price: '約 54 – 60 億越盾', desc: '坐擁雙面採光與開闊轉角視野，主臥與次臥均享明亮自然光，廚房緊鄰獨立工作陽台，排油煙與通風效果極佳。' },
+        { id: '2br-plus', label: '2 房＋（73.96㎡）', img: '../assets/projects/tt-genesis/layout-2br-plus.webp', gsa: '73.96 ㎡', nsa: '68.34 ㎡', count: 'LUCIS 單層 4 戶', price: '約 54 – 60 億越盾', desc: '在標準兩房兩衛基礎上額外規劃「＋1 彈性書房／居家辦公區」，特別適合重視在家工作或育兒收納的小家庭。' },
+        { id: '3br-basic', label: '3 房標準（94.55㎡）', img: '../assets/projects/tt-genesis/layout-3br-basic.webp', gsa: '94.55 ㎡', nsa: '88.83 ㎡', count: 'LUCIS 單層 4 戶（邊間大戶）', price: '約 68 – 78 億越盾', desc: '寬敞大三房兩衛配置，客餐廳尺度大器並串聯寬幅景觀陽台，滿足多人口自住與外派高管家庭長住需求。' },
+        { id: '3br-plus', label: '3 房＋大戶（119.57㎡）', img: '../assets/projects/tt-genesis/layout-3br-plus.webp', gsa: '119.57 ㎡', nsa: '113.16 ㎡', count: 'LUCIS 單層 1 戶（旗艦收藏）', price: '約 86 – 98 億越盾', desc: '每層僅 1 戶的頂級雙面採光邊間大平層！配備中島吧台式廚房、超大橫廳與雙開闊陽台；28–29 樓另規劃限量空中花園戶（108.20 / 111.07 ㎡）。' }
       ];
 
       const TTG_AM = {
@@ -387,18 +388,18 @@
       };
 
       const ROWS = [
-        { name: '套房 Studio', area: '35.24 / 31.82 ㎡', unitM: 70, minB: 2.4, maxB: 2.7, rentM: '預估 900 – 1200 萬', note: '單層僅 1 戶・低總價高投報' },
-        { name: '1 房 1 衛（1BR）', area: '52.92 / 48.99 ㎡', unitM: 69, minB: 3.6, maxB: 4.0, rentM: '預估 1200 – 1500 萬', note: '雙陽台方正格局・外派白領首選' },
-        { name: '2 房標準（2BR Basic）', area: '69.00 / 63.42 ㎡', unitM: 69, minB: 4.7, maxB: 5.3, rentM: '預估 1600 – 2000 萬', note: '全案最搶手主力・零走道浪費' },
-        { name: '2 房邊間／2 房＋', area: '71.92 – 73.96 ㎡', unitM: 71, minB: 5.0, maxB: 5.8, rentM: '預估 1800 – 2200 萬', note: '角戶採光或 ＋1 居家書房空間' },
-        { name: '3 房標準（3BR Basic）', area: '94.55 / 88.83 ㎡', unitM: 72, minB: 6.6, maxB: 7.4, rentM: '預估 2300 – 2900 萬', note: '家庭自住與國際學校家長首選' },
-        { name: '3 房＋旗艦大戶', area: '119.57 / 113.16 ㎡', unitM: 74, minB: 8.4, maxB: 9.5, rentM: '預估 3000 – 3800 萬', note: '單層僅 1 戶中島大平層收藏級' }
+        { name: '套房 Studio', area: '35.24 / 31.82 ㎡', unitM: 72, minB: 2.5, maxB: 2.8, rentM: '預估 850 – 1100 萬', note: '單層僅 1 戶・低總價高投報' },
+        { name: '1 房 1 衛（1BR）', area: '52.92 / 48.99 ㎡', unitM: 70, minB: 3.5, maxB: 3.9, rentM: '預估 1150 – 1350 萬', note: '雙陽台方正格局・外派白領首選' },
+        { name: '2 房標準（2BR Basic）', area: '69.00 / 63.42 ㎡', unitM: 75, minB: 5, maxB: 5.6, rentM: '預估 1500 – 1850 萬', note: '全案最搶手主力・零走道浪費' },
+        { name: '2 房邊間／2 房＋', area: '71.92 – 73.96 ㎡', unitM: 77, minB: 5.4, maxB: 6, rentM: '預估 1650 – 2000 萬', note: '角戶採光或 ＋1 居家書房空間' },
+        { name: '3 房標準（3BR Basic）', area: '94.55 / 88.83 ㎡', unitM: 76, minB: 6.8, maxB: 7.8, rentM: '預估 2050 – 2500 萬', note: '家庭自住與國際學校家長首選' },
+        { name: '3 房＋旗艦大戶', area: '119.57 / 113.16 ㎡', unitM: 78, minB: 8.6, maxB: 9.8, rentM: '預估 2500 – 3000 萬', note: '單層僅 1 戶中島大平層收藏級' }
       ];
 
       const CF = [
-        { id: '1br', label: '1 房參考（約 38 億）', b: 3.8, rentM: 13.5 },
-        { id: '2br', label: '2 房參考（約 50 億）', b: 5.0, rentM: 18 },
-        { id: '3br', label: '3 房參考（約 70 億）', b: 7.0, rentM: 26 }
+        { id: '1br', label: '1 房參考（約 37 億）', b: 3.7, rentM: 12.5 },
+        { id: '2br', label: '2 房參考（約 53 億）', b: 5.3, rentM: 16.5 },
+        { id: '3br', label: '3 房參考（約 73 億）', b: 7.3, rentM: 23 }
       ];
 
       const shared = GSProjectShared.initCommon({

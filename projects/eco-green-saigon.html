@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>二手市場參考單價</small>
-            <strong>約 6600 – 8500 萬越盾 / ㎡</strong>
+            <strong>約 7800 – 9900 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>社區規模與規劃</small>
@@ -199,7 +199,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -207,6 +207,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -261,14 +262,14 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房精巧戶（M2 棟）', area: '44 – 50 ㎡', unitM: 72, minB: 3.5, maxB: 4.1, rentM: '1300 – 1550 萬越盾', note: '極稀缺低總價一房・秒租物件' },
-        { name: '2 房 2 衛主力戶（2PN）', area: '52 – 75 ㎡', unitM: 74, minB: 4.2, maxB: 5.9, rentM: '1600 – 2000 萬越盾', note: '雙採光角間・最熱門主力' },
-        { name: '3 房公園河景戶（3PN）', area: '80 – 95 ㎡', unitM: 78, minB: 6.2, maxB: 8.2, rentM: '2200 – 2800 萬越盾', note: '正對香草大公園與西貢河景' }
+        { name: '1 房精巧戶（M2 棟）', area: '44 – 50 ㎡', unitM: 82, minB: 4, maxB: 4.6, rentM: '1200 – 1500 萬越盾', note: '極稀缺低總價一房・秒租物件' },
+        { name: '2 房 2 衛主力戶（2PN）', area: '52 – 75 ㎡', unitM: 84, minB: 5.3, maxB: 6, rentM: '1650 – 2100 萬越盾', note: '雙採光角間・最熱門主力' },
+        { name: '3 房公園河景戶（3PN）', area: '80 – 95 ㎡', unitM: 86, minB: 6.4, maxB: 7.5, rentM: '2250 – 2700 萬越盾', note: '正對香草大公園與西貢河景' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 38 億）', b: 3.8, rentM: 14.5 },
-        { id: '2br', label: '2 房參考（約 49 億）', b: 4.9, rentM: 17.5 },
-        { id: '3br', label: '3 房參考（約 72 億）', b: 7.2, rentM: 25 }
+        { id: '1br', label: '1 房參考（約 43 億）', b: 4.3, rentM: 13.5 },
+        { id: '2br', label: '2 房參考（約 56 億）', b: 5.6, rentM: 19 },
+        { id: '3br', label: '3 房參考（約 69 億）', b: 6.9, rentM: 25 }
       ];
       let activeCf = '1br';
 

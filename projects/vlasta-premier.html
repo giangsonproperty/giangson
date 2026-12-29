@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>市場參考單價（含稅）</small>
-            <strong>約 8800 – 10800 萬越盾 / ㎡</strong>
+            <strong>約 7500 – 9000 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>工程進度與交屋</small>
@@ -194,7 +194,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -202,6 +202,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 預估月租係依周邊同級成屋全套家具（Full nội thất）實查行情推估；買賣報價依現行市場開價與轉讓資訊整理，實際以開發商合約與交屋時市場行情為準。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -256,14 +257,14 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房／1 房+（1PN+）', area: '50 – 58 ㎡', unitM: 95, minB: 4.8, maxB: 5.8, rentM: '預估 1700 – 2100 萬', note: '第七郡新盤低總價搶手戶' },
-        { name: '2 房主力戶（2PN）', area: '72 – 79.9 ㎡', unitM: 96, minB: 6.9, maxB: 8.2, rentM: '預估 2300 – 2800 萬', note: '最受家庭與外派青睞主力' },
-        { name: '3 房大景觀戶（3PN）', area: '101 ㎡', unitM: 98, minB: 9.8, maxB: 11.2, rentM: '預估 3200 – 4000 萬', note: '25 樓以上另享專屬高額折讓' }
+        { name: '1 房／1 房+（1PN+）', area: '50 – 58 ㎡', unitM: 82, minB: 3.7, maxB: 5, rentM: '預估 1400 – 1650 萬', note: '第七郡新盤低總價搶手戶' },
+        { name: '2 房主力戶（2PN）', area: '72 – 79.9 ㎡', unitM: 84, minB: 6.1, maxB: 7.3, rentM: '預估 1850 – 2250 萬', note: '最受家庭與外派青睞主力' },
+        { name: '3 房大景觀戶（3PN）', area: '101 ㎡', unitM: 86, minB: 8, maxB: 9.5, rentM: '預估 2600 – 3250 萬', note: '25 樓以上另享專屬高額折讓' }
       ];
       const CF = [
-        { id: '1br', label: '1 房+ 參考（約 55 億）', b: 5.5, rentM: 19 },
-        { id: '2br', label: '2 房參考（約 74 億）', b: 7.4, rentM: 25 },
-        { id: '3br', label: '3 房參考（約 103 億）', b: 10.3, rentM: 35 }
+        { id: '1br', label: '1 房+ 參考（約 44 億）', b: 4.4, rentM: 15.2 },
+        { id: '2br', label: '2 房參考（約 67 億）', b: 6.7, rentM: 20.5 },
+        { id: '3br', label: '3 房參考（約 86 億）', b: 8.6, rentM: 29 }
       ];
       let activeCf = '1br';
 

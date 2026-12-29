@@ -198,7 +198,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -206,6 +206,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 預估月租係依周邊同級成屋全套家具（Full nội thất）實查行情推估；買賣報價依現行市場開價與轉讓資訊整理，實際以開發商合約與交屋時市場行情為準。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -260,14 +261,14 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房精品河景（1PN）', area: '49.8 ㎡', unitM: 118, minB: 5.8, maxB: 6.4, rentM: '預估 2000 – 2500 萬', note: '一層僅 1 戶超稀缺・高租效' },
-        { name: '2 房主力河景（2PN）', area: '71.5 ㎡', unitM: 118, minB: 8.2, maxB: 9.2, rentM: '預估 2800 – 3500 萬', note: '主力方正格局・贈豪禮專案' },
-        { name: '3 房三面採光角間（3PN）', area: '98.5 ㎡', unitM: 122, minB: 11.5, maxB: 13, rentM: '預估 4000 – 5000 萬', note: '一層僅 2 戶大景觀角間' }
+        { name: '1 房精品河景（1PN）', area: '49.8 ㎡', unitM: 118, minB: 5.8, maxB: 6.4, rentM: '預估 1500 – 1850 萬', note: '一層僅 1 戶超稀缺・高租效' },
+        { name: '2 房主力河景（2PN）', area: '71.5 ㎡', unitM: 118, minB: 8.2, maxB: 9.2, rentM: '預估 2050 – 2600 萬', note: '主力方正格局・贈豪禮專案' },
+        { name: '3 房三面採光角間（3PN）', area: '98.5 ㎡', unitM: 122, minB: 11.5, maxB: 13, rentM: '預估 2900 – 3650 萬', note: '一層僅 2 戶大景觀角間' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 61 億）', b: 6.1, rentM: 22 },
-        { id: '2br', label: '2 房參考（約 86 億）', b: 8.6, rentM: 31 },
-        { id: '3br', label: '3 房參考（約 122 億）', b: 12.2, rentM: 44 }
+        { id: '1br', label: '1 房參考（約 61 億）', b: 6.1, rentM: 16.8 },
+        { id: '2br', label: '2 房參考（約 86 億）', b: 8.6, rentM: 23 },
+        { id: '3br', label: '3 房參考（約 122 億）', b: 12.2, rentM: 33 }
       ];
       let activeCf = '1br';
 

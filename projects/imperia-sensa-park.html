@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>預售早鳥參考行情</small>
-            <strong>約 8800 – 10800 萬越盾 / ㎡（34 億起）</strong>
+            <strong>約 7700 – 8800 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>基地與預計交屋</small>
@@ -197,7 +197,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -205,6 +205,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 預估月租係依周邊同級成屋全套家具（Full nội thất）實查行情推估；買賣報價依現行市場開價與轉讓資訊整理，實際以開發商合約與交屋時市場行情為準。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -259,15 +260,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: 'Studio 精巧套房', area: '35.2 ㎡', unitM: 96, minB: 3.4, maxB: 3.9, rentM: '預估 1300 – 1600 萬', note: '東區品牌預售超低入門票' },
-        { name: '1 房+ 精品戶（1PN+）', area: '52.2 – 52.6 ㎡', unitM: 96, minB: 4.9, maxB: 5.5, rentM: '預估 1700 – 2000 萬', note: '多功能空間・年輕主管首選' },
-        { name: '2 房標準／大兩房（2PN）', area: '70 – 94.9 ㎡', unitM: 95, minB: 6.5, maxB: 9.2, rentM: '預估 2200 – 2800 萬', note: '主力家庭房型・先鋒折扣優渥' },
-        { name: '3 房／3PN 特別版', area: '92 – 140.2 ㎡', unitM: 98, minB: 9, maxB: 13.8, rentM: '預估 3000 – 4200 萬', note: '寬闊大景觀角間' }
+        { name: 'Studio 精巧套房', area: '35.2 ㎡', unitM: 84, minB: 3.4, maxB: 4, rentM: '預估 970 – 1200 萬', note: '東區品牌預售超低入門票' },
+        { name: '1 房+ 精品戶（1PN+）', area: '52.2 – 52.6 ㎡', unitM: 83, minB: 4.2, maxB: 5, rentM: '預估 1200 – 1450 萬', note: '多功能空間・年輕主管首選' },
+        { name: '2 房標準／大兩房（2PN）', area: '70 – 94.9 ㎡', unitM: 82, minB: 5.4, maxB: 7.2, rentM: '預估 1500 – 1950 萬', note: '主力家庭房型・先鋒折扣優渥' },
+        { name: '3 房／3PN 特別版', area: '92 – 140.2 ㎡', unitM: 85, minB: 8, maxB: 9.5, rentM: '預估 2050 – 2600 萬', note: '寬闊大景觀角間' }
       ];
       const CF = [
-        { id: 'studio', label: 'Studio 參考（約 36 億）', b: 3.6, rentM: 14.5 },
-        { id: '2br', label: '2 房參考（約 70 億）', b: 7, rentM: 23 },
-        { id: '3br', label: '3 房參考（約 98 億）', b: 9.8, rentM: 33 }
+        { id: 'studio', label: 'Studio 參考（約 37 億）', b: 3.7, rentM: 10.8 },
+        { id: '2br', label: '2 房參考（約 63 億）', b: 6.3, rentM: 17.2 },
+        { id: '3br', label: '3 房參考（約 86 億）', b: 8.6, rentM: 23 }
       ];
       let activeCf = 'studio';
 

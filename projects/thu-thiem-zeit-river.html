@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>全新成屋參考單價</small>
-            <strong>約 22000 – 30000 萬越盾 / ㎡</strong>
+            <strong>約 21000 – 26500 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>分區規模與交屋</small>
@@ -206,7 +206,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -214,6 +214,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -268,15 +269,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房科技套房（1PN）', area: '60 – 61 ㎡', unitM: 215, minB: 12, maxB: 13.8, rentM: '3000 – 3800 萬越盾', note: '韓商與單身主管最愛・全新交屋' },
-        { name: '2 房精品戶（2PN）', area: '88 – 97 ㎡', unitM: 235, minB: 18.5, maxB: 26, rentM: '4500 – 6000 萬越盾', note: '寬敞格局・附智慧新風與全套廚電' },
-        { name: '3 房邊間大戶（3PN）', area: '126 – 135 ㎡', unitM: 265, minB: 28, maxB: 42, rentM: '7000 – 9500 萬越盾', note: '三面採光與高樓開闊河景' },
-        { name: '4 房／Duplex 豪宅', area: '180 – 215 ㎡', unitM: 295, minB: 48, maxB: 72, rentM: '11500 – 16000 萬越盾', note: '限量私人電梯頂級戶型' }
+        { name: '1 房科技套房（1PN）', area: '60 – 61 ㎡', unitM: 210, minB: 11.5, maxB: 13, rentM: '2700 – 3450 萬越盾', note: '韓商與單身主管最愛・全新交屋' },
+        { name: '2 房精品戶（2PN）', area: '88 – 97 ㎡', unitM: 225, minB: 18.5, maxB: 23, rentM: '4300 – 5200 萬越盾', note: '寬敞格局・附智慧新風與全套廚電' },
+        { name: '3 房邊間大戶（3PN）', area: '126 – 135 ㎡', unitM: 248, minB: 27, maxB: 32.5, rentM: '7000 – 9700 萬越盾', note: '三面採光與高樓開闊河景' },
+        { name: '4 房／Duplex 豪宅', area: '180 – 215 ㎡', unitM: 265, minB: 40, maxB: 48, rentM: '10800 – 15100 萬越盾', note: '限量私人電梯頂級戶型' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 128 億）', b: 12.8, rentM: 34 },
-        { id: '2br', label: '2 房參考（約 215 億）', b: 21.5, rentM: 52 },
-        { id: '3br', label: '3 房參考（約 340 億）', b: 34, rentM: 82 }
+        { id: '1br', label: '1 房參考（約 125 億）', b: 12.5, rentM: 31 },
+        { id: '2br', label: '2 房參考（約 205 億）', b: 20.5, rentM: 47.5 },
+        { id: '3br', label: '3 房參考（約 300 億）', b: 30, rentM: 83 }
       ];
       let activeCf = '1br';
 

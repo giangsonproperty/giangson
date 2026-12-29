@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>二手市場參考單價</small>
-            <strong>約 19000 – 28000 萬越盾 / ㎡</strong>
+            <strong>約 16500 – 23500 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>分區規模與產權</small>
@@ -207,7 +207,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -215,6 +215,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -269,15 +270,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房精品戶（1PN）', area: '57 – 64 ㎡', unitM: 195, minB: 10.5, maxB: 12.8, rentM: '2800 – 3600 萬越盾', note: '守添河岸粉紅書豪宅親民門票' },
-        { name: '2 房景觀戶（2PN）', area: '77 – 94 ㎡', unitM: 215, minB: 15.5, maxB: 20.5, rentM: '4000 – 5200 萬越盾', note: '格局寬敞・外派家庭最愛' },
-        { name: '3 房私梯戶（3PN）', area: '125 – 135 ㎡', unitM: 240, minB: 25, maxB: 34, rentM: '6500 – 8500 萬越盾', note: '專屬私人電梯・直望西貢河' },
-        { name: '4 房大平層（4PN）', area: '185 ㎡', unitM: 270, minB: 45, maxB: 56, rentM: '10500 – 14000 萬越盾', note: '270 度開闊河景與私密玄關' }
+        { name: '1 房精品戶（1PN）', area: '57 – 64 ㎡', unitM: 170, minB: 9.5, maxB: 11.5, rentM: '2700 – 3050 萬越盾', note: '守添河岸粉紅書豪宅親民門票' },
+        { name: '2 房景觀戶（2PN）', area: '77 – 94 ㎡', unitM: 195, minB: 15.5, maxB: 19, rentM: '3800 – 4350 萬越盾', note: '格局寬敞・外派家庭最愛' },
+        { name: '3 房私梯戶（3PN）', area: '125 – 135 ㎡', unitM: 225, minB: 27, maxB: 32, rentM: '5400 – 7000 萬越盾', note: '專屬私人電梯・直望西貢河' },
+        { name: '4 房大平層（4PN）', area: '185 ㎡', unitM: 240, minB: 38, maxB: 46, rentM: '9150 – 11800 萬越盾', note: '270 度開闊河景與私密玄關' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 115 億）', b: 11.5, rentM: 32 },
-        { id: '2br', label: '2 房參考（約 178 億）', b: 17.8, rentM: 46 },
-        { id: '3br', label: '3 房私梯（約 290 億）', b: 29, rentM: 74 }
+        { id: '1br', label: '1 房參考（約 105 億）', b: 10.5, rentM: 28.5 },
+        { id: '2br', label: '2 房參考（約 172 億）', b: 17.2, rentM: 41 },
+        { id: '3br', label: '3 房私梯（約 295 億）', b: 29.5, rentM: 62 }
       ];
       let activeCf = '1br';
 

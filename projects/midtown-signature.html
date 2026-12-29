@@ -198,7 +198,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -206,6 +206,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -260,13 +261,13 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '2 房精品戶（2PN）', area: '73 – 83 ㎡', unitM: 106, minB: 7.8, maxB: 9.5, rentM: '2800 – 3500 萬越盾', note: '最搶手・自住收租均佳' },
-        { name: '3 房公園河景戶（3PN）', area: '102 – 129 ㎡', unitM: 114, minB: 11.5, maxB: 15.8, rentM: '4000 – 5500 萬越盾', note: '正對櫻花公園 C 位大三房' },
-        { name: '頂樓豪宅（Penthouse）', area: '200 – 259 ㎡', unitM: 128, minB: 24, maxB: 34, rentM: '7500 – 9800 萬越盾', note: '收藏級空中私家大花園' }
+        { name: '2 房精品戶（2PN）', area: '73 – 83 ㎡', unitM: 106, minB: 7.8, maxB: 9.5, rentM: '2600 – 3150 萬越盾', note: '最搶手・自住收租均佳' },
+        { name: '3 房公園河景戶（3PN）', area: '102 – 129 ㎡', unitM: 114, minB: 11.5, maxB: 15.8, rentM: '3900 – 5200 萬越盾', note: '正對櫻花公園 C 位大三房' },
+        { name: '頂樓豪宅（Penthouse）', area: '200 – 259 ㎡', unitM: 128, minB: 24, maxB: 34, rentM: '7000 – 9200 萬越盾', note: '收藏級空中私家大花園' }
       ];
       const CF = [
-        { id: '2br', label: '2 房參考（約 86 億）', b: 8.6, rentM: 31 },
-        { id: '3br', label: '3 房參考（約 135 億）', b: 13.5, rentM: 46 }
+        { id: '2br', label: '2 房參考（約 86 億）', b: 8.6, rentM: 28.5 },
+        { id: '3br', label: '3 房參考（約 135 億）', b: 13.5, rentM: 45 }
       ];
       let activeCf = '2br';
 

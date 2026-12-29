@@ -812,7 +812,7 @@
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=31`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=32`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
@@ -871,7 +871,7 @@
         peekEl.hidden = true;
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
-        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=31`;
+        const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=32`;
         peekEl.hidden = false;
         peekEl.innerHTML = `
           <img src="${cover}" alt="${Ltext(target.name)}">
@@ -1750,7 +1750,7 @@
         return `
           <article class="ebook-shelf-card">
             <div class="ebook-mini-cover" data-open-ebook="${eb.id}" role="button" tabindex="0" aria-label="${Ltext(eb.title)}">
-              <img src="${eb.cover}?v=31" alt="${Ltext(eb.title)}" loading="lazy">
+              <img src="${eb.cover}?v=32" alt="${Ltext(eb.title)}" loading="lazy">
               <div class="ebook-mini-overlay">
                 <span class="ebook-mini-tag">${eb.miniTag}</span>
                 <div class="ebook-mini-title">${eb.miniTitle}</div>
@@ -1912,7 +1912,7 @@
         <div class="about-story-grid">
           <article class="about-story-card">
             <div class="about-story-media">
-              <img src="./assets/about/office-story.jpg?v=31" alt="${a.originTitle}" loading="lazy">
+              <img src="./assets/about/office-story.jpg?v=32" alt="${a.originTitle}" loading="lazy">
             </div>
             <div class="about-story-body">
               <span class="about-kicker">OUR ORIGIN</span>

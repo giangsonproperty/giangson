@@ -217,6 +217,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p class="rent-market-note" style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -271,15 +272,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: 'Studio 度假套房', area: '32 – 35 ㎡', unitM: 66, minB: 2.4, maxB: 2.95, rentM: '850 – 1100 萬越盾', note: '五星公設套房・跨國高管個人居所' },
-        { name: '1 房＋1（1PN+）', area: '50 – 55 ㎡', unitM: 64, minB: 3.25, maxB: 3.95, rentM: '1100 – 1400 萬越盾', note: '面公園或海水泳池・保值度極佳' },
-        { name: '2 房公園景（2PN）', area: '71 – 80 ㎡', unitM: 65, minB: 4.6, maxB: 5.8, rentM: '1450 – 1900 萬越盾', note: '主力明星戶型・客廳直望 36 公頃綠海' },
-        { name: '3 房河景邊間（3PN）', area: '96 – 101 ㎡', unitM: 68, minB: 6.2, maxB: 7.8, rentM: '2000 – 2700 萬越盾', note: '雙面採光全景戶・自住首選' }
+        { name: 'Studio 度假套房', area: '32 – 35 ㎡', unitM: 66, minB: 2.4, maxB: 2.95, rentM: '750 – 920 萬越盾', note: '五星公設套房・跨國高管個人居所' },
+        { name: '1 房＋1（1PN+）', area: '50 – 55 ㎡', unitM: 64, minB: 3.25, maxB: 3.95, rentM: '920 – 1150 萬越盾', note: '面公園或海水泳池・保值度極佳' },
+        { name: '2 房公園景（2PN）', area: '71 – 80 ㎡', unitM: 65, minB: 4.6, maxB: 5.8, rentM: '1200 – 1500 萬越盾', note: '主力明星戶型・客廳直望 36 公頃綠海' },
+        { name: '3 房河景邊間（3PN）', area: '96 – 101 ㎡', unitM: 68, minB: 6.2, maxB: 7.8, rentM: '1750 – 2400 萬越盾', note: '雙面採光全景戶・自住首選' }
       ];
       const CF = [
-        { id: 'studio', label: 'Studio 參考（約 26 億）', b: 2.6, rentM: 9.5 },
-        { id: '2br', label: '2 房公園景（約 51 億）', b: 5.1, rentM: 16.5 },
-        { id: '3br', label: '3 房河景戶（約 68 億）', b: 6.8, rentM: 23 }
+        { id: 'studio', label: 'Studio 參考（約 26 億）', b: 2.6, rentM: 8.4 },
+        { id: '2br', label: '2 房公園景（約 51 億）', b: 5.1, rentM: 13.5 },
+        { id: '3br', label: '3 房河景戶（約 68 億）', b: 6.8, rentM: 20.5 }
       ];
       let activeCf = 'studio';
 

@@ -203,7 +203,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -211,6 +211,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -265,14 +266,14 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房精品戶（1PN）', area: '52 – 56 ㎡', unitM: 165, minB: 7.9, maxB: 10.2, rentM: '2400 – 3200 萬越盾', note: '港台單身主管最愛・極好出租' },
-        { name: '2 房河景戶（2PN）', area: '88 – 110 ㎡', unitM: 185, minB: 14, maxB: 24, rentM: '3800 – 5500 萬越盾', note: 'Golden House 面河景觀最具溢價' },
-        { name: '3 房全景大戶（3PN）', area: '122 – 133 ㎡', unitM: 195, minB: 19, maxB: 31.5, rentM: '5500 – 8000 萬越盾', note: '雙面無敵江景與第一郡煙火視野' }
+        { name: '1 房精品戶（1PN）', area: '52 – 56 ㎡', unitM: 165, minB: 7.9, maxB: 10.2, rentM: '2350 – 2700 萬越盾', note: '港台單身主管最愛・極好出租' },
+        { name: '2 房河景戶（2PN）', area: '88 – 110 ㎡', unitM: 185, minB: 14, maxB: 24, rentM: '3450 – 4200 萬越盾', note: 'Golden House 面河景觀最具溢價' },
+        { name: '3 房全景大戶（3PN）', area: '122 – 133 ㎡', unitM: 195, minB: 19, maxB: 31.5, rentM: '4850 – 7000 萬越盾', note: '雙面無敵江景與第一郡煙火視野' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 88 億）', b: 8.8, rentM: 28 },
-        { id: '2br', label: '2 房河景（約 175 億）', b: 17.5, rentM: 45 },
-        { id: '3br', label: '3 房全景（約 250 億）', b: 25, rentM: 65 }
+        { id: '1br', label: '1 房參考（約 88 億）', b: 8.8, rentM: 25.5 },
+        { id: '2br', label: '2 房河景（約 175 億）', b: 17.5, rentM: 38 },
+        { id: '3br', label: '3 房全景（約 250 億）', b: 25, rentM: 59 }
       ];
       let activeCf = '1br';
 

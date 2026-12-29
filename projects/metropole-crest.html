@@ -210,7 +210,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -218,6 +218,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -272,14 +273,14 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: 'Studio / 1 房智能宅', area: '47 – 79 ㎡', unitM: 275, minB: 13.5, maxB: 21.5, rentM: '3800 – 5000 萬越盾', note: '高薪外商高管個人居所首選' },
-        { name: '2 房精品戶（2PN）', area: '82 – 121 ㎡', unitM: 285, minB: 22, maxB: 33, rentM: '5200 – 7200 萬越盾', note: '大空間兩房・高樓俯瞰巴松橋與河景' },
-        { name: '3 房邊間大戶（3PN）', area: '129 – 151 ㎡', unitM: 310, minB: 36, maxB: 48, rentM: '8000 – 11500 萬越盾', note: '極少量釋出・270 度無敵視野' }
+        { name: 'Studio / 1 房智能宅', area: '47 – 79 ㎡', unitM: 275, minB: 13.5, maxB: 21.5, rentM: '2900 – 4100 萬越盾', note: '高薪外商高管個人居所首選' },
+        { name: '2 房精品戶（2PN）', area: '82 – 121 ㎡', unitM: 285, minB: 22, maxB: 33, rentM: '4850 – 6450 萬越盾', note: '大空間兩房・高樓俯瞰巴松橋與河景' },
+        { name: '3 房邊間大戶（3PN）', area: '129 – 151 ㎡', unitM: 310, minB: 36, maxB: 48, rentM: '7000 – 10800 萬越盾', note: '極少量釋出・270 度無敵視野' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 170 億）', b: 17, rentM: 45 },
-        { id: '2br', label: '2 房參考（約 260 億）', b: 26, rentM: 60 },
-        { id: '3br', label: '3 房河景（約 410 億）', b: 41, rentM: 95 }
+        { id: '1br', label: '1 房參考（約 170 億）', b: 17, rentM: 35 },
+        { id: '2br', label: '2 房參考（約 260 億）', b: 26, rentM: 54 },
+        { id: '3br', label: '3 房河景（約 410 億）', b: 41, rentM: 89 }
       ];
       let activeCf = '1br';
 

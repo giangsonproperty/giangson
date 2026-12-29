@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>市場參考單價</small>
-            <strong>約 5200 – 6800 萬越盾 / ㎡</strong>
+            <strong>約 5400 – 6800 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>分區規模與交屋</small>
@@ -221,6 +221,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p class="rent-market-note" style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -275,15 +276,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: 'Studio 星光套房', area: '30 – 34 ㎡', unitM: 60, minB: 2.05, maxB: 2.45, rentM: '750 – 1000 萬越盾', note: '商場對面全新成屋・收租回報亮眼' },
-        { name: '1 房＋1（1PN+）', area: '46 – 51 ㎡', unitM: 58, minB: 2.75, maxB: 3.35, rentM: '950 – 1250 萬越盾', note: '全景玻璃陽台・高顏值主力房型' },
-        { name: '2 房公寓（2PN／2PN+）', area: '59 – 70 ㎡', unitM: 58, minB: 3.5, maxB: 4.5, rentM: '1250 – 1650 萬越盾', note: '面 Malibu 泳池或商場廣場極受歡迎' },
-        { name: '3 房邊間（3PN）', area: '81.2 ㎡', unitM: 60, minB: 4.65, maxB: 5.6, rentM: '1650 – 2200 萬越盾', note: '方正大邊間・全家自住首選' }
+        { name: 'Studio 星光套房', area: '30 – 34 ㎡', unitM: 60, minB: 1.8, maxB: 2.3, rentM: '750 – 920 萬越盾', note: '商場對面全新成屋・收租回報亮眼' },
+        { name: '1 房＋1（1PN+）', area: '46 – 51 ㎡', unitM: 61, minB: 2.8, maxB: 3.4, rentM: '850 – 1080 萬越盾', note: '全景玻璃陽台・高顏值主力房型' },
+        { name: '2 房公寓（2PN／2PN+）', area: '59 – 70 ㎡', unitM: 60, minB: 3.3, maxB: 4.5, rentM: '1080 – 1400 萬越盾', note: '面 Malibu 泳池或商場廣場極受歡迎' },
+        { name: '3 房邊間（3PN）', area: '81.2 ㎡', unitM: 63, minB: 5, maxB: 6.2, rentM: '1600 – 2050 萬越盾', note: '方正大邊間・全家自住首選' }
       ];
       const CF = [
-        { id: 'studio', label: 'Studio 參考（約 22.5 億）', b: 2.25, rentM: 8.5 },
-        { id: '1br', label: '1PN+ 參考（約 30 億）', b: 3, rentM: 11 },
-        { id: '2br', label: '2 房參考（約 39 億）', b: 3.9, rentM: 14.5 }
+        { id: 'studio', label: 'Studio 參考（約 21 億）', b: 2.1, rentM: 8.4 },
+        { id: '1br', label: '1PN+ 參考（約 31 億）', b: 3.1, rentM: 9.6 },
+        { id: '2br', label: '2 房參考（約 39 億）', b: 3.9, rentM: 12.5 }
       ];
       let activeCf = 'studio';
 

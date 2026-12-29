@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>參考均價（未含稅）</small>
-            <strong>約 12500 – 14500 萬越盾 / ㎡（約 1.35 億均價）</strong>
+            <strong>約 11500 – 12500 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>工程與交屋時程</small>
@@ -193,7 +193,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -201,6 +201,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 預估月租係依周邊同級成屋全套家具（Full nội thất）實查行情推估；買賣報價依現行市場開價與轉讓資訊整理，實際以開發商合約與交屋時市場行情為準。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -255,14 +256,14 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房／1 房+（1PN / 1PN+）', area: '47.3 – 57.7 ㎡', unitM: 135, minB: 6.4, maxB: 7.9, rentM: '預估 2200 – 2800 萬', note: '正核心低總價高租效首選' },
-        { name: '2 房／2 房+（2PN / 2PN+）', area: '72.9 – 85.6 ㎡', unitM: 135, minB: 9.8, maxB: 11.8, rentM: '預估 3200 – 4000 萬', note: '最搶手主力・雙面採光格局' },
-        { name: '3 房／4 房大戶', area: '99.2 – 121 ㎡', unitM: 138, minB: 13.5, maxB: 17.2, rentM: '預估 4800 – 6500 萬', note: '面向運河音樂噴泉與商場主軸' }
+        { name: '1 房／1 房+（1PN / 1PN+）', area: '47.3 – 57.7 ㎡', unitM: 120, minB: 6.9, maxB: 7.3, rentM: '預估 1600 – 2050 萬', note: '正核心低總價高租效首選' },
+        { name: '2 房／2 房+（2PN / 2PN+）', area: '72.9 – 85.6 ㎡', unitM: 120, minB: 9, maxB: 10.5, rentM: '預估 2150 – 2900 萬', note: '最搶手主力・雙面採光格局' },
+        { name: '3 房／4 房大戶', area: '99.2 – 121 ㎡', unitM: 124, minB: 12.5, maxB: 18, rentM: '預估 3550 – 4850 萬', note: '面向運河音樂噴泉與商場主軸' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 72 億）', b: 7.2, rentM: 25 },
-        { id: '2br', label: '2 房參考（約 105 億）', b: 10.5, rentM: 35 },
-        { id: '3br', label: '3 房參考（約 145 億）', b: 14.5, rentM: 52 }
+        { id: '1br', label: '1 房參考（約 71 億）', b: 7.1, rentM: 18.2 },
+        { id: '2br', label: '2 房參考（約 96 億）', b: 9.6, rentM: 25.5 },
+        { id: '3br', label: '3 房參考（約 145 億）', b: 14.5, rentM: 42 }
       ];
       let activeCf = '1br';
 

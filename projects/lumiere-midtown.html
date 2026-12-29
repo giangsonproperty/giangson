@@ -197,7 +197,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -205,6 +205,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 預估月租係依周邊同級成屋全套家具（Full nội thất）實查行情推估；買賣報價依現行市場開價與轉讓資訊整理，實際以開發商合約與交屋時市場行情為準。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -259,15 +260,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房奢華套房（1PN）', area: '48 – 55 ㎡', unitM: 152, minB: 7.71, maxB: 8.8, rentM: '預估 2600 – 3200 萬', note: '一手精選戶 77.1 億起' },
-        { name: '2 房明星主力（2PN）', area: '66 – 80 ㎡', unitM: 152, minB: 10.2, maxB: 12.8, rentM: '預估 3600 – 4600 萬', note: '75.6㎡ 主力戶最受歡迎' },
-        { name: '3 房家庭大戶（3PN）', area: '90 – 128 ㎡', unitM: 155, minB: 14.5, maxB: 20.5, rentM: '預估 5200 – 7000 萬', note: '俯瞰商場與音樂噴泉全景' },
-        { name: '4 房尊榮平層（4PN）', area: '110 – 150 ㎡', unitM: 162, minB: 18.5, maxB: 26, rentM: '預估 6800 – 9000 萬', note: '限量雙景觀大戶' }
+        { name: '1 房奢華套房（1PN）', area: '48 – 55 ㎡', unitM: 152, minB: 7.71, maxB: 8.8, rentM: '預估 1850 – 2400 萬', note: '一手精選戶 77.1 億起' },
+        { name: '2 房明星主力（2PN）', area: '66 – 80 ㎡', unitM: 152, minB: 10.2, maxB: 12.8, rentM: '預估 2600 – 3350 萬', note: '75.6㎡ 主力戶最受歡迎' },
+        { name: '3 房家庭大戶（3PN）', area: '90 – 128 ㎡', unitM: 155, minB: 14.5, maxB: 20.5, rentM: '預估 4100 – 5400 萬', note: '俯瞰商場與音樂噴泉全景' },
+        { name: '4 房尊榮平層（4PN）', area: '110 – 150 ㎡', unitM: 162, minB: 18.5, maxB: 26, rentM: '預估 5600 – 7350 萬', note: '限量雙景觀大戶' }
       ];
       const CF = [
-        { id: '1br', label: '1 房參考（約 79 億）', b: 7.9, rentM: 28 },
-        { id: '2br', label: '2 房參考（約 115 億）', b: 11.5, rentM: 40 },
-        { id: '3br', label: '3 房參考（約 165 億）', b: 16.5, rentM: 58 }
+        { id: '1br', label: '1 房參考（約 79 億）', b: 7.9, rentM: 21 },
+        { id: '2br', label: '2 房參考（約 115 億）', b: 11.5, rentM: 29.5 },
+        { id: '3br', label: '3 房參考（約 165 億）', b: 16.5, rentM: 47.5 }
       ];
       let activeCf = '1br';
 

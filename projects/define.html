@@ -211,7 +211,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -219,6 +219,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -273,13 +274,13 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '3 房空中花園（Jardin）', area: '197 – 220 ㎡', unitM: 172, minB: 34.5, maxB: 40, rentM: '9500 – 12000 萬越盾', note: '私人電梯＋空中私家花園' },
-        { name: '4 房私人泳池（Rivière）', area: '296 – 325 ㎡', unitM: 185, minB: 46, maxB: 67, rentM: '13500 – 18500 萬越盾', note: '陽台內建專屬高空泳池・傳世收藏' },
+        { name: '3 房空中花園（Jardin）', area: '197 – 220 ㎡', unitM: 172, minB: 34.5, maxB: 40, rentM: '12400 – 14000 萬越盾', note: '私人電梯＋空中私家花園' },
+        { name: '4 房私人泳池（Rivière）', area: '296 – 325 ㎡', unitM: 185, minB: 46, maxB: 67, rentM: '16200 – 21500 萬越盾', note: '陽台內建專屬高空泳池・傳世收藏' },
         { name: '頂樓 Penthouse', area: '570 ㎡', unitM: 350, minB: 180, maxB: 210, rentM: '專案評估', note: '極稀有頂峰行館' }
       ];
       const CF = [
-        { id: '3br', label: '3 房花園戶（約 370 億）', b: 37, rentM: 105 },
-        { id: '4br', label: '4 房泳池戶（約 550 億）', b: 55, rentM: 155 }
+        { id: '3br', label: '3 房花園戶（約 370 億）', b: 37, rentM: 129 },
+        { id: '4br', label: '4 房泳池戶（約 550 億）', b: 55, rentM: 188 }
       ];
       let activeCf = '3br';
 

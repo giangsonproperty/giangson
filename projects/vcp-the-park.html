@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>成屋二手參考單價</small>
-            <strong>約 12000 – 15500 萬越盾 / ㎡</strong>
+            <strong>約 10500 – 14000 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>分區棟別與規模</small>
@@ -218,6 +218,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p class="rent-market-note" style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -272,15 +273,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '商住 Officetel（P7）', area: '48 – 82 ㎡', unitM: 115, minB: 5.5, maxB: 8.8, rentM: '1600 – 2400 萬越盾', note: '可設公司登記或長租・高投報入門' },
-        { name: '1 房公寓（1PN）', area: '50.5 – 57.2 ㎡', unitM: 132, minB: 6.6, maxB: 7.8, rentM: '1800 – 2300 萬越盾', note: '河風舒爽・單身外派高指名度' },
-        { name: '2 房公園景（2PN）', area: '68.5 – 91.4 ㎡', unitM: 138, minB: 8.5, maxB: 13, rentM: '2500 – 3500 萬越盾', note: '永久公園棟距・買賣流動性最高' },
-        { name: '3–4 房河景戶（P1–P6）', area: '95 – 187 ㎡', unitM: 148, minB: 13.5, maxB: 26, rentM: '3800 – 6800 萬越盾', note: 'P5／P1 河景邊間極度稀缺保值' }
+        { name: '商住 Officetel（P7）', area: '48 – 82 ㎡', unitM: 105, minB: 4.5, maxB: 5.8, rentM: '1500 – 1950 萬越盾', note: '可設公司登記或長租・高投報入門' },
+        { name: '1 房公寓（1PN）', area: '50.5 – 57.2 ㎡', unitM: 115, minB: 5.2, maxB: 6.5, rentM: '1750 – 2150 萬越盾', note: '河風舒爽・單身外派高指名度' },
+        { name: '2 房公園景（2PN）', area: '68.5 – 91.4 ㎡', unitM: 122, minB: 8, maxB: 10.5, rentM: '2150 – 2700 萬越盾', note: '永久公園棟距・買賣流動性最高' },
+        { name: '3–4 房河景戶（P1–P6）', area: '95 – 187 ㎡', unitM: 132, minB: 13, maxB: 22, rentM: '3450 – 5600 萬越盾', note: 'P5／P1 河景邊間極度稀缺保值' }
       ];
       const CF = [
-        { id: 'ot', label: 'Officetel 參考（約 62 億）', b: 6.2, rentM: 19 },
-        { id: '2br', label: '2 房公園景（約 105 億）', b: 10.5, rentM: 30 },
-        { id: '3br', label: '3 房河景戶（約 165 億）', b: 16.5, rentM: 45 }
+        { id: 'ot', label: 'Officetel 參考（約 52 億）', b: 5.2, rentM: 17.5 },
+        { id: '2br', label: '2 房公園景（約 92 億）', b: 9.2, rentM: 25 },
+        { id: '3br', label: '3 房河景戶（約 148 億）', b: 14.8, rentM: 45 }
       ];
       let activeCf = 'ot';
 

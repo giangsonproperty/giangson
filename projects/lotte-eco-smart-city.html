@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>市場預估參考單價</small>
-            <strong>預計約 22000 – 32000+ 萬越盾 / ㎡</strong>
+            <strong>約 25000 – 32500 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>基地規模與規劃</small>
@@ -207,7 +207,7 @@
         <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
       </div>
 
-      <div class="table-wrap" style="margin-bottom:18px;">
+      <div class="table-wrap" style="margin-bottom:10px;">
         <table>
           <thead>
             <tr><th>規劃房型</th><th>參考面積</th><th>市場參考單價</th><th>參考總價區間</th><th>市場月租參考</th><th>戶型重點</th></tr>
@@ -215,6 +215,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 預估月租係依周邊同級成屋全套家具（Full nội thất）實查行情推估；買賣報價依現行市場開價與轉讓資訊整理，實際以開發商合約與交屋時市場行情為準。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -269,14 +270,14 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房智慧豪宅（預估）', area: '約 60 – 68 ㎡', unitM: 250, minB: 14.5, maxB: 18, rentM: '預估 3800 – 4800 萬', note: '待樂天正式開盤公告為準' },
-        { name: '2 房河景豪宅（預估）', area: '約 88 – 105 ㎡', unitM: 260, minB: 22, maxB: 29, rentM: '預估 5500 – 7200 萬', note: '核心金融區商務主力戶型' },
-        { name: '3 房全景豪宅（預估）', area: '約 130 – 165 ㎡', unitM: 280, minB: 35, maxB: 49, rentM: '預估 8500 – 12000 萬', note: '俯瞰第一郡天際線與中央廣場' }
+        { name: '1 房智慧豪宅（預估）', area: '約 60 – 68 ㎡', unitM: 275, minB: 15, maxB: 19, rentM: '預估 3450 – 4550 萬', note: '待樂天正式開盤公告為準' },
+        { name: '2 房河景豪宅（預估）', area: '約 88 – 105 ㎡', unitM: 285, minB: 24, maxB: 32, rentM: '預估 4850 – 6450 萬', note: '核心金融區商務主力戶型' },
+        { name: '3 房全景豪宅（預估）', area: '約 130 – 165 ㎡', unitM: 305, minB: 38, maxB: 52, rentM: '預估 7550 – 10800 萬', note: '俯瞰第一郡天際線與中央廣場' }
       ];
       const CF = [
-        { id: '1br', label: '1 房預估（約 160 億）', b: 16, rentM: 43 },
-        { id: '2br', label: '2 房預估（約 250 億）', b: 25, rentM: 63 },
-        { id: '3br', label: '3 房預估（約 400 億）', b: 40, rentM: 100 }
+        { id: '1br', label: '1 房預估（約 170 億）', b: 17, rentM: 40 },
+        { id: '2br', label: '2 房預估（約 280 億）', b: 28, rentM: 56 },
+        { id: '3br', label: '3 房預估（約 450 億）', b: 45, rentM: 92 }
       ];
       let activeCf = '1br';
 

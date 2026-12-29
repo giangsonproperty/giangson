@@ -61,7 +61,7 @@
         <div class="hero-metrics">
           <div class="hero-metric">
             <small>成屋二手參考單價</small>
-            <strong>約 12500 – 16000 萬越盾 / ㎡</strong>
+            <strong>約 11000 – 15000 萬越盾 / ㎡</strong>
           </div>
           <div class="hero-metric">
             <small>分區棟別與規模</small>
@@ -222,6 +222,7 @@
           <tbody id="price-tbody"></tbody>
         </table>
       </div>
+      <p class="rent-market-note" style="margin:0 0 18px;font-size:0.78rem;color:var(--text-muted);line-height:1.55;">※ 月租參考依全套家具（Full nội thất）市場實查行情整理；買賣報價涵蓋空屋與精裝市場掛牌參考，實際成交視樓層、景觀與裝潢條件而定。</p>
 
       <div class="card">
         <h3 style="margin:0 0 8px;color:var(--gold-300);font-size:1.02rem;">🧮 外國人全現金置產・快速租金毛投報試算</h3>
@@ -276,15 +277,15 @@
     (function () {
       let activeCurr = 'VND';
       const ROWS = [
-        { name: '1 房公寓（1PN / OT）', area: '50 – 56 ㎡', unitM: 135, minB: 6.8, maxB: 8.2, rentM: '1900 – 2500 萬越盾', note: '全區流動性最強收租產品' },
-        { name: '2 房公寓（2PN）', area: '70 – 90 ㎡', unitM: 140, minB: 9, maxB: 13.5, rentM: '2600 – 3600 萬越盾', note: 'L1／L2／L3 面地標景觀極受歡迎' },
-        { name: '3 房景觀戶（3PN）', area: '98 – 128 ㎡', unitM: 145, minB: 13.8, maxB: 19.5, rentM: '3800 – 5200 萬越盾', note: '高樓直望西貢河與公園全景' },
-        { name: '4 房大戶（L1 / L2）', area: '145 – 159 ㎡', unitM: 152, minB: 21.5, maxB: 26.5, rentM: '5500 – 7200 萬越盾', note: '緊鄰商場之大尺度家庭豪宅' }
+        { name: '1 房公寓（1PN / OT）', area: '50 – 56 ㎡', unitM: 120, minB: 5.5, maxB: 6.8, rentM: '1950 – 2400 萬越盾', note: '全區流動性最強收租產品' },
+        { name: '2 房公寓（2PN）', area: '70 – 90 ㎡', unitM: 130, minB: 8.5, maxB: 11.5, rentM: '2400 – 3150 萬越盾', note: 'L1／L2／L3 面地標景觀極受歡迎' },
+        { name: '3 房景觀戶（3PN）', area: '98 – 128 ㎡', unitM: 136, minB: 13.5, maxB: 17.5, rentM: '3650 – 4950 萬越盾', note: '高樓直望西貢河與公園全景' },
+        { name: '4 房大戶（L1 / L2）', area: '145 – 159 ㎡', unitM: 145, minB: 19, maxB: 24.5, rentM: '5200 – 7000 萬越盾', note: '緊鄰商場之大尺度家庭豪宅' }
       ];
       const CF = [
-        { id: '1br', label: '1 房收租戶（約 75 億）', b: 7.5, rentM: 22 },
-        { id: '2br', label: '2 房商圈戶（約 110 億）', b: 11, rentM: 31 },
-        { id: '3br', label: '3 房景觀戶（約 160 億）', b: 16, rentM: 44 }
+        { id: '1br', label: '1 房收租戶（約 62 億）', b: 6.2, rentM: 21.5 },
+        { id: '2br', label: '2 房商圈戶（約 98 億）', b: 9.8, rentM: 27 },
+        { id: '3br', label: '3 房景觀戶（約 155 億）', b: 15.5, rentM: 43 }
       ];
       let activeCf = '1br';
 
