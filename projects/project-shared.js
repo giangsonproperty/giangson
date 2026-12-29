@@ -1,11 +1,39 @@
 /**
- * 越南江山不動產 — 建案旗艦專頁共用互動核心 (project-shared.js)
+ * 越南江山不動產 — 建案旗艦專頁共用互動核心 (project-shared.js v34)
+ * 支援繁體中文與越南文 (?lang=vi) 完整切換、單位換算與行動版卡片化表格
  */
 window.GSProjectShared = (function () {
   'use strict';
 
   const rates = { USD: 1, VND: 25450, TWD: 32.5 };
   let toastTimer = null;
+
+  function detectLang() {
+    try {
+      const qs = new URLSearchParams(window.location.search);
+      const q = qs.get('lang');
+      if (q) return q.toLowerCase();
+      const saved = localStorage.getItem('gs_lang');
+      if (saved) return saved.toLowerCase();
+    } catch (_) {}
+    return 'tw';
+  }
+
+  const pageLang = detectLang();
+  const isVi = pageLang === 'vi';
+
+  if (isVi) {
+    document.documentElement.lang = 'vi';
+    try {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap';
+      document.head.appendChild(link);
+      const st = document.createElement('style');
+      st.textContent = "body, button, input, select { font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif; }";
+      document.head.appendChild(st);
+    } catch (_) {}
+  }
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -16,6 +44,14 @@ window.GSProjectShared = (function () {
     toastTimer = setTimeout(() => { t.hidden = true; }, 2600);
   }
 
+  function copyText(text, okMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(okMsg || (isVi ? 'Đã sao chép!' : '已複製！')));
+    } else {
+      showToast(isVi ? 'Vui lòng liên hệ LINE @gsproperty!' : '請加入 LINE @gsproperty 直接諮詢！');
+    }
+  }
+
   function buildGrabUrl(lat, lng, title) {
     const deep = `grab://open?screenType=BOOKING&dropOffLatitude=${lat}&dropOffLongitude=${lng}&dropOffTitle=${encodeURIComponent(title)}`;
     return `https://grab.onelink.me/2695613898?af_force_deeplink=true&af_web_dp=${encodeURIComponent('https://www.grab.com/vn/download/')}&af_dp=${encodeURIComponent(deep)}`;
@@ -24,23 +60,338 @@ window.GSProjectShared = (function () {
   function fmtBillion(billionVnd, curr) {
     const vnd = billionVnd * 1e9;
     if (curr === 'VND') {
+      if (isVi) {
+        const b = Number(billionVnd.toFixed(2));
+        return `${b} Tỷ VNĐ`;
+      }
       const yi = Number((billionVnd * 10).toFixed(1));
       return `${yi} 億越盾`;
     }
     const usd = vnd / rates.VND;
     if (curr === 'TWD') {
+      if (isVi) {
+        const twdM = Number(((usd * rates.TWD) / 1e6).toFixed(2));
+        return `~NT$ ${twdM} Tr`;
+      }
       const twdWan = Math.round((usd * rates.TWD) / 10000);
       return `約 NT$ ${twdWan.toLocaleString()} 萬`;
     }
+    if (isVi) return `~US$ ${Math.round(usd).toLocaleString()}`;
     return `約 US$ ${Number((usd / 10000).toFixed(1))} 萬`;
   }
 
   function fmtMPerSqm(millionVnd, curr) {
     const vnd = millionVnd * 1e6;
-    if (curr === 'VND') return `${Math.round(millionVnd * 100)} 萬越盾 / ㎡`;
+    if (curr === 'VND') {
+      if (isVi) return `${Math.round(millionVnd)} Triệu VNĐ / m²`;
+      return `${Math.round(millionVnd * 100)} 萬越盾 / ㎡`;
+    }
     const usd = vnd / rates.VND;
-    if (curr === 'TWD') return `約 NT$ ${Math.round((usd * rates.TWD) / 10000).toLocaleString()} 萬 / ㎡`;
-    return `約 US$ ${Math.round(usd).toLocaleString()} / ㎡`;
+    if (curr === 'TWD') {
+      if (isVi) return `~NT$ ${Math.round(usd * rates.TWD).toLocaleString()} / m²`;
+      return `約 NT$ ${Math.round((usd * rates.TWD) / 10000).toLocaleString()} 萬 / ㎡`;
+    }
+    return isVi ? `~US$ ${Math.round(usd).toLocaleString()} / m²` : `約 US$ ${Math.round(usd).toLocaleString()} / ㎡`;
+  }
+
+  // ===== Vietnamese text helpers for dynamic price / cashflow / chrome =====
+  function fmtNumVi(n) {
+    const rounded = Math.round(n * 10) / 10;
+    return Number.isInteger(rounded) ? String(rounded) : String(rounded).replace('.', ',');
+  }
+
+  function convertWanToTriVi(str) {
+    if (!str) return '';
+    let s = String(str);
+    // Range: 1500 – 1850 萬(越盾) => 15 – 18,5 Triệu VNĐ
+    s = s.replace(/(\d+(?:\.\d+)?)\s*[–\-~～]\s*(\d+(?:\.\d+)?)\s*萬(?:越盾|越南盾)?/g, (_, a, b) => {
+      return `${fmtNumVi(parseFloat(a) / 100)} – ${fmtNumVi(parseFloat(b) / 100)} Triệu VNĐ`;
+    });
+    // Single: 約 2600 萬越盾 / 月 => ~26 Triệu VNĐ / tháng
+    s = s.replace(/約\s*(\d+(?:\.\d+)?)\s*萬(?:越盾|越南盾)?\s*\/\s*月/g, (_, a) => {
+      return `~${fmtNumVi(parseFloat(a) / 100)} Triệu VNĐ / tháng`;
+    });
+    s = s.replace(/(\d+(?:\.\d+)?)\s*萬(?:越盾|越南盾)?\s*\/\s*㎡/g, (_, a) => {
+      return `${fmtNumVi(parseFloat(a) / 100)} Triệu VNĐ / m²`;
+    });
+    s = s.replace(/(\d+(?:\.\d+)?)\s*萬(?:越盾|越南盾)?/g, (_, a) => {
+      return `${fmtNumVi(parseFloat(a) / 100)} Triệu VNĐ`;
+    });
+    // Annual billion (億越盾 = 0.1 Tỷ = 100 Triệu)
+    s = s.replace(/年收約\s*(\d+(?:\.\d+)?)\s*億(?:越盾|越南盾)?/g, (_, a) => {
+      const m = Math.round(parseFloat(a) * 100);
+      return m >= 1000 ? `Thu nhập năm ~${fmtNumVi(m / 1000)} Tỷ VNĐ` : `Thu nhập năm ~${m} Triệu VNĐ`;
+    });
+    // Tab label: （約 38 億） => (~3,8 Tỷ)
+    s = s.replace(/[（(]約\s*(\d+(?:\.\d+)?)\s*億[）)]/g, (_, a) => {
+      return `(~${fmtNumVi(parseFloat(a) / 10)} Tỷ)`;
+    });
+    s = s.replace(/(\d+(?:\.\d+)?)\s*億(?:越盾|越南盾)?/g, (_, a) => {
+      return `${fmtNumVi(parseFloat(a) / 10)} Tỷ VNĐ`;
+    });
+    return s;
+  }
+
+  function translateCellVi(text) {
+    if (!text) return text;
+    let s = convertWanToTriVi(text);
+    const map = [
+      ['預估', 'Ước tính'],
+      ['專案評估', 'Liên hệ'],
+      ['電洽評估', 'Liên hệ'],
+      ['洽詢報價', 'Liên hệ báo giá'],
+      ['套房 Studio', 'Studio'],
+      ['套房', 'Studio'],
+      ['1 房 1 衛', '1PN 1WC'],
+      ['1 房標準', '1PN Tiêu chuẩn'],
+      ['1 房＋', '1PN+'],
+      ['1 房+', '1PN+'],
+      ['1 房', '1PN'],
+      ['2 房標準', '2PN Tiêu chuẩn'],
+      ['2 房邊間', '2PN Căn góc'],
+      ['2 房 2 衛', '2PN 2WC'],
+      ['2 房＋', '2PN+'],
+      ['2 房+', '2PN+'],
+      ['2 房', '2PN'],
+      ['3 房標準', '3PN Tiêu chuẩn'],
+      ['3 房旗艦大戶', '3PN Cao cấp'],
+      ['3 房＋旗艦大戶', '3PN+ Cao cấp'],
+      ['3 房＋', '3PN+'],
+      ['3 房+', '3PN+'],
+      ['3 房', '3PN'],
+      ['4 房旗艦', '4PN Cao cấp'],
+      ['4 房', '4PN'],
+      ['雙鑰匙', 'Dual Key'],
+      ['樓中樓', 'Duplex'],
+      ['複式', 'Duplex'],
+      ['頂樓豪宅', 'Penthouse'],
+      ['商住', 'Officetel'],
+      ['約 ', '~'],
+      [' / 年', ' / năm'],
+      [' / 月', ' / tháng'],
+      ['～', ' – '],
+      ['㎡', 'm²']
+    ];
+    for (const [k, v] of map) {
+      if (s.includes(k)) s = s.split(k).join(v);
+    }
+    return s;
+  }
+
+  function injectLangToggle() {
+    const actions = document.querySelector('.header-actions');
+    if (!actions || actions.querySelector('.btn-lang-proj')) return;
+    const btn = document.createElement('a');
+    btn.className = 'btn-back-map btn-lang-proj';
+    const url = new URL(window.location.href);
+    url.searchParams.set('lang', isVi ? 'tw' : 'vi');
+    btn.href = url.toString();
+    btn.textContent = isVi ? '🌐 繁中' : '🌐 VN';
+    btn.title = isVi ? '切換回繁體中文' : 'Chuyển sang Tiếng Việt';
+    btn.style.cssText = 'border-color:rgba(223,197,123,.55);color:#dfc57b;font-weight:700;';
+    actions.insertBefore(btn, actions.firstChild);
+  }
+
+  function localizeTableBodyVi() {
+    if (!isVi) return;
+    const tbody = document.getElementById('price-tbody');
+    if (tbody) {
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        const cells = tr.querySelectorAll('td');
+        if (cells[0]) cells[0].innerHTML = `<strong>${translateCellVi(cells[0].textContent)}</strong>`;
+        if (cells[1]) cells[1].textContent = translateCellVi(cells[1].textContent);
+        if (cells[3]) cells[3].textContent = cells[3].textContent.replace(/～/g, ' – ');
+        if (cells[4]) cells[4].textContent = translateCellVi(cells[4].textContent);
+      });
+    }
+    const fx = document.getElementById('fx-hint');
+    if (fx && fx.textContent.includes('匯率基準')) {
+      fx.textContent = fx.textContent.replace('匯率基準：', 'Tỷ giá tham khảo: ');
+    }
+  }
+
+  function localizeCfVi() {
+    if (!isVi) return;
+    document.querySelectorAll('#cf-tabs .tab-pill').forEach((b) => {
+      b.textContent = translateCellVi(b.textContent);
+    });
+    const grid = document.getElementById('cf-grid');
+    if (!grid) return;
+    const labelMap = {
+      '參考全現金總價': 'Tổng giá tiền mặt tham khảo',
+      '市場預估月租金': 'Giá thuê dự kiến / tháng',
+      '預估毛租金投報率': 'Tỷ suất thuê gộp ước tính',
+      '預估淨投報參考（扣 15% 稅費）': 'Tỷ suất ròng tham khảo (-15% chi phí)',
+      '依現行市場租金行情推算': 'Tính theo giá thuê thị trường hiện hành',
+      '依鄰近富美興行情推算': 'Ước tính theo mặt bằng Phú Mỹ Hưng lân cận',
+      '實際依空置率與租約為準': 'Thực tế tùy tỷ lệ lấp đầy & hợp đồng thuê'
+    };
+    grid.querySelectorAll('.cf-box small, .cf-box strong, .cf-box span').forEach((el) => {
+      const raw = (el.textContent || '').trim();
+      if (labelMap[raw]) {
+        el.textContent = labelMap[raw];
+      } else {
+        el.textContent = translateCellVi(raw);
+      }
+    });
+  }
+
+  function applyProjectViChrome(cfg) {
+    if (!isVi) return;
+    // Header brand & buttons
+    const bStrong = document.querySelector('.brand-text strong');
+    const bSmall = document.querySelector('.brand-text small');
+    if (bStrong) bStrong.textContent = 'Bất Động Sản Giang Sơn';
+    if (bSmall) bSmall.textContent = 'GIANG SON PROPERTY · HỒ SƠ DỰ ÁN';
+
+    document.querySelectorAll('.btn-back-map:not(.btn-lang-proj)').forEach((el) => {
+      el.textContent = '‹ Về Bản đồ Dự án';
+    });
+    document.querySelectorAll('.btn-header-line').forEach((el) => {
+      el.textContent = '💬 LINE Đặt lịch xem nhà';
+    });
+
+    // TOC pills
+    const tocMap = {
+      '#sec-overview': 'Tổng quan',
+      '#sec-gallery': 'Hình ảnh & Tòa tháp',
+      '#sec-layout': 'Mặt bằng căn hộ',
+      '#sec-features': 'Tiện ích nổi bật',
+      '#sec-location': 'Vị trí & Bản đồ',
+      '#sec-price': 'Giá bán & Giá thuê',
+      '#sec-payment': 'Thanh toán',
+      '#sec-amenities': 'Tiện ích nội khu',
+      '#sec-layouts': 'Mặt bằng & Layout',
+      '#sec-towers': 'Tòa tháp & Mặt bằng',
+      '#sec-masterplan': 'Tổng mặt bằng',
+      '#sec-handover': 'Tiêu chuẩn bàn giao',
+      '#sec-faq': 'Hỏi đáp & Liên hệ'
+    };
+    document.querySelectorAll('.toc-pill').forEach((a) => {
+      const h = a.getAttribute('href');
+      if (tocMap[h]) a.textContent = tocMap[h];
+    });
+
+    // Hero CTAs & zoom badges
+    document.querySelectorAll('.btn-primary-line').forEach((el) => {
+      if (el.textContent.includes('官方帳號')) el.textContent = '💬 Kết nối LINE chính thức (@gsproperty)';
+      else el.textContent = '💬 LINE nhận giỏ hàng & bảng giá mới nhất';
+    });
+    document.querySelectorAll('.btn-outline-gold').forEach((el) => {
+      const tx = el.textContent;
+      if (tx.includes('Google')) el.textContent = '🧭 Chỉ đường Google Maps';
+      else if (tx.includes('+84')) el.textContent = '📞 Gọi +84 359 409 139';
+      else if (tx.includes('地圖')) el.textContent = '🗺️ Về Bản đồ Dự án TP.HCM';
+    });
+    document.querySelectorAll('.js-grab-btn').forEach((el) => {
+      if (el.classList.contains('bb-btn')) el.textContent = '🚗 Grab';
+      else el.textContent = '🚗 Đặt xe Grab xem nhà';
+    });
+    document.querySelectorAll('.media-cap span, .hero-visual-cap .pill-navy').forEach((el) => {
+      if (el.textContent.includes('放大')) el.textContent = '🔍 Phóng to';
+    });
+
+    // Common section titles & sub-headings
+    const titleMap = {
+      '建築實景與分棟規劃總覽': 'Hình ảnh thực tế & Quy hoạch tòa tháp',
+      '🏢 分棟樓高與配置一覽表': '🏢 Bảng thông số phân khu & tòa tháp',
+      '核心優勢與專屬公設配套': 'Ưu điểm nổi bật & Hệ tiện ích nội khu',
+      '精準區位與周邊生活圈互動地圖': 'Vị trí chính xác & Bản đồ tiện ích xung quanh',
+      '🚗 核心通勤與生活機能': '🚗 Kết nối giao thông & Tiện ích lân cận',
+      '各房型參考行情與全現金租金報酬試算': 'Bảng giá bán, giá thuê & Tỷ suất sinh lời tham khảo',
+      '🧮 外國人全現金置產・快速租金毛投報試算': '🧮 Tính nhanh tỷ suất cho thuê tham khảo (Mua tiền mặt)',
+      '🧮 外國人全現金置產・快速租金投報試算': '🧮 Tính nhanh tỷ suất cho thuê tham khảo (Mua tiền mặt)',
+      '外國人買房常見問答與專人預約': 'Câu hỏi thường gặp & Đặt lịch tư vấn'
+    };
+    document.querySelectorAll('h2.sec-title, .card h3').forEach((el) => {
+      const t = el.textContent.trim();
+      if (titleMap[t]) el.textContent = titleMap[t];
+    });
+
+    // Table headers
+    const thMap = {
+      '棟別／分區': 'Tòa / Phân khu',
+      '樓高配置': 'Chiều cao / Tầng',
+      '產品與密度': 'Quy mô & Mật độ',
+      '核心景觀與特色': 'Tầm nhìn & Đặc điểm',
+      '規劃房型': 'Loại căn hộ',
+      '參考面積': 'Diện tích',
+      '權狀 GSA / 淨面積 NSA': 'Diện tích GSA / NSA',
+      '市場參考單價': 'Đơn giá tham khảo',
+      '參考總價區間': 'Khoảng giá tổng',
+      '市場月租參考': 'Giá thuê / tháng',
+      '戶型重點': 'Điểm nổi bật'
+    };
+    document.querySelectorAll('thead th').forEach((th) => {
+      const t = th.textContent.trim();
+      if (thMap[t]) th.textContent = thMap[t];
+    });
+
+    // Currency buttons
+    document.querySelectorAll('#price-curr-tabs .tab-pill').forEach((b) => {
+      const c = b.dataset.pcurr;
+      if (c === 'VND') b.textContent = '🇻🇳 Việt Nam Đồng (VNĐ)';
+      if (c === 'TWD') b.textContent = '🇹🇼 Đài tệ (TWD)';
+      if (c === 'USD') b.textContent = '🇺🇸 Đô la Mỹ (USD)';
+    });
+
+    // Map footer coords
+    const mapSpan = document.querySelector('.map-foot > span');
+    if (mapSpan && mapSpan.textContent.includes('精準定位')) {
+      mapSpan.textContent = mapSpan.textContent.replace('📍 精準定位：', '📍 Tọa độ chính xác: ');
+    }
+
+    // Price table footnote
+    const priceSec = document.getElementById('sec-price');
+    if (priceSec) {
+      priceSec.querySelectorAll('p').forEach((p) => {
+        if (p.textContent.includes('Full nội thất')) {
+          p.textContent = '※ Giá thuê tham khảo tính theo căn hộ bàn giao đầy đủ nội thất (Full nội thất); giá mua bán tổng hợp theo tin đăng thị trường (nhà thô & hoàn thiện), giá thực tế tùy tầng, hướng view và nội thất.';
+        }
+      });
+    }
+
+    // Consult card & Disclaimer
+    const cCard = document.querySelector('.consult-card');
+    if (cCard) {
+      const h2 = cCard.querySelector('h2');
+      const p = cCard.querySelector('p');
+      const cp = cCard.querySelector('#btn-copy-inquiry');
+      if (h2) h2.textContent = `Đặt lịch xem nhà「${cfg.pinText || ''}」· Nhận giỏ hàng mua bán & cho thuê mới nhất`;
+      if (p) p.textContent = 'Đội ngũ tư vấn Bất Động Sản Giang Sơn hỗ trợ chọn căn đẹp, kiểm tra pháp lý & room người nước ngoài, dẫn xem thực tế và quản lý cho thuê trọn gói tại TP.HCM.';
+      if (cp) cp.textContent = '📋 Sao chép tin nhắn đặt lịch';
+    }
+    const disc = document.querySelector('.disclaimer-box');
+    if (disc) {
+      disc.innerHTML = `<strong>Lưu ý miễn trừ trách nhiệm</strong> Thông số kỹ thuật, diện tích, giá mua bán thứ cấp / chủ đầu tư và giá thuê ước tính của「${cfg.pinText || ''}」được tổng hợp từ nguồn thông tin thị trường để tham khảo, không cấu thành cam kết lợi nhuận. Giá bán, diện tích thông thủy, hạn mức người nước ngoài và điều khoản giao dịch thực tế căn cứ theo văn bản chính thức và Hợp đồng mua bán (HĐMB / SPA).`;
+    }
+
+    // Mobile bottom bar
+    document.querySelectorAll('.bottom-bar .bb-btn').forEach((el) => {
+      const t = el.textContent;
+      if (t.includes('地圖')) el.textContent = '‹ Bản đồ';
+      else if (t.includes('導航')) el.textContent = '🧭 Chỉ đường';
+      else if (t.includes('LINE')) el.textContent = '💬 LINE đặt lịch';
+    });
+
+    // Hero metric labels (clean full-phrase mapping + numeric unit conversion only)
+    const metricLabelMap = [
+      ['市場公開參考單價（階段參考）', 'Đơn giá tham khảo (theo giai đoạn)'],
+      ['市場參考單價', 'Đơn giá tham khảo'],
+      ['預估參考單價', 'Đơn giá dự kiến'],
+      ['建築與公設規模', 'Quy mô dự án & Tiện ích'],
+      ['建築與社區規模', 'Quy mô & Phân khu'],
+      ['社區規模與樓高', 'Quy mô & Số tầng'],
+      ['交屋年份與產權', 'Bàn giao & Pháp lý']
+    ];
+    document.querySelectorAll('.hero-metric small').forEach((el) => {
+      const t = el.textContent.trim();
+      const hit = metricLabelMap.find(([k]) => t === k || t.includes(k));
+      if (hit) el.textContent = hit[1];
+    });
+    document.querySelectorAll('.hero-metric strong').forEach((el) => {
+      el.textContent = convertWanToTriVi(el.textContent).replace(/㎡/g, 'm²').replace(/約 /g, '~');
+    });
   }
 
   function bindLightbox() {
@@ -72,11 +423,12 @@ window.GSProjectShared = (function () {
     document.querySelectorAll('.table-wrap').forEach((wrap) => {
       const table = wrap.querySelector('table');
       if (!table) return;
-      const headers = Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent.trim());
-      if (headers.length === 0 || headers.length > 7) return;
+      const getHeaders = () => Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent.trim());
+      if (getHeaders().length === 0 || getHeaders().length > 7) return;
       wrap.classList.add('is-mobile-cards');
 
       const stampRows = () => {
+        const headers = getHeaders();
         table.querySelectorAll('tbody tr').forEach((tr) => {
           Array.from(tr.children).forEach((td, idx) => {
             if (headers[idx]) td.setAttribute('data-label', headers[idx]);
@@ -90,25 +442,55 @@ window.GSProjectShared = (function () {
       const tbody = table.querySelector('tbody');
       if (tbody && !tbody.dataset.mobileCardsObserved && typeof MutationObserver !== 'undefined') {
         tbody.dataset.mobileCardsObserved = '1';
-        const obs = new MutationObserver(() => stampRows());
+        const obs = new MutationObserver(() => {
+          obs.disconnect();
+          if (isVi && tbody.id === 'price-tbody') localizeTableBodyVi();
+          stampRows();
+          obs.observe(tbody, { childList: true });
+        });
         obs.observe(tbody, { childList: true });
       }
     });
   }
 
   function initCommon(cfg) {
+    injectLangToggle();
+    applyProjectViChrome(cfg);
     enhanceMobileTables();
+
+    // Observe dynamic CF & price containers when in Vietnamese mode
+    if (isVi && typeof MutationObserver !== 'undefined') {
+      const cfGrid = document.getElementById('cf-grid');
+      if (cfGrid) {
+        const cfObs = new MutationObserver(() => {
+          cfObs.disconnect();
+          localizeCfVi();
+          cfObs.observe(cfGrid, { childList: true });
+        });
+        cfObs.observe(cfGrid, { childList: true });
+      }
+      const cfTabs = document.getElementById('cf-tabs');
+      if (cfTabs) {
+        const ctObs = new MutationObserver(() => {
+          ctObs.disconnect();
+          localizeCfVi();
+          ctObs.observe(cfTabs, { childList: true });
+        });
+        ctObs.observe(cfTabs, { childList: true });
+      }
+      setTimeout(() => { localizeTableBodyVi(); localizeCfVi(); }, 0);
+    }
+
     const grabUrl = buildGrabUrl(cfg.lat, cfg.lng, cfg.grabTitle);
     document.querySelectorAll('.js-grab-btn').forEach((el) => { el.href = grabUrl; });
 
-    // 地圖初始化（支援繁體中文周邊地標、捷運路線與距離圈）
+    // 地圖初始化
     if (typeof L !== 'undefined' && document.getElementById('loc-map')) {
       const lmap = L.map('loc-map', { center: [cfg.lat, cfg.lng], zoom: cfg.zoom || 14, scrollWheelZoom: false });
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution: '&copy; OpenStreetMap', maxZoom: 19
       }).addTo(lmap);
 
-      // 距離參考圈（公尺）
       (cfg.rings || []).forEach((r) => {
         L.circle([cfg.lat, cfg.lng], {
           radius: r.meters,
@@ -120,7 +502,6 @@ window.GSProjectShared = (function () {
         }).addTo(lmap);
       });
 
-      // 交通路線（如捷運線）
       (cfg.lines || []).forEach((ln) => {
         L.polyline(ln.points, {
           color: ln.color || '#ef4444',
@@ -130,7 +511,6 @@ window.GSProjectShared = (function () {
         }).addTo(lmap).bindPopup(`<strong>${ln.label}</strong>`);
       });
 
-      // 周邊繁體中文地標
       (cfg.landmarks || []).forEach((lm) => {
         const cls = lm.type ? `pin-poi ${lm.type}` : 'pin-poi';
         const icon = L.divIcon({ className: '', html: `<div class="${cls}">${lm.label}</div>`, iconSize: [0, 0] });
@@ -150,14 +530,13 @@ window.GSProjectShared = (function () {
 
     // 複製預約訊息
     const copyBtn = document.getElementById('btn-copy-inquiry');
-    if (copyBtn) {
+    if (copyBtn && !copyBtn.dataset.inquiryBound) {
+      copyBtn.dataset.inquiryBound = '1';
       copyBtn.addEventListener('click', () => {
-        const msg = cfg.inquiryMsg || `您好，我在越南江山不動產網站看到「${cfg.pinText}」完整專頁，想索取最新戶型價目表、外國人配額與預約看房資訊。`;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(msg).then(() => showToast('已複製預約訊息，可直接貼到 LINE！'));
-        } else {
-          showToast('請加入 LINE @gsproperty 直接諮詢！');
-        }
+        const msg = isVi
+          ? `Xin chào BĐS Giang Sơn, tôi xem hồ sơ dự án「${cfg.pinText}」trên website và muốn nhận bảng giá mới nhất, giỏ hàng & đặt lịch xem nhà.`
+          : (cfg.inquiryMsg || `您好，我在越南江山不動產網站看到「${cfg.pinText}」完整專頁，想索取最新戶型價目表、外國人配額與預約看房資訊。`);
+        copyText(msg, isVi ? 'Đã sao chép tin nhắn! Hãy dán vào LINE nhé.' : '已複製預約訊息，可直接貼到 LINE！');
       });
     }
 
@@ -189,13 +568,40 @@ window.GSProjectShared = (function () {
           rates.VND = j.rates.VND;
           if (j.rates.TWD) rates.TWD = j.rates.TWD;
           if (typeof cfg.onRatesUpdate === 'function') cfg.onRatesUpdate(rates);
+          if (isVi) { localizeTableBodyVi(); localizeCfVi(); }
         }
       })
       .catch(() => {});
 
     const rescanZoom = bindLightbox();
-    return { rates, rescanZoom, showToast, fmtBillion, fmtMPerSqm };
+    return { rates, rescanZoom, showToast, copyText, fmtBillion, fmtMPerSqm, isVi };
   }
 
-  return { initCommon, rates, fmtBillion, fmtMPerSqm, showToast };
+  function applyStandaloneVi(pinText) {
+    injectLangToggle();
+    if (!isVi) return;
+    applyProjectViChrome({ pinText: pinText || '' });
+    localizeTableBodyVi();
+    localizeCfVi();
+    const tbody = document.getElementById('price-tbody');
+    if (tbody && typeof MutationObserver !== 'undefined') {
+      const obs = new MutationObserver(() => {
+        obs.disconnect();
+        localizeTableBodyVi();
+        obs.observe(tbody, { childList: true });
+      });
+      obs.observe(tbody, { childList: true });
+    }
+    const cfGrid = document.getElementById('cf-grid') || document.getElementById('cashflow-grid');
+    if (cfGrid && typeof MutationObserver !== 'undefined') {
+      const cObs = new MutationObserver(() => {
+        cObs.disconnect();
+        localizeCfVi();
+        cObs.observe(cfGrid, { childList: true });
+      });
+      cObs.observe(cfGrid, { childList: true });
+    }
+  }
+
+  return { initCommon, applyStandaloneVi, rates, fmtBillion, fmtMPerSqm, showToast, copyText, isVi };
 })();

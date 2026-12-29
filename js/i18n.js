@@ -1130,8 +1130,8 @@ window.GS_I18N = {
       unitPricePing: 'Quy đổi mỗi Bình (3,3m²)',
       monthlyNetCashflow: 'Thu nhập thuê ròng / tháng',
       yearsUnit: 'năm',
-      billionVnd: 'Tỷ VNĐ',
-      millionVnd: 'Triệu VNĐ',
+      billionVnd: '×100 Tr',
+      millionVnd: '×10k VNĐ',
       wanTwd: 'Vạn TWD',
       usd: 'USD',
       disclaimer: 'Lưu ý miễn trừ trách nhiệm:\n※ Công cụ chỉ mang tính tham khảo đánh giá đầu tư, chưa bao gồm VAT, quỹ bảo trì 2%, chi phí nội thất và biến động tỷ giá; tổng giá thực tế theo hợp đồng chủ đầu tư.\n※ Giá thuê và tỷ suất ROI được ước tính theo mặt bằng thị trường hiện hành, không đảm bảo lợi nhuận thực tế trong tương lai. Vui lòng cân nhắc kỹ rủi ro trước khi đầu tư.'

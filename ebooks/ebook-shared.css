@@ -1296,3 +1296,19 @@ html.is-embedded .fab-stack { bottom: 18px; }
     print-color-adjust: exact;
   }
 }
+
+/* Native Vietnamese typography — prevents broken diacritic spacing on Noto Serif/Sans TC */
+html[lang="vi"] {
+  --font-sans: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Merriweather', 'Be Vietnam Pro', Georgia, serif;
+}
+html[lang="vi"] body,
+html[lang="vi"] .eb-brand-txt strong,
+html[lang="vi"] .eb-hero h1,
+html[lang="vi"] .ch h2,
+html[lang="vi"] .eb-cover-title-box h2,
+html[lang="vi"] .toc-head h2,
+html[lang="vi"] .cta-band h2 {
+  font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+  letter-spacing: -0.01em;
+}

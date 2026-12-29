@@ -83,6 +83,15 @@
     return val.replace(/\{(\w+)\}/g, (_, k) => (vars[k] !== undefined ? vars[k] : ''));
   }
 
+  function fmtDeveloper(dev) {
+    if (!dev) return '';
+    if (state.lang === 'tw' || state.lang === 'cn') return dev;
+    return String(dev)
+      .replace(/富美興\s*×\s*日本三大地產（Daiwa・Nomura・Sumitomo）/g, 'Phú Mỹ Hưng × Daiwa · Nomura · Sumitomo')
+      .replace(/[（(][^）)]*[\u4e00-\u9fff][^）)]*[）)]/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
   function Ltext(obj) {
     if (!obj) return '';
     if (typeof obj === 'string') return obj;
@@ -203,6 +212,8 @@
 
     $('#brand-name').textContent = Ltext(DATA.brand.name);
     $('#brand-tagline').textContent = Ltext(DATA.brand.tagline);
+    const footerBrand = $('#contact-footer-brand');
+    if (footerBrand) footerBrand.textContent = Ltext(DATA.brand.name);
 
     // 語系按鈕狀態
     $$('.lang-btn').forEach((btn) => {
@@ -290,7 +301,12 @@
     if (typeof L === 'undefined') {
       const mapEl = $('#map');
       if (mapEl) {
-        mapEl.innerHTML = '<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:#b4bdd6;"><div><div style="font-size:2rem;margin-bottom:8px;">🗺️</div><div>地圖圖磚載入中，請確認網路連線或透過正式網址開啟。</div></div></div>';
+        const mapErr = state.lang === 'vi'
+          ? 'Đang tải bản đồ, vui lòng kiểm tra kết nối mạng hoặc mở bằng trình duyệt.'
+          : state.lang === 'en'
+          ? 'Loading map tiles. Please check your internet connection.'
+          : '地圖圖磚載入中，請確認網路連線或透過正式網址開啟。';
+        mapEl.innerHTML = `<div style="height:100%;display:grid;place-items:center;padding:24px;text-align:center;color:#b4bdd6;"><div><div style="font-size:2rem;margin-bottom:8px;">🗺️</div><div>${mapErr}</div></div></div>`;
       }
       return;
     }
@@ -850,7 +866,7 @@
             <div class="project-card-body">
               <h3 class="project-card-title">${Ltext(p.name)}</h3>
               <div class="project-card-dev">
-                <span>${p.developer}</span>
+                <span>${fmtDeveloper(p.developer)}</span>
                 <span>${Ltext(p.handover)}</span>
               </div>
               <div class="project-card-specs">
@@ -891,7 +907,7 @@
           <img src="${cover}" alt="${Ltext(target.name)}">
           <div class="mobile-peek-info">
             <div class="mobile-peek-title">${Ltext(target.name)}</div>
-            <div class="mobile-peek-sub">${Ltext(target.district)} ・ ${target.developer}</div>
+            <div class="mobile-peek-sub">${Ltext(target.district)} ・ ${fmtDeveloper(target.developer)}</div>
             <div class="mobile-peek-price">${formatVndShort(target.unitPriceVnd)} / ㎡</div>
           </div>
           <span class="mobile-peek-go">${t('map.detailBtn')} ›</span>
@@ -1095,7 +1111,7 @@
     const backLabel = state.lang === 'vi' ? 'Bản đồ' : state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'vi' ? 'Tính ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&v=33`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=34`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1181,7 +1197,7 @@
           <span class="badge badge-${p.status}">${t(`status.${p.status}`)}</span>
           <h2>${Ltext(p.name)}</h2>
         </div>
-        <div class="modal-subtitle">${p.developer} ・ ${Ltext(p.locationText)}</div>
+        <div class="modal-subtitle">${fmtDeveloper(p.developer)} ・ ${Ltext(p.locationText)}</div>
 
         <div class="kpi-grid">
           <div class="kpi-card">
@@ -1227,7 +1243,7 @@
         </button>
 
         <div class="spec-table">
-          <div class="spec-row"><span>${t('map.developer')}</span><div>${p.developer}</div></div>
+          <div class="spec-row"><span>${t('map.developer')}</span><div>${fmtDeveloper(p.developer)}</div></div>
           <div class="spec-row"><span>${t('map.district')}</span><div>${Ltext(p.locationText)}</div></div>
           <div class="spec-row"><span>${t('map.unitTypes')}</span><div>${Ltext(p.unitTypes)}</div></div>
           <div class="spec-row"><span>${t('map.ownership')}</span><div>${Ltext(p.ownership)}</div></div>
@@ -1567,13 +1583,19 @@
       });
 
       const byDist = new Map();
+      const otherLbl = state.lang === 'vi' ? 'Khác' : state.lang === 'en' ? 'Other' : '其他';
       filtered.forEach((p) => {
-        const d = Ltext(p.district) || '其他';
+        const d = Ltext(p.district) || otherLbl;
         if (!byDist.has(d)) byDist.set(d, []);
         byDist.get(d).push(p);
       });
 
-      let html = `<option value="">${kw ? `找到 ${filtered.length} 個符合建案（點擊選擇）` : selectPlaceholder}</option>`;
+      const foundLabel = state.lang === 'vi'
+        ? `Tìm thấy ${filtered.length} dự án phù hợp (nhấn chọn)`
+        : state.lang === 'en'
+        ? `Found ${filtered.length} matching project(s)`
+        : (state.lang === 'cn' ? `找到 ${filtered.length} 个符合建案（点击选择）` : `找到 ${filtered.length} 個符合建案（點擊選擇）`);
+      let html = `<option value="">${kw ? foundLabel : selectPlaceholder}</option>`;
       byDist.forEach((items, dist) => {
         html += `<optgroup label="📍 ${dist}（${items.length}）">`;
         items.forEach((p) => {
@@ -1703,14 +1725,25 @@
     {
       id: 'hcmc-guide-2026',
       url: './ebooks/hcmc-property-guide-2026.html',
+      urlVi: './ebooks/hcmc-property-guide-2026-vi.html',
       cover: './assets/ebooks/cover-guide-2026.jpg',
-      miniTag: '2026–2027 旗艦版',
-      miniTitle: '胡志明市置產<br>入門完全指南',
-        title: {
+      miniTag: {
+        tw: '2026–2027 旗艦版',
+        cn: '2026–2027 旗舰版',
+        en: '2026–2027 Flagship',
+        vi: 'Phiên bản 2026–2027'
+      },
+      miniTitle: {
+        tw: '胡志明市置產<br>入門完全指南',
+        cn: '胡志明市置产<br>入门完全指南',
+        en: 'HCMC Property<br>Buyer Guide',
+        vi: 'Cẩm Nang Đầu Tư<br>BĐS TP.HCM'
+      },
+      title: {
         tw: '胡志明市置產入門完全指南 2026–2027',
         cn: '胡志明市置产入门完全指南 2026–2027',
-        en: 'Ho Chi Minh City Property Guide 2026–2027 (ZH)',
-        vi: 'Cẩm Nang Đầu Tư BĐS TP.HCM 2026–2027 (Bản Hoa)'
+        en: 'Ho Chi Minh City Property Guide 2026–2027',
+        vi: 'Cẩm Nang Đầu Tư BĐS TP.HCM 2026–2027'
       },
       pills: {
         tw: ['10 大章節＋詞彙表', '約 15–20 分鐘', '免費全文'],
@@ -1728,14 +1761,25 @@
     {
       id: 'vietnam-tax-legal',
       url: './ebooks/vietnam-tax-legal-guide.html',
+      urlVi: './ebooks/vietnam-tax-legal-guide-vi.html',
       cover: './assets/ebooks/cover-tax-legal.jpg',
-      miniTag: '法規避坑必讀',
-      miniTitle: '越南置產稅費與<br>法律合規手冊',
+      miniTag: {
+        tw: '法規避坑必讀',
+        cn: '法规避坑必读',
+        en: 'Legal Must-Read',
+        vi: 'Pháp lý thiết yếu'
+      },
+      miniTitle: {
+        tw: '越南置產稅費與<br>法律合規手冊',
+        cn: '越南置产税费与<br>法律合规手册',
+        en: 'Vietnam Tax &<br>Legal Handbook',
+        vi: 'Sổ Tay Thuế &<br>Pháp Lý BĐS'
+      },
       title: {
         tw: '越南置產稅費、法規與合規避坑手冊',
         cn: '越南置产税费、法规与合规避坑手册',
-        en: 'Vietnam Property Tax & Legal Handbook (ZH)',
-        vi: 'Sổ Tay Thuế, Pháp Lý & Phòng Tránh Rủi Ro BĐS (Bản Hoa)'
+        en: 'Vietnam Property Tax & Legal Handbook',
+        vi: 'Sổ Tay Thuế, Pháp Lý & Phòng Tránh Rủi Ro BĐS'
       },
       pills: {
         tw: ['9 大圖卡章節', '約 8–10 分鐘', '速讀必備'],
@@ -1752,15 +1796,20 @@
     }
   ];
 
+  function getEbookUrl(eb) {
+    return (state.lang === 'vi' && eb.urlVi) ? eb.urlVi : eb.url;
+  }
+
   function openEbookModal(eb, hash = '') {
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.add('modal-sheet-embed');
     const backLabel = t('guide.ebookBackBtn') || '返回買房須知';
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
-    const embedUrl = `${eb.url}?embed=1&v=33${cleanHash}`;
-    const standaloneUrl = `${eb.url}?openExternalBrowser=1&v=33${cleanHash}`;
-    document.title = `${Ltext(eb.title)}｜越南江山不動產`;
+    const targetUrl = getEbookUrl(eb);
+    const embedUrl = `${targetUrl}?embed=1&v=34${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=34${cleanHash}`;
+    document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1786,8 +1835,8 @@
             <div class="ebook-mini-cover" data-open-ebook="${eb.id}" role="button" tabindex="0" aria-label="${Ltext(eb.title)}">
               <img src="${eb.cover}?v=33" alt="${Ltext(eb.title)}" loading="lazy">
               <div class="ebook-mini-overlay">
-                <span class="ebook-mini-tag">${eb.miniTag}</span>
-                <div class="ebook-mini-title">${eb.miniTitle}</div>
+                <span class="ebook-mini-tag">${Ltext(eb.miniTag)}</span>
+                <div class="ebook-mini-title">${Ltext(eb.miniTitle)}</div>
               </div>
             </div>
             <div class="ebook-card-body">
@@ -1819,7 +1868,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${eb.url.replace(/^\.\//, '')}?openExternalBrowser=1&v=31`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=34`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
@@ -1866,7 +1915,7 @@
               </span>
             </summary>
             <div class="accordion-body">
-              ${item.lead ? `<p class="faq-answer-lead"><strong>💡 重點快答：</strong>${item.lead}</p>` : ''}
+              ${item.lead ? `<p class="faq-answer-lead"><strong></strong>${item.lead}</p>` : ''}
               <ul>
                 ${(item.bullets || []).map((b) => `<li>${b}</li>`).join('')}
               </ul>
@@ -2031,7 +2080,7 @@
         </div>
 
         <footer class="site-footer">
-          © 2026 GIANG SON PROPERTY INVESTMENT CO.,LTD ・ 越南江山不動產
+          © 2026 GIANG SON PROPERTY INVESTMENT CO.,LTD ・ ${Ltext(DATA.brand.name)}
         </footer>
       </div>
     `;
