@@ -73,13 +73,13 @@
 ### 主要檔案位置
 - `index.html`：主網站入口（⚠️ **內嵌了完整 CSS 與 JS**，方便離線與極速載入）
 - `css/styles.css`：主站樣式表
-- `js/data.js`：66 個精選建案資料、城市、辦公室與最新建案動態
+- `js/data.js`：67 個精選建案資料、城市、辦公室與最新建案動態
 - `js/map-layers.js`：行政區分郡邊界、9 大重點重劃區、捷運 1/2/4 號線、守添–隆城機場線、檳城–芹蒢高鐵、2/3/4 環線
 - `js/i18n.js`：繁體中文（`tw`）／簡體中文（`cn`）／英文（`en`）三語介面文案
 - `js/app.js`：互動地圖聚合、匯率換算、ROI 試算、買房須知與電子書雙書架
-- `projects/*.html` ＋ `projects/project-shared.css` / `.js`：66 個獨立建案旗艦專頁
+- `projects/*.html` ＋ `projects/project-shared.css` / `.js`：67 個獨立建案旗艦專頁
 - `ebooks/hcmc-property-guide-2026.html`、`ebooks/vietnam-tax-legal-guide.html` ＋ `ebooks/ebook-shared.css` / `.js`：2 本免費精品電子書
-- `sw.js`：Service Worker 離線快取（目前基準版本：**`giang-son-v30`**）
+- `sw.js`：Service Worker 離線快取（目前基準版本：**`giang-son-v31`**）
 
 ### ⚠️ 每次修改程式碼後的 3 個必做檢查
 1. **同步 `index.html`**：只要修改過 `css/styles.css`、`js/data.js`、`js/map-layers.js`、`js/i18n.js` 或 `js/app.js`，**務必將更新後的內容同步寫回 `index.html` 對應的 `<style>` 與 `<script>` 區塊內**，否則正式網站不會生效！

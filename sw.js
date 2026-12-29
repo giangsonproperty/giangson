@@ -4,7 +4,7 @@
  * 有網路時永遠載入您最新更新的建案資料；無網路時仍可正常開啟使用。
  */
 
-const CACHE_NAME = 'giang-son-v30';
+const CACHE_NAME = 'giang-son-v31';
 const APP_SHELL = [
   './',
   './index.html',
@@ -16,6 +16,7 @@ const APP_SHELL = [
   './assets/ebooks/cover-tax-legal.jpg',
   './projects/project-shared.css',
   './projects/project-shared.js',
+  './projects/tt-genesis.html',
   './projects/masteri-ct2.html',
   './projects/sarene-savila-sala.html',
   './projects/vinhomes-ky-hoa.html',
