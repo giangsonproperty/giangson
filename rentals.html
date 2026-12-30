@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=43">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=44">
   <script>
     (function () {
       try {
@@ -52,99 +52,151 @@
     .unit-card.is-shared-focus {
       box-shadow: 0 0 0 2px #dfc57b, 0 20px 50px rgba(223, 197, 123, 0.28);
     }
-    .multi-unit-bar {
-      background: linear-gradient(180deg, rgba(22, 31, 61, 0.92), rgba(13, 20, 40, 0.96));
-      border: 1px solid var(--border-strong);
-      border-radius: 18px;
-      padding: 16px;
-      margin-bottom: 22px;
-      max-width: 100%;
-    }
-    .mub-head {
+    /* Compact Multi-Unit Directory Grid (scales cleanly to 10+ units!) */
+    .dir-toolbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 12px;
+      padding: 13px 16px;
+      margin-bottom: 16px;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(22, 31, 61, 0.92), rgba(13, 20, 40, 0.96));
+      border: 1px solid var(--border-strong);
     }
-    .mub-head h2 {
+    .dir-toolbar h2 {
       margin: 0;
       font-size: 1.04rem;
       color: var(--gold-300);
       font-family: var(--font-serif);
     }
-    .mub-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 10px;
-    }
-    .mub-card {
+    .dir-controls {
       display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
       align-items: center;
-      gap: 11px;
-      padding: 10px 12px;
-      border-radius: 13px;
-      background: rgba(10, 16, 34, 0.78);
-      border: 1px solid var(--border);
-      cursor: pointer;
-      text-align: left;
-      width: 100%;
-      transition: border-color 0.2s ease, transform 0.15s ease;
     }
-    .mub-card:hover {
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .dir-card {
+      background: linear-gradient(180deg, rgba(24, 34, 64, 0.94), rgba(13, 20, 40, 0.98));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 36px rgba(4, 8, 20, 0.42);
+      transition: transform 0.16s ease, border-color 0.2s ease;
+    }
+    .dir-card:hover {
+      transform: translateY(-2px);
       border-color: var(--gold-300);
-      transform: translateY(-1px);
     }
-    .mub-card img {
-      width: 82px;
-      height: 62px;
+    .dir-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #080d1a;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .dir-media img {
+      width: 100%;
+      height: 100%;
       object-fit: cover;
-      border-radius: 9px;
-      flex: none;
-      border: 1px solid rgba(223,197,123,0.35);
+      display: block;
     }
-    .mub-info {
-      min-width: 0;
+    .dir-media-top {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+    .dir-media-pill,
+    .dir-media .badge-code {
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(8, 13, 26, 0.88);
+      border: 1px solid rgba(223, 197, 123, 0.55);
+      color: var(--gold-200);
+      font-size: 0.73rem;
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .dir-card-body {
+      padding: 15px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
       flex: 1;
     }
-    .mub-top {
+    .dir-title {
+      margin: 0;
+      font-size: 1.05rem;
+      line-height: 1.38;
+      color: #fff;
+      font-family: var(--font-serif);
+      cursor: pointer;
+    }
+    .dir-meta-line {
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      line-height: 1.5;
+    }
+    .dir-rent-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      background: rgba(223, 197, 123, 0.11);
+      border: 1px solid rgba(223, 197, 123, 0.35);
+    }
+    .dir-rent-row strong {
+      font-size: 1.12rem;
+      color: var(--gold-200);
+    }
+    .dir-rent-row span {
+      font-size: 0.75rem;
+      color: var(--gold-300);
+    }
+    .dir-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 4px;
+    }
+    .unit-nav-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 14px;
+      border-radius: 14px;
+      background: rgba(20, 29, 56, 0.9);
+      border: 1px solid var(--border-strong);
+    }
+    .unit-pager {
+      display: flex;
+      align-items: center;
       gap: 6px;
-      margin-bottom: 3px;
+      flex-wrap: wrap;
     }
-    .mub-code {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: #121a30;
-      background: var(--gold-grad);
-      padding: 1px 8px;
-      border-radius: 999px;
-    }
-    .mub-floor {
-      font-size: 0.74rem;
-      color: var(--text-sub);
-    }
-    .mub-spec {
-      font-size: 0.8rem;
-      color: var(--text-main);
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .mub-rent {
-      font-size: 0.9rem;
-      font-weight: 800;
-      color: var(--gold-200);
-      margin-top: 2px;
-    }
-    .mub-rent small {
-      font-size: 0.72rem;
-      font-weight: 500;
-      color: var(--text-muted);
+    @media (max-width: 560px) {
+      .dir-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .rent-hero {
       position: relative;
@@ -573,8 +625,8 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=43"></script>
-  <script src="./js/rentals-data.js?v=43"></script>
+  <script src="./js/data.js?v=44"></script>
+  <script src="./js/rentals-data.js?v=44"></script>
   <script>
     (function () {
       'use strict';
@@ -606,9 +658,11 @@
           statusLabels: { available: '🟢 隨時可入住', soon: '🟡 即將釋出可預約' },
           cats: { all: '全部實拍', living: '客餐廳', master: '主臥', bed: '次臥', bath: '衛浴', plan: '平面圖', facility: '外觀公設', video: '🎬 實屋影片' },
           ytOpen: '↗ 前往 YouTube 看高清直式實拍影片', ytCaption: '實屋帶看短影片導覽（點擊下方即可看高清畫質）',
-          mubTitle: (n) => `🏘️ 本社區現有 ${n} 戶招租中｜快速對比與跳轉`,
+          mubTitle: (n) => `🏘️ 本社區現有 ${n} 戶招租中｜點選任一物件查看完整實景`,
           sortDefault: '預設順序', sortLow: '💰 租金低 → 高', sortHigh: '💰 租金高 → 低',
-          mubJump: '看這戶實景 ↓',
+          dirOpenBtn: '查看完整照片與條件 →', dirBackAll: (n) => `‹ 返回全部 ${n} 戶出租清單`,
+          dirPrev: '‹ 上一戶', dirNext: '下一戶 ›', dirFilterAll: '全部', dirFilterVideo: '🎬 有影片',
+          dirPhotoCnt: (n) => `📷 ${n} 張`,
           lblRentBox: '月租金與管理費', lblUnitCode: '物件編號', lblRoom: '規劃房型', lblArea: '室內面積',
           lblFloor: '所在樓層', lblFurn: '家具配備', lblMgmtNote: '管理費與水電細節',
           lblDeposit: '押金與租期', lblPet: '寵物規範', lblParking: '停車位狀況',
@@ -645,9 +699,11 @@
           statusLabels: { available: '🟢 随时可入住', soon: '🟡 即将释出可预约' },
           cats: { all: '全部实拍', living: '客餐厅', master: '主卧', bed: '次卧', bath: '卫浴', plan: '平面图', facility: '外观公设', video: '🎬 实屋视频' },
           ytOpen: '↗ 前往 YouTube 看高清竖屏实拍视频', ytCaption: '实屋带看短视频导览（点击下方即可看高清画质）',
-          mubTitle: (n) => `🏘️ 本社区现有 ${n} 户招租中｜快速对比与跳转`,
+          mubTitle: (n) => `🏘️ 本社区现有 ${n} 户招租中｜点选任一房源查看完整实景`,
           sortDefault: '默认顺序', sortLow: '💰 租金低 → 高', sortHigh: '💰 租金高 → 低',
-          mubJump: '看这户实景 ↓',
+          dirOpenBtn: '查看完整照片与条件 →', dirBackAll: (n) => `‹ 返回全部 ${n} 户出租清单`,
+          dirPrev: '‹ 上一户', dirNext: '下一户 ›', dirFilterAll: '全部', dirFilterVideo: '🎬 有视频',
+          dirPhotoCnt: (n) => `📷 ${n} 张`,
           lblRentBox: '月租金与管理费', lblUnitCode: '房源编号', lblRoom: '规划户型', lblArea: '室内面积',
           lblFloor: '所在楼层', lblFurn: '家具配备', lblMgmtNote: '管理费与水电细节',
           lblDeposit: '押金与租期', lblPet: '宠物规范', lblParking: '停车位状况',
@@ -684,9 +740,11 @@
           statusLabels: { available: '🟢 Ready to Move In', soon: '🟡 Releasing Soon' },
           cats: { all: 'All Photos', living: 'Living & Dining', master: 'Master BR', bed: 'Bedrooms', bath: 'Bath', plan: 'Floor Plan', facility: 'Building', video: '🎬 Video Tour' },
           ytOpen: '↗ Open HD Vertical Video on YouTube', ytCaption: 'Walkthrough video tour (or tap link below for HD YouTube app)',
-          mubTitle: (n) => `🏘️ ${n} Units Available in This Community · Quick Compare`,
-          sortDefault: 'Default', sortLow: '💰 Rent: Low → High', sortHigh: '💰 Rent: High → Low',
-          mubJump: 'Jump to unit ↓',
+          mubTitle: (n) => `🏘️ ${n} Units Available · Select a Unit for Full Photos`,
+          sortDefault: 'Default', sortLow: '💰 Low → High', sortHigh: '💰 High → Low',
+          dirOpenBtn: 'View Full Photos & Terms →', dirBackAll: (n) => `‹ Back to All ${n} Units`,
+          dirPrev: '‹ Prev Unit', dirNext: 'Next Unit ›', dirFilterAll: 'All', dirFilterVideo: '🎬 Video',
+          dirPhotoCnt: (n) => `📷 ${n}`,
           lblRentBox: 'Monthly Rent & Mgmt Fee', lblUnitCode: 'Unit Code', lblRoom: 'Layout / Rooms', lblArea: 'Floor Area',
           lblFloor: 'Floor Tier', lblFurn: 'Furnishing', lblMgmtNote: 'Mgmt Fee & Utilities',
           lblDeposit: 'Deposit & Lease Term', lblPet: 'Pet Policy', lblParking: 'Car Parking',
@@ -723,9 +781,11 @@
           statusLabels: { available: '🟢 Dọn vào ở ngay', soon: '🟡 Sắp bàn giao / trả nhà' },
           cats: { all: 'Tất cả ảnh', living: 'Phòng khách & Bếp', master: 'Phòng Master', bed: 'Phòng ngủ', bath: 'Phòng tắm', plan: 'Mặt bằng', facility: 'Tòa nhà & Tiện ích', video: '🎬 Video thực tế' },
           ytOpen: '↗ Mở video thực tế HD trên YouTube', ytCaption: 'Video quay thực tế căn hộ (có thể bấm mở trực tiếp trên YouTube)',
-          mubTitle: (n) => `🏘️ Dự án đang có ${n} căn cho thuê · So sánh & Chọn nhanh`,
-          sortDefault: 'Mặc định', sortLow: '💰 Giá: Thấp → Cao', sortHigh: '💰 Giá: Cao → Thấp',
-          mubJump: 'Xem căn này ↓',
+          mubTitle: (n) => `🏘️ Đang có ${n} căn cho thuê · Chọn căn để xem chi tiết`,
+          sortDefault: 'Mặc định', sortLow: '💰 Thấp → Cao', sortHigh: '💰 Cao → Thấp',
+          dirOpenBtn: 'Xem full ảnh & chi tiết →', dirBackAll: (n) => `‹ Xem tất cả ${n} căn`,
+          dirPrev: '‹ Căn trước', dirNext: 'Căn tiếp ›', dirFilterAll: 'Tất cả', dirFilterVideo: '🎬 Có Video',
+          dirPhotoCnt: (n) => `📷 ${n} ảnh`,
           lblRentBox: 'Giá thuê/tháng & Phí quản lý', lblUnitCode: 'Mã căn hộ', lblRoom: 'Loại căn hộ', lblArea: 'Diện tích',
           lblFloor: 'Khoảng tầng', lblFurn: 'Nội thất', lblMgmtNote: 'Chi tiết phí QL & Điện nước',
           lblDeposit: 'Đặt cọc & Thời hạn', lblPet: 'Nuôi thú cưng', lblParking: 'Chỗ đỗ xe ô tô',
@@ -920,49 +980,112 @@
 
       const galleryState = {};
       let unitSort = 'default';
+      let dirFilter = 'all';
+      let selectedUnitId = qs.get('unit') || '';
+
+      function openUnitPage(unitId, pushHistory = true) {
+        selectedUnitId = unitId || '';
+        if (pushHistory && window.history && window.history.pushState) {
+          try {
+            const u = new URL(window.location.href);
+            if (selectedUnitId) u.searchParams.set('unit', selectedUnitId);
+            else u.searchParams.delete('unit');
+            window.history.pushState({ unit: selectedUnitId }, '', u.toString());
+          } catch (_) {}
+        }
+        renderAll();
+        try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { window.scrollTo(0, 0); }
+      }
 
       function getSortedUnits(units) {
-        const list = (units || []).slice();
+        let list = (units || []).slice();
+        if (dirFilter === 'video') list = list.filter((u) => Boolean(u.youtubeId));
         if (unitSort === 'low') list.sort((a, b) => (a.rentWan || 999999) - (b.rentWan || 999999));
         else if (unitSort === 'high') list.sort((a, b) => (b.rentWan || 0) - (a.rentWan || 0));
         return list;
       }
 
-      function renderMultiUnitBar(sortedUnits, tr) {
-        if (!sortedUnits || sortedUnits.length < 2) return '';
+      function renderDirectoryView(allUnits, tr) {
+        const sortedUnits = getSortedUnits(allUnits);
+        const hasAnyVideo = allUnits.some((u) => Boolean(u.youtubeId));
         return `
-          <section class="multi-unit-bar" aria-label="Multi-unit comparison">
-            <div class="mub-head">
-              <h2>${tr.mubTitle(sortedUnits.length)}</h2>
-              <div class="filter-pills" style="margin:0;">
-                <button type="button" class="tab-pill js-sort-btn ${unitSort === 'default' ? 'active' : ''}" data-sort="default">${tr.sortDefault}</button>
-                <button type="button" class="tab-pill js-sort-btn ${unitSort === 'low' ? 'active' : ''}" data-sort="low">${tr.sortLow}</button>
-                <button type="button" class="tab-pill js-sort-btn ${unitSort === 'high' ? 'active' : ''}" data-sort="high">${tr.sortHigh}</button>
-              </div>
+          <div class="dir-toolbar">
+            <h2>${tr.mubTitle(allUnits.length)}</h2>
+            <div class="dir-controls">
+              ${hasAnyVideo ? `
+                <button type="button" class="tab-pill js-dfilter ${dirFilter === 'all' ? 'active' : ''}" data-df="all">${tr.dirFilterAll} (${allUnits.length})</button>
+                <button type="button" class="tab-pill js-dfilter ${dirFilter === 'video' ? 'active' : ''}" data-df="video">${tr.dirFilterVideo}</button>
+              ` : ''}
+              <button type="button" class="tab-pill js-sort-btn ${unitSort === 'default' ? 'active' : ''}" data-sort="default">${tr.sortDefault}</button>
+              <button type="button" class="tab-pill js-sort-btn ${unitSort === 'low' ? 'active' : ''}" data-sort="low">${tr.sortLow}</button>
+              <button type="button" class="tab-pill js-sort-btn ${unitSort === 'high' ? 'active' : ''}" data-sort="high">${tr.sortHigh}</button>
             </div>
-            <div class="mub-grid">
-              ${sortedUnits.map((u) => {
-                const thumb = (u.photos && u.photos[0] && u.photos[0].src) || '';
-                const rentStr = u.rentWan ? fmtRentWan(u.rentWan) : L(u.rentText);
-                const flrStr = ((tr.floorLabels && tr.floorLabels[u.floorTier]) || '').split('（')[0].split('(')[0].trim();
-                const hl0 = (u.highlights && (u.highlights[lang] || u.highlights.tw) && (u.highlights[lang] || u.highlights.tw)[1]) || '';
-                return `
-                  <button type="button" class="mub-card js-jump-unit" data-jump="${u.id}">
-                    <img src="${thumb}" alt="${u.id}" loading="lazy">
-                    <div class="mub-info">
-                      <div class="mub-top">
-                        <span class="mub-code">${u.id}</span>
-                        <span class="mub-floor">${flrStr}${hl0 ? ' · ' + hl0 : ''}</span>
-                      </div>
-                      <div class="mub-spec">${L(u.roomType).split('（')[0].split('(')[0].trim()} · ${L(u.areaSqm)}</div>
-                      <div class="mub-rent">${rentStr} <small>· ${L(u.mgmtFeeIncluded).split('（')[0].split('(')[0].trim()}</small></div>
-                      <div style="font-size:0.74rem;color:var(--gold-300);margin-top:2px;">${tr.mubJump}</div>
+          </div>
+          <div class="dir-grid">
+            ${sortedUnits.map((u) => {
+              const thumb = (u.photos && u.photos[0] && u.photos[0].src) || '';
+              const rentStr = u.rentWan ? fmtRentWan(u.rentWan) : L(u.rentText);
+              const flrStr = ((tr.floorLabels && tr.floorLabels[u.floorTier]) || '').split('（')[0].split('(')[0].trim();
+              const hls = (u.highlights && (u.highlights[lang] || u.highlights.tw) || []).slice(0, 3);
+              return `
+                <article class="dir-card" data-open-unit="${u.id}">
+                  <div class="dir-media js-open-unit" data-unit="${u.id}">
+                    <img src="${thumb}" alt="${L(u.title)}" loading="lazy">
+                    <div class="dir-media-top">
+                      <span class="badge-code">${u.id}</span>
+                      <span class="dir-media-pill">${tr.dirPhotoCnt((u.photos || []).length)}${u.youtubeId ? ' · 🎬' : ''}</span>
                     </div>
-                  </button>
-                `;
-              }).join('')}
+                  </div>
+                  <div class="dir-card-body">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span class="badge-status-ok">${u.status === 'soon' ? tr.statusLabels.soon : tr.statusLabels.available}</span>
+                      <span class="pill-navy">${flrStr}</span>
+                      ${hls.map((h) => `<span class="pill-navy">${h}</span>`).join('')}
+                    </div>
+                    <h3 class="dir-title js-open-unit" data-unit="${u.id}">${L(u.title)}</h3>
+                    <div class="dir-meta-line">
+                      🛏️ ${L(u.roomType)}<br>
+                      📐 ${L(u.areaSqm)}
+                    </div>
+                    <div class="dir-rent-row">
+                      <strong>${rentStr}</strong>
+                      <span>${L(u.mgmtFeeIncluded).split('（')[0].split('(')[0].trim()}</span>
+                    </div>
+                    <div class="dir-actions">
+                      <button type="button" class="btn-primary-gold js-open-unit" data-unit="${u.id}" style="flex:1;justify-content:center;">${tr.dirOpenBtn}</button>
+                      <button type="button" class="btn-outline-gold js-dir-share" data-unit="${u.id}">${tr.btnShareUnit}</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderSingleUnitNav(units, currentUnit, tr) {
+        if (!units || units.length < 2) return '';
+        const idx = units.findIndex((x) => x.id === currentUnit.id);
+        if (units.length === 2) {
+          const other = units[idx === 0 ? 1 : 0];
+          const switchLbl = lang === 'vi' ? 'Xem căn còn lại' : lang === 'en' ? 'Switch to other unit' : (lang === 'cn' ? '看另一户' : '看另一戶');
+          return `
+            <div class="unit-nav-bar">
+              <button type="button" class="btn-outline-gold js-back-all" style="padding:7px 13px;font-size:0.84rem;">${tr.dirBackAll(units.length)}</button>
+              <button type="button" class="tab-pill js-open-unit" data-unit="${other.id}">${switchLbl}：${other.id} ›</button>
             </div>
-          </section>
+          `;
+        }
+        const prevUnit = idx > 0 ? units[idx - 1] : units[units.length - 1];
+        const nextUnit = idx < units.length - 1 ? units[idx + 1] : units[0];
+        return `
+          <div class="unit-nav-bar">
+            <button type="button" class="btn-outline-gold js-back-all" style="padding:7px 13px;font-size:0.84rem;">${tr.dirBackAll(units.length)}</button>
+            <div class="unit-pager">
+              <button type="button" class="tab-pill js-open-unit" data-unit="${prevUnit.id}">${tr.dirPrev} (${prevUnit.id})</button>
+              <button type="button" class="tab-pill js-open-unit" data-unit="${nextUnit.id}">${tr.dirNext} (${nextUnit.id})</button>
+            </div>
+          </div>
         `;
       }
 
@@ -995,7 +1118,7 @@
 
         // Back links
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=43`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=44`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');
@@ -1041,25 +1164,34 @@
 
         const container = document.getElementById('rentals-container');
         if (units.length > 0) {
-          const sortedUnits = getSortedUnits(units);
-          container.innerHTML = renderMultiUnitBar(sortedUnits, tr) + sortedUnits.map((u) => renderUnitCard(u, shortName, grabUrl, tr)).join('');
-          container.querySelectorAll('.js-sort-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              unitSort = btn.dataset.sort;
-              renderAll();
+          // 1 unit => show directly; 2+ units => Directory List unless a specific unit is selected!
+          const activeUnit = selectedUnitId ? units.find((u) => u.id === selectedUnitId) : (units.length === 1 ? units[0] : null);
+          if (activeUnit) {
+            container.innerHTML = renderSingleUnitNav(units, activeUnit, tr) + renderUnitCard(activeUnit, shortName, grabUrl, tr);
+            bindUnitEvents(activeUnit, shortName, tr);
+            container.querySelector('.js-back-all')?.addEventListener('click', () => openUnitPage(''));
+            container.querySelectorAll('.js-open-unit').forEach((btn) => {
+              btn.addEventListener('click', () => openUnitPage(btn.dataset.unit));
             });
-          });
-          container.querySelectorAll('.js-jump-unit').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              const targetCard = document.getElementById(`unit-${btn.dataset.jump}`);
-              if (targetCard) {
-                container.querySelectorAll('.unit-card').forEach((c) => c.classList.remove('is-shared-focus'));
-                targetCard.classList.add('is-shared-focus');
-                targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }
+          } else {
+            container.innerHTML = renderDirectoryView(units, tr);
+            container.querySelectorAll('.js-dfilter').forEach((btn) => {
+              btn.addEventListener('click', () => { dirFilter = btn.dataset.df; renderAll(); });
             });
-          });
-          sortedUnits.forEach((u) => bindUnitEvents(u, shortName, tr));
+            container.querySelectorAll('.js-sort-btn').forEach((btn) => {
+              btn.addEventListener('click', () => { unitSort = btn.dataset.sort; renderAll(); });
+            });
+            container.querySelectorAll('.js-open-unit').forEach((el) => {
+              el.addEventListener('click', () => openUnitPage(el.dataset.unit));
+            });
+            container.querySelectorAll('.js-dir-share').forEach((btn) => {
+              btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const uObj = units.find((x) => x.id === btn.dataset.unit);
+                shareRentalLink(uObj || null);
+              });
+            });
+          }
         } else {
           container.innerHTML = renderMatcherCard(shortName, tr);
           bindMatcherEvents(shortName, tr);
@@ -1310,16 +1442,16 @@
         })
         .catch(() => {});
 
-      renderAll();
-
-      const focusUnitId = qs.get('unit');
-      if (focusUnitId) {
-        const el = document.getElementById(`unit-${focusUnitId}`);
-        if (el) {
-          el.classList.add('is-shared-focus');
-          setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
+      window.addEventListener('popstate', () => {
+        try {
+          selectedUnitId = new URLSearchParams(window.location.search).get('unit') || '';
+        } catch (_) {
+          selectedUnitId = '';
         }
-      }
+        renderAll();
+      });
+
+      renderAll();
     })();
   </script>
 </body>
