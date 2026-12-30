@@ -7850,8 +7850,8 @@ window.GS_RENTALS = {
       projectId: 'q7-saigon-riverside',
       status: 'available',
       floorTier: 'high',
-      youtubeId: 'SmdTwe0-x1s',
-      youtubeUrl: 'https://youtube.com/shorts/SmdTwe0-x1s?feature=share',
+      youtubeId: 'VNrX0sxJOZ4',
+      youtubeUrl: 'https://youtube.com/shorts/VNrX0sxJOZ4?feature=share',
       moveIn: {
         tw: '隨時可入住',
         cn: '随时可入住',
@@ -7877,8 +7877,8 @@ window.GS_RENTALS = {
         vi: '73,49 m² tim tường / 65,5 m² thông thủy'
       },
       furniture: {
-        tw: '全套原木訂製家具＋完整家電（Full nội thất）',
-        cn: '全套原木定制家具＋完整家电（Full nội thất）',
+        tw: '全屋訂製系統裝潢＋家電齊全（Full nội thất）',
+        cn: '全屋定制系统装修＋家电齐全（Full nội thất）',
         en: 'Full Warm-Wood Custom Interior & Appliances',
         vi: 'Đầy đủ nội thất gỗ thiết kế & thiết bị gia dụng'
       },
@@ -7938,10 +7938,10 @@ window.GS_RENTALS = {
         vi: ['Tầng cao căn góc', 'View nội khu', 'Bao phí quản lý', 'Có video thực tế']
       },
       appliances: {
-        tw: '原木訂製系統裝潢、壁掛電視、雙門冰箱、冷氣空調、洗衣機、電磁爐、抽油煙機、熱水器、訂製玄關鞋櫃鏡、餐桌椅組、完整床組與收納衣櫃',
-        cn: '原木定制系统装修、壁挂电视、双门冰箱、冷气空调、洗衣机、电磁炉、抽油烟机、热水器、定制玄关鞋柜镜、餐桌椅组、完整床组与收纳衣柜',
-        en: 'Custom warm-wood cabinetry, Smart TV, double-door fridge, A/C, washing machine, induction hob, range hood, water heater, foyer shoe cabinet & mirror, dining set, bedroom sets & wardrobes',
-        vi: 'Nội thất gỗ đồng bộ, Smart TV, tủ lạnh 2 cánh, điều hòa, máy giặt, bếp từ, máy hút mùi, máy nước nóng, tủ giày & gương sảnh vào, bàn ăn, giường tủ đầy đủ 2 phòng ngủ'
+        tw: '全屋訂製系統裝潢、壁掛電視、雙門冰箱、全屋冷氣空調、洗衣機、電磁爐、抽油煙機、熱水器、訂製玄關鞋櫃鏡、餐桌椅組、完整床組與收納衣櫃...等',
+        cn: '全屋定制系统装修、壁挂电视、双门冰箱、全屋冷气空调、洗衣机、电磁炉、抽油烟机、热水器、定制玄关鞋柜镜、餐桌椅组、完整床组与收纳衣柜...等',
+        en: 'Custom warm-wood cabinetry, Smart TV, double-door fridge, A/C, washing machine, induction hob, range hood, water heater, foyer shoe cabinet & mirror, dining set, bedroom sets & wardrobes, etc.',
+        vi: 'Nội thất gỗ đồng bộ, Smart TV, tủ lạnh 2 cánh, điều hòa, máy giặt, bếp từ, máy hút mùi, máy nước nóng, tủ giày & gương sảnh vào, bàn ăn, giường tủ đầy đủ 2 phòng ngủ...'
       },
       advisorNote: {
         tw: '江山實看點評：稀有的「邊間高樓層」2 房 2 衛格局，全室雙面採光、通風涼爽且不西曬，窗外正對中庭花園與水舞景觀，視野開闊安靜！屋內採舒心原木奶油風訂製收納，家電從洗衣機、電磁爐、油煙機到熱水器一應俱全，且月租已貼心包含社區管理費，非常適合重視生活質感的外派白領或小家庭隨時拎包入住。',
@@ -10615,7 +10615,7 @@ window.GS_I18N = {
     const shareLabel = state.lang === 'vi' ? 'Chia sẻ' : state.lang === 'en' ? 'Share' : '分享';
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=41`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=42`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -11342,8 +11342,8 @@ window.GS_I18N = {
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
-    const embedUrl = `${targetUrl}?embed=1&v=41${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=41${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&v=42${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=42${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -11403,7 +11403,7 @@ window.GS_I18N = {
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=41`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=42`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
