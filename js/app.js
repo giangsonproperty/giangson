@@ -132,6 +132,41 @@
     document.body.removeChild(ta);
   }
 
+  function getPublicBaseUrl() {
+    try {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        return new URL('./', window.location.href).href.split('?')[0];
+      }
+    } catch (_) {}
+    return 'https://giangsonproperty.github.io/giangson/';
+  }
+
+  function shareSiteItem(title, desc, paramsObj) {
+    const u = new URL(getPublicBaseUrl());
+    Object.keys(paramsObj || {}).forEach((k) => {
+      if (paramsObj[k]) u.searchParams.set(k, paramsObj[k]);
+    });
+    u.searchParams.set('lang', state.lang);
+    u.searchParams.set('openExternalBrowser', '1');
+    const urlStr = u.toString();
+    const okMsg = state.lang === 'vi'
+      ? '✅ Đã sao chép liên kết chia sẻ! Dán vào LINE/Zalo để gửi khách.'
+      : state.lang === 'en'
+      ? '✅ Share link copied — ready to paste!'
+      : state.lang === 'cn'
+      ? '✅ 已复制分享链接，可直接贴到 LINE 传给客户！'
+      : '✅ 已複製分享連結，可直接貼到 LINE 傳給客戶！';
+    const fullCopy = `${title}\n${desc}\n${urlStr}`;
+
+    if (navigator.share) {
+      navigator.share({ title: title, text: desc, url: urlStr }).catch((err) => {
+        if (err && err.name !== 'AbortError') copyText(fullCopy, okMsg);
+      });
+    } else {
+      copyText(fullCopy, okMsg);
+    }
+  }
+
   // Grab 一鍵叫車深層連結（優先開啟 Grab App，未安裝自動導向官網下載）
   function buildGrabUrl(lat, lng, title) {
     const deepLink = `grab://open?screenType=BOOKING&dropOffLatitude=${lat}&dropOffLongitude=${lng}&dropOffTitle=${encodeURIComponent(title)}`;
@@ -190,8 +225,15 @@
       if (tabParam && $(`#view-${tabParam}`) && window._gsSwitchTab) {
         window._gsSwitchTab(tabParam);
       }
+      const rentPid = qs.get('rent');
+      const rentUnit = qs.get('unit') || '';
       const pid = qs.get('project');
-      if (pid && DATA.projects.some((p) => p.id === pid)) {
+      if (rentPid && DATA.projects.some((p) => p.id === rentPid)) {
+        const rp = DATA.projects.find((p) => p.id === rentPid);
+        focusProjectOnMap(rentPid);
+        const rUrl = `./rentals.html?id=${encodeURIComponent(rentPid)}${rentUnit ? `&unit=${encodeURIComponent(rentUnit)}` : ''}&embed=1`;
+        openEmbeddedBrochure(rp, rUrl);
+      } else if (pid && DATA.projects.some((p) => p.id === pid)) {
         focusProjectOnMap(pid);
         openProjectModal(pid);
       }
@@ -1113,21 +1155,54 @@
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.add('modal-sheet-embed');
     const backLabel = state.lang === 'vi' ? 'Bản đồ' : state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
-    const roiLabel = state.lang === 'vi' ? 'Tính ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
+    const shareLabel = state.lang === 'vi' ? 'Chia sẻ' : state.lang === 'en' ? 'Share' : '分享';
+    const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=38`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=39`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
         <button type="button" id="modal-back-btn" class="modal-back-btn">‹ ${backLabel}</button>
         <span class="modal-back-title">${Ltext(p.name)}</span>
-        <button type="button" id="modal-embed-roi" class="modal-back-btn modal-back-btn-sub">🧮 ${roiLabel}</button>
+        <div class="modal-back-actions">
+          <button type="button" id="modal-embed-share" class="modal-back-btn modal-back-btn-share">🔗 ${shareLabel}</button>
+          <button type="button" id="modal-embed-roi" class="modal-back-btn modal-back-btn-sub">🧮 ${roiLabel}</button>
+        </div>
       </div>
       <iframe id="modal-embed-frame" class="embed-brochure-frame" src="${safeUrl}" title="${Ltext(p.name)}"></iframe>
     `;
 
     const backBtn = $('#modal-back-btn');
     if (backBtn) backBtn.addEventListener('click', closeProjectModal);
+    const shareBtn = $('#modal-embed-share');
+    if (shareBtn) {
+      shareBtn.addEventListener('click', () => {
+        let isRentView = url.includes('rentals.html');
+        let unitParam = '';
+        try {
+          const ifr = $('#modal-embed-frame');
+          const ifrHref = ifr && ifr.contentWindow && ifr.contentWindow.location ? ifr.contentWindow.location.href : '';
+          if (ifrHref && ifrHref.includes('rentals.html')) {
+            isRentView = true;
+            unitParam = new URL(ifrHref).searchParams.get('unit') || '';
+          } else if (ifrHref && ifrHref.includes('/projects/')) {
+            isRentView = false;
+          }
+        } catch (_) {}
+
+        const pName = Ltext(p.name);
+        const brandTitle = Ltext(DATA.brand.name);
+        if (isRentView) {
+          const desc = state.lang === 'vi'
+            ? `Xem giỏ hàng căn hộ đang cho thuê tại ${pName}`
+            : `查看「${pName}」社區精選現有出租物件與實拍照片`;
+          shareSiteItem(`【${brandTitle}】${pName} 出租房源`, desc, { rent: p.id, unit: unitParam });
+        } else {
+          const desc = `${Ltext(p.district)} · ${Ltext(p.pricePerSqmText)}｜${Ltext(p.handover)}`;
+          shareSiteItem(`【${brandTitle}】${pName}`, desc, { project: p.id });
+        }
+      });
+    }
     const roiBtn = $('#modal-embed-roi');
     if (roiBtn) {
       roiBtn.addEventListener('click', () => {
@@ -1814,8 +1889,8 @@
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
-    const embedUrl = `${targetUrl}?embed=1&v=38${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=38${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&v=39${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=39${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -1875,7 +1950,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=38`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=39`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });

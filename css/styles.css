@@ -2863,3 +2863,29 @@ html[lang="vi"] .about-hero h1 {
   font-weight: 800;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
 }
+/* Modal Share + ROI action group (clean fit on 390px mobile) */
+.modal-back-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.modal-back-btn-share {
+  background: linear-gradient(135deg, rgba(223, 197, 123, 0.24), rgba(201, 155, 70, 0.18));
+  border-color: rgba(223, 197, 123, 0.65);
+  color: var(--gold-200);
+  font-size: 0.78rem;
+  padding: 5px 10px;
+}
+.modal-back-title {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .modal-backbar { gap: 6px; padding: 8px 48px 8px 10px; }
+  .modal-back-btn { padding: 5px 8px; font-size: 0.75rem; white-space: nowrap; }
+  .modal-back-title { font-size: 0.84rem; }
+}

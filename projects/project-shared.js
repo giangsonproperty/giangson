@@ -603,6 +603,8 @@ window.GSProjectShared = (function () {
       tocLinks.forEach((a) => a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id));
     }, { passive: true });
 
+    injectProjectShareButtons(cfg.pinText);
+
     // 自動注入「社區現有出租物件」入口（適用於全部 50 個已交屋成屋建案）
     injectRentalEntry(cfg);
 
@@ -628,7 +630,7 @@ window.GSProjectShared = (function () {
     const units = db.getActiveByProject(slug);
     const cnt = units.length;
     const isEmbed = document.documentElement.classList.contains('is-embedded');
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(pageLang)}${isEmbed ? '&embed=1' : ''}&v=38`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(pageLang)}${isEmbed ? '&embed=1' : ''}&v=39`;
 
     const txt = pageLang === 'vi' ? {
       heroHot: `🔑 Đang có ${cnt} căn cho thuê | Xem nhà thật →`,
@@ -720,6 +722,81 @@ window.GSProjectShared = (function () {
     }
   }
 
+  function getProjectShareUrl(slug) {
+    let baseRoot = 'https://giangsonproperty.github.io/giangson/';
+    try {
+      if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+        baseRoot = new URL('../', window.location.href).href.split('?')[0];
+      }
+    } catch (_) {}
+    const u = new URL(baseRoot);
+    u.searchParams.set('project', slug || 'masteri-ct2');
+    u.searchParams.set('lang', pageLang);
+    u.searchParams.set('openExternalBrowser', '1');
+    return u.toString();
+  }
+
+  function injectProjectShareButtons(pinText) {
+    const m = window.location.pathname.match(/\/([^\/]+)\.html$/i);
+    let slug = m ? m[1] : '';
+    if (slug === 'masteri-ct2') slug = 'masteri-ct2-flagship';
+    if (!slug || slug === 'rentals') return;
+
+    const urlStr = getProjectShareUrl(slug);
+    const h1El = document.querySelector('.hero h1');
+    const titleTxt = (pinText || (h1El ? h1El.textContent : slug)).replace(/\s+/g, ' ').trim();
+    const shareTitle = pageLang === 'vi'
+      ? `[BĐS Giang Sơn] ${titleTxt}`
+      : pageLang === 'en'
+      ? `[Giang Son Property] ${titleTxt}`
+      : `【越南江山不動產】${titleTxt}`;
+    const shareDesc = pageLang === 'vi'
+      ? 'Xem bảng giá, mặt bằng, bản đồ tiện ích và giỏ hàng cho thuê / chuyển nhượng mới nhất:'
+      : pageLang === 'en'
+      ? 'View pricing, floor plans, map & available units:'
+      : pageLang === 'cn'
+      ? '点击查看完整户型图、行情价格与现况资讯：'
+      : '點擊查看完整戶型圖、行情價格與現況資訊：';
+    const btnLblHero = pageLang === 'vi' ? '🔗 Chia sẻ dự án' : pageLang === 'en' ? '🔗 Share Project' : (pageLang === 'cn' ? '🔗 分享此建案' : '🔗 分享此建案');
+    const okMsg = pageLang === 'vi'
+      ? '✅ Đã sao chép liên kết chia sẻ dự án!'
+      : pageLang === 'en'
+      ? '✅ Project share link copied!'
+      : pageLang === 'cn'
+      ? '✅ 已复制建案分享链接，可直接贴给客户！'
+      : '✅ 已複製建案分享連結，可直接貼給客戶！';
+
+    const onShareClick = () => {
+      const fullCopy = `${shareTitle}\n${shareDesc}\n${urlStr}`;
+      if (navigator.share) {
+        navigator.share({ title: shareTitle, text: shareDesc, url: urlStr }).catch((err) => {
+          if (err && err.name !== 'AbortError') copyText(fullCopy, okMsg);
+        });
+      } else {
+        copyText(fullCopy, okMsg);
+      }
+    };
+
+    const heroCtas = document.querySelector('.hero-ctas');
+    if (heroCtas && !heroCtas.querySelector('.js-share-proj')) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn-outline-gold js-share-proj';
+      btn.textContent = btnLblHero;
+      btn.addEventListener('click', onShareClick);
+      heroCtas.appendChild(btn);
+    }
+
+    const consultActs = document.querySelector('.consult-actions');
+    if (consultActs && !consultActs.querySelector('.js-share-proj')) {
+      const btn2 = document.createElement('button');
+      btn2.type = 'button';
+      btn2.className = 'btn-outline-gold js-share-proj';
+      btn2.textContent = btnLblHero;
+      btn2.addEventListener('click', onShareClick);
+      consultActs.appendChild(btn2);
+    }
+  }
   function injectRentalEntry(cfg) {
     try {
       const m = window.location.pathname.match(/\/([^\/]+)\.html$/i);
@@ -730,7 +807,7 @@ window.GSProjectShared = (function () {
         return;
       }
       const s = document.createElement('script');
-      s.src = '../js/rentals-data.js?v=38';
+      s.src = '../js/rentals-data.js?v=39';
       s.onload = () => { if (window.GS_RENTALS) renderRentalWidgets(cfg, slug, window.GS_RENTALS); };
       document.head.appendChild(s);
     } catch (_) {}
@@ -738,6 +815,7 @@ window.GSProjectShared = (function () {
 
   function applyStandaloneVi(pinText) {
     injectLangToggle();
+    injectProjectShareButtons(pinText);
     if (!isVi) return;
     applyProjectViChrome({ pinText: pinText || '' });
     localizeTableBodyVi();

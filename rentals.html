@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=38">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=39">
   <script>
     (function () {
       try {
@@ -42,12 +42,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      padding: 8px 14px;
-      background: rgba(20, 29, 56, 0.95);
+      padding: 8px 12px;
+      background: rgba(20, 29, 56, 0.96);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
       z-index: 850;
+    }
+    .unit-card.is-shared-focus {
+      box-shadow: 0 0 0 2px #dfc57b, 0 20px 50px rgba(223, 197, 123, 0.28);
     }
     .rent-hero {
       position: relative;
@@ -90,7 +93,11 @@
       overflow: hidden;
       margin-bottom: 24px;
       max-width: 100%;
+      scroll-margin-top: 88px;
       box-shadow: 0 18px 46px rgba(4, 8, 20, 0.45);
+    }
+    html.is-embedded .unit-card {
+      scroll-margin-top: 56px;
     }
     .unit-grid {
       display: grid;
@@ -404,7 +411,7 @@
     </div>
     <div class="embed-subbar" id="embed-subbar">
       <a href="./index.html" class="btn-back-map" id="btn-embed-back-proj" style="padding:5px 10px;font-size:0.78rem;">‹ 回到建案介紹</a>
-      <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-header-line" id="btn-embed-line" style="padding:5px 10px;font-size:0.78rem;">💬 LINE 預約租屋</a>
+      <button type="button" class="btn-back-map" id="btn-embed-share-rent" style="padding:5px 10px;font-size:0.78rem;border-color:rgba(223,197,123,.65);color:#f3dea0;">🔗 分享出租清單</button>
     </div>
   </header>
 
@@ -448,8 +455,8 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=38"></script>
-  <script src="./js/rentals-data.js?v=38"></script>
+  <script src="./js/data.js?v=39"></script>
+  <script src="./js/rentals-data.js?v=39"></script>
   <script>
     (function () {
       'use strict';
@@ -485,8 +492,9 @@
           lblDeposit: '押金與租期', lblPet: '寵物規範', lblParking: '停車位狀況',
           lblTempRes: '外國人暫住證', lblInvoice: '公司報帳發票', lblAppliances: '重點家電與裝潢配備',
           lblAdvisor: '江山顧問實看短評',
-          btnLineUnit: '💬 LINE 預約看這間', btnCopyUnit: '📋 複製物件資訊', btnZoom: '點擊照片全螢幕放大檢視',
+          btnLineUnit: '💬 LINE 預約看這間', btnCopyUnit: '📋 複製物件資訊', btnShareUnit: '🔗 分享此物件', btnShareComm: '🔗 分享租屋清單', btnZoom: '點擊照片全螢幕放大檢視',
           copiedToast: '已複製物件資訊，可直接貼到 LINE 詢問！',
+          sharedToast: '✅ 已複製物件分享連結，可直接貼給客戶！',
           matcherTitle: '🔎 本社區目前尚無公開在租空戶，立即委託江山顧問幫您找房',
           matcherDesc: '由於熱門豪宅（如外資高管承租社區）常在屋主釋出前即內部配對成交，請選擇您的需求，我們將從內部最新退租／將交屋名單為您優先媒合！',
           mBedLbl: '希望房型', mFurnLbl: '家具與配備偏好', mTimeLbl: '預計入住時間',
@@ -519,8 +527,9 @@
           lblDeposit: '押金与租期', lblPet: '宠物规范', lblParking: '停车位状况',
           lblTempRes: '外国人暂住证', lblInvoice: '公司报账发票', lblAppliances: '重点家电与装修配备',
           lblAdvisor: '江山顾问实看点评',
-          btnLineUnit: '💬 LINE 预约看这间', btnCopyUnit: '📋 复制房源信息', btnZoom: '点击照片全屏放大查看',
+          btnLineUnit: '💬 LINE 预约看这间', btnCopyUnit: '📋 复制房源信息', btnShareUnit: '🔗 分享此房源', btnShareComm: '🔗 分享租房清单', btnZoom: '点击照片全屏放大查看',
           copiedToast: '已复制房源信息，可直接贴到 LINE 询问！',
+          sharedToast: '✅ 已复制房源分享链接，可直接贴给客户！',
           matcherTitle: '🔎 本社区目前暂无公开在租空房，立即委托江山顾问帮您找房',
           matcherDesc: '由于热门豪宅常在房东释出前即内部配对成交，请选择您的需求，我们将从内部最新退租／将交房名单为您优先媒合！',
           mBedLbl: '希望户型', mFurnLbl: '家具与配备偏好', mTimeLbl: '预计入住时间',
@@ -553,8 +562,9 @@
           lblDeposit: 'Deposit & Lease Term', lblPet: 'Pet Policy', lblParking: 'Car Parking',
           lblTempRes: 'Expat Police Reg.', lblInvoice: 'Corporate VAT Invoice', lblAppliances: 'Key Appliances & Finishes',
           lblAdvisor: 'Advisor Field Note',
-          btnLineUnit: '💬 Book Viewing via LINE', btnCopyUnit: '📋 Copy Unit Info', btnZoom: 'Click photo to zoom fullscreen',
+          btnLineUnit: '💬 Book Viewing via LINE', btnCopyUnit: '📋 Copy Unit Info', btnShareUnit: '🔗 Share Unit', btnShareComm: '🔗 Share Rentals', btnZoom: 'Click photo to zoom fullscreen',
           copiedToast: 'Unit details copied — paste directly into LINE!',
+          sharedToast: '✅ Rental share link copied — ready to paste!',
           matcherTitle: '🔎 Request Off-Market Rental Matching for This Community',
           matcherDesc: 'Many prime expat units are leased privately before public listing. Select your criteria below and our advisors will match upcoming releases immediately.',
           mBedLbl: 'Preferred Bedroom', mFurnLbl: 'Furnishing Preference', mTimeLbl: 'Target Move-in',
@@ -587,8 +597,9 @@
           lblDeposit: 'Đặt cọc & Thời hạn', lblPet: 'Nuôi thú cưng', lblParking: 'Chỗ đỗ xe ô tô',
           lblTempRes: 'Đăng ký Tạm trú', lblInvoice: 'Hóa đơn đỏ (VAT)', lblAppliances: 'Trang thiết bị & Nội thất nổi bật',
           lblAdvisor: 'Đánh giá thực tế từ Giang Sơn',
-          btnLineUnit: '💬 LINE Đặt lịch xem căn này', btnCopyUnit: '📋 Sao chép thông tin căn', btnZoom: 'Nhấn vào ảnh để phóng to toàn màn hình',
+          btnLineUnit: '💬 LINE Đặt lịch xem căn này', btnCopyUnit: '📋 Sao chép thông tin căn', btnShareUnit: '🔗 Chia sẻ căn này', btnShareComm: '🔗 Chia sẻ giỏ hàng', btnZoom: 'Nhấn vào ảnh để phóng to toàn màn hình',
           copiedToast: 'Đã sao chép thông tin căn hộ! Hãy dán vào LINE nhé.',
+          sharedToast: '✅ Đã sao chép liên kết chia sẻ căn hộ!',
           matcherTitle: '🔎 Đăng ký tìm căn hộ cho thuê tại dự án này',
           matcherDesc: 'Nhiều căn hộ đẹp được khách thuê chốt trước khi đăng công khai. Hãy chọn nhu cầu bên dưới để Giang Sơn gửi ngay giỏ hàng phù hợp nhất!',
           mBedLbl: 'Loại căn mong muốn', mFurnLbl: 'Tình trạng nội thất', mTimeLbl: 'Thời gian dọn vào',
@@ -619,12 +630,56 @@
         setTimeout(() => { t.hidden = true; }, 2600);
       }
 
-      function copyMsg(text) {
+      function copyMsg(text, customToast) {
         const tr = I18N[lang];
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(tr.copiedToast));
+          navigator.clipboard.writeText(text).then(() => showToast(customToast || tr.copiedToast));
         } else {
           showToast('LINE @gsproperty');
+        }
+      }
+
+      function shareRentalLink(u) {
+        const tr = I18N[lang];
+        const pName = project ? L(project.name) : projId.toUpperCase();
+        const shortName = pName.replace(/（[^）]*）/g, '').trim();
+        let baseRoot = 'https://giangsonproperty.github.io/giangson/';
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            baseRoot = new URL('./', window.location.href).href.split('?')[0];
+          }
+        } catch (_) {}
+        const urlObj = new URL(baseRoot);
+        urlObj.searchParams.set('rent', pSlug);
+        if (u && u.id) urlObj.searchParams.set('unit', u.id);
+        urlObj.searchParams.set('lang', lang);
+        urlObj.searchParams.set('openExternalBrowser', '1');
+        const urlStr = urlObj.toString();
+
+        let title, desc;
+        if (u) {
+          const rentStr = u.rentWan ? fmtRentWan(u.rentWan) : L(u.rentText);
+          title = lang === 'vi'
+            ? `[BĐS Giang Sơn] Cho thuê ${shortName} (${u.id})`
+            : lang === 'en'
+            ? `[Giang Son Property] For Rent at ${shortName} (${u.id})`
+            : `【越南江山不動產】${shortName} 出租物件 (${u.id})`;
+          desc = `${L(u.title)} · ${L(u.roomType)} · ${L(u.areaSqm)} · ${rentStr}`;
+        } else {
+          title = lang === 'vi'
+            ? `[BĐS Giang Sơn] Giỏ hàng cho thuê ${shortName}`
+            : lang === 'en'
+            ? `[Giang Son Property] Rentals at ${shortName}`
+            : `【越南江山不動產】${shortName} 出租物件精選`;
+          desc = tr.heroSubHave;
+        }
+        const fullCopy = `${title}\n${desc}\n${urlStr}`;
+        if (navigator.share) {
+          navigator.share({ title, text: desc, url: urlStr }).catch((err) => {
+            if (err && err.name !== 'AbortError') copyMsg(fullCopy, tr.sharedToast);
+          });
+        } else {
+          copyMsg(fullCopy, tr.sharedToast);
         }
       }
 
@@ -706,13 +761,16 @@
 
         // Back links
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=38`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=39`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');
         if (embedBack) { embedBack.href = projPageHref; embedBack.textContent = tr.backProj; }
-        const embedLine = document.getElementById('btn-embed-line');
-        if (embedLine) embedLine.textContent = tr.hdrLine;
+        const embedShare = document.getElementById('btn-embed-share-rent');
+        if (embedShare) {
+          embedShare.textContent = tr.btnShareComm;
+          embedShare.onclick = () => shareRentalLink(null);
+        }
 
         const mapUrl = (project && project.mapsUrl) || `https://www.google.com/maps/search/?api=1&query=${project.lat},${project.lng}`;
         const grabUrl = project ? buildGrabUrl(project.lat, project.lng, L(project.name)) : '#';
@@ -742,8 +800,10 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
             <a href="${mapUrl}" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">${tr.metaNav}</a>
             <a href="${grabUrl}" target="_blank" rel="noopener" class="btn-primary-grab" style="padding:6px 12px;font-size:0.78rem;">${tr.metaGrab}</a>
+            <button type="button" id="btn-comm-share" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">${tr.btnShareComm}</button>
           </div>
         `;
+        document.getElementById('btn-comm-share')?.addEventListener('click', () => shareRentalLink(null));
 
         const container = document.getElementById('rentals-container');
         if (units.length > 0) {
@@ -833,7 +893,8 @@
 
                 <div class="unit-actions">
                   <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line js-line-unit" data-unit="${u.id}">${tr.btnLineUnit}（${u.id}）</a>
-                  <button type="button" class="btn-primary-gold js-copy-unit" data-unit="${u.id}">${tr.btnCopyUnit}</button>
+                  <button type="button" class="btn-primary-gold js-share-unit" data-unit="${u.id}">${tr.btnShareUnit}</button>
+                  <button type="button" class="btn-outline-gold js-copy-unit" data-unit="${u.id}">${tr.btnCopyUnit}</button>
                   <a href="${grabUrl}" target="_blank" rel="noopener" class="btn-outline-gold">${tr.metaGrab}</a>
                 </div>
               </div>
@@ -890,6 +951,7 @@
           return `您好，我在越南江山不動產網站看到「${shortName}」出租物件【${u.id}】（${L(u.roomType)}・${L(u.areaSqm)}・${rentStr}），想預約實地看屋與確認租約條件！`;
         };
 
+        card.querySelector('.js-share-unit')?.addEventListener('click', () => shareRentalLink(u));
         card.querySelector('.js-copy-unit')?.addEventListener('click', () => copyMsg(buildUnitMsg()));
         card.querySelector('.js-line-unit')?.addEventListener('click', () => copyMsg(buildUnitMsg()));
       }
@@ -916,6 +978,7 @@
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line" id="m-line-btn">${tr.mBtnLine}</a>
               <button type="button" class="btn-primary-gold" id="m-copy-btn">${tr.mBtnCopy}</button>
+              <button type="button" class="btn-outline-gold" id="m-share-btn">${tr.btnShareComm}</button>
             </div>
           </div>
         `;
@@ -932,6 +995,7 @@
         };
         document.getElementById('m-copy-btn')?.addEventListener('click', () => copyMsg(compose()));
         document.getElementById('m-line-btn')?.addEventListener('click', () => copyMsg(compose()));
+        document.getElementById('m-share-btn')?.addEventListener('click', () => shareRentalLink(null));
       }
 
       // Events: Language & Currency & Back-to-Map modal close & Lightbox
@@ -978,6 +1042,15 @@
         .catch(() => {});
 
       renderAll();
+
+      const focusUnitId = qs.get('unit');
+      if (focusUnitId) {
+        const el = document.getElementById(`unit-${focusUnitId}`);
+        if (el) {
+          el.classList.add('is-shared-focus');
+          setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 180);
+        }
+      }
     })();
   </script>
 </body>
