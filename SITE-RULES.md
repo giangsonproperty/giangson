@@ -79,7 +79,7 @@
 - `js/app.js`：互動地圖聚合、匯率換算、ROI 試算、買房須知與電子書雙書架
 - `projects/*.html` ＋ `projects/project-shared.css` / `.js`：67 個獨立建案旗艦專頁
 - `ebooks/hcmc-property-guide-2026.html`、`ebooks/vietnam-tax-legal-guide.html` ＋ `ebooks/ebook-shared.css` / `.js`：2 本免費精品電子書
-- `sw.js`：Service Worker 離線快取（目前基準版本：**`giang-son-v48`**）
+- `sw.js`：Service Worker 離線快取（目前基準版本：**`giang-son-v49`**）
 
 ### ⚠️ 每次修改程式碼後的 3 個必做檢查
 1. **同步 `index.html`**：只要修改過 `css/styles.css`、`js/data.js`、`js/map-layers.js`、`js/i18n.js` 或 `js/app.js`，**務必將更新後的內容同步寫回 `index.html` 對應的 `<style>` 與 `<script>` 區塊內**，否則正式網站不會生效！
@@ -93,3 +93,13 @@
 - 桌機同步路徑：`E:\江山網站\giangson`
 - 筆電同步路徑：`D:\江山網站\giangson`
 - 跨機黃金口訣：**開工前先在 GitHub Desktop 按 `Fetch origin → Pull origin`；修改完成後按 `Commit to main → Push origin`**，網站約 1～2 分鐘自動更新，另一台電腦再按 `Pull origin` 即可無縫同步！
+
+---
+
+## 7. 每次完成網站修改後的固定結尾提醒格式
+
+每次完成網站更新回覆給使用者時，結尾**「上線與小提醒」**務必先清楚標出本次**版本號碼**（方便使用者直接複製貼到 GitHub Desktop 的 Summary 欄），並依序提示上線步驟：
+
+1. **本次版本號碼**：`giang-son-vXX`
+2. 請打開 **GitHub Desktop** → 左下角 Summary 貼上版本號碼並點擊 **Commit to main** → 右上角 **Push origin** 發佈上線。
+3. （若有異動追蹤碼或 GTM 設定時一併提醒對應後台發布步驟。）
