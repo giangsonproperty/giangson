@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=37">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=38">
   <script>
     (function () {
       try {
@@ -23,13 +23,36 @@
     })();
   </script>
   <style>
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
     html[lang="vi"] body, html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] h3 {
       font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+    }
+    .rent-hero-inner > *, .unit-grid > *, .matcher-grid > *, .unit-specs > * {
+      min-width: 0;
+    }
+    .embed-subbar {
+      display: none;
+    }
+    html.is-embedded .embed-subbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(20, 29, 56, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 850;
     }
     .rent-hero {
       position: relative;
       overflow: hidden;
-      padding: 28px 18px 24px;
+      padding: 24px 14px 20px;
       border-bottom: 1px solid var(--border);
       background: radial-gradient(circle at 85% 15%, rgba(223,197,123,0.14), transparent 55%),
                   linear-gradient(160deg, #161f3d 0%, #0e162b 100%);
@@ -38,8 +61,8 @@
       max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1.35fr 0.9fr;
-      gap: 20px;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      gap: 18px;
       align-items: center;
     }
     .rent-comm-meta {
@@ -66,6 +89,7 @@
       border-radius: 20px;
       overflow: hidden;
       margin-bottom: 24px;
+      max-width: 100%;
       box-shadow: 0 18px 46px rgba(4, 8, 20, 0.45);
     }
     .unit-grid {
@@ -75,7 +99,9 @@
     }
     .unit-gallery {
       background: #0a1020;
-      padding: 14px;
+      padding: 12px;
+      min-width: 0;
+      max-width: 100%;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -330,10 +356,10 @@
     }
 
     @media (max-width: 920px) {
-      .rent-hero-inner { grid-template-columns: 1fr; }
-      .unit-grid { grid-template-columns: 1fr; }
+      .rent-hero-inner { grid-template-columns: minmax(0, 1fr); }
+      .unit-grid { grid-template-columns: minmax(0, 1fr); }
       .unit-gallery { border-right: none; border-bottom: 1px solid var(--border); }
-      .matcher-grid { grid-template-columns: 1fr; }
+      .matcher-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 720px) {
       .header-inner { gap: 8px; padding-inline: 10px; }
@@ -344,9 +370,12 @@
       #btn-back-proj { padding: 5px 9px; font-size: 0.74rem; white-space: nowrap; }
     }
     @media (max-width: 560px) {
-      .unit-specs { grid-template-columns: 1fr; }
-      .unit-body { padding: 15px; }
-      .unit-title { font-size: 1.12rem; }
+      .wrap { padding-inline: 10px; }
+      .unit-specs { grid-template-columns: minmax(0, 1fr); }
+      .unit-body { padding: 13px; min-width: 0; }
+      .unit-title { font-size: 1.08rem; word-break: break-word; }
+      .unit-price-box { padding: 11px 12px; }
+      .ug-stage { aspect-ratio: 16 / 10; }
       .rcm-row { flex-direction: column; gap: 2px; }
     }
   </style>
@@ -372,6 +401,10 @@
         <a href="./index.html" class="btn-back-map js-back-map" id="btn-back-map">‹ 返回地圖</a>
         <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-header-line" id="btn-hdr-line">💬 LINE 預約租屋</a>
       </div>
+    </div>
+    <div class="embed-subbar" id="embed-subbar">
+      <a href="./index.html" class="btn-back-map" id="btn-embed-back-proj" style="padding:5px 10px;font-size:0.78rem;">‹ 回到建案介紹</a>
+      <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-header-line" id="btn-embed-line" style="padding:5px 10px;font-size:0.78rem;">💬 LINE 預約租屋</a>
     </div>
   </header>
 
@@ -415,8 +448,8 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=37"></script>
-  <script src="./js/rentals-data.js?v=37"></script>
+  <script src="./js/data.js?v=38"></script>
+  <script src="./js/rentals-data.js?v=38"></script>
   <script>
     (function () {
       'use strict';
@@ -673,9 +706,13 @@
 
         // Back links
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=37`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=38`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
+        const embedBack = document.getElementById('btn-embed-back-proj');
+        if (embedBack) { embedBack.href = projPageHref; embedBack.textContent = tr.backProj; }
+        const embedLine = document.getElementById('btn-embed-line');
+        if (embedLine) embedLine.textContent = tr.hdrLine;
 
         const mapUrl = (project && project.mapsUrl) || `https://www.google.com/maps/search/?api=1&query=${project.lat},${project.lng}`;
         const grabUrl = project ? buildGrabUrl(project.lat, project.lng, L(project.name)) : '#';

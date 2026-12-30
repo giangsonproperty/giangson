@@ -2464,7 +2464,7 @@ input[type="range"] {
   }
   .topbar-logo { width: 36px; height: 28px; border-radius: 0; }
   .topbar-titles h1 { font-size: 0.94rem; }
-  .topbar-titles small { font-size: 0.66rem; }
+  .topbar-titles small { display: block; font-size: 0.65rem; }
   .lang-btn { padding: 4px 6px; font-size: 0.71rem; }
 
   .workspace {

@@ -1115,7 +1115,7 @@
     const backLabel = state.lang === 'vi' ? 'Bản đồ' : state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'vi' ? 'Tính ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=37`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=38`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1697,13 +1697,13 @@
     const cfUsd = monthlyNetCashflowVnd / state.rates.VND;
     const cfWan = Math.round(monthlyNetCashflowVnd / 1e4);
     const cfStrZh = cfWan >= 10000
-      ? ` `
-      : ` `;
-    #res-cashflow.textContent = state.lang === 'vi'
-      ? ` Triệu VNĐ (≈ {Math.round(cfUsd).toLocaleString()})`
+      ? `${Number((cfWan / 10000).toFixed(2))} ${t('roi.billionVnd')}`
+      : `${cfWan} ${t('roi.millionVnd')}`;
+    $('#res-cashflow').textContent = state.lang === 'vi'
+      ? `${Number((monthlyNetCashflowVnd / 1e6).toFixed(1))} Triệu VNĐ (≈ $${Math.round(cfUsd).toLocaleString()})`
       : state.lang === 'en'
-      ? `  (≈ {Math.round(cfUsd).toLocaleString()})`
-      : `（≈ NT{Math.round(cfTwd).toLocaleString()}）`;
+      ? `${cfWan.toLocaleString()} ${t('roi.millionVnd')} (≈ $${Math.round(cfUsd).toLocaleString()})`
+      : `${cfStrZh}（≈ NT$${Math.round(cfTwd).toLocaleString()}）`;
   }
 
   function bindRoiEvents() {
@@ -1814,8 +1814,8 @@
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
-    const embedUrl = `${targetUrl}?embed=1&v=37${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=37${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&v=38${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=38${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -1875,7 +1875,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=37`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=38`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
