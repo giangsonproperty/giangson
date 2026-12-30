@@ -9286,7 +9286,172 @@ window.GS_I18N = {
     return 'https://giangsonproperty.github.io/giangson/';
   }
 
-  function shareSiteItem(title, desc, paramsObj) {
+  function buildProjectSharePayload(p) {
+    const pName = Ltext(p.name);
+    const dist = Ltext(p.district);
+    const dev = fmtDeveloper(p.developer);
+    const ho = Ltext(p.handover);
+    const ut = Ltext(p.unitTypes);
+    const px = Ltext(p.pricePerSqmText);
+    const tot = Ltext(p.totalPriceRangeText);
+    const tags = (p.tags && (p.tags[state.lang] || (state.lang === 'vi' ? p.tags.en : null) || p.tags.tw) || []).slice(0, 4).join('・');
+    const brand = Ltext(DATA.brand.name);
+
+    if (state.lang === 'vi') {
+      return {
+        title: `[${brand}] ${pName}`,
+        text: [
+          `🏢 【${brand}｜Dự án nổi bật TP.HCM】`,
+          `📌 Dự án: ${pName} (${dist})`,
+          `🏗️ Chủ đầu tư: ${dev}`,
+          `📅 Bàn giao: ${ho}`,
+          `🛏️ Loại căn: ${ut} (${p.areaRangeText})`,
+          `💰 Đơn giá tham khảo: ${px}`,
+          `💎 Khoảng giá tổng: ${tot}`,
+          tags ? `✨ Điểm nổi bật: ${tags}` : '',
+          '',
+          '👇 Nhấn xem mặt bằng, bảng giá & bản đồ chi tiết:'
+        ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n')
+      };
+    }
+    if (state.lang === 'en') {
+      return {
+        title: `[${brand}] ${pName}`,
+        text: [
+          `🏢 [${brand} | Curated HCMC Project]`,
+          `📌 Project: ${pName} (${dist})`,
+          `🏗️ Developer: ${dev}`,
+          `📅 Handover: ${ho}`,
+          `🛏️ Unit Types: ${ut} (${p.areaRangeText})`,
+          `💰 Ref. Unit Price: ${px}`,
+          `💎 Total Price Range: ${tot}`,
+          tags ? `✨ Highlights: ${tags}` : '',
+          '',
+          '👇 Tap to view floor plans, pricing & interactive map:'
+        ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n')
+      };
+    }
+    const isCn = state.lang === 'cn';
+    return {
+      title: `【${brand}】${pName}`,
+      text: [
+        isCn ? `🏢 【${brand}｜胡志明精选项目】` : `🏢 【${brand}｜胡志明精選建案】`,
+        isCn ? `📌 建案：${pName}（${dist}）` : `📌 建案：${pName}（${dist}）`,
+        isCn ? `🏗️ 开发商：${dev}` : `🏗️ 開發商：${dev}`,
+        isCn ? `📅 交房现况：${ho}` : `📅 交屋現況：${ho}`,
+        isCn ? `🛏️ 房型与面积：${ut}（${p.areaRangeText}）` : `🛏️ 房型與面積：${ut}（${p.areaRangeText}）`,
+        isCn ? `💰 参考单价：${px}` : `💰 參考單價：${px}`,
+        isCn ? `💎 参考总价：${tot}` : `💎 參考總價：${tot}`,
+        tags ? (isCn ? `✨ 亮点：${tags}` : `✨ 亮點：${tags}`) : '',
+        '',
+        isCn ? '👇 点击查看完整户型图、行情价格与现况资讯：' : '👇 點擊查看完整戶型圖、行情價格與現況資訊：'
+      ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n')
+    };
+  }
+
+  function fmtRentalWanOrYi(wan, isCn) {
+    if (!wan) return '';
+    if (wan >= 10000) return `${Number((wan / 10000).toFixed(2))} ${isCn ? '亿越盾 / 月' : '億越盾 / 月'}`;
+    return `${Math.round(wan).toLocaleString()} ${isCn ? '万越盾 / 月' : '萬越盾 / 月'}`;
+  }
+
+  function buildRentalSharePayload(p, unitId) {
+    const pName = Ltext(p.name).replace(/（[^）]*）/g, '').trim();
+    const dist = Ltext(p.district);
+    const brand = Ltext(DATA.brand.name);
+    const db = window.GS_RENTALS;
+    const units = db ? db.getActiveByProject(p.id) : [];
+    const target = unitId ? units.find((u) => u.id === unitId) : (units.length === 1 ? units[0] : null);
+    const meta = (db && db.communityMeta && db.communityMeta[p.id]) || {};
+    const isCn = state.lang === 'cn';
+
+    if (target) {
+      const rentStr = target.rentWan
+        ? (state.lang === 'vi' ? `${Number((target.rentWan / 100).toFixed(1))} Triệu VNĐ / tháng`
+          : state.lang === 'en' ? `${Number((target.rentWan / 100).toFixed(1))}M VND / month`
+          : fmtRentalWanOrYi(target.rentWan, isCn))
+        : Ltext(target.rentText);
+      const flrMap = {
+        tw: { high: '高樓層', mid: '中樓層', low: '低樓層' },
+        cn: { high: '高楼层', mid: '中楼层', low: '低楼层' },
+        en: { high: 'High Floor', mid: 'Mid Floor', low: 'Low Floor' },
+        vi: { high: 'Tầng cao', mid: 'Tầng trung', low: 'Tầng thấp' }
+      }[state.lang] || { high: '高樓層', mid: '中樓層', low: '低樓層' };
+      const flr = flrMap[target.floorTier] || '';
+
+      if (state.lang === 'vi') {
+        return {
+          title: `[${brand}] Cho thuê ${pName} (${target.id})`,
+          text: [
+            `🔑 【${brand}｜Căn hộ thực tế đang cho thuê】`,
+            `📌 Dự án: ${pName} (${dist}) · Mã ${target.id}`,
+            `🏢 Khoảng tầng: ${flr} · ${Ltext(target.moveIn)}`,
+            `🛏️ Loại căn: ${Ltext(target.roomType)}`,
+            `📐 Diện tích: ${Ltext(target.areaSqm)}`,
+            `💰 Giá thuê: ${rentStr} (${Ltext(target.mgmtFeeIncluded)})`,
+            `🛋️ Nội thất: ${Ltext(target.furniture)}`,
+            `📝 Điều kiện: ${Ltext(target.depositAndTerm)} · ${Ltext(target.petPolicy)} · ${Ltext(target.vatInvoice)}`,
+            '',
+            `👇 Nhấn xem ${target.photos.length} ảnh thực tế & đặt lịch xem nhà:`
+          ].join('\n')
+        };
+      }
+      if (state.lang === 'en') {
+        return {
+          title: `[${brand}] For Rent: ${pName} (${target.id})`,
+          text: [
+            `🔑 [${brand} | Curated Rental Listing]`,
+            `📌 Project: ${pName} (${dist}) · Unit ${target.id}`,
+            `🏢 Floor: ${flr} · ${Ltext(target.moveIn)}`,
+            `🛏️ Layout: ${Ltext(target.roomType)}`,
+            `📐 Area: ${Ltext(target.areaSqm)}`,
+            `💰 Monthly Rent: ${rentStr} (${Ltext(target.mgmtFeeIncluded)})`,
+            `🛋️ Furnishing: ${Ltext(target.furniture)}`,
+            `📝 Terms: ${Ltext(target.depositAndTerm)} · ${Ltext(target.petPolicy)} · ${Ltext(target.vatInvoice)}`,
+            '',
+            `👇 Tap to view ${target.photos.length} actual photos & book a viewing:`
+          ].join('\n')
+        };
+      }
+      return {
+        title: `【${brand}】${pName} 出租實屋（${target.id}）`,
+        text: [
+          isCn ? `🔑 【${brand}｜精选实屋出租】` : `🔑 【${brand}｜精選實屋出租】`,
+          isCn ? `📌 建案：${pName}（${dist}）｜编号 ${target.id}` : `📌 建案：${pName}（${dist}）｜編號 ${target.id}`,
+          `🏢 ${flr} · ${Ltext(target.moveIn)}`,
+          isCn ? `🛏️ 房型：${Ltext(target.roomType)}` : `🛏️ 房型：${Ltext(target.roomType)}`,
+          isCn ? `📐 面积：${Ltext(target.areaSqm)}` : `📐 面積：${Ltext(target.areaSqm)}`,
+          isCn ? `💰 月租：${rentStr}（${Ltext(target.mgmtFeeIncluded)}）` : `💰 月租：${rentStr}（${Ltext(target.mgmtFeeIncluded)}）`,
+          meta.mgmtFee ? (isCn ? `💡 管理费：${Ltext(meta.mgmtFee)}` : `💡 管理費：${Ltext(meta.mgmtFee)}`) : '',
+          `🛋️ ${Ltext(target.furniture)}`,
+          isCn ? `📝 条件：${Ltext(target.depositAndTerm)}・${Ltext(target.petPolicy)}・${Ltext(target.vatInvoice)}` : `📝 條件：${Ltext(target.depositAndTerm)}・${Ltext(target.petPolicy)}・${Ltext(target.vatInvoice)}`,
+          '',
+          isCn ? `👇 点击看 ${target.photos.length} 张实拍照片与预约看房：` : `👇 點擊看 ${target.photos.length} 張實拍照片與預約看房：`
+        ].filter(Boolean).join('\n')
+      };
+    }
+
+    // Multiple units or Option A community matching fallback
+    const baseWan = Math.round((p.defaultCalcRentVnd || 28000000) / 1e4);
+    const low = Math.round(baseWan * 0.85);
+    const high = Math.round(baseWan * 1.2);
+    const refRange = state.lang === 'vi'
+      ? `~${Math.round(low / 100)} – ${Math.round(high / 100)} Triệu VNĐ / tháng`
+      : state.lang === 'en'
+      ? `Approx. ${Math.round(low / 100)}M – ${Math.round(high / 100)}M VND / mo`
+      : `約 ${low >= 10000 ? Number((low / 10000).toFixed(2)) + (isCn ? ' 亿' : ' 億') : low + (isCn ? ' 万' : ' 萬')} – ${fmtRentalWanOrYi(high, isCn)}`;
+
+    return {
+      title: `【${brand}】${pName}`,
+      text: state.lang === 'vi'
+        ? `🔑 【${brand}｜Thông tin thuê căn hộ】\n📌 Dự án: ${pName} (${dist})\n💰 Giá thuê tham khảo: ${refRange}\n\n👇 Nhấn xem chi tiết & đăng ký tìm căn phù hợp:`
+        : state.lang === 'en'
+        ? `🔑 [${brand} | Community Rental Info]\n📌 Project: ${pName} (${dist})\n💰 Market Rent Ref.: ${refRange}\n\n👇 Tap to view rentals & request matching:`
+        : `🔑 【${brand}｜${isCn ? '社区租房资讯' : '社區租屋資訊'}】\n📌 ${isCn ? '建案' : '建案'}：${pName}（${dist}）\n${units.length > 0 ? (isCn ? `🟢 现有 ${units.length} 户招租中` : `🟢 現有 ${units.length} 戶招租中`) : (isCn ? `💰 社区行情参考：${refRange}` : `💰 社區行情參考：${refRange}`)}\n\n👇 ${isCn ? '点击查看实拍照片、管理费与预约看房：' : '點擊查看實拍照片、管理費與預約看房：'}`
+    };
+  }
+
+  function shareSiteItem(title, text, paramsObj) {
     const u = new URL(getPublicBaseUrl());
     Object.keys(paramsObj || {}).forEach((k) => {
       if (paramsObj[k]) u.searchParams.set(k, paramsObj[k]);
@@ -9301,10 +9466,10 @@ window.GS_I18N = {
       : state.lang === 'cn'
       ? '✅ 已复制分享链接，可直接贴到 LINE 传给客户！'
       : '✅ 已複製分享連結，可直接貼到 LINE 傳給客戶！';
-    const fullCopy = `${title}\n${desc}\n${urlStr}`;
+    const fullCopy = `${text}\n${urlStr}`;
 
     if (navigator.share) {
-      navigator.share({ title: title, text: desc, url: urlStr }).catch((err) => {
+      navigator.share({ title: title, text: text, url: urlStr }).catch((err) => {
         if (err && err.name !== 'AbortError') copyText(fullCopy, okMsg);
       });
     } else {
@@ -10303,7 +10468,7 @@ window.GS_I18N = {
     const shareLabel = state.lang === 'vi' ? 'Chia sẻ' : state.lang === 'en' ? 'Share' : '分享';
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=39`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=40`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -10335,16 +10500,12 @@ window.GS_I18N = {
           }
         } catch (_) {}
 
-        const pName = Ltext(p.name);
-        const brandTitle = Ltext(DATA.brand.name);
         if (isRentView) {
-          const desc = state.lang === 'vi'
-            ? `Xem giỏ hàng căn hộ đang cho thuê tại ${pName}`
-            : `查看「${pName}」社區精選現有出租物件與實拍照片`;
-          shareSiteItem(`【${brandTitle}】${pName} 出租房源`, desc, { rent: p.id, unit: unitParam });
+          const payload = buildRentalSharePayload(p, unitParam);
+          shareSiteItem(payload.title, payload.text, { rent: p.id, unit: unitParam });
         } else {
-          const desc = `${Ltext(p.district)} · ${Ltext(p.pricePerSqmText)}｜${Ltext(p.handover)}`;
-          shareSiteItem(`【${brandTitle}】${pName}`, desc, { project: p.id });
+          const payload = buildProjectSharePayload(p);
+          shareSiteItem(payload.title, payload.text, { project: p.id });
         }
       });
     }
@@ -11034,8 +11195,8 @@ window.GS_I18N = {
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
-    const embedUrl = `${targetUrl}?embed=1&v=39${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=39${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&v=40${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=40${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -11095,7 +11256,7 @@ window.GS_I18N = {
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=39`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=40`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });

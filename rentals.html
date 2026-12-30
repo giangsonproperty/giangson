@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=39">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=40">
   <script>
     (function () {
       try {
@@ -455,8 +455,8 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=39"></script>
-  <script src="./js/rentals-data.js?v=39"></script>
+  <script src="./js/data.js?v=40"></script>
+  <script src="./js/rentals-data.js?v=40"></script>
   <script>
     (function () {
       'use strict';
@@ -643,6 +643,11 @@
         const tr = I18N[lang];
         const pName = project ? L(project.name) : projId.toUpperCase();
         const shortName = pName.replace(/（[^）]*）/g, '').trim();
+        const dist = project ? L(project.district) : '';
+        const units = rentDb ? rentDb.getActiveByProject(pSlug) : [];
+        const commMeta = (rentDb && rentDb.communityMeta && rentDb.communityMeta[pSlug]) || {};
+        const target = u || (units.length === 1 ? units[0] : null);
+
         let baseRoot = 'https://giangsonproperty.github.io/giangson/';
         try {
           if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
@@ -651,31 +656,80 @@
         } catch (_) {}
         const urlObj = new URL(baseRoot);
         urlObj.searchParams.set('rent', pSlug);
-        if (u && u.id) urlObj.searchParams.set('unit', u.id);
+        if (target && target.id) urlObj.searchParams.set('unit', target.id);
         urlObj.searchParams.set('lang', lang);
         urlObj.searchParams.set('openExternalBrowser', '1');
         const urlStr = urlObj.toString();
 
-        let title, desc;
-        if (u) {
-          const rentStr = u.rentWan ? fmtRentWan(u.rentWan) : L(u.rentText);
-          title = lang === 'vi'
-            ? `[BĐS Giang Sơn] Cho thuê ${shortName} (${u.id})`
-            : lang === 'en'
-            ? `[Giang Son Property] For Rent at ${shortName} (${u.id})`
-            : `【越南江山不動產】${shortName} 出租物件 (${u.id})`;
-          desc = `${L(u.title)} · ${L(u.roomType)} · ${L(u.areaSqm)} · ${rentStr}`;
+        let title, shareBody;
+        if (target) {
+          const rentStr = target.rentWan ? fmtRentWan(target.rentWan) : L(target.rentText);
+          const flrStr = (tr.floorLabels && tr.floorLabels[target.floorTier]) || target.floorTier;
+          const mgmtStr = commMeta.mgmtFee ? L(commMeta.mgmtFee) : L(target.mgmtFeeDetail);
+          if (lang === 'vi') {
+            title = `[BĐS Giang Sơn] Cho thuê ${shortName} (${target.id})`;
+            shareBody = [
+              `🔑 【${tr.brand}｜Căn hộ thực tế đang cho thuê】`,
+              `📌 Dự án: ${shortName} (${dist}) · Mã ${target.id}`,
+              `🏢 Khoảng tầng: ${flrStr} · ${L(target.moveIn)}`,
+              `🛏️ Loại căn: ${L(target.roomType)}`,
+              `📐 Diện tích: ${L(target.areaSqm)}`,
+              `💰 Giá thuê: ${rentStr} (${L(target.mgmtFeeIncluded)})`,
+              `💡 Phí quản lý: ${mgmtStr}`,
+              `🛋️ Nội thất: ${L(target.furniture)}`,
+              `📝 Điều kiện: ${L(target.depositAndTerm)} · ${L(target.petPolicy)} · ${L(target.vatInvoice)}`,
+              '',
+              `👇 Nhấn xem ${target.photos.length} ảnh thực tế & đặt lịch xem nhà:`
+            ].join('\n');
+          } else if (lang === 'en') {
+            title = `[Giang Son Property] For Rent at ${shortName} (${target.id})`;
+            shareBody = [
+              `🔑 [${tr.brand} | Curated Rental Listing]`,
+              `📌 Project: ${shortName} (${dist}) · Unit ${target.id}`,
+              `🏢 Floor: ${flrStr} · ${L(target.moveIn)}`,
+              `🛏️ Layout: ${L(target.roomType)}`,
+              `📐 Area: ${L(target.areaSqm)}`,
+              `💰 Monthly Rent: ${rentStr} (${L(target.mgmtFeeIncluded)})`,
+              `💡 Mgmt Fee: ${mgmtStr}`,
+              `🛋️ Furnishing: ${L(target.furniture)}`,
+              `📝 Terms: ${L(target.depositAndTerm)} · ${L(target.petPolicy)} · ${L(target.vatInvoice)}`,
+              '',
+              `👇 Tap to view ${target.photos.length} actual photos & book a viewing:`
+            ].join('\n');
+          } else {
+            const isCn = lang === 'cn';
+            title = `【${tr.brand}】${shortName} 出租實屋 (${target.id})`;
+            shareBody = [
+              isCn ? `🔑 【${tr.brand}｜精选实屋出租】` : `🔑 【${tr.brand}｜精選實屋出租】`,
+              isCn ? `📌 建案：${shortName}（${dist}）｜编号 ${target.id}` : `📌 建案：${shortName}（${dist}）｜編號 ${target.id}`,
+              `🏢 ${flrStr} · ${L(target.moveIn)}`,
+              isCn ? `🛏️ 房型：${L(target.roomType)}` : `🛏️ 房型：${L(target.roomType)}`,
+              isCn ? `📐 面积：${L(target.areaSqm)}` : `📐 面積：${L(target.areaSqm)}`,
+              isCn ? `💰 月租：${rentStr}（${L(target.mgmtFeeIncluded)}）` : `💰 月租：${rentStr}（${L(target.mgmtFeeIncluded)}）`,
+              isCn ? `💡 管理费：${mgmtStr}` : `💡 管理費：${mgmtStr}`,
+              `🛋️ ${L(target.furniture)}`,
+              isCn ? `📝 条件：${L(target.depositAndTerm)}・${L(target.petPolicy)}・${L(target.vatInvoice)}` : `📝 條件：${L(target.depositAndTerm)}・${L(target.petPolicy)}・${L(target.vatInvoice)}`,
+              '',
+              isCn ? `👇 点击看 ${target.photos.length} 张实拍照片与预约看房：` : `👇 點擊看 ${target.photos.length} 張實拍照片與預約看房：`
+            ].join('\n');
+          }
         } else {
-          title = lang === 'vi'
-            ? `[BĐS Giang Sơn] Giỏ hàng cho thuê ${shortName}`
+          const refRange = fmtFallbackRentRange();
+          const unitLines = units.slice(0, 5).map((it, idx) => {
+            const r = it.rentWan ? fmtRentWan(it.rentWan) : L(it.rentText);
+            return `${idx + 1}. [${it.id}] ${L(it.roomType)}｜${L(it.areaSqm)}｜${r}`;
+          }).join('\n');
+          title = `【${tr.brand}】${shortName}`;
+          shareBody = lang === 'vi'
+            ? `🔑 【${tr.brand}｜Cho thuê ${shortName} (${dist})】\n${units.length > 0 ? unitLines : `💰 Giá thuê tham khảo: ${refRange}`}\n\n👇 Nhấn xem ảnh thực tế & đặt lịch xem nhà:`
             : lang === 'en'
-            ? `[Giang Son Property] Rentals at ${shortName}`
-            : `【越南江山不動產】${shortName} 出租物件精選`;
-          desc = tr.heroSubHave;
+            ? `🔑 [${tr.brand} | ${shortName} Rentals (${dist})]\n${units.length > 0 ? unitLines : `💰 Market Rent Ref.: ${refRange}`}\n\n👇 Tap to view rentals & book viewing:`
+            : `🔑 【${tr.brand}｜${shortName}（${dist}）】\n${units.length > 0 ? unitLines : `💰 社區租金參考：${refRange}`}\n\n👇 點擊查看社區實拍照片、管理費與預約找房：`;
         }
-        const fullCopy = `${title}\n${desc}\n${urlStr}`;
+
+        const fullCopy = `${shareBody}\n${urlStr}`;
         if (navigator.share) {
-          navigator.share({ title, text: desc, url: urlStr }).catch((err) => {
+          navigator.share({ title, text: shareBody, url: urlStr }).catch((err) => {
             if (err && err.name !== 'AbortError') copyMsg(fullCopy, tr.sharedToast);
           });
         } else {
@@ -761,7 +815,7 @@
 
         // Back links
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=39`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=40`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');

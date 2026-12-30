@@ -630,7 +630,7 @@ window.GSProjectShared = (function () {
     const units = db.getActiveByProject(slug);
     const cnt = units.length;
     const isEmbed = document.documentElement.classList.contains('is-embedded');
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(pageLang)}${isEmbed ? '&embed=1' : ''}&v=39`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(pageLang)}${isEmbed ? '&embed=1' : ''}&v=40`;
 
     const txt = pageLang === 'vi' ? {
       heroHot: `🔑 Đang có ${cnt} căn cho thuê | Xem nhà thật →`,
@@ -736,6 +736,63 @@ window.GSProjectShared = (function () {
     return u.toString();
   }
 
+  function buildRichProjectShareText(pinText) {
+    const docName = (document.title || '').split('｜')[0].trim();
+    const h1El = document.querySelector('.hero h1');
+    const titleTxt = (docName || pinText || (h1El ? h1El.textContent : '')).replace(/\s+/g, ' ').trim();
+    const badges = Array.from(document.querySelectorAll('.hero-badges span'))
+      .map((s) => (s.textContent || '').trim()).filter(Boolean).slice(0, 4).join('・');
+    const metrics = Array.from(document.querySelectorAll('.hero-metric')).map((m) => {
+      const k = (m.querySelector('small')?.textContent || '').trim();
+      const v = (m.querySelector('strong')?.textContent || '').trim();
+      return k && v ? `${k}：${v}` : v;
+    }).filter(Boolean);
+    const roomRows = Array.from(document.querySelectorAll('#price-tbody tr')).slice(0, 3).map((tr) => {
+      const tds = tr.querySelectorAll('td');
+      if (tds.length < 4) return '';
+      const rName = (tds[0].textContent || '').trim();
+      const rArea = (tds[1].textContent || '').trim();
+      const rTot  = (tds[3].textContent || '').trim();
+      return `  • ${rName}（${rArea}）：${rTot}`;
+    }).filter(Boolean);
+
+    if (pageLang === 'vi') {
+      return [
+        `🏢 【Bất Động Sản Giang Sơn｜Hồ Sơ Dự Án】`,
+        `📌 Dự án: ${titleTxt}`,
+        badges ? `✨ Nổi bật: ${badges}` : '',
+        ...metrics.map((m) => `💎 ${m}`),
+        roomRows.length ? '🛏️ Loại căn & Tổng giá tham khảo:' : '',
+        ...roomRows,
+        '',
+        '👇 Nhấn xem mặt bằng, bảng giá & bản đồ chi tiết:'
+      ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
+    }
+    if (pageLang === 'en') {
+      return [
+        `🏢 [Giang Son Property | HCMC Project Showcase]`,
+        `📌 Project: ${titleTxt}`,
+        badges ? `✨ Highlights: ${badges}` : '',
+        ...metrics.map((m) => `💎 ${m}`),
+        roomRows.length ? '🛏️ Layouts & Price Reference:' : '',
+        ...roomRows,
+        '',
+        '👇 Tap to view floor plans, pricing & interactive map:'
+      ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
+    }
+    const isCn = pageLang === 'cn';
+    return [
+      isCn ? `🏢 【越南江山不动产｜精选建案推荐】` : `🏢 【越南江山不動產｜精選建案推薦】`,
+      `📌 建案：${titleTxt}`,
+      badges ? (isCn ? `✨ 亮点：${badges}` : `✨ 亮點：${badges}`) : '',
+      ...metrics.map((m) => `💎 ${m}`),
+      roomRows.length ? (isCn ? '🛏️ 主力户型与参考总价：' : '🛏️ 主力房型與參考總價：') : '',
+      ...roomRows,
+      '',
+      isCn ? '👇 点击查看完整户型图、行情价格与现况资讯：' : '👇 點擊查看完整戶型圖、行情價格與現況資訊：'
+    ].filter((x, i, a) => x !== '' || a[i - 1] !== '').join('\n');
+  }
+
   function injectProjectShareButtons(pinText) {
     const m = window.location.pathname.match(/\/([^\/]+)\.html$/i);
     let slug = m ? m[1] : '';
@@ -743,20 +800,12 @@ window.GSProjectShared = (function () {
     if (!slug || slug === 'rentals') return;
 
     const urlStr = getProjectShareUrl(slug);
-    const h1El = document.querySelector('.hero h1');
-    const titleTxt = (pinText || (h1El ? h1El.textContent : slug)).replace(/\s+/g, ' ').trim();
+    const docName = (document.title || '').split('｜')[0].trim();
     const shareTitle = pageLang === 'vi'
-      ? `[BĐS Giang Sơn] ${titleTxt}`
+      ? `[BĐS Giang Sơn] ${docName || pinText || slug}`
       : pageLang === 'en'
-      ? `[Giang Son Property] ${titleTxt}`
-      : `【越南江山不動產】${titleTxt}`;
-    const shareDesc = pageLang === 'vi'
-      ? 'Xem bảng giá, mặt bằng, bản đồ tiện ích và giỏ hàng cho thuê / chuyển nhượng mới nhất:'
-      : pageLang === 'en'
-      ? 'View pricing, floor plans, map & available units:'
-      : pageLang === 'cn'
-      ? '点击查看完整户型图、行情价格与现况资讯：'
-      : '點擊查看完整戶型圖、行情價格與現況資訊：';
+      ? `[Giang Son Property] ${docName || pinText || slug}`
+      : `【越南江山不動產】${docName || pinText || slug}`;
     const btnLblHero = pageLang === 'vi' ? '🔗 Chia sẻ dự án' : pageLang === 'en' ? '🔗 Share Project' : (pageLang === 'cn' ? '🔗 分享此建案' : '🔗 分享此建案');
     const okMsg = pageLang === 'vi'
       ? '✅ Đã sao chép liên kết chia sẻ dự án!'
@@ -767,9 +816,10 @@ window.GSProjectShared = (function () {
       : '✅ 已複製建案分享連結，可直接貼給客戶！';
 
     const onShareClick = () => {
-      const fullCopy = `${shareTitle}\n${shareDesc}\n${urlStr}`;
+      const shareText = buildRichProjectShareText(pinText);
+      const fullCopy = `${shareText}\n${urlStr}`;
       if (navigator.share) {
-        navigator.share({ title: shareTitle, text: shareDesc, url: urlStr }).catch((err) => {
+        navigator.share({ title: shareTitle, text: shareText, url: urlStr }).catch((err) => {
           if (err && err.name !== 'AbortError') copyText(fullCopy, okMsg);
         });
       } else {
@@ -807,7 +857,7 @@ window.GSProjectShared = (function () {
         return;
       }
       const s = document.createElement('script');
-      s.src = '../js/rentals-data.js?v=39';
+      s.src = '../js/rentals-data.js?v=40';
       s.onload = () => { if (window.GS_RENTALS) renderRentalWidgets(cfg, slug, window.GS_RENTALS); };
       document.head.appendChild(s);
     } catch (_) {}
