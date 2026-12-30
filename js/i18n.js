@@ -67,7 +67,8 @@ window.GS_I18N = {
       all: '全部狀態',
       presale: '預售屋',
       construction: '興建中',
-      ready: '成屋'
+      ready: '成屋',
+      rent: '🔑 有出租物件'
     },
     map: {
       searchPlaceholder: '搜尋建案名稱、開發商、區域或特色…',
@@ -100,6 +101,7 @@ window.GS_I18N = {
       nearestDone: '已依距離排序，離您最近為：{name}',
       distanceKm: '距您 {d} km',
       detailBtn: '查看詳情',
+      rentAvailable: '🔑 {n} 戶出租中',
       pricePerSqm: '參考單價',
       totalPrice: '參考總價',
       area: '面積區間',
@@ -386,7 +388,8 @@ window.GS_I18N = {
       all: '全部状态',
       presale: '预售屋',
       construction: '兴建中',
-      ready: '现房'
+      ready: '现房',
+      rent: '🔑 有出租房源'
     },
     map: {
       searchPlaceholder: '搜索楼盘名称、开发商、区域或特色…',
@@ -419,6 +422,7 @@ window.GS_I18N = {
       nearestDone: '已按距离排序，离您最近为：{name}',
       distanceKm: '距您 {d} km',
       detailBtn: '查看详情',
+      rentAvailable: '🔑 {n} 户出租中',
       pricePerSqm: '参考单价',
       totalPrice: '参考总价',
       area: '面积区间',
@@ -705,7 +709,8 @@ window.GS_I18N = {
       all: 'All Status',
       presale: 'Presale',
       construction: 'Under Construction',
-      ready: 'Ready to Move'
+      ready: 'Ready to Move',
+      rent: '🔑 For Rent'
     },
     map: {
       searchPlaceholder: 'Search project, developer, district, or features…',
@@ -1024,7 +1029,8 @@ window.GS_I18N = {
       all: 'Tất cả trạng thái',
       presale: 'Mở bán',
       construction: 'Đang xây dựng',
-      ready: 'Đã bàn giao'
+      ready: 'Đã bàn giao',
+      rent: '🔑 Có căn cho thuê'
     },
     map: {
       searchPlaceholder: 'Tìm tên dự án, chủ đầu tư, quận hoặc tiện ích…',
@@ -1057,6 +1063,7 @@ window.GS_I18N = {
       nearestDone: 'Đã sắp xếp theo khoảng cách. Gần nhất: {name}',
       distanceKm: 'Cách bạn {d} km',
       detailBtn: 'Xem chi tiết',
+      rentAvailable: '🔑 {n} căn cho thuê',
       pricePerSqm: 'Đơn giá tham khảo',
       totalPrice: 'Khoảng giá tham khảo',
       area: 'Diện tích',

@@ -192,6 +192,49 @@ window.GSProjectShared = (function () {
     actions.insertBefore(btn, actions.firstChild);
   }
 
+  function fmtWanOrYiZh(numWan) {
+    if (numWan >= 10000) return `${Number((numWan / 10000).toFixed(2))} 億`;
+    return `${Math.round(numWan)} 萬`;
+  }
+
+  function normalizeRentWanToYiZh(text) {
+    if (!text) return text;
+    let s = String(text);
+    // Range with 萬/萬越盾: e.g. 12400 – 14000 萬越盾 => 1.24 億 – 1.4 億越盾; 8600 – 11800 萬 => 8600 萬 – 1.18 億
+    s = s.replace(/(\d+(?:\.\d+)?)\s*([–\-~～])\s*(\d+(?:\.\d+)?)\s*萬((?:越盾|越南盾)?)/g, (_, a, sep, b, unit) => {
+      const na = parseFloat(a), nb = parseFloat(b);
+      if (na < 10000 && nb < 10000) return _;
+      return `${fmtWanOrYiZh(na)} ${sep} ${fmtWanOrYiZh(nb)}${unit}`;
+    });
+    // Single with 萬: e.g. 約 12900 萬越盾 / 月 => 約 1.29 億越盾 / 月
+    s = s.replace(/(\d+(?:\.\d+)?)\s*萬((?:越盾|越南盾)?)/g, (_, a, unit) => {
+      const na = parseFloat(a);
+      if (na < 10000) return _;
+      return `${fmtWanOrYiZh(na)}${unit}`;
+    });
+    return s;
+  }
+
+  function localizeRentUnitsBothModes() {
+    if (isVi) {
+      localizeTableBodyVi();
+      localizeCfVi();
+      return;
+    }
+    const tbody = document.getElementById('price-tbody');
+    if (tbody) {
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        const cells = tr.querySelectorAll('td');
+        if (cells[4]) cells[4].textContent = normalizeRentWanToYiZh(cells[4].textContent);
+      });
+    }
+    const grid = document.getElementById('cf-grid');
+    if (grid) {
+      grid.querySelectorAll('.cf-box strong').forEach((el) => {
+        if (el.textContent.includes('萬')) el.textContent = normalizeRentWanToYiZh(el.textContent);
+      });
+    }
+  }
   function localizeTableBodyVi() {
     if (!isVi) return;
     const tbody = document.getElementById('price-tbody');
@@ -444,7 +487,7 @@ window.GSProjectShared = (function () {
         tbody.dataset.mobileCardsObserved = '1';
         const obs = new MutationObserver(() => {
           obs.disconnect();
-          if (isVi && tbody.id === 'price-tbody') localizeTableBodyVi();
+          if (tbody.id === 'price-tbody') localizeRentUnitsBothModes();
           stampRows();
           obs.observe(tbody, { childList: true });
         });
@@ -459,7 +502,7 @@ window.GSProjectShared = (function () {
     enhanceMobileTables();
 
     // Observe dynamic CF & price containers when in Vietnamese mode
-    if (isVi && typeof MutationObserver !== 'undefined') {
+    if (typeof MutationObserver !== 'undefined') {
       const cfGrid = document.getElementById('cf-grid');
       if (cfGrid) {
         const cfObs = new MutationObserver(() => {
@@ -478,7 +521,7 @@ window.GSProjectShared = (function () {
         });
         ctObs.observe(cfTabs, { childList: true });
       }
-      setTimeout(() => { localizeTableBodyVi(); localizeCfVi(); }, 0);
+      setTimeout(() => { localizeRentUnitsBothModes(); }, 0);
     }
 
     const grabUrl = buildGrabUrl(cfg.lat, cfg.lng, cfg.grabTitle);
@@ -551,7 +594,7 @@ window.GSProjectShared = (function () {
     }
 
     // 目錄捲動高亮
-    const tocLinks = Array.from(document.querySelectorAll('.toc-pill'));
+    const tocLinks = Array.from(document.querySelectorAll('.toc-pill')).filter((a) => (a.getAttribute('href') || '').startsWith('#'));
     const sections = tocLinks.map((a) => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     window.addEventListener('scroll', () => {
       const y = window.scrollY + 135;
@@ -559,6 +602,9 @@ window.GSProjectShared = (function () {
       for (const s of sections) { if (s.offsetTop <= y) current = s; }
       tocLinks.forEach((a) => a.classList.toggle('active', current && a.getAttribute('href') === '#' + current.id));
     }, { passive: true });
+
+    // 自動注入「社區現有出租物件」入口（適用於全部 50 個已交屋成屋建案）
+    injectRentalEntry(cfg);
 
     // 自動抓最新匯率
     fetch('https://open.er-api.com/v6/latest/USD')
@@ -568,13 +614,126 @@ window.GSProjectShared = (function () {
           rates.VND = j.rates.VND;
           if (j.rates.TWD) rates.TWD = j.rates.TWD;
           if (typeof cfg.onRatesUpdate === 'function') cfg.onRatesUpdate(rates);
-          if (isVi) { localizeTableBodyVi(); localizeCfVi(); }
+          localizeRentUnitsBothModes();
         }
       })
       .catch(() => {});
 
     const rescanZoom = bindLightbox();
     return { rates, rescanZoom, showToast, copyText, fmtBillion, fmtMPerSqm, isVi };
+  }
+
+  function renderRentalWidgets(cfg, slug, db) {
+    if (!db || !db.isReadyProject(slug)) return;
+    const units = db.getActiveByProject(slug);
+    const cnt = units.length;
+    const isEmbed = document.documentElement.classList.contains('is-embedded');
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(pageLang)}${isEmbed ? '&embed=1' : ''}&v=37`;
+
+    const txt = pageLang === 'vi' ? {
+      heroHot: `🔑 Đang có ${cnt} căn cho thuê | Xem nhà thật →`,
+      heroMatch: '🔑 Tìm thuê căn hộ tại dự án này',
+      toc: cnt > 0 ? `🔑 Cho thuê (${cnt})` : '🔑 Thuê căn hộ',
+      bannerTitle: cnt > 0
+        ? `🏠 Bạn muốn thuê căn hộ「${cfg.pinText || slug}」? Hiện có ${cnt} căn thực tế sẵn sàng xem nhà!`
+        : `🏠 Bạn đang tìm thuê căn hộ tại「${cfg.pinText || slug}」?`,
+      bannerSub: cnt > 0
+        ? 'Xem đầy đủ ảnh thật từng phòng, phí quản lý, điều kiện cọc & đặt lịch xem nhà ngay.'
+        : 'Xem mức giá thuê thực tế theo loại căn và gửi nhu cầu để đội ngũ Giang Sơn tìm đúng căn phù hợp.',
+      bannerBtn: cnt > 0 ? `🔑 Xem ${cnt} căn đang cho thuê →` : '🔑 Xem giá thuê & Đăng ký tìm căn →'
+    } : pageLang === 'en' ? {
+      heroHot: `🔑 ${cnt} Rental(s) Available | View Photos →`,
+      heroMatch: '🔑 Rentals & Matching Inquiry',
+      toc: cnt > 0 ? `🔑 For Rent (${cnt})` : '🔑 Rentals',
+      bannerTitle: cnt > 0
+        ? `🏠 Looking to rent at "${cfg.pinText || slug}"? ${cnt} verified unit(s) available now!`
+        : `🏠 Looking to rent at "${cfg.pinText || slug}"?`,
+      bannerSub: cnt > 0
+        ? 'Inspect real interior photos, building management fees, lease terms & book a viewing.'
+        : 'Check community rental rates and let Giang Son match upcoming landlord releases for you.',
+      bannerBtn: cnt > 0 ? `🔑 View ${cnt} Available Rental(s) →` : '🔑 Check Rentals & Request Match →'
+    } : pageLang === 'cn' ? {
+      heroHot: `🔑 现有 ${cnt} 户出租中｜看实屋与租金 →`,
+      heroMatch: '🔑 查询社区租房／预约找房',
+      toc: cnt > 0 ? `🔑 现有出租 (${cnt})` : '🔑 社区租房',
+      bannerTitle: cnt > 0
+        ? `🏠 想直接承租「${cfg.pinText || slug}」吗？江山现有 ${cnt} 户实景房源开放预约！`
+        : `🏠 想在「${cfg.pinText || slug}」找租房或委托配对吗？`,
+      bannerSub: cnt > 0
+        ? '查看多张室内实拍照片、管理费明细、押金租期与直接预约看房。'
+        : '点击查看该社区真实月租行情，并一键请江山顾问为您配对最新待租户。',
+      bannerBtn: cnt > 0 ? `🔑 查看 ${cnt} 户现成出租物件 →` : '🔑 查询社区租房／预约找房 →'
+    } : {
+      heroHot: `🔑 現有 ${cnt} 戶出租中｜看實屋與租金 →`,
+      heroMatch: '🔑 查詢社區租屋／預約找房',
+      toc: cnt > 0 ? `🔑 現有出租 (${cnt})` : '🔑 社區租屋',
+      bannerTitle: cnt > 0
+        ? `🏠 想直接承租「${cfg.pinText || slug}」嗎？江山現有 ${cnt} 戶實景房源開放預約！`
+        : `🏠 想在「${cfg.pinText || slug}」找租屋或委託配對嗎？`,
+      bannerSub: cnt > 0
+        ? '查看多張室內實拍照片、管理費明細、押金租期與直接預約看房。'
+        : '點擊查看該社區真實月租行情，並一鍵請江山顧問為您配對最新待租戶。',
+      bannerBtn: cnt > 0 ? `🔑 查看 ${cnt} 戶現成出租物件 →` : '🔑 查詢社區租屋／預約找房 →'
+    };
+
+    // 1. Hero CTA Button
+    const heroCtas = document.querySelector('.hero-ctas');
+    if (heroCtas && !heroCtas.querySelector('.js-rental-entry')) {
+      const a = document.createElement('a');
+      a.href = rentHref;
+      a.className = (cnt > 0 ? 'btn-primary-gold' : 'btn-outline-gold') + ' js-rental-entry';
+      a.textContent = cnt > 0 ? txt.heroHot : txt.heroMatch;
+      heroCtas.appendChild(a);
+    }
+
+    // 2. Top TOC Pill
+    const tocInner = document.querySelector('.toc-inner');
+    if (tocInner && !tocInner.querySelector('.js-rental-toc')) {
+      const pill = document.createElement('a');
+      pill.href = rentHref;
+      pill.className = 'toc-pill js-rental-toc';
+      pill.textContent = txt.toc;
+      pill.style.cssText = cnt > 0
+        ? 'background:linear-gradient(135deg,rgba(223,197,123,.22),rgba(201,155,70,.16));border-color:rgba(223,197,123,.65);color:#f3dea0;font-weight:700;'
+        : 'border-color:rgba(223,197,123,.38);color:#dfc57b;';
+      const pricePill = tocInner.querySelector('a[href="#sec-price"]');
+      if (pricePill && pricePill.nextSibling) tocInner.insertBefore(pill, pricePill.nextSibling);
+      else tocInner.appendChild(pill);
+    }
+
+    // 3. Rental Banner inside Price Section
+    const secPrice = document.getElementById('sec-price');
+    if (secPrice && !secPrice.querySelector('.js-rental-banner')) {
+      const card = document.createElement('div');
+      card.className = 'card js-rental-banner';
+      card.style.cssText = 'margin:14px 0 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-color:rgba(223,197,123,.5);background:linear-gradient(135deg,rgba(223,197,123,.12),rgba(14,23,45,.88));';
+      card.innerHTML = `
+        <div style="min-width:220px;flex:1;">
+          <div style="font-size:1.02rem;font-weight:700;color:var(--gold-300);margin-bottom:4px;">${txt.bannerTitle}</div>
+          <div style="font-size:0.84rem;color:var(--text-sub);line-height:1.5;">${txt.bannerSub}</div>
+        </div>
+        <a href="${rentHref}" class="${cnt > 0 ? 'btn-primary-gold' : 'btn-outline-gold'}" style="flex:none;">${txt.bannerBtn}</a>
+      `;
+      const cfHeading = secPrice.querySelector('.card');
+      if (cfHeading) secPrice.insertBefore(card, cfHeading);
+      else secPrice.appendChild(card);
+    }
+  }
+
+  function injectRentalEntry(cfg) {
+    try {
+      const m = window.location.pathname.match(/\/([^\/]+)\.html$/i);
+      const slug = m ? m[1] : '';
+      if (!slug || slug === 'rentals') return;
+      if (window.GS_RENTALS) {
+        renderRentalWidgets(cfg, slug, window.GS_RENTALS);
+        return;
+      }
+      const s = document.createElement('script');
+      s.src = '../js/rentals-data.js?v=37';
+      s.onload = () => { if (window.GS_RENTALS) renderRentalWidgets(cfg, slug, window.GS_RENTALS); };
+      document.head.appendChild(s);
+    } catch (_) {}
   }
 
   function applyStandaloneVi(pinText) {

@@ -2855,3 +2855,11 @@ html[lang="vi"] .brand-name,
 html[lang="vi"] .about-hero h1 {
   font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
+/* Rental listing badge on project card */
+.badge-rent {
+  background: linear-gradient(135deg, rgba(223, 197, 123, 0.95), rgba(201, 155, 70, 0.95));
+  color: #121a30;
+  border: 1px solid rgba(255, 244, 214, 0.65);
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
+}

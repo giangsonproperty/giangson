@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>精選社區出租房源｜越南江山不動產</title>
+  <meta name="theme-color" content="#1b2444">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=37">
+  <script>
+    (function () {
+      try {
+        var qs = new URLSearchParams(window.location.search);
+        if (qs.get('embed') === '1' || window.self !== window.top) document.documentElement.classList.add('is-embedded');
+        var qLang = (qs.get('lang') || localStorage.getItem('gs_lang') || 'tw').toLowerCase();
+        if (qLang === 'vi') document.documentElement.lang = 'vi';
+        else if (qLang === 'en') document.documentElement.lang = 'en';
+        else if (qLang === 'cn') document.documentElement.lang = 'zh-Hans';
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    html[lang="vi"] body, html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] h3 {
+      font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
+    }
+    .rent-hero {
+      position: relative;
+      overflow: hidden;
+      padding: 28px 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(circle at 85% 15%, rgba(223,197,123,0.14), transparent 55%),
+                  linear-gradient(160deg, #161f3d 0%, #0e162b 100%);
+    }
+    .rent-hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .rent-comm-meta {
+      background: rgba(12, 18, 34, 0.72);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 16px;
+      display: grid;
+      gap: 10px;
+    }
+    .rcm-row {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .rcm-row strong { color: var(--gold-300); flex: none; min-width: 84px; }
+    .rcm-row span { color: var(--text-sub); }
+
+    .unit-card {
+      background: linear-gradient(180deg, rgba(24, 34, 64, 0.92), rgba(14, 21, 41, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 46px rgba(4, 8, 20, 0.45);
+    }
+    .unit-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 0;
+    }
+    .unit-gallery {
+      background: #0a1020;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-right: 1px solid var(--border);
+    }
+    .ug-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #080d1a;
+      aspect-ratio: 16 / 10;
+      cursor: zoom-in;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .ug-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ug-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: rgba(11, 17, 34, 0.78);
+      border: 1px solid rgba(223, 197, 123, 0.55);
+      color: var(--gold-200);
+      font-size: 1.2rem;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      z-index: 4;
+    }
+    .ug-arrow:hover { background: rgba(223,197,123,0.22); }
+    .ug-prev { left: 10px; }
+    .ug-next { right: 10px; }
+    .ug-counter {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(8, 13, 26, 0.82);
+      border: 1px solid rgba(223,197,123,0.35);
+      color: var(--gold-200);
+      font-size: 0.74rem;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .ug-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+      padding: 2px 4px;
+    }
+    .ug-caption-bar strong { color: var(--gold-200); font-weight: 600; }
+    .ug-cats {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ug-cat-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-sub);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .ug-cat-btn.active {
+      background: rgba(223,197,123,0.2);
+      border-color: var(--gold-300);
+      color: var(--gold-200);
+    }
+    .ug-thumbs {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+    }
+    .ug-thumb {
+      flex: none;
+      width: 68px;
+      height: 48px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      opacity: 0.62;
+      cursor: pointer;
+      padding: 0;
+      background: #0b1122;
+    }
+    .ug-thumb.active { border-color: var(--gold-300); opacity: 1; }
+    .ug-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .unit-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .unit-head-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+    .badge-code {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(223,197,123,0.16);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-300);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .badge-status-ok {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(34,197,94,0.16);
+      border: 1px solid rgba(34,197,94,0.45);
+      color: #86efac;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .badge-status-soon {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.16);
+      border: 1px solid rgba(245,158,11,0.45);
+      color: #fcd34d;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+    .unit-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.24rem;
+      line-height: 1.38;
+      color: #fff;
+    }
+    .unit-price-box {
+      background: linear-gradient(135deg, rgba(223,197,123,0.14), rgba(14,23,45,0.85));
+      border: 1px solid rgba(223,197,123,0.45);
+      border-radius: 14px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .unit-price-main small { display: block; color: var(--text-sub); font-size: 0.75rem; }
+    .unit-price-main strong { display: block; color: var(--gold-200); font-size: 1.22rem; margin-top: 2px; }
+    .unit-price-sub { font-size: 0.8rem; color: var(--gold-300); font-weight: 600; }
+
+    .unit-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .uspec {
+      background: rgba(12, 18, 34, 0.58);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+    }
+    .uspec.full { grid-column: 1 / -1; }
+    .uspec small { display: block; font-size: 0.73rem; color: var(--text-muted); margin-bottom: 2px; }
+    .uspec strong { display: block; font-size: 0.86rem; color: var(--text-main); line-height: 1.45; font-weight: 600; }
+
+    .advisor-box {
+      background: rgba(223,197,123,0.07);
+      border-left: 3px solid var(--gold-300);
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 0.84rem;
+      line-height: 1.62;
+      color: var(--text-sub);
+    }
+    .advisor-box strong { color: var(--gold-300); }
+
+    .unit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: auto;
+    }
+
+    /* Option A: Unlisted Community Matching Card */
+    .matcher-card {
+      background: linear-gradient(180deg, rgba(24,34,64,0.92), rgba(14,21,41,0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .matcher-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: 14px 0 18px;
+    }
+    .matcher-field label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--gold-300);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .matcher-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #0d152a;
+      border: 1px solid var(--border-strong);
+      color: var(--text-main);
+      font-size: 0.88rem;
+    }
+
+    .quick-lang {
+      display: inline-flex;
+      gap: 3px;
+      background: rgba(8,13,26,0.65);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .quick-lang button {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-sub);
+      cursor: pointer;
+      border: none;
+      background: transparent;
+    }
+    .quick-lang button.active {
+      background: var(--gold-grad);
+      color: #161d36;
+    }
+
+    @media (max-width: 920px) {
+      .rent-hero-inner { grid-template-columns: 1fr; }
+      .unit-grid { grid-template-columns: 1fr; }
+      .unit-gallery { border-right: none; border-bottom: 1px solid var(--border); }
+      .matcher-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .header-inner { gap: 8px; padding-inline: 10px; }
+      .brand-link { flex: 1; min-width: 0; }
+      .brand-text strong { white-space: nowrap; font-size: 0.88rem; display: block; overflow: hidden; text-overflow: ellipsis; }
+      .brand-text small { display: none; }
+      #btn-back-map { display: none; }
+      #btn-back-proj { padding: 5px 9px; font-size: 0.74rem; white-space: nowrap; }
+    }
+    @media (max-width: 560px) {
+      .unit-specs { grid-template-columns: 1fr; }
+      .unit-body { padding: 15px; }
+      .unit-title { font-size: 1.12rem; }
+      .rcm-row { flex-direction: column; gap: 2px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="./index.html" class="brand-link js-back-map">
+        <img src="./assets/icons/logo-mark-transparent.png" alt="越南江山不動產" class="brand-mark">
+        <span class="brand-text">
+          <strong id="hdr-brand">越南江山不動產</strong>
+          <small id="hdr-sub">GIANG SON PROPERTY・社區精選租屋</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <div class="quick-lang" id="quick-lang-bar">
+          <button type="button" data-qlang="tw">繁</button>
+          <button type="button" data-qlang="cn">简</button>
+          <button type="button" data-qlang="en">EN</button>
+          <button type="button" data-qlang="vi">VN</button>
+        </div>
+        <a href="./index.html" class="btn-back-map" id="btn-back-proj">‹ 回到建案介紹</a>
+        <a href="./index.html" class="btn-back-map js-back-map" id="btn-back-map">‹ 返回地圖</a>
+        <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-header-line" id="btn-hdr-line">💬 LINE 預約租屋</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="rent-hero">
+    <div class="rent-hero-inner">
+      <div>
+        <div class="hero-badges" id="hero-badges"></div>
+        <h1 id="hero-title" style="margin:8px 0 10px;">社區精選現有出租物件</h1>
+        <p class="hero-sub" id="hero-sub"></p>
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;">
+          <div class="filter-pills" id="curr-tabs" style="margin:0;">
+            <button type="button" class="tab-pill active" data-curr="VND">🇻🇳 越南盾 VNĐ</button>
+            <button type="button" class="tab-pill" data-curr="TWD">🇹🇼 新台幣 TWD</button>
+            <button type="button" class="tab-pill" data-curr="USD">🇺🇸 美元 USD</button>
+          </div>
+          <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
+        </div>
+      </div>
+      <div class="rent-comm-meta" id="comm-meta-box"></div>
+    </div>
+  </section>
+
+  <main class="wrap" style="padding-top:24px;">
+    <div id="rentals-container"></div>
+
+    <div class="disclaimer-box" id="rent-disclaimer"></div>
+  </main>
+
+  <div class="bottom-bar">
+    <div class="bottom-bar-inner">
+      <a href="./index.html" class="bb-btn" id="bb-back-proj">‹ 建案頁</a>
+      <a href="./index.html" class="bb-btn js-back-map" id="bb-back-map">🗺️ 地圖</a>
+      <a href="#" target="_blank" rel="noopener" class="bb-btn bb-btn-grab js-grab-btn" id="bb-grab">🚗 Grab</a>
+      <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="bb-btn bb-btn-line" id="bb-line">💬 LINE 預約看屋</a>
+    </div>
+  </div>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true">
+    <button type="button" id="lb-close" class="lb-close" aria-label="Close">✕</button>
+    <img id="lb-img" src="" alt=""><div id="lb-cap" class="lb-cap"></div>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="./js/data.js?v=37"></script>
+  <script src="./js/rentals-data.js?v=37"></script>
+  <script>
+    (function () {
+      'use strict';
+      const qs = new URLSearchParams(window.location.search);
+      const projId = qs.get('id') || 'define';
+      const isEmbedded = qs.get('embed') === '1' || document.documentElement.classList.contains('is-embedded');
+      let lang = (qs.get('lang') || localStorage.getItem('gs_lang') || 'tw').toLowerCase();
+      if (!['tw','cn','en','vi'].includes(lang)) lang = 'tw';
+      let curr = 'VND';
+      const rates = { USD: 1, VND: 25450, TWD: 32.5 };
+
+      const I18N = {
+        tw: {
+          brand: '越南江山不動產', sub: 'GIANG SON PROPERTY・社區精選租屋',
+          backProj: '‹ 回到建案介紹', backMap: '‹ 返回項目地圖', hdrLine: '💬 LINE 預約租屋',
+          bbProj: '‹ 建案頁', bbMap: '🗺️ 地圖', bbLine: '💬 LINE 預約看屋',
+          pillRent: '🔑 社區精選租屋清單',
+          pillCount: (n) => n > 0 ? `🟢 現有 ${n} 戶招租中` : '🔍 社區租屋委託配對',
+          heroTitleHave: (n) => `${n}｜現有出租物件`,
+          heroTitleNone: (n) => `${n}｜社區租屋諮詢與配對`,
+          heroSubHave: '以下為江山不動產目前掌握之精選實屋出租清單，實拍照片、管理費與租約重點透明呈現，歡迎直接預約實地帶看。',
+          heroSubNone: '本社區目前已交屋入住；若目前公開看板尚無掛牌空戶，江山顧問可依據社區最新釋出名單為您一對一即時配對找房。',
+          metaDist: '所在區域', metaMgmt: '社區管理費', metaUtil: '水電與網路', metaRentRef: '社區租金參考',
+          metaNav: '🧭 Google 地圖', metaGrab: '🚗 Grab 叫車',
+          defaultMgmt: '依該社區管委會最新公告（實際以屋主合約確認）',
+          defaultUtil: '電費、水費與網路費按越南國營／電信帳單實付',
+          fxHint: () => `匯率基準：1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VND ｜ ${rates.TWD.toFixed(1)} TWD`,
+          floorLabels: { high: '高樓層（採光視野佳）', mid: '中樓層', low: '低樓層' },
+          statusLabels: { available: '🟢 隨時可入住', soon: '🟡 即將釋出可預約' },
+          cats: { all: '全部實拍', living: '客餐廳', master: '主臥', bed: '次臥', bath: '衛浴', plan: '平面圖', facility: '外觀公設' },
+          lblRentBox: '月租金與管理費', lblUnitCode: '物件編號', lblRoom: '規劃房型', lblArea: '室內面積',
+          lblFloor: '所在樓層', lblFurn: '家具配備', lblMgmtNote: '管理費與水電細節',
+          lblDeposit: '押金與租期', lblPet: '寵物規範', lblParking: '停車位狀況',
+          lblTempRes: '外國人暫住證', lblInvoice: '公司報帳發票', lblAppliances: '重點家電與裝潢配備',
+          lblAdvisor: '江山顧問實看短評',
+          btnLineUnit: '💬 LINE 預約看這間', btnCopyUnit: '📋 複製物件資訊', btnZoom: '點擊照片全螢幕放大檢視',
+          copiedToast: '已複製物件資訊，可直接貼到 LINE 詢問！',
+          matcherTitle: '🔎 本社區目前尚無公開在租空戶，立即委託江山顧問幫您找房',
+          matcherDesc: '由於熱門豪宅（如外資高管承租社區）常在屋主釋出前即內部配對成交，請選擇您的需求，我們將從內部最新退租／將交屋名單為您優先媒合！',
+          mBedLbl: '希望房型', mFurnLbl: '家具與配備偏好', mTimeLbl: '預計入住時間',
+          mBedOpts: ['1 房 / Studio', '2 房', '3 房（含大坪數）', '4 房 / 空中別墅 / Penthouse'],
+          mFurnOpts: ['全套精美家具（拎包入住）', '基本家電裝潢即可', '皆可，優先看視野與屋況'],
+          mTimeOpts: ['越快越好（隨時可看）', '1 個月內入住', '2～3 個月內入住'],
+          mBtnLine: '💬 帶入需求傳送給 LINE 顧問配對', mBtnCopy: '📋 複製我的租屋需求',
+          disclaimer: '<strong>免責聲明</strong>本頁所示租屋資訊、管理費、水電計費及社區租金行情係依現行屋主提供或市場公開行情整理；實際租金、含稅發票、押金條件、寵物審核與室內配置悉以看房確認及正式租賃合約為準。'
+        },
+        cn: {
+          brand: '越南江山不动产', sub: 'GIANG SON PROPERTY・社区精选租房',
+          backProj: '‹ 回到建案介绍', backMap: '‹ 返回项目地图', hdrLine: '💬 LINE 预约租房',
+          bbProj: '‹ 建案页', bbMap: '🗺️ 地图', bbLine: '💬 LINE 预约看房',
+          pillRent: '🔑 社区精选租房清单',
+          pillCount: (n) => n > 0 ? `🟢 现有 ${n} 户招租中` : '🔍 社区租房委托配对',
+          heroTitleHave: (n) => `${n}｜现有出租房源`,
+          heroTitleNone: (n) => `${n}｜社区租房咨询与配对`,
+          heroSubHave: '以下为江山不动产目前掌握的精选实屋出租清单，实拍照片、管理费与租约重点透明呈现，欢迎直接预约实地带看。',
+          heroSubNone: '本社区目前已交房入住；若当前公开看板暂无挂牌空房，江山顾问可依据社区最新释出名单为您一对一实时配对找房。',
+          metaDist: '所在区域', metaMgmt: '社区管理费', metaUtil: '水电与网络', metaRentRef: '社区租金参考',
+          metaNav: '🧭 Google 地图', metaGrab: '🚗 Grab 叫车',
+          defaultMgmt: '依该社区物业最新公告（实际以房东合同确认为准）',
+          defaultUtil: '电费、水费与网络费按越南国营／电信账单实付',
+          fxHint: () => `汇率基准：1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VND ｜ ${rates.TWD.toFixed(1)} TWD`,
+          floorLabels: { high: '高楼层（采光视野佳）', mid: '中楼层', low: '低楼层' },
+          statusLabels: { available: '🟢 随时可入住', soon: '🟡 即将释出可预约' },
+          cats: { all: '全部实拍', living: '客餐厅', master: '主卧', bed: '次卧', bath: '卫浴', plan: '平面图', facility: '外观公设' },
+          lblRentBox: '月租金与管理费', lblUnitCode: '房源编号', lblRoom: '规划户型', lblArea: '室内面积',
+          lblFloor: '所在楼层', lblFurn: '家具配备', lblMgmtNote: '管理费与水电细节',
+          lblDeposit: '押金与租期', lblPet: '宠物规范', lblParking: '停车位状况',
+          lblTempRes: '外国人暂住证', lblInvoice: '公司报账发票', lblAppliances: '重点家电与装修配备',
+          lblAdvisor: '江山顾问实看点评',
+          btnLineUnit: '💬 LINE 预约看这间', btnCopyUnit: '📋 复制房源信息', btnZoom: '点击照片全屏放大查看',
+          copiedToast: '已复制房源信息，可直接贴到 LINE 询问！',
+          matcherTitle: '🔎 本社区目前暂无公开在租空房，立即委托江山顾问帮您找房',
+          matcherDesc: '由于热门豪宅常在房东释出前即内部配对成交，请选择您的需求，我们将从内部最新退租／将交房名单为您优先媒合！',
+          mBedLbl: '希望户型', mFurnLbl: '家具与配备偏好', mTimeLbl: '预计入住时间',
+          mBedOpts: ['1 房 / Studio', '2 房', '3 房（含大户型）', '4 房 / 空中别墅 / Penthouse'],
+          mFurnOpts: ['全套精美家具（拎包入住）', '基本家电装修即可', '皆可，优先看视野与屋况'],
+          mTimeOpts: ['越快越好（随时可看）', '1 个月内入住', '2～3 个月内入住'],
+          mBtnLine: '💬 带入需求发送给 LINE 顾问配对', mBtnCopy: '📋 复制我的租房需求',
+          disclaimer: '<strong>免责声明</strong>本页所示租房信息、管理费、水电计费及社区租金行情系依现行房东提供或市场公开行情整理；实际租金、含税发票、押金条件、宠物审核与室内配置悉以看房确认及正式租赁合同为准。'
+        },
+        en: {
+          brand: 'Giang Son Property', sub: 'GIANG SON PROPERTY · CURATED RENTALS',
+          backProj: '‹ Back to Project', backMap: '‹ Back to Map', hdrLine: '💬 LINE Rent Inquiry',
+          bbProj: '‹ Project', bbMap: '🗺️ Map', bbLine: '💬 LINE Viewing',
+          pillRent: '🔑 Curated Rental Listings',
+          pillCount: (n) => n > 0 ? `🟢 ${n} Unit(s) Available` : '🔍 Custom Rental Matching',
+          heroTitleHave: (n) => `${n} · Available Rentals`,
+          heroTitleNone: (n) => `${n} · Rental Inquiry & Matching`,
+          heroSubHave: 'Verified available units with actual interior photos, management fee transparency, lease terms, and instant LINE viewing booking.',
+          heroSubNone: 'This project is ready and occupied. Even when no unit is publicly posted right now, our team matches directly with off-market landlord releases.',
+          metaDist: 'District', metaMgmt: 'Management Fee', metaUtil: 'Utilities', metaRentRef: 'Market Rent Ref',
+          metaNav: '🧭 Google Maps', metaGrab: '🚗 Grab Ride',
+          defaultMgmt: 'Per building management office schedule',
+          defaultUtil: 'Electricity, water & internet billed per official utility receipts',
+          fxHint: () => `FX Ref: 1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VND | ${rates.TWD.toFixed(1)} TWD`,
+          floorLabels: { high: 'High Floor (Open View)', mid: 'Mid Floor', low: 'Low Floor' },
+          statusLabels: { available: '🟢 Ready to Move In', soon: '🟡 Releasing Soon' },
+          cats: { all: 'All Photos', living: 'Living & Dining', master: 'Master BR', bed: 'Bedrooms', bath: 'Bath', plan: 'Floor Plan', facility: 'Building' },
+          lblRentBox: 'Monthly Rent & Mgmt Fee', lblUnitCode: 'Unit Code', lblRoom: 'Layout / Rooms', lblArea: 'Floor Area',
+          lblFloor: 'Floor Tier', lblFurn: 'Furnishing', lblMgmtNote: 'Mgmt Fee & Utilities',
+          lblDeposit: 'Deposit & Lease Term', lblPet: 'Pet Policy', lblParking: 'Car Parking',
+          lblTempRes: 'Expat Police Reg.', lblInvoice: 'Corporate VAT Invoice', lblAppliances: 'Key Appliances & Finishes',
+          lblAdvisor: 'Advisor Field Note',
+          btnLineUnit: '💬 Book Viewing via LINE', btnCopyUnit: '📋 Copy Unit Info', btnZoom: 'Click photo to zoom fullscreen',
+          copiedToast: 'Unit details copied — paste directly into LINE!',
+          matcherTitle: '🔎 Request Off-Market Rental Matching for This Community',
+          matcherDesc: 'Many prime expat units are leased privately before public listing. Select your criteria below and our advisors will match upcoming releases immediately.',
+          mBedLbl: 'Preferred Bedroom', mFurnLbl: 'Furnishing Preference', mTimeLbl: 'Target Move-in',
+          mBedOpts: ['Studio / 1BR', '2 Bedrooms', '3 Bedrooms (incl. Large)', '4 Bedrooms / Sky Villa / Penthouse'],
+          mFurnOpts: ['Full Designer Furnished', 'Basic / Partial Furnished', 'Flexible — Best View & Condition'],
+          mTimeOpts: ['ASAP (Ready to View)', 'Within 1 Month', 'Within 2–3 Months'],
+          mBtnLine: '💬 Send Criteria to LINE Advisor', mBtnCopy: '📋 Copy My Request',
+          disclaimer: '<strong>Disclaimer</strong> Rental listings, building fees, utility notes and market benchmarks are compiled for reference from landlords and market data; final rent, tax invoice, deposit and terms are subject to viewing and signed lease agreement.'
+        },
+        vi: {
+          brand: 'Bất Động Sản Giang Sơn', sub: 'GIANG SON PROPERTY · GIỎ HÀNG CHO THUÊ',
+          backProj: '‹ Về Hồ sơ Dự án', backMap: '‹ Về Bản đồ', hdrLine: '💬 Đặt lịch xem thuê',
+          bbProj: '‹ Dự án', bbMap: '🗺️ Bản đồ', bbLine: '💬 LINE đặt lịch',
+          pillRent: '🔑 Giỏ Hàng Căn Hộ Cho Thuê',
+          pillCount: (n) => n > 0 ? `🟢 Đang có ${n} căn cho thuê` : '🔍 Ký gửi & Tìm thuê theo yêu cầu',
+          heroTitleHave: (n) => `${n} · Căn hộ đang cho thuê`,
+          heroTitleNone: (n) => `${n} · Tìm thuê & Tham khảo giá`,
+          heroSubHave: 'Danh sách căn hộ thực tế đang cho thuê do Giang Sơn quản lý, hình ảnh thật 100%, rõ ràng phí quản lý và điều kiện hợp đồng.',
+          heroSubNone: 'Dự án đã bàn giao và vận hành. Nếu giỏ hàng công khai chưa hiển thị căn trống, đội ngũ Giang Sơn sẽ kết nối trực tiếp căn hộ sắp trống từ chủ nhà cho bạn.',
+          metaDist: 'Khu vực', metaMgmt: 'Phí quản lý', metaUtil: 'Điện, nước, net', metaRentRef: 'Giá thuê tham khảo',
+          metaNav: '🧭 Google Maps', metaGrab: '🚗 Đặt xe Grab',
+          defaultMgmt: 'Theo biểu phí Ban quản lý tòa nhà',
+          defaultUtil: 'Điện, nước & internet trả theo hóa đơn thực tế nhà cung cấp',
+          fxHint: () => `Tỷ giá tham khảo: 1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VNĐ | ${rates.TWD.toFixed(1)} TWD`,
+          floorLabels: { high: 'Tầng cao (View thoáng đẹp)', mid: 'Tầng trung', low: 'Tầng thấp' },
+          statusLabels: { available: '🟢 Dọn vào ở ngay', soon: '🟡 Sắp bàn giao / trả nhà' },
+          cats: { all: 'Tất cả ảnh', living: 'Phòng khách & Bếp', master: 'Phòng Master', bed: 'Phòng ngủ', bath: 'Phòng tắm', plan: 'Mặt bằng', facility: 'Tòa nhà & Tiện ích' },
+          lblRentBox: 'Giá thuê/tháng & Phí quản lý', lblUnitCode: 'Mã căn hộ', lblRoom: 'Loại căn hộ', lblArea: 'Diện tích',
+          lblFloor: 'Khoảng tầng', lblFurn: 'Nội thất', lblMgmtNote: 'Chi tiết phí QL & Điện nước',
+          lblDeposit: 'Đặt cọc & Thời hạn', lblPet: 'Nuôi thú cưng', lblParking: 'Chỗ đỗ xe ô tô',
+          lblTempRes: 'Đăng ký Tạm trú', lblInvoice: 'Hóa đơn đỏ (VAT)', lblAppliances: 'Trang thiết bị & Nội thất nổi bật',
+          lblAdvisor: 'Đánh giá thực tế từ Giang Sơn',
+          btnLineUnit: '💬 LINE Đặt lịch xem căn này', btnCopyUnit: '📋 Sao chép thông tin căn', btnZoom: 'Nhấn vào ảnh để phóng to toàn màn hình',
+          copiedToast: 'Đã sao chép thông tin căn hộ! Hãy dán vào LINE nhé.',
+          matcherTitle: '🔎 Đăng ký tìm căn hộ cho thuê tại dự án này',
+          matcherDesc: 'Nhiều căn hộ đẹp được khách thuê chốt trước khi đăng công khai. Hãy chọn nhu cầu bên dưới để Giang Sơn gửi ngay giỏ hàng phù hợp nhất!',
+          mBedLbl: 'Loại căn mong muốn', mFurnLbl: 'Tình trạng nội thất', mTimeLbl: 'Thời gian dọn vào',
+          mBedOpts: ['Studio / 1PN', '2 Phòng ngủ', '3 Phòng ngủ (căn rộng)', '4 Phòng ngủ / Sky Villa / Penthouse'],
+          mFurnOpts: ['Đầy đủ nội thất cao cấp (Full nội thất)', 'Nội thất cơ bản', 'Linh hoạt — ưu tiên view đẹp & giá tốt'],
+          mTimeOpts: ['Càng sớm càng tốt (xem ngay)', 'Trong vòng 1 tháng', 'Trong 2–3 tháng tới'],
+          mBtnLine: '💬 Gửi nhu cầu qua LINE ngay', mBtnCopy: '📋 Sao chép yêu cầu tìm thuê',
+          disclaimer: '<strong>Lưu ý miễn trừ trách nhiệm</strong> Thông tin cho thuê, phí quản lý và mặt bằng giá thuê trên trang được tổng hợp để tham khảo; giá thuê thực tế, hóa đơn VAT, điều kiện cọc, quy định thú cưng và trang thiết bị căn cứ theo thực tế xem nhà và hợp đồng thuê ký kết.'
+        }
+      };
+
+      const data = window.GS_DATA;
+      const rentDb = window.GS_RENTALS;
+      const project = (data && data.projects.find((p) => p.id === projId)) || (data && data.projects.find((p) => p.id === 'define')) || (data && data.projects[0]);
+      const pSlug = project ? project.id : 'define';
+
+      function L(obj) {
+        if (!obj) return '';
+        if (typeof obj === 'string') return obj;
+        return obj[lang] || (lang === 'vi' ? obj.en : null) || obj.tw || obj.en || '';
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg;
+        t.hidden = false;
+        setTimeout(() => { t.hidden = true; }, 2600);
+      }
+
+      function copyMsg(text) {
+        const tr = I18N[lang];
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(tr.copiedToast));
+        } else {
+          showToast('LINE @gsproperty');
+        }
+      }
+
+      function buildGrabUrl(lat, lng, title) {
+        const deep = `grab://open?screenType=BOOKING&dropOffLatitude=${lat}&dropOffLongitude=${lng}&dropOffTitle=${encodeURIComponent(title)}`;
+        return `https://grab.onelink.me/2695613898?af_force_deeplink=true&af_web_dp=${encodeURIComponent('https://www.grab.com/vn/download/')}&af_dp=${encodeURIComponent(deep)}`;
+      }
+
+      function fmtWanOrYiVnd(wan, isCn, includeUnit) {
+        if (wan >= 10000) {
+          const yi = Number((wan / 10000).toFixed(2));
+          return `${yi} ${isCn ? '亿' : '億'}${includeUnit ? '越盾' : ''}`;
+        }
+        return `${Math.round(wan).toLocaleString()} ${isCn ? '万' : '萬'}${includeUnit ? '越盾' : ''}`;
+      }
+
+      function fmtRentWan(wan) {
+        if (!wan) return '';
+        const vnd = wan * 10000;
+        const isCn = lang === 'cn';
+        if (curr === 'VND') {
+          if (lang === 'vi' || lang === 'en') {
+            return `${Number((wan / 100).toFixed(1))} ${lang === 'vi' ? 'Triệu VNĐ / tháng' : 'M VND / month'}`;
+          }
+          return `${fmtWanOrYiVnd(wan, isCn, true)} / 月`;
+        }
+        const usd = vnd / rates.VND;
+        if (curr === 'TWD') {
+          const twd = usd * rates.TWD;
+          if (lang === 'vi' || lang === 'en') return `~NT$ ${Math.round(twd).toLocaleString()} / mo`;
+          const twdWan = twd / 10000;
+          if (twdWan >= 10000) return `約 NT$ ${Number((twdWan / 10000).toFixed(2))} ${isCn ? '亿' : '億'} / 月`;
+          return `約 NT$ ${Number(twdWan.toFixed(1))} ${isCn ? '万' : '萬'} / 月`;
+        }
+        return `~US$ ${Math.round(usd).toLocaleString()} / ${lang === 'vi' ? 'tháng' : lang === 'en' ? 'mo' : '月'}`;
+      }
+
+      function fmtFallbackRentRange() {
+        if (!project || !project.defaultCalcRentVnd) return '—';
+        const baseWan = Math.round(project.defaultCalcRentVnd / 1e4);
+        const low = Math.round(baseWan * 0.85);
+        const high = Math.round(baseWan * 1.2);
+        if (lang === 'vi') return `~${Math.round(low / 100)} – ${Math.round(high / 100)} Triệu VNĐ / tháng`;
+        if (lang === 'en') return `Approx. ${Math.round(low / 100)}M – ${Math.round(high / 100)}M VND / mo`;
+        const isCn = lang === 'cn';
+        const loStr = low >= 10000 ? `${Number((low / 10000).toFixed(2))} ${isCn ? '亿' : '億'}` : `${low} ${isCn ? '万' : '萬'}`;
+        const hiStr = `${fmtWanOrYiVnd(high, isCn, true)}`;
+        return `${isCn ? '约' : '約'} ${loStr} – ${hiStr} / 月`;
+      }
+
+      const galleryState = {};
+
+      function renderAll() {
+        const tr = I18N[lang];
+        document.documentElement.lang = lang === 'vi' ? 'vi' : lang === 'en' ? 'en' : lang === 'cn' ? 'zh-Hans' : 'zh-Hant';
+        const pName = project ? L(project.name) : projId.toUpperCase();
+        const shortName = pName.replace(/（[^）]*）/g, '').trim();
+        document.title = `${shortName}｜${tr.pillRent}｜${tr.brand}`;
+
+        document.getElementById('hdr-brand').textContent = tr.brand;
+        document.getElementById('hdr-sub').textContent = tr.sub;
+        document.getElementById('btn-back-proj').textContent = tr.backProj;
+        document.getElementById('btn-back-map').textContent = tr.backMap;
+        document.getElementById('btn-hdr-line').textContent = tr.hdrLine;
+        document.getElementById('bb-back-proj').textContent = tr.bbProj;
+        document.getElementById('bb-back-map').textContent = tr.bbMap;
+        document.getElementById('bb-line').textContent = tr.bbLine;
+        document.getElementById('rent-disclaimer').innerHTML = tr.disclaimer;
+
+        const currLabels = {
+          tw: { VND: '🇻🇳 越南盾 VNĐ', TWD: '🇹🇼 新台幣 TWD', USD: '🇺🇸 美元 USD' },
+          cn: { VND: '🇻🇳 越南盾 VNĐ', TWD: '🇹🇼 新台币 TWD', USD: '🇺🇸 美元 USD' },
+          en: { VND: '🇻🇳 VND', TWD: '🇹🇼 TWD', USD: '🇺🇸 USD' },
+          vi: { VND: '🇻🇳 Việt Nam Đồng (VNĐ)', TWD: '🇹🇼 Đài tệ (TWD)', USD: '🇺🇸 Đô la Mỹ (USD)' }
+        }[lang];
+        document.querySelectorAll('#curr-tabs .tab-pill').forEach((b) => {
+          if (currLabels && currLabels[b.dataset.curr]) b.textContent = currLabels[b.dataset.curr];
+        });
+
+        // Back links
+        const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=37`;
+        document.getElementById('btn-back-proj').href = projPageHref;
+        document.getElementById('bb-back-proj').href = projPageHref;
+
+        const mapUrl = (project && project.mapsUrl) || `https://www.google.com/maps/search/?api=1&query=${project.lat},${project.lng}`;
+        const grabUrl = project ? buildGrabUrl(project.lat, project.lng, L(project.name)) : '#';
+        document.getElementById('bb-grab').href = grabUrl;
+
+        document.querySelectorAll('#quick-lang-bar button').forEach((b) => {
+          b.classList.toggle('active', b.dataset.qlang === lang);
+        });
+        document.getElementById('fx-hint').textContent = tr.fxHint();
+
+        const units = rentDb ? rentDb.getActiveByProject(pSlug) : [];
+        const commMeta = (rentDb && rentDb.communityMeta && rentDb.communityMeta[pSlug]) || {};
+
+        document.getElementById('hero-badges').innerHTML = `
+          <span class="pill-gold">${tr.pillRent}</span>
+          <span class="pill-navy">${tr.pillCount(units.length)}</span>
+          ${project ? `<span class="pill-navy">${L(project.district)}</span>` : ''}
+        `;
+        document.getElementById('hero-title').textContent = units.length > 0 ? tr.heroTitleHave(shortName) : tr.heroTitleNone(shortName);
+        document.getElementById('hero-sub').textContent = units.length > 0 ? tr.heroSubHave : tr.heroSubNone;
+
+        document.getElementById('comm-meta-box').innerHTML = `
+          <div class="rcm-row"><strong>${tr.metaDist}</strong><span>${project ? L(project.locationText) : ''}</span></div>
+          <div class="rcm-row"><strong>${tr.metaMgmt}</strong><span>${commMeta.mgmtFee ? L(commMeta.mgmtFee) : tr.defaultMgmt}</span></div>
+          <div class="rcm-row"><strong>${tr.metaUtil}</strong><span>${commMeta.utilities ? L(commMeta.utilities) : tr.defaultUtil}</span></div>
+          <div class="rcm-row"><strong>${tr.metaRentRef}</strong><span style="color:var(--gold-200);font-weight:700;">${fmtFallbackRentRange()}</span></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
+            <a href="${mapUrl}" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">${tr.metaNav}</a>
+            <a href="${grabUrl}" target="_blank" rel="noopener" class="btn-primary-grab" style="padding:6px 12px;font-size:0.78rem;">${tr.metaGrab}</a>
+          </div>
+        `;
+
+        const container = document.getElementById('rentals-container');
+        if (units.length > 0) {
+          container.innerHTML = units.map((u) => renderUnitCard(u, shortName, grabUrl, tr)).join('');
+          units.forEach((u) => bindUnitEvents(u, shortName, tr));
+        } else {
+          container.innerHTML = renderMatcherCard(shortName, tr);
+          bindMatcherEvents(shortName, tr);
+        }
+      }
+
+      function renderUnitCard(u, shortName, grabUrl, tr) {
+        if (!galleryState[u.id]) galleryState[u.id] = { cat: 'all', idx: 0 };
+        const st = galleryState[u.id];
+        const filteredPhotos = st.cat === 'all' ? u.photos : u.photos.filter((p) => p.cat === st.cat);
+        if (st.idx >= filteredPhotos.length) st.idx = 0;
+        const activePhoto = filteredPhotos[st.idx] || u.photos[0];
+        const availCats = ['all', ...Array.from(new Set(u.photos.map((p) => p.cat)))];
+
+        const statusBadge = u.status === 'soon'
+          ? `<span class="badge-status-soon">${tr.statusLabels.soon}</span>`
+          : `<span class="badge-status-ok">${tr.statusLabels.available}</span>`;
+        const rentDisplay = u.rentWan ? fmtRentWan(u.rentWan) : L(u.rentText);
+        const floorDisplay = (tr.floorLabels && tr.floorLabels[u.floorTier]) || u.floorTier;
+        const hlBadges = (u.highlights && (u.highlights[lang] || u.highlights.tw) || [])
+          .map((h) => `<span class="pill-navy">${h}</span>`).join('');
+
+        return `
+          <article class="unit-card" id="unit-${u.id}">
+            <div class="unit-grid">
+              <div class="unit-gallery">
+                <div class="ug-stage" data-zoom="${activePhoto.src}" data-cap="${L(activePhoto.cap)}">
+                  <img src="${activePhoto.src}" alt="${L(activePhoto.cap)}" id="stage-img-${u.id}">
+                  <button type="button" class="ug-arrow ug-prev" data-unit="${u.id}" data-dir="-1" aria-label="Prev">‹</button>
+                  <button type="button" class="ug-arrow ug-next" data-unit="${u.id}" data-dir="1" aria-label="Next">›</button>
+                  <span class="ug-counter" id="stage-cnt-${u.id}">${st.idx + 1} / ${filteredPhotos.length}</span>
+                </div>
+                <div class="ug-caption-bar">
+                  <strong id="stage-cap-${u.id}">${L(activePhoto.cap)}</strong>
+                  <span style="font-size:0.73rem;">🔍 ${tr.btnZoom}</span>
+                </div>
+                <div class="ug-cats" id="cats-${u.id}">
+                  ${availCats.map((c) => `<button type="button" class="ug-cat-btn ${st.cat === c ? 'active' : ''}" data-unit="${u.id}" data-cat="${c}">${tr.cats[c] || c}</button>`).join('')}
+                </div>
+                <div class="ug-thumbs" id="thumbs-${u.id}">
+                  ${filteredPhotos.map((ph, i) => `
+                    <button type="button" class="ug-thumb ${i === st.idx ? 'active' : ''}" data-unit="${u.id}" data-idx="${i}">
+                      <img src="${ph.src}" alt="${L(ph.cap)}" loading="lazy">
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="unit-body">
+                <div class="unit-head-badges">
+                  <span class="badge-code">${tr.lblUnitCode} ${u.id}</span>
+                  ${statusBadge}
+                  ${hlBadges}
+                </div>
+                <h2 class="unit-title">${L(u.title)}</h2>
+
+                <div class="unit-price-box">
+                  <div class="unit-price-main">
+                    <small>${tr.lblRentBox}</small>
+                    <strong>${rentDisplay}</strong>
+                  </div>
+                  <span class="unit-price-sub">${L(u.mgmtFeeIncluded)}</span>
+                </div>
+
+                <div class="unit-specs">
+                  <div class="uspec"><small>🛏️ ${tr.lblRoom}</small><strong>${L(u.roomType)}</strong></div>
+                  <div class="uspec"><small>📐 ${tr.lblArea}</small><strong>${L(u.areaSqm)}</strong></div>
+                  <div class="uspec"><small>🏢 ${tr.lblFloor}</small><strong>${floorDisplay}</strong></div>
+                  <div class="uspec"><small>🛋️ ${tr.lblFurn}</small><strong>${L(u.furniture)}</strong></div>
+                  <div class="uspec"><small>📝 ${tr.lblDeposit}</small><strong>${L(u.depositAndTerm)}</strong></div>
+                  <div class="uspec"><small>🐾 ${tr.lblPet}</small><strong>${L(u.petPolicy)}</strong></div>
+                  <div class="uspec"><small>🚗 ${tr.lblParking}</small><strong>${L(u.parking)}</strong></div>
+                  <div class="uspec"><small>🪪 ${tr.lblTempRes}</small><strong>${L(u.tempResidence)}</strong></div>
+                  <div class="uspec"><small>🧾 ${tr.lblInvoice}</small><strong>${L(u.vatInvoice)}</strong></div>
+                  <div class="uspec"><small>💡 ${tr.lblMgmtNote}</small><strong>${L(u.mgmtFeeDetail)}</strong></div>
+                  <div class="uspec full"><small>🔌 ${tr.lblAppliances}</small><strong>${L(u.appliances)}</strong></div>
+                </div>
+
+                <div class="advisor-box">
+                  <strong>⭐ ${tr.lblAdvisor}：</strong>${L(u.advisorNote)}
+                </div>
+
+                <div class="unit-actions">
+                  <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line js-line-unit" data-unit="${u.id}">${tr.btnLineUnit}（${u.id}）</a>
+                  <button type="button" class="btn-primary-gold js-copy-unit" data-unit="${u.id}">${tr.btnCopyUnit}</button>
+                  <a href="${grabUrl}" target="_blank" rel="noopener" class="btn-outline-gold">${tr.metaGrab}</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function bindUnitEvents(u, shortName, tr) {
+        const card = document.getElementById(`unit-${u.id}`);
+        if (!card) return;
+        const st = galleryState[u.id];
+        const filtered = () => st.cat === 'all' ? u.photos : u.photos.filter((p) => p.cat === st.cat);
+
+        card.querySelectorAll('.ug-arrow').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const list = filtered();
+            const dir = parseInt(btn.dataset.dir, 10);
+            st.idx = (st.idx + dir + list.length) % list.length;
+            renderAll();
+          });
+        });
+
+        card.querySelectorAll('.ug-cat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            st.cat = btn.dataset.cat;
+            st.idx = 0;
+            renderAll();
+          });
+        });
+
+        card.querySelectorAll('.ug-thumb').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            st.idx = parseInt(btn.dataset.idx, 10);
+            renderAll();
+          });
+        });
+
+        const stage = card.querySelector('.ug-stage');
+        if (stage) {
+          stage.addEventListener('click', () => {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lb-img').src = stage.dataset.zoom;
+            document.getElementById('lb-cap').textContent = stage.dataset.cap || '';
+            lb.hidden = false;
+          });
+        }
+
+        const buildUnitMsg = () => {
+          const rentStr = u.rentWan ? fmtRentWan(u.rentWan) : L(u.rentText);
+          if (lang === 'vi') return `Xin chào BĐS Giang Sơn, tôi muốn đặt lịch xem căn hộ cho thuê [${u.id}] tại ${shortName} (${L(u.roomType)}, ${L(u.areaSqm)}, ${rentStr}).`;
+          if (lang === 'en') return `Hi Giang Son Property, I would like to book a viewing for rental unit [${u.id}] at ${shortName} (${L(u.roomType)}, ${L(u.areaSqm)}).`;
+          return `您好，我在越南江山不動產網站看到「${shortName}」出租物件【${u.id}】（${L(u.roomType)}・${L(u.areaSqm)}・${rentStr}），想預約實地看屋與確認租約條件！`;
+        };
+
+        card.querySelector('.js-copy-unit')?.addEventListener('click', () => copyMsg(buildUnitMsg()));
+        card.querySelector('.js-line-unit')?.addEventListener('click', () => copyMsg(buildUnitMsg()));
+      }
+
+      function renderMatcherCard(shortName, tr) {
+        return `
+          <div class="matcher-card">
+            <h2 style="margin:0 0 8px;color:var(--gold-300);font-size:1.18rem;">${tr.matcherTitle}</h2>
+            <p style="margin:0;color:var(--text-sub);font-size:0.88rem;line-height:1.6;">${tr.matcherDesc}</p>
+            <div class="matcher-grid">
+              <div class="matcher-field">
+                <label for="m-bed">${tr.mBedLbl}</label>
+                <select id="m-bed">${tr.mBedOpts.map((o) => `<option value="${o}">${o}</option>`).join('')}</select>
+              </div>
+              <div class="matcher-field">
+                <label for="m-furn">${tr.mFurnLbl}</label>
+                <select id="m-furn">${tr.mFurnOpts.map((o) => `<option value="${o}">${o}</option>`).join('')}</select>
+              </div>
+              <div class="matcher-field">
+                <label for="m-time">${tr.mTimeLbl}</label>
+                <select id="m-time">${tr.mTimeOpts.map((o) => `<option value="${o}">${o}</option>`).join('')}</select>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line" id="m-line-btn">${tr.mBtnLine}</a>
+              <button type="button" class="btn-primary-gold" id="m-copy-btn">${tr.mBtnCopy}</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindMatcherEvents(shortName, tr) {
+        const compose = () => {
+          const b = document.getElementById('m-bed')?.value || '';
+          const f = document.getElementById('m-furn')?.value || '';
+          const t = document.getElementById('m-time')?.value || '';
+          if (lang === 'vi') return `Xin chào Giang Sơn, tôi cần tìm thuê căn hộ tại ${shortName}: ${b} | ${f} | Thời gian vào ở: ${t}. Nhờ tư vấn gửi giỏ hàng giúp tôi!`;
+          if (lang === 'en') return `Hi Giang Son, I'm looking to rent at ${shortName}: ${b} | ${f} | Move-in: ${t}. Please share upcoming units!`;
+          return `您好，我想承租「${shortName}」的出租房源，需求為：【${b}】、【${f}】、預計入住：【${t}】，請江山顧問協助配對最新物件！`;
+        };
+        document.getElementById('m-copy-btn')?.addEventListener('click', () => copyMsg(compose()));
+        document.getElementById('m-line-btn')?.addEventListener('click', () => copyMsg(compose()));
+      }
+
+      // Events: Language & Currency & Back-to-Map modal close & Lightbox
+      document.querySelectorAll('#quick-lang-bar button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          lang = btn.dataset.qlang;
+          try { localStorage.setItem('gs_lang', lang); } catch (_) {}
+          renderAll();
+        });
+      });
+
+      document.querySelectorAll('#curr-tabs .tab-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#curr-tabs .tab-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          curr = btn.dataset.curr;
+          renderAll();
+        });
+      });
+
+      if (isEmbedded) {
+        document.querySelectorAll('.js-back-map').forEach((a) => {
+          a.addEventListener('click', (e) => {
+            e.preventDefault();
+            try { window.parent.postMessage({ type: 'GS_CLOSE_MODAL' }, '*'); } catch (_) {}
+          });
+        });
+      }
+
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lb-close')?.addEventListener('click', () => { lb.hidden = true; });
+      lb?.addEventListener('click', (e) => { if (e.target === lb) lb.hidden = true; });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb) lb.hidden = true; });
+
+      fetch('https://open.er-api.com/v6/latest/USD')
+        .then((r) => r.json())
+        .then((j) => {
+          if (j && j.result === 'success' && j.rates && j.rates.VND) {
+            rates.VND = j.rates.VND;
+            if (j.rates.TWD) rates.TWD = j.rates.TWD;
+            renderAll();
+          }
+        })
+        .catch(() => {});
+
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

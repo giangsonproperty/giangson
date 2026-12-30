@@ -729,7 +729,9 @@
     const q = state.search.trim().toLowerCase();
     let list = DATA.projects.filter((p) => {
       if (state.cityId !== 'all' && p.cityId !== state.cityId) return false;
-      if (state.status !== 'all' && p.status !== state.status) return false;
+      if (state.status === 'rent') {
+        if (!window.GS_RENTALS || window.GS_RENTALS.getActiveByProject(p.id).length === 0) return false;
+      } else if (state.status !== 'all' && p.status !== state.status) return false;
       if (state.district !== 'all' && Ltext(p.district) !== state.district) return false;
       if (q) {
         const hay = [
@@ -781,7 +783,7 @@
 
   function renderStatusChips() {
     const container = $('#status-chips');
-    const statuses = ['all', 'presale', 'construction', 'ready'];
+    const statuses = ['all', 'presale', 'construction', 'ready', 'rent'];
     container.innerHTML = statuses.map((s) =>
       `<button type="button" class="chip ${state.status === s ? 'active' : ''}" data-status="${s}">${t(`status.${s}`)}</button>`
     ).join('');
@@ -845,6 +847,8 @@
         const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=33`;
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
+        const rentCnt = (window.GS_RENTALS && window.GS_RENTALS.getActiveByProject(p.id).length) || 0;
+        const rentBadge = rentCnt > 0 ? `<span class="badge badge-rent">${t('map.rentAvailable', { n: rentCnt })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'vi' ? '✨ Chi tiết' : state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
         const tags = (p.tags[state.lang] || (state.lang === 'vi' ? p.tags.en : null) || p.tags.tw || []).slice(0, 3);
 
@@ -855,7 +859,7 @@
               <div class="card-badges">
                 <span class="badge badge-${p.status}">${statusLabel}</span>
                 <span class="badge badge-dist">${Ltext(p.district)}</span>
-                ${flagshipBadge}
+                ${rentBadge}${flagshipBadge}
                 ${distBadge}
               </div>
               <div class="card-price-ribbon">
@@ -1111,7 +1115,7 @@
     const backLabel = state.lang === 'vi' ? 'Bản đồ' : state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const roiLabel = state.lang === 'vi' ? 'Tính ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报试算' : '投報試算');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=34`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=37`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1692,11 +1696,14 @@
     const cfTwd = ((monthlyNetCashflowVnd / state.rates.VND) * state.rates.TWD);
     const cfUsd = monthlyNetCashflowVnd / state.rates.VND;
     const cfWan = Math.round(monthlyNetCashflowVnd / 1e4);
-    $('#res-cashflow').textContent = state.lang === 'vi'
-      ? `${Number((monthlyNetCashflowVnd / 1e6).toFixed(1))} Triệu VNĐ (≈ $${Math.round(cfUsd).toLocaleString()})`
+    const cfStrZh = cfWan >= 10000
+      ? ` `
+      : ` `;
+    #res-cashflow.textContent = state.lang === 'vi'
+      ? ` Triệu VNĐ (≈ {Math.round(cfUsd).toLocaleString()})`
       : state.lang === 'en'
-      ? `${cfWan.toLocaleString()} ${t('roi.millionVnd')} (≈ $${Math.round(cfUsd).toLocaleString()})`
-      : `${cfWan} ${t('roi.millionVnd')}（≈ NT$${Math.round(cfTwd).toLocaleString()}）`;
+      ? `  (≈ {Math.round(cfUsd).toLocaleString()})`
+      : `（≈ NT{Math.round(cfTwd).toLocaleString()}）`;
   }
 
   function bindRoiEvents() {
@@ -1807,8 +1814,8 @@
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
-    const embedUrl = `${targetUrl}?embed=1&v=34${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=34${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&v=37${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=37${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -1868,7 +1875,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=34`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=37`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
