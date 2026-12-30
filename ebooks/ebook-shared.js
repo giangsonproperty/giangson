@@ -152,7 +152,7 @@
 
     document.querySelectorAll('.js-share-ebook').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cleanUrl = window.location.origin + window.location.pathname + '?openExternalBrowser=1&v=47';
+        const cleanUrl = window.location.origin + window.location.pathname + '?openExternalBrowser=1&v=48';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(cleanUrl).then(() => showToast(isVi
             ? 'Đã sao chép liên kết chia sẻ eBook, có thể dán trực tiếp vào LINE!'
@@ -198,7 +198,7 @@
       document.querySelectorAll('a[href$=".html"]').forEach((a) => {
         const href = a.getAttribute('href') || '';
         if (href.startsWith('./') && !href.includes('embed=1')) {
-          a.setAttribute('href', `${href}?embed=1&v=47`);
+          a.setAttribute('href', `${href}?embed=1&v=48`);
         }
       });
     }

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>找不到此頁面 (404)｜越南江山不動產 Giang Son Property</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#1b2444">
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png">
+  <script src="./js/seo-sem.js?v=48"></script>
+  <style>
+    :root {
+      --navy-950: #0b1121;
+      --navy-900: #131b33;
+      --gold-300: #efdba0;
+      --gold-400: #dfc57b;
+      --gold-grad: linear-gradient(135deg, #f0dc9c 0%, #c8a253 55%, #b1883c 100%);
+      --text-main: #f6f4ed;
+      --text-sub: #c6d0ea;
+      --border-strong: rgba(223, 197, 123, 0.45);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 0%, #24305c 0%, var(--navy-950) 62%);
+      color: var(--text-main);
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      text-align: center;
+    }
+    .card {
+      max-width: 560px;
+      width: 100%;
+      padding: 38px 28px;
+      border-radius: 22px;
+      background: rgba(19, 27, 51, 0.92);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .logo { height: 52px; width: auto; margin: 0 auto 14px; display: block; }
+    .code {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: rgba(223, 197, 123, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--gold-300);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    h1 { margin: 0 0 10px; font-size: 1.55rem; color: var(--gold-300); }
+    p { margin: 0 0 24px; color: var(--text-sub); line-height: 1.7; font-size: 1rem; }
+    .actions { display: flex; flex-direction: column; gap: 11px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.98rem;
+      transition: transform 0.16s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-gold { background: var(--gold-grad); color: #131a30; }
+    .btn-outline { border: 1px solid var(--border-strong); color: var(--gold-300); background: rgba(255,255,255,0.04); }
+    .btn-line { background: linear-gradient(135deg, #06c755, #059e43); color: #fff; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img src="./assets/icons/logo-mark-transparent.png" alt="越南江山不動產" class="logo">
+    <span class="code">404 PAGE NOT FOUND</span>
+    <h1>您造訪的連結可能已更新或不存在</h1>
+    <p>別擔心！您可以立即返回胡志明市 67 個精選建案互動地圖、免費線上閱讀越南買房指南電子書，或直接透過 LINE 聯繫江山顧問團隊。</p>
+    <div class="actions">
+      <a href="./index.html" class="btn btn-gold">🗺️ 前往胡志明精選項目地圖</a>
+      <a href="./index.html?tab=guide" class="btn btn-outline">📚 免費閱讀胡志明置產與稅費電子書</a>
+      <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn btn-line">💬 加入 LINE 官方顧問諮詢 (@gsproperty)</a>
+    </div>
+  </main>
+  <script>
+    if (window.GSAnalytics) {
+      window.GSAnalytics.track('page_not_found', { missing_url: window.location.href });
+    }
+  </script>
+</body>
+</html>

@@ -52,7 +52,34 @@ window.GSProjectShared = (function () {
       } catch (_) {}
     }
   }
+
+  let i18nLoading = false;
+  const i18nWaiters = [];
+  function ensureI18nDictLoaded(cb) {
+    if (window.GS_PROJ_I18N) {
+      if (cb) cb();
+      return;
+    }
+    if (cb) i18nWaiters.push(cb);
+    if (i18nLoading) return;
+    i18nLoading = true;
+    try {
+      const s = document.createElement('script');
+      s.src = '../js/project-i18n.js?v=48';
+      s.onload = () => {
+        i18nLoading = false;
+        while (i18nWaiters.length) {
+          const fn = i18nWaiters.shift();
+          try { fn(); } catch (_) {}
+        }
+      };
+      s.onerror = () => { i18nLoading = false; };
+      document.head.appendChild(s);
+    } catch (_) { i18nLoading = false; }
+  }
+
   ensureFontForLang(currentLang);
+  if (currentLang !== 'tw') ensureI18nDictLoaded();
 
   function showToast(msg) {
     const t = document.getElementById('toast');
@@ -477,7 +504,7 @@ window.GSProjectShared = (function () {
     const slug = getSlug();
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=47`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=48`;
 
     const shareBtnLbl = currentLang === 'vi' ? '🔗 Chia sẻ dự án' : currentLang === 'en' ? '🔗 Share Project' : (currentLang === 'cn' ? '🔗 分享此楼盘' : '🔗 分享此建案');
     document.querySelectorAll('.js-share-proj').forEach((el) => { el.textContent = shareBtnLbl; });
@@ -515,6 +542,11 @@ window.GSProjectShared = (function () {
   function applyLanguageAll() {
     ensureFontForLang(currentLang);
     if (!origDocTitle) origDocTitle = document.title || '';
+    if (currentLang !== 'tw' && !window.GS_PROJ_I18N) {
+      updateSharedUiStrings();
+      ensureI18nDictLoaded(() => applyLanguageAll());
+      return;
+    }
     translateSubtree(document.body);
     updateSharedUiStrings();
   }
@@ -741,7 +773,7 @@ window.GSProjectShared = (function () {
     const cnt = units.length;
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=47`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=48`;
     const txt = getRentalStrings(cnt, trStr(cfg.pinText || slug, currentLang));
 
     const heroCtas = document.querySelector('.hero-ctas');
@@ -917,7 +949,7 @@ window.GSProjectShared = (function () {
         return;
       }
       const s = document.createElement('script');
-      s.src = '../js/rentals-data.js?v=47';
+      s.src = '../js/rentals-data.js?v=48';
       s.onload = () => { if (window.GS_RENTALS) renderRentalWidgets(cfg, slug, window.GS_RENTALS); };
       document.head.appendChild(s);
     } catch (_) {}
@@ -964,7 +996,7 @@ window.GSProjectShared = (function () {
 
       (cfg.landmarks || []).forEach((lm) => {
         const cls = lm.type ? `pin-poi ${lm.type}` : 'pin-poi';
-        const icon = L.divIcon({ className: '', html: `<div class="${cls}">${trStr(lm.label, currentLang)}</div>`, iconSize: [0, 0] });
+        const icon = L.divIcon({ className: '', html: `<div class="${cls}">${lm.label}</div>`, iconSize: [0, 0] });
         const marker = L.marker([lm.lat, lm.lng], { icon, zIndexOffset: 200 })
           .addTo(lmap)
           .bindPopup(() => `<strong>${trStr(lm.label, currentLang)}</strong>${lm.desc ? '<br>' + trStr(lm.desc, currentLang) : ''}`);
@@ -973,11 +1005,12 @@ window.GSProjectShared = (function () {
 
       const pinIcon = L.divIcon({
         className: '',
-        html: `<div class="pin-gold">🏢 ${trStr(cfg.pinText, currentLang)}</div>`,
+        html: `<div class="pin-gold">🏢 ${cfg.pinText}</div>`,
         iconSize: [0, 0]
       });
       L.marker([cfg.lat, cfg.lng], { icon: pinIcon, zIndexOffset: 600 }).addTo(lmap)
         .bindPopup(() => `<strong>${trStr(cfg.pinText, currentLang)}</strong><br>${trStr(cfg.pinSub || '', currentLang)}`);
+      applyLanguageAll();
     }
 
     // 複製預約訊息
@@ -993,7 +1026,15 @@ window.GSProjectShared = (function () {
           : currentLang === 'cn'
           ? `您好，我在越南江山不动产网站看到「${pname}」完整专页，想索取最新户型价目表、外国人配额与预约看房资讯。`
           : (cfg.inquiryMsg || `您好，我在越南江山不動產網站看到「${cfg.pinText}」完整專頁，想索取最新戶型價目表、外國人配額與預約看房資訊。`);
-        copyText(msg);
+        let finalMsg = msg;
+        try {
+          if (window.GSAnalytics && typeof window.GSAnalytics.getAttribution === 'function') {
+            const attr = window.GSAnalytics.getAttribution();
+            const tag = attr.utm_campaign || (attr.gclid ? 'GoogleAds' : (attr.fbclid ? 'MetaAds' : ''));
+            if (tag) finalMsg += ` [Ref: ${tag}]`;
+          }
+        } catch (_) {}
+        copyText(finalMsg);
       });
     }
 
