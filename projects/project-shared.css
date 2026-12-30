@@ -601,3 +601,18 @@ section.block { padding: 34px 0 12px; scroll-margin-top: 112px; }
   .kpi-box strong, .cf-box strong { font-size: 0.9rem; }
   .btn-header-line { display: none; }
 }
+
+/* Desktop senior-friendly font clarity */
+@media (min-width: 769px) {
+  body { font-size: 16px; }
+  :root { --text-sub: #c9d2e8; --text-muted: #a1adc9; }
+  .sec-lead { font-size: 1.05rem; }
+  .hero-metric small, .kpi-box small, .cf-box small { font-size: 0.86rem; }
+  .hero-metric strong, .kpi-box strong { font-size: 1.12rem; }
+  .bullet-card li { font-size: 0.98rem; line-height: 1.68; }
+  table th { font-size: 0.9rem; }
+  table td { font-size: 0.96rem; }
+  .faq-item summary { font-size: 1.05rem; }
+  .faq-body { font-size: 0.98rem; line-height: 1.72; }
+  .disclaimer-box { font-size: 0.88rem; }
+}

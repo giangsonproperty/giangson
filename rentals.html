@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=44">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=45">
   <script>
     (function () {
       try {
@@ -27,6 +27,13 @@
       width: 100%;
       max-width: 100%;
       overflow-x: clip;
+    }
+    @media (min-width: 769px) {
+      html { font-size: 16px; }
+      body { font-size: 16px; }
+    }
+    html.font-xl {
+      font-size: 19px !important;
     }
     html[lang="vi"] body, html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] h3 {
       font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
@@ -148,9 +155,9 @@
       cursor: pointer;
     }
     .dir-meta-line {
-      font-size: 0.82rem;
-      color: var(--text-sub);
-      line-height: 1.5;
+      font-size: 0.96rem;
+      color: #d6def2;
+      line-height: 1.6;
     }
     .dir-rent-row {
       display: flex;
@@ -158,17 +165,17 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 6px;
-      padding: 9px 12px;
+      padding: 10px 13px;
       border-radius: 12px;
-      background: rgba(223, 197, 123, 0.11);
-      border: 1px solid rgba(223, 197, 123, 0.35);
+      background: rgba(223, 197, 123, 0.12);
+      border: 1px solid rgba(223, 197, 123, 0.42);
     }
     .dir-rent-row strong {
-      font-size: 1.12rem;
+      font-size: 1.24rem;
       color: var(--gold-200);
     }
     .dir-rent-row span {
-      font-size: 0.75rem;
+      font-size: 0.86rem;
       color: var(--gold-300);
     }
     .dir-actions {
@@ -226,14 +233,14 @@
       display: flex;
       gap: 10px;
       align-items: flex-start;
-      font-size: 0.85rem;
-      line-height: 1.5;
+      font-size: 0.96rem;
+      line-height: 1.6;
     }
-    .rcm-row strong { color: var(--gold-300); flex: none; min-width: 84px; }
-    .rcm-row span { color: var(--text-sub); }
+    .rcm-row strong { color: var(--gold-300); flex: none; min-width: 96px; }
+    .rcm-row span { color: #dbe2f4; }
 
     .unit-card {
-      background: linear-gradient(180deg, rgba(24, 34, 64, 0.92), rgba(14, 21, 41, 0.96));
+      background: linear-gradient(180deg, rgba(24, 34, 64, 0.94), rgba(14, 21, 41, 0.97));
       border: 1px solid var(--border-strong);
       border-radius: 20px;
       overflow: hidden;
@@ -247,18 +254,32 @@
     }
     .unit-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
       gap: 0;
+      align-items: stretch;
     }
     .unit-gallery {
       background: #0a1020;
-      padding: 12px;
+      padding: 16px;
       min-width: 0;
       max-width: 100%;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
       border-right: 1px solid var(--border);
+    }
+    .unit-details-full {
+      padding: 18px 22px 22px;
+      border-top: 1px solid var(--border);
+      background: rgba(9, 14, 29, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .unit-details-specs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 11px;
     }
     .ug-stage {
       position: relative;
@@ -426,48 +447,48 @@
     .unit-title {
       margin: 0;
       font-family: var(--font-serif);
-      font-size: 1.24rem;
+      font-size: 1.38rem;
       line-height: 1.38;
       color: #fff;
     }
     .unit-price-box {
-      background: linear-gradient(135deg, rgba(223,197,123,0.14), rgba(14,23,45,0.85));
-      border: 1px solid rgba(223,197,123,0.45);
+      background: linear-gradient(135deg, rgba(223,197,123,0.16), rgba(14,23,45,0.88));
+      border: 1px solid rgba(223,197,123,0.5);
       border-radius: 14px;
-      padding: 13px 15px;
+      padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
-    .unit-price-main small { display: block; color: var(--text-sub); font-size: 0.75rem; }
-    .unit-price-main strong { display: block; color: var(--gold-200); font-size: 1.22rem; margin-top: 2px; }
-    .unit-price-sub { font-size: 0.8rem; color: var(--gold-300); font-weight: 600; }
+    .unit-price-main small { display: block; color: #dbe2f4; font-size: 0.88rem; font-weight: 600; }
+    .unit-price-main strong { display: block; color: var(--gold-200); font-size: 1.52rem; margin-top: 2px; }
+    .unit-price-sub { font-size: 0.94rem; color: var(--gold-300); font-weight: 700; }
 
     .unit-specs {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 9px;
+      gap: 10px;
     }
     .uspec {
-      background: rgba(12, 18, 34, 0.58);
+      background: rgba(12, 18, 34, 0.72);
       border: 1px solid var(--border);
-      border-radius: 11px;
-      padding: 9px 11px;
+      border-radius: 12px;
+      padding: 11px 13px;
     }
     .uspec.full { grid-column: 1 / -1; }
-    .uspec small { display: block; font-size: 0.73rem; color: var(--text-muted); margin-bottom: 2px; }
-    .uspec strong { display: block; font-size: 0.86rem; color: var(--text-main); line-height: 1.45; font-weight: 600; }
+    .uspec small { display: block; font-size: 0.86rem; color: #bfc9e4; margin-bottom: 4px; font-weight: 600; }
+    .uspec strong { display: block; font-size: 1.02rem; color: #ffffff; line-height: 1.55; font-weight: 600; }
 
     .advisor-box {
-      background: rgba(223,197,123,0.07);
-      border-left: 3px solid var(--gold-300);
-      border-radius: 8px;
-      padding: 10px 13px;
-      font-size: 0.84rem;
-      line-height: 1.62;
-      color: var(--text-sub);
+      background: rgba(223,197,123,0.09);
+      border-left: 4px solid var(--gold-300);
+      border-radius: 10px;
+      padding: 13px 16px;
+      font-size: 1rem;
+      line-height: 1.78;
+      color: #e6ecf8;
     }
     .advisor-box strong { color: var(--gold-300); }
 
@@ -536,6 +557,7 @@
       .rent-hero-inner { grid-template-columns: minmax(0, 1fr); }
       .unit-grid { grid-template-columns: minmax(0, 1fr); }
       .unit-gallery { border-right: none; border-bottom: 1px solid var(--border); }
+      .unit-details-specs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .matcher-grid { grid-template-columns: minmax(0, 1fr); }
     }
     @media (max-width: 720px) {
@@ -549,11 +571,17 @@
     @media (max-width: 560px) {
       .wrap { padding-inline: 10px; }
       .unit-specs { grid-template-columns: minmax(0, 1fr); }
+      .unit-details-specs { grid-template-columns: minmax(0, 1fr); }
+      .unit-details-full { padding: 13px; }
       .unit-body { padding: 13px; min-width: 0; }
-      .unit-title { font-size: 1.08rem; word-break: break-word; }
+      .unit-title { font-size: 1.12rem; word-break: break-word; }
+      .unit-price-main strong { font-size: 1.32rem; }
+      .uspec small { font-size: 0.78rem; }
+      .uspec strong { font-size: 0.92rem; }
+      .advisor-box { font-size: 0.9rem; line-height: 1.65; }
       .unit-price-box { padding: 11px 12px; }
       .ug-stage { aspect-ratio: 16 / 10; }
-      .rcm-row { flex-direction: column; gap: 2px; }
+      .rcm-row { flex-direction: column; gap: 2px; font-size: 0.88rem; }
     }
   </style>
 </head>
@@ -592,12 +620,15 @@
         <h1 id="hero-title" style="margin:8px 0 10px;">社區精選現有出租物件</h1>
         <p class="hero-sub" id="hero-sub"></p>
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;">
-          <div class="filter-pills" id="curr-tabs" style="margin:0;">
-            <button type="button" class="tab-pill active" data-curr="VND">🇻🇳 越南盾 VNĐ</button>
-            <button type="button" class="tab-pill" data-curr="TWD">🇹🇼 新台幣 TWD</button>
-            <button type="button" class="tab-pill" data-curr="USD">🇺🇸 美元 USD</button>
+          <div style="display:flex;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div class="filter-pills" id="curr-tabs" style="margin:0;">
+              <button type="button" class="tab-pill active" data-curr="VND">🇻🇳 越南盾 VNĐ</button>
+              <button type="button" class="tab-pill" data-curr="TWD">🇹🇼 新台幣 TWD</button>
+              <button type="button" class="tab-pill" data-curr="USD">🇺🇸 美元 USD</button>
+            </div>
+            <button type="button" id="btn-font-xl" class="tab-pill" style="border-color:rgba(223,197,123,.55);color:#f3dea0;">🔍 A+ 放大字體</button>
           </div>
-          <small id="fx-hint" style="color:var(--text-muted);font-size:0.78rem;"></small>
+          <small id="fx-hint" style="color:var(--text-sub);font-size:0.86rem;"></small>
         </div>
       </div>
       <div class="rent-comm-meta" id="comm-meta-box"></div>
@@ -625,8 +656,8 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=44"></script>
-  <script src="./js/rentals-data.js?v=44"></script>
+  <script src="./js/data.js?v=45"></script>
+  <script src="./js/rentals-data.js?v=45"></script>
   <script>
     (function () {
       'use strict';
@@ -1118,7 +1149,7 @@
 
         // Back links
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=44`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=45`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');
@@ -1137,6 +1168,7 @@
           b.classList.toggle('active', b.dataset.qlang === lang);
         });
         document.getElementById('fx-hint').textContent = tr.fxHint();
+        if (typeof syncFontBtn === 'function') syncFontBtn();
 
         const units = rentDb ? rentDb.getActiveByProject(pSlug) : [];
         const commMeta = (rentDb && rentDb.communityMeta && rentDb.communityMeta[pSlug]) || {};
@@ -1278,17 +1310,6 @@
                   <div class="uspec"><small>📐 ${tr.lblArea}</small><strong>${L(u.areaSqm)}</strong></div>
                   <div class="uspec"><small>🏢 ${tr.lblFloor}</small><strong>${floorDisplay}</strong></div>
                   <div class="uspec"><small>🛋️ ${tr.lblFurn}</small><strong>${L(u.furniture)}</strong></div>
-                  <div class="uspec"><small>📝 ${tr.lblDeposit}</small><strong>${L(u.depositAndTerm)}</strong></div>
-                  <div class="uspec"><small>🐾 ${tr.lblPet}</small><strong>${L(u.petPolicy)}</strong></div>
-                  <div class="uspec"><small>🚗 ${tr.lblParking}</small><strong>${L(u.parking)}</strong></div>
-                  <div class="uspec"><small>🪪 ${tr.lblTempRes}</small><strong>${L(u.tempResidence)}</strong></div>
-                  <div class="uspec"><small>🧾 ${tr.lblInvoice}</small><strong>${L(u.vatInvoice)}</strong></div>
-                  <div class="uspec"><small>💡 ${tr.lblMgmtNote}</small><strong>${L(u.mgmtFeeDetail)}</strong></div>
-                  <div class="uspec full"><small>🔌 ${tr.lblAppliances}</small><strong>${L(u.appliances)}</strong></div>
-                </div>
-
-                <div class="advisor-box">
-                  <strong>⭐ ${tr.lblAdvisor}：</strong>${L(u.advisorNote)}
                 </div>
 
                 <div class="unit-actions">
@@ -1297,6 +1318,22 @@
                   <button type="button" class="btn-outline-gold js-copy-unit" data-unit="${u.id}">${tr.btnCopyUnit}</button>
                   <a href="${grabUrl}" target="_blank" rel="noopener" class="btn-outline-gold">${tr.metaGrab}</a>
                 </div>
+              </div>
+            </div>
+
+            <div class="unit-details-full">
+              <div class="unit-details-specs">
+                <div class="uspec"><small>📝 ${tr.lblDeposit}</small><strong>${L(u.depositAndTerm)}</strong></div>
+                <div class="uspec"><small>🐾 ${tr.lblPet}</small><strong>${L(u.petPolicy)}</strong></div>
+                <div class="uspec"><small>🚗 ${tr.lblParking}</small><strong>${L(u.parking)}</strong></div>
+                <div class="uspec"><small>🪪 ${tr.lblTempRes}</small><strong>${L(u.tempResidence)}</strong></div>
+                <div class="uspec"><small>🧾 ${tr.lblInvoice}</small><strong>${L(u.vatInvoice)}</strong></div>
+                <div class="uspec"><small>💡 ${tr.lblMgmtNote}</small><strong>${L(u.mgmtFeeDetail)}</strong></div>
+                <div class="uspec full"><small>🔌 ${tr.lblAppliances}</small><strong>${L(u.appliances)}</strong></div>
+              </div>
+
+              <div class="advisor-box">
+                <strong>⭐ ${tr.lblAdvisor}：</strong>${L(u.advisorNote)}
               </div>
             </div>
           </article>
@@ -1441,6 +1478,28 @@
           }
         })
         .catch(() => {});
+
+      const fontBtn = document.getElementById('btn-font-xl');
+      function syncFontBtn() {
+        const isXl = document.documentElement.classList.contains('font-xl');
+        if (fontBtn) {
+          fontBtn.classList.toggle('active', isXl);
+          fontBtn.textContent = isXl
+            ? (lang === 'vi' ? '🔍 Cỡ chữ chuẩn' : lang === 'en' ? '🔍 Normal Text' : '🔍 A 恢復標準字體')
+            : (lang === 'vi' ? '🔍 A+ Chữ lớn' : lang === 'en' ? '🔍 A+ Larger Text' : '🔍 A+ 特大字體');
+        }
+      }
+      if (localStorage.getItem('gs_font_lg') === '1') {
+        document.documentElement.classList.add('font-xl');
+      }
+      if (fontBtn) {
+        fontBtn.addEventListener('click', () => {
+          const on = document.documentElement.classList.toggle('font-xl');
+          try { localStorage.setItem('gs_font_lg', on ? '1' : '0'); } catch (_) {}
+          syncFontBtn();
+        });
+      }
+      syncFontBtn();
 
       window.addEventListener('popstate', () => {
         try {

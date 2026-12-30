@@ -2889,3 +2889,11 @@ html[lang="vi"] .about-hero h1 {
   .modal-back-btn { padding: 5px 8px; font-size: 0.75rem; white-space: nowrap; }
   .modal-back-title { font-size: 0.84rem; }
 }
+/* Desktop senior-friendly readability */
+@media (min-width: 961px) {
+  body { font-size: 16px; }
+  :root { --text-sub: #c8d1e8; --text-muted: #9ba7c9; }
+  .project-card h3 { font-size: 1.1rem; }
+  .project-card .meta-row, .project-card .tags-row .tag { font-size: 0.84rem; }
+  .roi-card label, .rate-sub, .guide-lead, .about-card p { font-size: 0.98rem; }
+}

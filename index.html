@@ -2923,6 +2923,14 @@ html[lang="vi"] .about-hero h1 {
   .modal-back-btn { padding: 5px 8px; font-size: 0.75rem; white-space: nowrap; }
   .modal-back-title { font-size: 0.84rem; }
 }
+/* Desktop senior-friendly readability */
+@media (min-width: 961px) {
+  body { font-size: 16px; }
+  :root { --text-sub: #c8d1e8; --text-muted: #9ba7c9; }
+  .project-card h3 { font-size: 1.1rem; }
+  .project-card .meta-row, .project-card .tags-row .tag { font-size: 0.84rem; }
+  .roi-card label, .rate-sub, .guide-lead, .about-card p { font-size: 0.98rem; }
+}
 </style>
 </head>
 <body>
@@ -10743,7 +10751,7 @@ window.GS_I18N = {
     const shareLabel = state.lang === 'vi' ? 'Chia sẻ' : state.lang === 'en' ? 'Share' : '分享';
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=44`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=45`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -11470,8 +11478,8 @@ window.GS_I18N = {
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
-    const embedUrl = `${targetUrl}?embed=1&v=44${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=44${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&v=45${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=45${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -11531,7 +11539,7 @@ window.GS_I18N = {
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=44`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=45`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
