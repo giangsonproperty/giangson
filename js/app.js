@@ -498,8 +498,31 @@
     renderGuideSection();
     renderContactDynamic();
 
-    if (state.selectedProjectId && !$('#project-modal').hidden) {
-      openProjectModal(state.selectedProjectId);
+    const modalEl = $('#project-modal');
+    if (modalEl && !modalEl.hidden) {
+      const embedFrame = $('#modal-embed-frame');
+      if (embedFrame) {
+        const curSrc = embedFrame.getAttribute('src') || '';
+        if (curSrc.includes('ebooks/')) {
+          const eb = GS_EBOOKS.find((x) => curSrc.includes(x.url.replace(/^\.\//, '')) || (x.urlVi && curSrc.includes(x.urlVi.replace(/^\.\//, ''))));
+          if (eb) openEbookModal(eb);
+        } else {
+          const backBtn = $('#modal-back-btn');
+          const shareBtn = $('#modal-embed-share');
+          const roiBtn = $('#modal-embed-roi');
+          const titleEl = $('.modal-backbar .modal-back-title');
+          if (backBtn) backBtn.textContent = `‹ ${state.lang === 'vi' ? 'Bản đồ' : state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖')}`;
+          if (shareBtn) shareBtn.textContent = `🔗 ${state.lang === 'vi' ? 'Chia sẻ' : state.lang === 'en' ? 'Share' : '分享'}`;
+          if (roiBtn) roiBtn.textContent = `🧮 ${state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報')}`;
+          if (titleEl && state.selectedProjectId) {
+            const sp = DATA.projects.find((x) => x.id === state.selectedProjectId);
+            if (sp) titleEl.textContent = Ltext(sp.name);
+          }
+          try { if (embedFrame.contentWindow) embedFrame.contentWindow.postMessage({ type: 'GS_SET_LANG', lang: state.lang }, '*'); } catch (_) {}
+        }
+      } else if (state.selectedProjectId) {
+        openProjectModal(state.selectedProjectId);
+      }
     }
   }
 
@@ -1374,7 +1397,7 @@
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=46`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=47`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1639,6 +1662,13 @@
         if (window._gsSwitchTab) window._gsSwitchTab(e.data.tab);
       } else if (e && e.data && e.data.type === 'GS_SET_TITLE' && e.data.title) {
         document.title = e.data.title;
+      } else if (e && e.data && e.data.type === 'GS_LANG_SYNC' && e.data.lang) {
+        const nl = String(e.data.lang).toLowerCase();
+        if (['tw', 'cn', 'en', 'vi'].includes(nl) && state.lang !== nl) {
+          state.lang = nl;
+          try { localStorage.setItem('gs_lang', state.lang); } catch (_) {}
+          applyLanguage();
+        }
       }
     });
 
@@ -2108,8 +2138,8 @@
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=46${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=46${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=47${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=47${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -2169,7 +2199,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=46`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=47`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });

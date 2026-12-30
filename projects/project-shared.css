@@ -100,6 +100,30 @@ html.is-embedded section.block { scroll-margin-top: 56px; }
   background: linear-gradient(135deg, #06c755, #059e43);
   color: #fff; font-size: 0.82rem; font-weight: 700;
 }
+.proj-lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(11, 17, 33, 0.78);
+  border: 1px solid var(--border-strong);
+}
+.proj-lang-switch button {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-sub);
+  transition: all 0.16s ease;
+}
+.proj-lang-switch button:hover {
+  color: var(--gold-200);
+}
+.proj-lang-switch button.active {
+  background: var(--gold-grad);
+  color: #141c33;
+}
 
 /* 章節快捷列 */
 .toc-bar {

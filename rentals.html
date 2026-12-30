@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=46">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=47">
   <script>
     (function () {
       try {
@@ -27,14 +27,6 @@
       width: 100%;
       max-width: 100%;
       overflow-x: clip;
-    }
-    @media (min-width: 961px) {
-      html { font-size: 16.5px; }
-      body { font-size: 16.5px; }
-      .header-inner, .rent-hero-inner, .wrap { max-width: min(96vw, 1680px); padding-inline: 28px; }
-      .brand-text strong { font-size: 17px; }
-      .brand-text small { font-size: 11.5px; }
-      .dir-grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
     }
     html.font-xl {
       font-size: 19.5px !important;
@@ -560,6 +552,27 @@
       color: #161d36;
     }
 
+    @media (min-width: 961px) {
+      html { font-size: 16.5px; }
+      body { font-size: 16.5px; }
+      .header-inner, .rent-hero-inner, .wrap {
+        max-width: min(96vw, 1680px);
+        padding-inline: 28px;
+      }
+      .embed-subbar {
+        padding-inline: max(28px, calc((100% - min(96vw, 1680px)) / 2 + 28px));
+      }
+      .rent-hero-inner {
+        grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+        gap: 32px;
+      }
+      .brand-text strong { font-size: 17px; }
+      .brand-text small { font-size: 11.5px; }
+      .dir-grid {
+        grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+        gap: 22px;
+      }
+    }
     @media (max-width: 920px) {
       .rent-hero-inner { grid-template-columns: minmax(0, 1fr); }
       .unit-grid { grid-template-columns: minmax(0, 1fr); }
@@ -663,8 +676,8 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=46"></script>
-  <script src="./js/rentals-data.js?v=46"></script>
+  <script src="./js/data.js?v=47"></script>
+  <script src="./js/rentals-data.js?v=47"></script>
   <script>
     (function () {
       'use strict';
@@ -1157,7 +1170,7 @@
         // Back links
         const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&xl=${xlFlag}&v=46`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&xl=${xlFlag}&v=47`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');
@@ -1448,7 +1461,9 @@
       document.querySelectorAll('#quick-lang-bar button').forEach((btn) => {
         btn.addEventListener('click', () => {
           lang = btn.dataset.qlang;
+          document.documentElement.lang = lang === 'vi' ? 'vi' : lang === 'en' ? 'en' : lang === 'cn' ? 'zh-Hans' : 'zh-Hant';
           try { localStorage.setItem('gs_lang', lang); } catch (_) {}
+          try { window.parent.postMessage({ type: 'GS_LANG_SYNC', lang: lang }, '*'); } catch (_) {}
           renderAll();
         });
       });
@@ -1505,6 +1520,14 @@
           document.documentElement.classList.toggle('font-xl', Boolean(e.data.large));
           try { localStorage.setItem('gs_font_lg', e.data.large ? '1' : '0'); } catch (_) {}
           syncFontBtn();
+        } else if (e && e.data && e.data.type === 'GS_SET_LANG' && e.data.lang) {
+          const nl = String(e.data.lang).toLowerCase();
+          if (['tw', 'cn', 'en', 'vi'].includes(nl) && lang !== nl) {
+            lang = nl;
+            document.documentElement.lang = lang === 'vi' ? 'vi' : lang === 'en' ? 'en' : lang === 'cn' ? 'zh-Hans' : 'zh-Hant';
+            try { localStorage.setItem('gs_lang', lang); } catch (_) {}
+            renderAll();
+          }
         }
       });
       if (fontBtn) {
