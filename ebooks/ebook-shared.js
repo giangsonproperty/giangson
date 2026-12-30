@@ -14,7 +14,11 @@
     if (localStorage.getItem('gs_ebook_dark') === '1') {
       document.documentElement.classList.add('ebook-dark');
     }
-    if (localStorage.getItem('gs_ebook_large') === '1') {
+    const hasXl = qs.has('xl');
+    const wantLarge = hasXl
+      ? (qs.get('xl') === '1')
+      : (localStorage.getItem('gs_ebook_large') === '1' || localStorage.getItem('gs_font_lg') === '1');
+    if (wantLarge) {
       document.documentElement.classList.add('ebook-large');
     }
   } catch (_) {}
@@ -104,12 +108,30 @@
     syncFontBtn();
     fontBtn?.addEventListener('click', () => {
       const next = document.documentElement.classList.toggle('ebook-large');
-      try { localStorage.setItem('gs_ebook_large', next ? '1' : '0'); } catch (_) {}
+      try {
+        localStorage.setItem('gs_ebook_large', next ? '1' : '0');
+        localStorage.setItem('gs_font_lg', next ? '1' : '0');
+      } catch (_) {}
       syncFontBtn();
+      if (isEmbedded) {
+        try { window.parent.postMessage({ type: 'GS_FONT_SYNC', large: next }, '*'); } catch (_) {}
+      }
       if (isVi) {
         showToast(next ? 'Đã phóng to cỡ chữ cho dễ đọc' : 'Đã khôi phục cỡ chữ tiêu chuẩn');
       } else {
         showToast(next ? '字體已放大，閱讀更輕鬆' : '已恢復標準閱讀字體');
+      }
+    });
+
+    window.addEventListener('message', (e) => {
+      if (e && e.data && e.data.type === 'GS_SET_FONT') {
+        const next = Boolean(e.data.large);
+        document.documentElement.classList.toggle('ebook-large', next);
+        try {
+          localStorage.setItem('gs_ebook_large', next ? '1' : '0');
+          localStorage.setItem('gs_font_lg', next ? '1' : '0');
+        } catch (_) {}
+        syncFontBtn();
       }
     });
 
@@ -130,7 +152,7 @@
 
     document.querySelectorAll('.js-share-ebook').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const cleanUrl = window.location.origin + window.location.pathname + '?openExternalBrowser=1&v=34';
+        const cleanUrl = window.location.origin + window.location.pathname + '?openExternalBrowser=1&v=46';
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(cleanUrl).then(() => showToast(isVi
             ? 'Đã sao chép liên kết chia sẻ eBook, có thể dán trực tiếp vào LINE!'
@@ -176,7 +198,7 @@
       document.querySelectorAll('a[href$=".html"]').forEach((a) => {
         const href = a.getAttribute('href') || '';
         if (href.startsWith('./') && !href.includes('embed=1')) {
-          a.setAttribute('href', `${href}?embed=1&v=34`);
+          a.setAttribute('href', `${href}?embed=1&v=46`);
         }
       });
     }

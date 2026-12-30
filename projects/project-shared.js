@@ -178,6 +178,22 @@ window.GSProjectShared = (function () {
     return s;
   }
 
+  (function initProjFont() {
+    try {
+      var qx = new URLSearchParams(window.location.search).get('xl');
+      if (qx === '1' || (qx !== '0' && localStorage.getItem('gs_font_lg') === '1')) {
+        document.documentElement.classList.add('font-xl');
+      }
+      window.addEventListener('message', function (e) {
+        if (e && e.data && e.data.type === 'GS_SET_FONT') {
+          document.documentElement.classList.toggle('font-xl', Boolean(e.data.large));
+          try { localStorage.setItem('gs_font_lg', e.data.large ? '1' : '0'); } catch (_) {}
+          var fb = document.querySelector('.btn-font-proj');
+          if (fb) fb.textContent = e.data.large ? 'A-' : 'A+';
+        }
+      });
+    } catch (_) {}
+  })();
   function injectLangToggle() {
     const actions = document.querySelector('.header-actions');
     if (!actions || actions.querySelector('.btn-lang-proj')) return;
@@ -189,6 +205,21 @@ window.GSProjectShared = (function () {
     btn.textContent = isVi ? '🌐 繁中' : '🌐 VN';
     btn.title = isVi ? '切換回繁體中文' : 'Chuyển sang Tiếng Việt';
     btn.style.cssText = 'border-color:rgba(223,197,123,.55);color:#dfc57b;font-weight:700;';
+    if (!actions.querySelector('.btn-font-proj')) {
+      const fb = document.createElement('button');
+      fb.type = 'button';
+      fb.className = 'btn-back-map btn-font-proj';
+      fb.textContent = document.documentElement.classList.contains('font-xl') ? 'A-' : 'A+';
+      fb.title = isVi ? 'Cỡ chữ lớn' : '放大字體';
+      fb.style.cssText = 'border-color:rgba(223,197,123,.45);color:#dfc57b;font-weight:800;';
+      fb.addEventListener('click', () => {
+        const on = document.documentElement.classList.toggle('font-xl');
+        fb.textContent = on ? 'A-' : 'A+';
+        try { localStorage.setItem('gs_font_lg', on ? '1' : '0'); } catch (_) {}
+        try { window.parent.postMessage({ type: 'GS_FONT_SYNC', large: on }, '*'); } catch (_) {}
+      });
+      actions.insertBefore(fb, actions.firstChild);
+    }
     actions.insertBefore(btn, actions.firstChild);
   }
 
@@ -630,7 +661,8 @@ window.GSProjectShared = (function () {
     const units = db.getActiveByProject(slug);
     const cnt = units.length;
     const isEmbed = document.documentElement.classList.contains('is-embedded');
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(pageLang)}${isEmbed ? '&embed=1' : ''}&v=45`;
+    const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(pageLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=46`;
 
     const txt = pageLang === 'vi' ? {
       heroHot: `🔑 Đang có ${cnt} căn cho thuê | Xem nhà thật →`,
@@ -857,7 +889,7 @@ window.GSProjectShared = (function () {
         return;
       }
       const s = document.createElement('script');
-      s.src = '../js/rentals-data.js?v=45';
+      s.src = '../js/rentals-data.js?v=46';
       s.onload = () => { if (window.GS_RENTALS) renderRentalWidgets(cfg, slug, window.GS_RENTALS); };
       document.head.appendChild(s);
     } catch (_) {}

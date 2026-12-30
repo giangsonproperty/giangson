@@ -602,17 +602,42 @@ section.block { padding: 34px 0 12px; scroll-margin-top: 112px; }
   .btn-header-line { display: none; }
 }
 
-/* Desktop senior-friendly font clarity */
-@media (min-width: 769px) {
-  body { font-size: 16px; }
-  :root { --text-sub: #c9d2e8; --text-muted: #a1adc9; }
-  .sec-lead { font-size: 1.05rem; }
-  .hero-metric small, .kpi-box small, .cf-box small { font-size: 0.86rem; }
-  .hero-metric strong, .kpi-box strong { font-size: 1.12rem; }
-  .bullet-card li { font-size: 0.98rem; line-height: 1.68; }
-  table th { font-size: 0.9rem; }
-  table td { font-size: 0.96rem; }
-  .faq-item summary { font-size: 1.05rem; }
-  .faq-body { font-size: 0.98rem; line-height: 1.72; }
-  .disclaimer-box { font-size: 0.88rem; }
+/* Desktop full-bleed layout & senior-friendly typography */
+@media (min-width: 961px) {
+  html { font-size: 16.5px; }
+  body { font-size: 16.5px; }
+  :root { --text-sub: #d2daf0; --text-muted: #a6b2d4; }
+
+  .header-inner,
+  .toc-inner,
+  .hero-inner,
+  .wrap,
+  .footer-inner {
+    max-width: min(96vw, 1680px);
+    padding-inline: 28px;
+  }
+  .brand-text strong { font-size: 17px; }
+  .brand-text small { font-size: 11.5px; }
+  .toc-pill, .btn-back-map, .btn-header-line { font-size: 13.5px; }
+
+  .hero { padding-top: 30px; padding-bottom: 30px; }
+  .hero-inner {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 36px;
+    align-items: center;
+  }
+  .hero-sub { max-width: 740px; font-size: 1.04rem; line-height: 1.72; }
+  .sec-lead { max-width: 1180px; font-size: 1.06rem; line-height: 1.72; }
+  .consult-card p { max-width: 860px; font-size: 1.02rem; }
+  .hero-metric small, .kpi-box small, .cf-box small { font-size: 0.88rem; }
+  .hero-metric strong, .kpi-box strong { font-size: 1.14rem; }
+  .bullet-card li { font-size: 1rem; line-height: 1.7; }
+  table th { font-size: 0.92rem; }
+  table td { font-size: 0.98rem; }
+  .faq-item summary { font-size: 1.08rem; }
+  .faq-body { font-size: 1rem; line-height: 1.75; }
+  .disclaimer-box { font-size: 0.9rem; line-height: 1.7; }
 }
+
+html.font-xl { font-size: 19.5px !important; }
+html.font-xl body { font-size: 19.5px !important; }

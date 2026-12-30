@@ -1625,7 +1625,11 @@ input { font: inherit; color: inherit; }
 
 .currency-list {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.currency-list .currency-card:first-child {
+  grid-column: 1 / -1;
 }
 .currency-card {
   display: grid;
@@ -2889,11 +2893,140 @@ html[lang="vi"] .about-hero h1 {
   .modal-back-btn { padding: 5px 8px; font-size: 0.75rem; white-space: nowrap; }
   .modal-back-title { font-size: 0.84rem; }
 }
-/* Desktop senior-friendly readability */
+
+/* ==========================================================================
+   電腦版貼邊大視野拓寬 ＋ 長輩友善字體（B 方案 A+ 全站切換）
+   ========================================================================== */
+.topbar-right-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.font-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-300);
+  background: rgba(12, 18, 34, 0.72);
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.font-toggle-btn:hover {
+  background: rgba(223, 197, 123, 0.18);
+}
+.font-toggle-btn.active {
+  background: var(--gold-grad);
+  color: #131a31;
+  border-color: #fff2cc;
+}
+
+/* 建案／出租彈窗：貼邊滿版設計 */
+.modal-backdrop.is-embed-backdrop {
+  padding: 0;
+}
+.modal-backdrop.is-embed-backdrop .modal-sheet.modal-sheet-embed {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+}
+
 @media (min-width: 961px) {
-  body { font-size: 16px; }
-  :root { --text-sub: #c8d1e8; --text-muted: #9ba7c9; }
+  /* 保持頂部導覽與側欄比例不被 rem 撐爆，僅內容文字平滑放大 */
+  html { font-size: 16.5px; }
+  body { font-size: 16.5px; }
+  .topbar { font-size: 15px; }
+  .topbar-titles h1 { font-size: 17px; }
+  .topbar-titles small { font-size: 11.5px; }
+  .nav-pill { font-size: 14px; padding: 7px 12px; }
+  .lang-btn { font-size: 12.5px; }
+
+  @media (max-width: 1480px) {
+    .topbar { padding-inline: 12px; gap: 10px; }
+    .topbar-nav { gap: 4px; }
+    .nav-pill { font-size: 13px; padding: 6px 9px; gap: 4px; }
+    .topbar-titles h1 { font-size: 15px; letter-spacing: 0.02em; }
+    .topbar-titles small { font-size: 11px; }
+  }
+
+  :root {
+    --text-sub: #d2daf0;
+    --text-muted: #a8b4d6;
+  }
+
+  /* 六大主視窗全部拓寬至幾乎滿版且維持精緻留白 */
+  .page-container {
+    max-width: min(95vw, 1560px);
+    padding: 28px 30px 56px;
+  }
+  .about-container {
+    max-width: min(95vw, 1560px);
+  }
+  .about-hero-inner {
+    max-width: min(92vw, 1240px);
+  }
+  .about-hero-sub,
+  .about-cta-banner p,
+  .contact-hero-card p {
+    max-width: 860px;
+    font-size: 1.05rem;
+  }
+
+  /* 買房須知：最新建案動態改為對稱雙欄並排（對齊上方雙電子書） */
+  .updates-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .about-steps-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  .roi-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px;
+  }
+
+  /* 電腦版字體清晰放大 */
+  .page-head h2 { font-size: 1.65rem; }
+  .page-head p { font-size: 1.02rem; }
+  .panel-label { font-size: 0.96rem; }
+  .update-card h4 { font-size: 1.12rem; }
+  .update-card p { font-size: 0.98rem; line-height: 1.65; }
+  .faq-q-title { font-size: 1.08rem; }
+  .faq-answer-lead, .accordion-body { font-size: 1rem; line-height: 1.75; }
+  .about-sec-title { font-size: 1.55rem; }
+  .about-story-lead { font-size: 1.08rem; }
+  .about-story-body p, .about-val-card p, .about-step-item p { font-size: 0.98rem; line-height: 1.72; }
+  .about-scope-item strong { font-size: 1.04rem; }
+  .about-scope-item small { font-size: 0.86rem; }
   .project-card h3 { font-size: 1.1rem; }
-  .project-card .meta-row, .project-card .tags-row .tag { font-size: 0.84rem; }
-  .roi-card label, .rate-sub, .guide-lead, .about-card p { font-size: 0.98rem; }
+  .project-card .meta-row, .project-card .tags-row .tag { font-size: 0.86rem; }
+  .field-group label { font-size: 0.95rem; }
+  .detail-row { font-size: 0.98rem; }
+  .metric-val { font-size: 1.48rem; }
+  .curr-input { font-size: 1.38rem; }
+  .curr-readable { font-size: 0.92rem; }
+  .ebook-card-body h4 { font-size: 1.14rem; }
+  .ebook-card-body p { font-size: 0.94rem; line-height: 1.62; }
+}
+
+/* 全站 A+ 特大字體模式（長輩專屬放大） */
+html.font-xl {
+  font-size: 19.5px !important;
+}
+html.font-xl body {
+  font-size: 19.5px !important;
+}
+@media (max-width: 960px) {
+  .topbar-right-controls { gap: 5px; }
+  .font-toggle-btn { padding: 4px 7px; font-size: 11.5px; }
+  .currency-list { grid-template-columns: 1fr; }
 }

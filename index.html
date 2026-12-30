@@ -1659,7 +1659,11 @@ input { font: inherit; color: inherit; }
 
 .currency-list {
   display: grid;
-  gap: 10px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.currency-list .currency-card:first-child {
+  grid-column: 1 / -1;
 }
 .currency-card {
   display: grid;
@@ -2923,13 +2927,142 @@ html[lang="vi"] .about-hero h1 {
   .modal-back-btn { padding: 5px 8px; font-size: 0.75rem; white-space: nowrap; }
   .modal-back-title { font-size: 0.84rem; }
 }
-/* Desktop senior-friendly readability */
+
+/* ==========================================================================
+   電腦版貼邊大視野拓寬 ＋ 長輩友善字體（B 方案 A+ 全站切換）
+   ========================================================================== */
+.topbar-right-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+.font-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--gold-300);
+  background: rgba(12, 18, 34, 0.72);
+  border: 1px solid var(--border-strong);
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.font-toggle-btn:hover {
+  background: rgba(223, 197, 123, 0.18);
+}
+.font-toggle-btn.active {
+  background: var(--gold-grad);
+  color: #131a31;
+  border-color: #fff2cc;
+}
+
+/* 建案／出租彈窗：貼邊滿版設計 */
+.modal-backdrop.is-embed-backdrop {
+  padding: 0;
+}
+.modal-backdrop.is-embed-backdrop .modal-sheet.modal-sheet-embed {
+  max-width: 100%;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  border-left: none;
+  border-right: none;
+  border-bottom: none;
+}
+
 @media (min-width: 961px) {
-  body { font-size: 16px; }
-  :root { --text-sub: #c8d1e8; --text-muted: #9ba7c9; }
+  /* 保持頂部導覽與側欄比例不被 rem 撐爆，僅內容文字平滑放大 */
+  html { font-size: 16.5px; }
+  body { font-size: 16.5px; }
+  .topbar { font-size: 15px; }
+  .topbar-titles h1 { font-size: 17px; }
+  .topbar-titles small { font-size: 11.5px; }
+  .nav-pill { font-size: 14px; padding: 7px 12px; }
+  .lang-btn { font-size: 12.5px; }
+
+  @media (max-width: 1480px) {
+    .topbar { padding-inline: 12px; gap: 10px; }
+    .topbar-nav { gap: 4px; }
+    .nav-pill { font-size: 13px; padding: 6px 9px; gap: 4px; }
+    .topbar-titles h1 { font-size: 15px; letter-spacing: 0.02em; }
+    .topbar-titles small { font-size: 11px; }
+  }
+
+  :root {
+    --text-sub: #d2daf0;
+    --text-muted: #a8b4d6;
+  }
+
+  /* 六大主視窗全部拓寬至幾乎滿版且維持精緻留白 */
+  .page-container {
+    max-width: min(95vw, 1560px);
+    padding: 28px 30px 56px;
+  }
+  .about-container {
+    max-width: min(95vw, 1560px);
+  }
+  .about-hero-inner {
+    max-width: min(92vw, 1240px);
+  }
+  .about-hero-sub,
+  .about-cta-banner p,
+  .contact-hero-card p {
+    max-width: 860px;
+    font-size: 1.05rem;
+  }
+
+  /* 買房須知：最新建案動態改為對稱雙欄並排（對齊上方雙電子書） */
+  .updates-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .about-steps-grid {
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  }
+  .roi-layout {
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px;
+  }
+
+  /* 電腦版字體清晰放大 */
+  .page-head h2 { font-size: 1.65rem; }
+  .page-head p { font-size: 1.02rem; }
+  .panel-label { font-size: 0.96rem; }
+  .update-card h4 { font-size: 1.12rem; }
+  .update-card p { font-size: 0.98rem; line-height: 1.65; }
+  .faq-q-title { font-size: 1.08rem; }
+  .faq-answer-lead, .accordion-body { font-size: 1rem; line-height: 1.75; }
+  .about-sec-title { font-size: 1.55rem; }
+  .about-story-lead { font-size: 1.08rem; }
+  .about-story-body p, .about-val-card p, .about-step-item p { font-size: 0.98rem; line-height: 1.72; }
+  .about-scope-item strong { font-size: 1.04rem; }
+  .about-scope-item small { font-size: 0.86rem; }
   .project-card h3 { font-size: 1.1rem; }
-  .project-card .meta-row, .project-card .tags-row .tag { font-size: 0.84rem; }
-  .roi-card label, .rate-sub, .guide-lead, .about-card p { font-size: 0.98rem; }
+  .project-card .meta-row, .project-card .tags-row .tag { font-size: 0.86rem; }
+  .field-group label { font-size: 0.95rem; }
+  .detail-row { font-size: 0.98rem; }
+  .metric-val { font-size: 1.48rem; }
+  .curr-input { font-size: 1.38rem; }
+  .curr-readable { font-size: 0.92rem; }
+  .ebook-card-body h4 { font-size: 1.14rem; }
+  .ebook-card-body p { font-size: 0.94rem; line-height: 1.62; }
+}
+
+/* 全站 A+ 特大字體模式（長輩專屬放大） */
+html.font-xl {
+  font-size: 19.5px !important;
+}
+html.font-xl body {
+  font-size: 19.5px !important;
+}
+@media (max-width: 960px) {
+  .topbar-right-controls { gap: 5px; }
+  .font-toggle-btn { padding: 4px 7px; font-size: 11.5px; }
+  .currency-list { grid-template-columns: 1fr; }
 }
 </style>
 </head>
@@ -2962,12 +3095,15 @@ html[lang="vi"] .about-hero h1 {
       <button type="button" class="nav-pill" data-tab="contact"><span class="ico">💬</span><span data-i18n="tabs.contact">聯絡我們</span></button>
     </nav>
 
-    <!-- 多語系切換 -->
-    <div class="lang-switch" role="group" aria-label="語言切換">
-      <button type="button" class="lang-btn active" data-lang="tw">繁</button>
-      <button type="button" class="lang-btn" data-lang="cn">简</button>
-      <button type="button" class="lang-btn" data-lang="en">EN</button>
-      <button type="button" class="lang-btn" data-lang="vi">VN</button>
+    <!-- 字體大小＋多語系切換 -->
+    <div class="topbar-right-controls">
+      <button type="button" id="global-font-btn" class="font-toggle-btn" title="切換大字體（長輩友善閱讀）" aria-pressed="false">A+</button>
+      <div class="lang-switch" role="group" aria-label="語言切換">
+        <button type="button" class="lang-btn active" data-lang="tw">繁</button>
+        <button type="button" class="lang-btn" data-lang="cn">简</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="vi">VN</button>
+      </div>
     </div>
   </header>
 
@@ -8880,6 +9016,7 @@ window.GS_I18N = {
       nearestDone: 'Sorted by distance. Nearest: {name}',
       distanceKm: '{d} km away',
       detailBtn: 'Details',
+      rentAvailable: '🔑 {n} Rental(s)',
       pricePerSqm: 'Ref. Price / sqm',
       totalPrice: 'Total Price Range',
       area: 'Unit Size',
@@ -9094,7 +9231,7 @@ window.GS_I18N = {
       androidSteps: [
         'Open this website in Chrome.',
         'Tap the "⋮" menu at top right and select "Add to Home screen" or "Install app".',
-        'Confirm to add the "越南江山" icon to your home screen.'
+        'Confirm to add the "Giang Son Property" icon to your home screen.'
       ],
       shareTitle: 'Share via LINE (External Browser Link)',
       shareDesc: 'Includes ?openExternalBrowser=1 so clients open directly in Safari/Chrome for full GPS & install support.',
@@ -9415,7 +9552,7 @@ window.GS_I18N = {
       androidSteps: [
         'Mở trang web này bằng trình duyệt Chrome.',
         'Nhấn biểu tượng "⋮" ở góc trên bên phải, chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".',
-        'Xác nhận để thêm biểu tượng "越南江山" ra màn hình chính.'
+        'Xác nhận để thêm biểu tượng "Giang Sơn" ra màn hình chính.'
       ],
       shareTitle: 'Chia sẻ cho khách hàng qua LINE',
       shareDesc: 'Liên kết đã gắn tham số mở trình duyệt ngoài để định vị GPS và thêm vào màn hình mượt mà hơn.',
@@ -9792,9 +9929,56 @@ window.GS_I18N = {
   // =========================================================================
   // 1. 初始化與語系套用
   // =========================================================================
+  function isLargeFontActive() {
+    return document.documentElement.classList.contains('font-xl');
+  }
+
+  function applyGlobalFont(isLarge, skipPost) {
+    document.documentElement.classList.toggle('font-xl', Boolean(isLarge));
+    try { localStorage.setItem('gs_font_lg', isLarge ? '1' : '0'); } catch (_) {}
+    const btn = $('#global-font-btn');
+    if (btn) {
+      btn.classList.toggle('active', Boolean(isLarge));
+      btn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+      btn.textContent = isLarge ? 'A-' : 'A+';
+      btn.title = state.lang === 'vi'
+        ? (isLarge ? 'Thu nhỏ cỡ chữ' : 'Phóng to chữ dễ đọc')
+        : state.lang === 'en'
+        ? (isLarge ? 'Reset font size' : 'Larger readable text')
+        : state.lang === 'cn'
+        ? (isLarge ? '恢复标准字体' : '放大字体（长辈友善）')
+        : (isLarge ? '恢復標準字體' : '放大字體（長輩友善）');
+    }
+    if (!skipPost) {
+      ['#modal-embed-frame', '#guide-ebook-frame'].forEach((sel) => {
+        const ifr = $(sel);
+        try {
+          if (ifr && ifr.contentWindow) ifr.contentWindow.postMessage({ type: 'GS_SET_FONT', large: Boolean(isLarge) }, '*');
+        } catch (_) {}
+      });
+    }
+  }
+
+  function bindGlobalFontToggle() {
+    let wantLarge = false;
+    try { wantLarge = localStorage.getItem('gs_font_lg') === '1'; } catch (_) {}
+    applyGlobalFont(wantLarge, true);
+    const btn = $('#global-font-btn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        applyGlobalFont(!isLargeFontActive());
+      });
+    }
+    window.addEventListener('message', (e) => {
+      if (e && e.data && e.data.type === 'GS_FONT_SYNC') {
+        applyGlobalFont(Boolean(e.data.large), true);
+      }
+    });
+  }
   function init() {
     loadSavedRates();
     bindNavigation();
+    bindGlobalFontToggle();
     bindLanguageSwitcher();
     bindMapControls();
     bindModalAndLightbox();
@@ -9854,6 +10038,7 @@ window.GS_I18N = {
     $$('.lang-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lang === state.lang);
     });
+    applyGlobalFont(isLargeFontActive(), true);
 
     // 所有靜態 data-i18n 元素
     $$('[data-i18n]').forEach((el) => {
@@ -10745,13 +10930,16 @@ window.GS_I18N = {
   // 4. 建案詳情彈窗與圖片全螢幕燈箱
   // =========================================================================
   function openEmbeddedBrochure(p, url) {
+    const backdrop = $('#project-modal');
+    if (backdrop) backdrop.classList.add('is-embed-backdrop');
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.add('modal-sheet-embed');
     const backLabel = state.lang === 'vi' ? 'Bản đồ' : state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const shareLabel = state.lang === 'vi' ? 'Chia sẻ' : state.lang === 'en' ? 'Share' : '分享';
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=45`;
+    const xlFlag = isLargeFontActive() ? '1' : '0';
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=46`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -10814,6 +11002,8 @@ window.GS_I18N = {
       return;
     }
 
+    const backdrop = $('#project-modal');
+    if (backdrop) backdrop.classList.remove('is-embed-backdrop');
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.remove('modal-sheet-embed');
 
@@ -10978,9 +11168,11 @@ window.GS_I18N = {
   }
 
   function closeProjectModal() {
+    const backdrop = $('#project-modal');
+    if (backdrop) backdrop.classList.remove('is-embed-backdrop');
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.remove('modal-sheet-embed');
-    $('#project-modal').hidden = true;
+    if (backdrop) backdrop.hidden = true;
     document.title = t('appTitle');
   }
 
@@ -11472,14 +11664,17 @@ window.GS_I18N = {
   }
 
   function openEbookModal(eb, hash = '') {
+    const backdrop = $('#project-modal');
+    if (backdrop) backdrop.classList.add('is-embed-backdrop');
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.add('modal-sheet-embed');
     const backLabel = t('guide.ebookBackBtn') || '返回買房須知';
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
-    const embedUrl = `${targetUrl}?embed=1&v=45${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=45${cleanHash}`;
+    const xlFlag = isLargeFontActive() ? '1' : '0';
+    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=46${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=46${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -11539,7 +11734,7 @@ window.GS_I18N = {
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=45`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=46`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });

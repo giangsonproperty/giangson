@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=45">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=46">
   <script>
     (function () {
       try {
@@ -28,12 +28,19 @@
       max-width: 100%;
       overflow-x: clip;
     }
-    @media (min-width: 769px) {
-      html { font-size: 16px; }
-      body { font-size: 16px; }
+    @media (min-width: 961px) {
+      html { font-size: 16.5px; }
+      body { font-size: 16.5px; }
+      .header-inner, .rent-hero-inner, .wrap { max-width: min(96vw, 1680px); padding-inline: 28px; }
+      .brand-text strong { font-size: 17px; }
+      .brand-text small { font-size: 11.5px; }
+      .dir-grid { grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); }
     }
     html.font-xl {
-      font-size: 19px !important;
+      font-size: 19.5px !important;
+    }
+    html.font-xl body {
+      font-size: 19.5px !important;
     }
     html[lang="vi"] body, html[lang="vi"] h1, html[lang="vi"] h2, html[lang="vi"] h3 {
       font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
@@ -656,8 +663,8 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=45"></script>
-  <script src="./js/rentals-data.js?v=45"></script>
+  <script src="./js/data.js?v=46"></script>
+  <script src="./js/rentals-data.js?v=46"></script>
   <script>
     (function () {
       'use strict';
@@ -1148,8 +1155,9 @@
         });
 
         // Back links
+        const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=45`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&xl=${xlFlag}&v=46`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');
@@ -1489,13 +1497,21 @@
             : (lang === 'vi' ? '🔍 A+ Chữ lớn' : lang === 'en' ? '🔍 A+ Larger Text' : '🔍 A+ 特大字體');
         }
       }
-      if (localStorage.getItem('gs_font_lg') === '1') {
+      if (qs.get('xl') === '1' || (qs.get('xl') !== '0' && localStorage.getItem('gs_font_lg') === '1')) {
         document.documentElement.classList.add('font-xl');
       }
+      window.addEventListener('message', (e) => {
+        if (e && e.data && e.data.type === 'GS_SET_FONT') {
+          document.documentElement.classList.toggle('font-xl', Boolean(e.data.large));
+          try { localStorage.setItem('gs_font_lg', e.data.large ? '1' : '0'); } catch (_) {}
+          syncFontBtn();
+        }
+      });
       if (fontBtn) {
         fontBtn.addEventListener('click', () => {
           const on = document.documentElement.classList.toggle('font-xl');
           try { localStorage.setItem('gs_font_lg', on ? '1' : '0'); } catch (_) {}
+          try { window.parent.postMessage({ type: 'GS_FONT_SYNC', large: on }, '*'); } catch (_) {}
           syncFontBtn();
         });
       }

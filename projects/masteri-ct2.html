@@ -995,7 +995,16 @@
       }
       .bb-btn { padding: 9px 9px; font-size: 0.78rem; }
     }
-  </style>
+  @media (min-width: 961px) {
+  html { font-size: 16.5px; }
+  body { font-size: 16.5px; }
+  .header-inner, .toc-inner, .hero-inner, .wrap, .footer-inner { max-width: min(96vw, 1680px) !important; padding-inline: 28px; }
+  .sec-lead { max-width: 1180px !important; font-size: 1.06rem; }
+  .consult-card p { max-width: 860px !important; }
+}
+html.font-xl { font-size: 19.5px !important; }
+html.font-xl body { font-size: 19.5px !important; }
+</style>
   <script>
     (function () {
       try {
@@ -1828,7 +1837,7 @@
       }, { passive: true });
     })();
   </script>
-  <script src="./project-shared.js?v=45"></script>
+  <script src="./project-shared.js?v=46"></script>
   <script>if (window.GSProjectShared) GSProjectShared.applyStandaloneVi('Masteri CT2 – The Global City');</script>
 </body>
 </html>

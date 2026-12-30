@@ -743,6 +743,7 @@ window.GS_I18N = {
       nearestDone: 'Sorted by distance. Nearest: {name}',
       distanceKm: '{d} km away',
       detailBtn: 'Details',
+      rentAvailable: '🔑 {n} Rental(s)',
       pricePerSqm: 'Ref. Price / sqm',
       totalPrice: 'Total Price Range',
       area: 'Unit Size',
@@ -957,7 +958,7 @@ window.GS_I18N = {
       androidSteps: [
         'Open this website in Chrome.',
         'Tap the "⋮" menu at top right and select "Add to Home screen" or "Install app".',
-        'Confirm to add the "越南江山" icon to your home screen.'
+        'Confirm to add the "Giang Son Property" icon to your home screen.'
       ],
       shareTitle: 'Share via LINE (External Browser Link)',
       shareDesc: 'Includes ?openExternalBrowser=1 so clients open directly in Safari/Chrome for full GPS & install support.',
@@ -1278,7 +1279,7 @@ window.GS_I18N = {
       androidSteps: [
         'Mở trang web này bằng trình duyệt Chrome.',
         'Nhấn biểu tượng "⋮" ở góc trên bên phải, chọn "Thêm vào màn hình chính" hoặc "Cài đặt ứng dụng".',
-        'Xác nhận để thêm biểu tượng "越南江山" ra màn hình chính.'
+        'Xác nhận để thêm biểu tượng "Giang Sơn" ra màn hình chính.'
       ],
       shareTitle: 'Chia sẻ cho khách hàng qua LINE',
       shareDesc: 'Liên kết đã gắn tham số mở trình duyệt ngoài để định vị GPS và thêm vào màn hình mượt mà hơn.',

@@ -60,7 +60,11 @@ html.ebook-dark {
 
 /* 大字護眼模式 */
 html.ebook-large {
-  --body-size: 19px;
+  --body-size: 20px;
+}
+@media (min-width: 961px) {
+  :root { --body-size: 17.5px; }
+  html.ebook-large { --body-size: 20.5px; }
 }
 
 * { box-sizing: border-box; }
@@ -110,7 +114,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   color: #f4f6fc;
 }
 .eb-nav-inner {
-  max-width: 1040px;
+  max-width: min(95vw, 1360px);
   margin: 0 auto;
   padding: 10px 16px;
   display: flex;
@@ -203,7 +207,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
   border-bottom: 2px solid var(--gold);
 }
 .eb-hero-inner {
-  max-width: 860px;
+  max-width: min(92vw, 1180px);
   margin: 0 auto;
   display: grid;
   grid-template-columns: 215px 1fr;
@@ -397,7 +401,7 @@ button { font: inherit; color: inherit; cursor: pointer; background: none; borde
 
 /* 正文閱讀欄位（780px 精品書頁寬度） */
 .book {
-  max-width: 800px;
+  max-width: min(92vw, 1120px);
   margin: 0 auto;
   padding: 32px 20px 80px;
 }

@@ -364,9 +364,56 @@
   // =========================================================================
   // 1. 初始化與語系套用
   // =========================================================================
+  function isLargeFontActive() {
+    return document.documentElement.classList.contains('font-xl');
+  }
+
+  function applyGlobalFont(isLarge, skipPost) {
+    document.documentElement.classList.toggle('font-xl', Boolean(isLarge));
+    try { localStorage.setItem('gs_font_lg', isLarge ? '1' : '0'); } catch (_) {}
+    const btn = $('#global-font-btn');
+    if (btn) {
+      btn.classList.toggle('active', Boolean(isLarge));
+      btn.setAttribute('aria-pressed', isLarge ? 'true' : 'false');
+      btn.textContent = isLarge ? 'A-' : 'A+';
+      btn.title = state.lang === 'vi'
+        ? (isLarge ? 'Thu nhỏ cỡ chữ' : 'Phóng to chữ dễ đọc')
+        : state.lang === 'en'
+        ? (isLarge ? 'Reset font size' : 'Larger readable text')
+        : state.lang === 'cn'
+        ? (isLarge ? '恢复标准字体' : '放大字体（长辈友善）')
+        : (isLarge ? '恢復標準字體' : '放大字體（長輩友善）');
+    }
+    if (!skipPost) {
+      ['#modal-embed-frame', '#guide-ebook-frame'].forEach((sel) => {
+        const ifr = $(sel);
+        try {
+          if (ifr && ifr.contentWindow) ifr.contentWindow.postMessage({ type: 'GS_SET_FONT', large: Boolean(isLarge) }, '*');
+        } catch (_) {}
+      });
+    }
+  }
+
+  function bindGlobalFontToggle() {
+    let wantLarge = false;
+    try { wantLarge = localStorage.getItem('gs_font_lg') === '1'; } catch (_) {}
+    applyGlobalFont(wantLarge, true);
+    const btn = $('#global-font-btn');
+    if (btn) {
+      btn.addEventListener('click', () => {
+        applyGlobalFont(!isLargeFontActive());
+      });
+    }
+    window.addEventListener('message', (e) => {
+      if (e && e.data && e.data.type === 'GS_FONT_SYNC') {
+        applyGlobalFont(Boolean(e.data.large), true);
+      }
+    });
+  }
   function init() {
     loadSavedRates();
     bindNavigation();
+    bindGlobalFontToggle();
     bindLanguageSwitcher();
     bindMapControls();
     bindModalAndLightbox();
@@ -426,6 +473,7 @@
     $$('.lang-btn').forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.lang === state.lang);
     });
+    applyGlobalFont(isLargeFontActive(), true);
 
     // 所有靜態 data-i18n 元素
     $$('[data-i18n]').forEach((el) => {
@@ -1317,13 +1365,16 @@
   // 4. 建案詳情彈窗與圖片全螢幕燈箱
   // =========================================================================
   function openEmbeddedBrochure(p, url) {
+    const backdrop = $('#project-modal');
+    if (backdrop) backdrop.classList.add('is-embed-backdrop');
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.add('modal-sheet-embed');
     const backLabel = state.lang === 'vi' ? 'Bản đồ' : state.lang === 'en' ? 'Back' : (state.lang === 'cn' ? '返回地图' : '返回地圖');
     const shareLabel = state.lang === 'vi' ? 'Chia sẻ' : state.lang === 'en' ? 'Share' : '分享';
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&v=45`;
+    const xlFlag = isLargeFontActive() ? '1' : '0';
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=46`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1386,6 +1437,8 @@
       return;
     }
 
+    const backdrop = $('#project-modal');
+    if (backdrop) backdrop.classList.remove('is-embed-backdrop');
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.remove('modal-sheet-embed');
 
@@ -1550,9 +1603,11 @@
   }
 
   function closeProjectModal() {
+    const backdrop = $('#project-modal');
+    if (backdrop) backdrop.classList.remove('is-embed-backdrop');
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.remove('modal-sheet-embed');
-    $('#project-modal').hidden = true;
+    if (backdrop) backdrop.hidden = true;
     document.title = t('appTitle');
   }
 
@@ -2044,14 +2099,17 @@
   }
 
   function openEbookModal(eb, hash = '') {
+    const backdrop = $('#project-modal');
+    if (backdrop) backdrop.classList.add('is-embed-backdrop');
     const sheet = $('#project-modal .modal-sheet');
     if (sheet) sheet.classList.add('modal-sheet-embed');
     const backLabel = t('guide.ebookBackBtn') || '返回買房須知';
     const openNewLabel = t('guide.ebookOpenNew') || '獨立視窗';
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
-    const embedUrl = `${targetUrl}?embed=1&v=45${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=45${cleanHash}`;
+    const xlFlag = isLargeFontActive() ? '1' : '0';
+    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=46${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=46${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -2111,7 +2169,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=45`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=46`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
