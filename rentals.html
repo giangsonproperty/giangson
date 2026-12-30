@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=40">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=41">
   <script>
     (function () {
       try {
@@ -190,6 +190,30 @@
       background: rgba(223,197,123,0.2);
       border-color: var(--gold-300);
       color: var(--gold-200);
+    }
+    .ug-cat-btn.is-video-tab {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+    }
+    .ug-cat-btn.is-video-tab.active {
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-color: #fca5a5;
+      color: #fff;
+    }
+    .ug-stage.is-video-mode {
+      cursor: default;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050814;
+      aspect-ratio: 16 / 10;
+    }
+    .ug-stage iframe.yt-embed {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
     .ug-thumbs {
       display: flex;
@@ -455,8 +479,8 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=40"></script>
-  <script src="./js/rentals-data.js?v=40"></script>
+  <script src="./js/data.js?v=41"></script>
+  <script src="./js/rentals-data.js?v=41"></script>
   <script>
     (function () {
       'use strict';
@@ -486,7 +510,8 @@
           fxHint: () => `匯率基準：1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VND ｜ ${rates.TWD.toFixed(1)} TWD`,
           floorLabels: { high: '高樓層（採光視野佳）', mid: '中樓層', low: '低樓層' },
           statusLabels: { available: '🟢 隨時可入住', soon: '🟡 即將釋出可預約' },
-          cats: { all: '全部實拍', living: '客餐廳', master: '主臥', bed: '次臥', bath: '衛浴', plan: '平面圖', facility: '外觀公設' },
+          cats: { all: '全部實拍', living: '客餐廳', master: '主臥', bed: '次臥', bath: '衛浴', plan: '平面圖', facility: '外觀公設', video: '🎬 實屋影片' },
+          ytOpen: '↗ 前往 YouTube 看高清直式實拍影片', ytCaption: '實屋帶看短影片導覽（點擊下方即可看高清畫質）',
           lblRentBox: '月租金與管理費', lblUnitCode: '物件編號', lblRoom: '規劃房型', lblArea: '室內面積',
           lblFloor: '所在樓層', lblFurn: '家具配備', lblMgmtNote: '管理費與水電細節',
           lblDeposit: '押金與租期', lblPet: '寵物規範', lblParking: '停車位狀況',
@@ -521,7 +546,8 @@
           fxHint: () => `汇率基准：1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VND ｜ ${rates.TWD.toFixed(1)} TWD`,
           floorLabels: { high: '高楼层（采光视野佳）', mid: '中楼层', low: '低楼层' },
           statusLabels: { available: '🟢 随时可入住', soon: '🟡 即将释出可预约' },
-          cats: { all: '全部实拍', living: '客餐厅', master: '主卧', bed: '次卧', bath: '卫浴', plan: '平面图', facility: '外观公设' },
+          cats: { all: '全部实拍', living: '客餐厅', master: '主卧', bed: '次卧', bath: '卫浴', plan: '平面图', facility: '外观公设', video: '🎬 实屋视频' },
+          ytOpen: '↗ 前往 YouTube 看高清竖屏实拍视频', ytCaption: '实屋带看短视频导览（点击下方即可看高清画质）',
           lblRentBox: '月租金与管理费', lblUnitCode: '房源编号', lblRoom: '规划户型', lblArea: '室内面积',
           lblFloor: '所在楼层', lblFurn: '家具配备', lblMgmtNote: '管理费与水电细节',
           lblDeposit: '押金与租期', lblPet: '宠物规范', lblParking: '停车位状况',
@@ -556,7 +582,8 @@
           fxHint: () => `FX Ref: 1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VND | ${rates.TWD.toFixed(1)} TWD`,
           floorLabels: { high: 'High Floor (Open View)', mid: 'Mid Floor', low: 'Low Floor' },
           statusLabels: { available: '🟢 Ready to Move In', soon: '🟡 Releasing Soon' },
-          cats: { all: 'All Photos', living: 'Living & Dining', master: 'Master BR', bed: 'Bedrooms', bath: 'Bath', plan: 'Floor Plan', facility: 'Building' },
+          cats: { all: 'All Photos', living: 'Living & Dining', master: 'Master BR', bed: 'Bedrooms', bath: 'Bath', plan: 'Floor Plan', facility: 'Building', video: '🎬 Video Tour' },
+          ytOpen: '↗ Open HD Vertical Video on YouTube', ytCaption: 'Walkthrough video tour (or tap link below for HD YouTube app)',
           lblRentBox: 'Monthly Rent & Mgmt Fee', lblUnitCode: 'Unit Code', lblRoom: 'Layout / Rooms', lblArea: 'Floor Area',
           lblFloor: 'Floor Tier', lblFurn: 'Furnishing', lblMgmtNote: 'Mgmt Fee & Utilities',
           lblDeposit: 'Deposit & Lease Term', lblPet: 'Pet Policy', lblParking: 'Car Parking',
@@ -591,7 +618,8 @@
           fxHint: () => `Tỷ giá tham khảo: 1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VNĐ | ${rates.TWD.toFixed(1)} TWD`,
           floorLabels: { high: 'Tầng cao (View thoáng đẹp)', mid: 'Tầng trung', low: 'Tầng thấp' },
           statusLabels: { available: '🟢 Dọn vào ở ngay', soon: '🟡 Sắp bàn giao / trả nhà' },
-          cats: { all: 'Tất cả ảnh', living: 'Phòng khách & Bếp', master: 'Phòng Master', bed: 'Phòng ngủ', bath: 'Phòng tắm', plan: 'Mặt bằng', facility: 'Tòa nhà & Tiện ích' },
+          cats: { all: 'Tất cả ảnh', living: 'Phòng khách & Bếp', master: 'Phòng Master', bed: 'Phòng ngủ', bath: 'Phòng tắm', plan: 'Mặt bằng', facility: 'Tòa nhà & Tiện ích', video: '🎬 Video thực tế' },
+          ytOpen: '↗ Mở video thực tế HD trên YouTube', ytCaption: 'Video quay thực tế căn hộ (có thể bấm mở trực tiếp trên YouTube)',
           lblRentBox: 'Giá thuê/tháng & Phí quản lý', lblUnitCode: 'Mã căn hộ', lblRoom: 'Loại căn hộ', lblArea: 'Diện tích',
           lblFloor: 'Khoảng tầng', lblFurn: 'Nội thất', lblMgmtNote: 'Chi tiết phí QL & Điện nước',
           lblDeposit: 'Đặt cọc & Thời hạn', lblPet: 'Nuôi thú cưng', lblParking: 'Chỗ đỗ xe ô tô',
@@ -815,7 +843,7 @@
 
         // Back links
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=40`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=41`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');
@@ -872,10 +900,12 @@
       function renderUnitCard(u, shortName, grabUrl, tr) {
         if (!galleryState[u.id]) galleryState[u.id] = { cat: 'all', idx: 0 };
         const st = galleryState[u.id];
-        const filteredPhotos = st.cat === 'all' ? u.photos : u.photos.filter((p) => p.cat === st.cat);
+        const isVideoMode = Boolean(u.youtubeId && st.cat === 'video');
+        const filteredPhotos = (st.cat === 'all' || st.cat === 'video') ? u.photos : u.photos.filter((p) => p.cat === st.cat);
         if (st.idx >= filteredPhotos.length) st.idx = 0;
         const activePhoto = filteredPhotos[st.idx] || u.photos[0];
         const availCats = ['all', ...Array.from(new Set(u.photos.map((p) => p.cat)))];
+        const ytDirect = u.youtubeUrl || (u.youtubeId ? `https://youtube.com/shorts/${u.youtubeId}` : '');
 
         const statusBadge = u.status === 'soon'
           ? `<span class="badge-status-soon">${tr.statusLabels.soon}</span>`
@@ -889,6 +919,15 @@
           <article class="unit-card" id="unit-${u.id}">
             <div class="unit-grid">
               <div class="unit-gallery">
+                ${isVideoMode ? `
+                <div class="ug-stage is-video-mode">
+                  <iframe class="yt-embed" src="https://www.youtube-nocookie.com/embed/${u.youtubeId}?rel=0" title="${L(u.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                </div>
+                <div class="ug-caption-bar">
+                  <strong>${tr.ytCaption}</strong>
+                  <a href="${ytDirect}" target="_blank" rel="noopener" style="color:#fca5a5;font-weight:700;font-size:0.78rem;text-decoration:underline;">${tr.ytOpen}</a>
+                </div>
+                ` : `
                 <div class="ug-stage" data-zoom="${activePhoto.src}" data-cap="${L(activePhoto.cap)}">
                   <img src="${activePhoto.src}" alt="${L(activePhoto.cap)}" id="stage-img-${u.id}">
                   <button type="button" class="ug-arrow ug-prev" data-unit="${u.id}" data-dir="-1" aria-label="Prev">‹</button>
@@ -899,16 +938,22 @@
                   <strong id="stage-cap-${u.id}">${L(activePhoto.cap)}</strong>
                   <span style="font-size:0.73rem;">🔍 ${tr.btnZoom}</span>
                 </div>
+                `}
                 <div class="ug-cats" id="cats-${u.id}">
                   ${availCats.map((c) => `<button type="button" class="ug-cat-btn ${st.cat === c ? 'active' : ''}" data-unit="${u.id}" data-cat="${c}">${tr.cats[c] || c}</button>`).join('')}
+                  ${u.youtubeId ? `<button type="button" class="ug-cat-btn is-video-tab ${isVideoMode ? 'active' : ''}" data-unit="${u.id}" data-cat="video">${tr.cats.video}</button>` : ''}
                 </div>
                 <div class="ug-thumbs" id="thumbs-${u.id}">
                   ${filteredPhotos.map((ph, i) => `
-                    <button type="button" class="ug-thumb ${i === st.idx ? 'active' : ''}" data-unit="${u.id}" data-idx="${i}">
+                    <button type="button" class="ug-thumb ${!isVideoMode && i === st.idx ? 'active' : ''}" data-unit="${u.id}" data-idx="${i}">
                       <img src="${ph.src}" alt="${L(ph.cap)}" loading="lazy">
                     </button>
                   `).join('')}
                 </div>
+                ${u.youtubeId && !isVideoMode ? `
+                <div style="display:flex;justify-content:flex-end;">
+                  <a href="${ytDirect}" target="_blank" rel="noopener" style="color:#fca5a5;font-size:0.78rem;font-weight:700;">▶ ${tr.ytOpen}</a>
+                </div>` : ''}
               </div>
 
               <div class="unit-body">
@@ -983,6 +1028,7 @@
 
         card.querySelectorAll('.ug-thumb').forEach((btn) => {
           btn.addEventListener('click', () => {
+            if (st.cat === 'video') st.cat = 'all';
             st.idx = parseInt(btn.dataset.idx, 10);
             renderAll();
           });
