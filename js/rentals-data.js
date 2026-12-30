@@ -43,10 +43,10 @@ window.GS_RENTALS = {
     },
     'q7-saigon-riverside': {
       mgmtFee: {
-        tw: '約 1.1 – 1.21 萬越盾 / ㎡ / 月（本社區現有上架物件已含管理費）',
-        cn: '约 1.1 – 1.21 万越盾 / ㎡ / 月（本社区现有上架房源已含管理费）',
-        en: 'Approx. 11,000 – 12,100 VND / m² / month (included in active listing GS-Q7R01)',
-        vi: 'Khoảng 11.000 – 12.100 VNĐ / m² / tháng (căn GS-Q7R01 đã bao gồm phí QL)'
+        tw: '約 1.1 – 1.21 萬越盾 / ㎡ / 月（本社區另有「含管理費」與「不含管理費」物件可選）',
+        cn: '约 1.1 – 1.21 万越盾 / ㎡ / 月（本社区另有「含管理费」与「不含管理费」房源可选）',
+        en: 'Approx. 11,000 – 12,100 VND / m² / month (listings specify whether included)',
+        vi: 'Khoảng 11.000 – 12.100 VNĐ / m² / tháng (tùy căn đã gồm hoặc chưa gồm)'
       },
       utilities: {
         tw: '電費、水費與網路費按國營／電信帳單實付',
@@ -315,6 +315,134 @@ window.GS_RENTALS = {
         { src: './assets/rentals/Q7Riverside-01/17-fountain.jpg', cat: 'facility', cap: { tw: '高樓層窗外可賞之中央音樂水舞廣場', cn: '高楼层窗外可赏之中央音乐水舞广场', en: 'Musical Water Fountain Plaza (Courtyard View)', vi: 'Quảng trường nhạc nước trung tâm (View nội khu)' } },
         { src: './assets/rentals/Q7Riverside-01/18-lobby.jpg', cat: 'facility', cap: { tw: '社區原木大理石飯店式迎賓大廳', cn: '社区原木大理石酒店式迎宾大厅', en: 'Warm Wood & Marble Main Lobby', vi: 'Sảnh lễ tân sang trọng chuẩn khách sạn' } },
         { src: './assets/rentals/Q7Riverside-01/19-elevator-hall.jpg', cat: 'facility', cap: { tw: '挑高金屬飾條住戶電梯梯廳', cn: '挑高金属饰条住户电梯梯厅', en: 'High-Ceiling Residential Elevator Lobby', vi: 'Sảnh thang máy cư dân thoáng rộng' } }
+      ]
+    },
+
+    {
+      id: 'GS-Q7R02',
+      projectId: 'q7-saigon-riverside',
+      status: 'available',
+      floorTier: 'mid',
+      moveIn: {
+        tw: '隨時可入住',
+        cn: '随时可入住',
+        en: 'Ready to Move In Now',
+        vi: 'Dọn vào ở ngay'
+      },
+      title: {
+        tw: 'Q7 Saigon Riverside 中樓層邊間・2 房 2 衛面富美興安靜景觀',
+        cn: 'Q7 Saigon Riverside 中楼层边间・2 房 2 卫面富美兴安静景观',
+        en: 'Q7 Saigon Riverside Mid Floor Corner · 2BR/2BA Quiet Phu My Hung View',
+        vi: 'Q7 Saigon Riverside Tầng Trung Căn Góc · 2PN 2WC View Phú Mỹ Hưng Yên Tĩnh'
+      },
+      roomType: {
+        tw: '2 房 2 衛（邊間採光通風極佳格局）',
+        cn: '2 房 2 卫（边间采光通风极佳户型）',
+        en: '2BR / 2BA (Corner Unit · Bright & Cross-Ventilated)',
+        vi: '2PN 2WC (Căn góc cực thoáng sáng & đón gió)'
+      },
+      areaSqm: {
+        tw: '權狀 69.19 ㎡ ／ 室內淨面積 61.33 ㎡',
+        cn: '权状 69.19 ㎡ ／ 室内净面积 61.33 ㎡',
+        en: '69.19 m² GSA / 61.33 m² NSA',
+        vi: '69,19 m² tim tường / 61,33 m² thông thủy'
+      },
+      furniture: {
+        tw: '全屋訂製家具＋家電齊全（Full nội thất）',
+        cn: '全屋定制家具＋家电齐全（Full nội thất）',
+        en: 'Full Custom Wardrobes & Complete Appliances',
+        vi: 'Đầy đủ nội thất thiết kế & thiết bị gia dụng (Full nội thất)'
+      },
+      rentWan: 1200, // 12,000,000 VND / 月 = 1,200 萬越盾 / 月
+      rentText: {
+        tw: '1,200 萬越盾 / 月',
+        cn: '1,200 万越盾 / 月',
+        en: '12M VND / month',
+        vi: '12 Triệu VNĐ / tháng'
+      },
+      mgmtFeeIncluded: {
+        tw: '不含管理費（水電網按帳單實付）',
+        cn: '不含管理费（水电网按账单实付）',
+        en: 'Excl. Management Fee (Utilities billed separately)',
+        vi: 'Chưa gồm phí quản lý (Điện nước net theo hóa đơn)'
+      },
+      mgmtFeeDetail: {
+        tw: '不含管理費（社區約 1.1–1.21 萬/㎡/月，以室內 61.33 ㎡ 計約 68–74 萬/月）；水電網路按國營／電信帳單實付',
+        cn: '不含管理费（社区约 1.1–1.21 万/㎡/月，以室内 61.33 ㎡ 计约 68–74 万/月）；水电网络按国营／电信账单实付',
+        en: 'Excl. mgmt fee (~11,000–12,100 VND/m²/mo ≈ 680k–740k VND on 61.33 m² NSA) · Utilities by invoice',
+        vi: 'Chưa gồm phí QL (~11.000–12.100đ/m² ≈ 680–740k/tháng theo 61,33 m² thông thủy) · Điện nước net theo hóa đơn'
+      },
+      depositAndTerm: {
+        tw: '押二付一・最短租期 1 年',
+        cn: '押二付一・最短租期 1 年',
+        en: '2 months deposit, 1 month advance · Min. 1-year lease',
+        vi: 'Đặt cọc 2 tháng, thanh toán 1 tháng · Hợp đồng tối thiểu 1 năm'
+      },
+      petPolicy: {
+        tw: '禁止養寵物',
+        cn: '禁止养宠物',
+        en: 'No pets allowed',
+        vi: 'Không nuôi thú cưng'
+      },
+      parking: {
+        tw: '車位另租（依社區管委會收費）',
+        cn: '车位另租（依社区管委会收费）',
+        en: 'Parking rented separately (per Management Office rates)',
+        vi: 'Thuê chỗ đỗ xe riêng (theo biểu phí Ban quản lý)'
+      },
+      tempResidence: {
+        tw: '可協助外國住戶辦理合法暫住證登記（Tạm trú）',
+        cn: '可协助外国住户办理合法暂住证登记（Tạm trú）',
+        en: 'Temporary Residence Registration (Tạm trú) support for expats',
+        vi: 'Hỗ trợ đăng ký Tạm trú hợp pháp cho người nước ngoài'
+      },
+      vatInvoice: {
+        tw: '公司報帳發票費用另計（可協助配合開立）',
+        cn: '公司报账发票费用另计（可协助配合开立）',
+        en: 'Corporate tax invoice available (tax fee charged separately)',
+        vi: 'Hỗ trợ xuất hóa đơn công ty (phí thuế tính riêng)'
+      },
+      highlights: {
+        tw: ['中樓層邊間', '面富美興安靜', 'CP 值高', '通風採光佳'],
+        cn: ['中楼层边间', '面富美兴安静', '性价比高', '通风采光佳'],
+        en: ['Mid Floor Corner', 'Quiet PMH View', 'Great Value', 'Dual-Aspect Light'],
+        vi: ['Tầng trung căn góc', 'View Phú Mỹ Hưng', 'Giá tốt', 'Thoáng sáng tự nhiên']
+      },
+      appliances: {
+        tw: '訂製衣櫃、床墊、電視、冰箱、全屋冷氣、訂製玄關鞋櫃、餐桌椅組、洗衣機、電磁爐、抽油煙機、熱水器、晾衣架...等',
+        cn: '定制衣柜、床垫、电视、冰箱、全屋冷气、定制玄关鞋柜、餐桌椅组、洗衣机、电磁炉、抽油烟机、热水器、晾衣架...等',
+        en: 'Custom wardrobes, mattresses, TV, fridge, full A/C, custom foyer shoe cabinet, dining set, washing machine, induction hob, range hood, water heater, drying rack, etc.',
+        vi: 'Tủ áo thiết kế, nệm, TV, tủ lạnh, điều hòa các phòng, tủ giày sảnh vào, bàn ăn, máy giặt, bếp từ, máy hút mùi, máy nước nóng, giàn phơi đồ...'
+      },
+      advisorNote: {
+        tw: '江山實看點評：社區最搶手的平價優質「邊間 2 房 2 衛」！位於中樓層、雙面採光通風極佳，且窗外正對富美興方向，環境安靜清幽不吵雜；屋內已配好訂製玄關鞋櫃、衣櫃、全屋冷氣、書桌及陽台洗衣機與晾衣架，月租僅 1,200 萬越盾，性價比極高，適合重視安靜生活圈的上班族與小家庭！',
+        cn: '江山实看点评：社区最抢手的平价优质「边间 2 房 2 卫」！位于中楼层、双面采光通风极佳，且窗外正对富美兴方向，环境安静清幽不吵杂；屋内已配好定制玄关鞋柜、衣柜、全屋冷气、书桌及阳台洗衣机与晾衣架，月租仅 1,200 万越盾，性价比极高，适合重视安静生活圈的上班族与小家庭！',
+        en: 'Advisor Note: High-value mid-floor corner 2BR/2BA unit facing quiet Phu My Hung. Dual-aspect daylight and cross-breeze, complete custom storage & appliances including study desk and balcony drying rack — an unbeatable 12M VND/mo option.',
+        vi: 'Đánh giá từ Giang Sơn: Căn góc 2PN 2WC tầng trung giá tốt nhất phân khu! Hướng về Phú Mỹ Hưng cực kỳ yên tĩnh, hai mặt thoáng đón gió, đầy đủ nội thất thiết kế, bàn làm việc, máy giặt và giàn phơi thông minh.'
+      },
+      photos: [
+        { src: './assets/rentals/Q7Riverside-02/01-living-dining.jpg', cat: 'living', cap: { tw: '邊間採光客廳與藤編餐桌區', cn: '边间采光客厅与藤编餐桌区', en: 'Corner Living Room & Rattan Dining Area', vi: 'Phòng khách căn góc sáng thoáng & bàn ăn' } },
+        { src: './assets/rentals/Q7Riverside-02/02-living-sofa.jpg', cat: 'living', cap: { tw: '焦糖色沙發、電視櫃與大面採光陽台', cn: '焦糖色沙发、电视柜与大面采光阳台', en: 'Leather Sofa, TV Console & Sunny Balcony', vi: 'Sofa da, kệ TV & ban công đón ánh sáng tự nhiên' } },
+        { src: './assets/rentals/Q7Riverside-02/03-dining.jpg', cat: 'living', cap: { tw: '大理石餐桌椅組與全屋寬敞動線', cn: '大理石餐桌椅组与全屋宽敞动线', en: 'Marble Dining Table & Open Circulation', vi: 'Bộ bàn ăn mặt đá & không gian sinh hoạt rộng rãi' } },
+        { src: './assets/rentals/Q7Riverside-02/04-foyer.jpg', cat: 'living', cap: { tw: '頂天立地訂製玄關鞋櫃與安全防盜主門', cn: '顶天立地定制玄关鞋柜与安全防盗主门', en: 'Built-in Floor-to-Ceiling Foyer Shoe Cabinet', vi: 'Tủ giày thiết kế cao kịch trần & cửa khóa thông minh' } },
+        { src: './assets/rentals/Q7Riverside-02/05-kitchen-balcony.jpg', cat: 'living', cap: { tw: '流理台、電磁爐、抽油煙機、雙門冰箱與後工作陽台', cn: '流理台、电磁炉、抽油烟机、双门冰箱与后工作阳台', en: 'Kitchenette, Induction Hob, Fridge & Laundry Balcony', vi: 'Khu bếp đầy đủ bếp từ, máy hút mùi, tủ lạnh & logia' } },
+        { src: './assets/rentals/Q7Riverside-02/06-master-1.jpg', cat: 'master', cap: { tw: '主臥室大窗採光＋床組與冷氣空調', cn: '主卧室大窗采光＋床组与冷气空调', en: 'Master Bedroom with Wide Window & A/C', vi: 'Phòng ngủ Master cửa sổ rộng & máy lạnh' } },
+        { src: './assets/rentals/Q7Riverside-02/07-master-2.jpg', cat: 'master', cap: { tw: '主臥訂製系統大衣櫃與床側收納', cn: '主卧定制系统大衣柜与床侧收纳', en: 'Master Built-in Wardrobe & Bedside Console', vi: 'Tủ quần áo thiết kế phòng ngủ Master' } },
+        { src: './assets/rentals/Q7Riverside-02/08-master-3.jpg', cat: 'master', cap: { tw: '主臥完整採光與獨立衛浴門位置', cn: '主卧完整采光与独立卫浴门位置', en: 'Master Suite & Private Bathroom Access', vi: 'Toàn cảnh phòng ngủ Master có WC riêng' } },
+        { src: './assets/rentals/Q7Riverside-02/09-master-bath.jpg', cat: 'bath', cap: { tw: '主臥乾濕分離玻璃淋浴間與鏡櫃', cn: '主卧干湿分离玻璃淋浴间与镜柜', en: 'Master En-suite Shower Enclosure & Vanity', vi: 'Phòng tắm Master vách kính & tủ gương' } },
+        { src: './assets/rentals/Q7Riverside-02/10-bedroom2-1.jpg', cat: 'bed', cap: { tw: '次臥實景一（舒適大床與訂製大衣櫃）', cn: '次卧实景一（舒适大床与定制大衣柜）', en: 'Bedroom 2 with Bed & Full Wardrobe', vi: 'Phòng ngủ 2 với giường & tủ áo thiết kế' } },
+        { src: './assets/rentals/Q7Riverside-02/11-bedroom2-2.jpg', cat: 'bed', cap: { tw: '次臥實景二（邊間景觀窗＋工作書桌＋冷氣）', cn: '次卧实景二（边间景观窗＋工作书桌＋冷气）', en: 'Bedroom 2 Window, Study Desk & A/C', vi: 'Phòng ngủ 2 cửa sổ thoáng, bàn làm việc & máy lạnh' } },
+        { src: './assets/rentals/Q7Riverside-02/20-bedroom2-desk.jpg', cat: 'bed', cap: { tw: '實木辦公書桌與人體工學轉椅', cn: '实木办公书桌与人体工学转椅', en: 'Dedicated Home-Office Desk & Chair', vi: 'Góc bàn làm việc gỗ & ghế xoay êm ái' } },
+        { src: './assets/rentals/Q7Riverside-02/21-common-bath.jpg', cat: 'bath', cap: { tw: '客用衛浴（乾濕分離淋浴與通風採光）', cn: '客用卫浴（干湿分离淋浴与通风采光）', en: 'Second Bathroom with Glass Shower', vi: 'Phòng tắm chung vách kính đứng sạch đẹp' } },
+        { src: './assets/rentals/Q7Riverside-02/22-floorplan.jpg', cat: 'plan', cap: { tw: '2 房 2 衛（權狀 69.19㎡／室內 61.33㎡）標準格局圖', cn: '2 房 2 卫（权状 69.19㎡／室内 61.33㎡）标准户型图', en: '2BR / 2BA Corner Floor Plan (69.19 m²)', vi: 'Mặt bằng căn góc 2PN 2WC (69,19 m²)' } },
+        { src: './assets/rentals/Q7Riverside-02/12-exterior-1.jpg', cat: 'facility', cap: { tw: 'Q7 Saigon Riverside 社區外觀實景', cn: 'Q7 Saigon Riverside 社区外观实景', en: 'Q7 Saigon Riverside Exterior View', vi: 'Phối cảnh thực tế dự án Q7 Saigon Riverside' } },
+        { src: './assets/rentals/Q7Riverside-02/13-exterior-2.jpg', cat: 'facility', cap: { tw: '陶智大道臨河大社區建築全景', cn: '陶智大道临河大社区建筑全景', en: 'Full Complex View Along Dao Tri Blvd', vi: 'Toàn cảnh khu căn hộ mặt tiền Đào Trí' } },
+        { src: './assets/rentals/Q7Riverside-02/14-pool.jpg', cat: 'facility', cap: { tw: '社區空中景觀無邊際泳池實拍', cn: '社区空中景观无边际泳池实拍', en: 'Elevated Infinity Swimming Pool', vi: 'Hồ bơi tràn bờ trên cao nội khu' } },
+        { src: './assets/rentals/Q7Riverside-02/15-courtyard-1.jpg', cat: 'facility', cap: { tw: '社區綠意中庭水景花園', cn: '社区绿意中庭水景花园', en: 'Lush Landscaped Courtyard Garden', vi: 'Công viên cảnh quan nội khu xanh mát' } },
+        { src: './assets/rentals/Q7Riverside-02/16-courtyard-2.jpg', cat: 'facility', cap: { tw: '夜間中庭散步步道與水景造景', cn: '夜间中庭散步步道与水景造景', en: 'Evening Courtyard Garden & Walkway', vi: 'Đường dạo bộ và tiểu cảnh nội khu ban đêm' } },
+        { src: './assets/rentals/Q7Riverside-02/17-fountain.jpg', cat: 'facility', cap: { tw: '社區中央音樂水舞廣場', cn: '社区中央音乐水舞广场', en: 'Musical Water Fountain Plaza', vi: 'Quảng trường nhạc nước trung tâm' } },
+        { src: './assets/rentals/Q7Riverside-02/18-lobby.jpg', cat: 'facility', cap: { tw: '社區原木大理石飯店式迎賓大廳', cn: '社区原木大理石酒店式迎宾大厅', en: 'Warm Wood & Marble Main Lobby', vi: 'Sảnh lễ tân sang trọng chuẩn khách sạn' } },
+        { src: './assets/rentals/Q7Riverside-02/19-elevator-hall.jpg', cat: 'facility', cap: { tw: '挑高金屬飾條住戶電梯梯廳', cn: '挑高金属饰条住户电梯梯厅', en: 'High-Ceiling Residential Elevator Lobby', vi: 'Sảnh thang máy cư dân thoáng rộng' } }
       ]
     }
   ],

@@ -630,7 +630,7 @@ window.GSProjectShared = (function () {
     const units = db.getActiveByProject(slug);
     const cnt = units.length;
     const isEmbed = document.documentElement.classList.contains('is-embedded');
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(pageLang)}${isEmbed ? '&embed=1' : ''}&v=42`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(pageLang)}${isEmbed ? '&embed=1' : ''}&v=43`;
 
     const txt = pageLang === 'vi' ? {
       heroHot: `🔑 Đang có ${cnt} căn cho thuê | Xem nhà thật →`,
@@ -857,7 +857,7 @@ window.GSProjectShared = (function () {
         return;
       }
       const s = document.createElement('script');
-      s.src = '../js/rentals-data.js?v=42';
+      s.src = '../js/rentals-data.js?v=43';
       s.onload = () => { if (window.GS_RENTALS) renderRentalWidgets(cfg, slug, window.GS_RENTALS); };
       document.head.appendChild(s);
     } catch (_) {}

@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=42">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=43">
   <script>
     (function () {
       try {
@@ -51,6 +51,100 @@
     }
     .unit-card.is-shared-focus {
       box-shadow: 0 0 0 2px #dfc57b, 0 20px 50px rgba(223, 197, 123, 0.28);
+    }
+    .multi-unit-bar {
+      background: linear-gradient(180deg, rgba(22, 31, 61, 0.92), rgba(13, 20, 40, 0.96));
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 22px;
+      max-width: 100%;
+    }
+    .mub-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .mub-head h2 {
+      margin: 0;
+      font-size: 1.04rem;
+      color: var(--gold-300);
+      font-family: var(--font-serif);
+    }
+    .mub-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+    .mub-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: rgba(10, 16, 34, 0.78);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .mub-card:hover {
+      border-color: var(--gold-300);
+      transform: translateY(-1px);
+    }
+    .mub-card img {
+      width: 82px;
+      height: 62px;
+      object-fit: cover;
+      border-radius: 9px;
+      flex: none;
+      border: 1px solid rgba(223,197,123,0.35);
+    }
+    .mub-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .mub-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 3px;
+    }
+    .mub-code {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #121a30;
+      background: var(--gold-grad);
+      padding: 1px 8px;
+      border-radius: 999px;
+    }
+    .mub-floor {
+      font-size: 0.74rem;
+      color: var(--text-sub);
+    }
+    .mub-spec {
+      font-size: 0.8rem;
+      color: var(--text-main);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .mub-rent {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--gold-200);
+      margin-top: 2px;
+    }
+    .mub-rent small {
+      font-size: 0.72rem;
+      font-weight: 500;
+      color: var(--text-muted);
     }
     .rent-hero {
       position: relative;
@@ -479,8 +573,8 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=42"></script>
-  <script src="./js/rentals-data.js?v=42"></script>
+  <script src="./js/data.js?v=43"></script>
+  <script src="./js/rentals-data.js?v=43"></script>
   <script>
     (function () {
       'use strict';
@@ -512,6 +606,9 @@
           statusLabels: { available: '🟢 隨時可入住', soon: '🟡 即將釋出可預約' },
           cats: { all: '全部實拍', living: '客餐廳', master: '主臥', bed: '次臥', bath: '衛浴', plan: '平面圖', facility: '外觀公設', video: '🎬 實屋影片' },
           ytOpen: '↗ 前往 YouTube 看高清直式實拍影片', ytCaption: '實屋帶看短影片導覽（點擊下方即可看高清畫質）',
+          mubTitle: (n) => `🏘️ 本社區現有 ${n} 戶招租中｜快速對比與跳轉`,
+          sortDefault: '預設順序', sortLow: '💰 租金低 → 高', sortHigh: '💰 租金高 → 低',
+          mubJump: '看這戶實景 ↓',
           lblRentBox: '月租金與管理費', lblUnitCode: '物件編號', lblRoom: '規劃房型', lblArea: '室內面積',
           lblFloor: '所在樓層', lblFurn: '家具配備', lblMgmtNote: '管理費與水電細節',
           lblDeposit: '押金與租期', lblPet: '寵物規範', lblParking: '停車位狀況',
@@ -548,6 +645,9 @@
           statusLabels: { available: '🟢 随时可入住', soon: '🟡 即将释出可预约' },
           cats: { all: '全部实拍', living: '客餐厅', master: '主卧', bed: '次卧', bath: '卫浴', plan: '平面图', facility: '外观公设', video: '🎬 实屋视频' },
           ytOpen: '↗ 前往 YouTube 看高清竖屏实拍视频', ytCaption: '实屋带看短视频导览（点击下方即可看高清画质）',
+          mubTitle: (n) => `🏘️ 本社区现有 ${n} 户招租中｜快速对比与跳转`,
+          sortDefault: '默认顺序', sortLow: '💰 租金低 → 高', sortHigh: '💰 租金高 → 低',
+          mubJump: '看这户实景 ↓',
           lblRentBox: '月租金与管理费', lblUnitCode: '房源编号', lblRoom: '规划户型', lblArea: '室内面积',
           lblFloor: '所在楼层', lblFurn: '家具配备', lblMgmtNote: '管理费与水电细节',
           lblDeposit: '押金与租期', lblPet: '宠物规范', lblParking: '停车位状况',
@@ -584,6 +684,9 @@
           statusLabels: { available: '🟢 Ready to Move In', soon: '🟡 Releasing Soon' },
           cats: { all: 'All Photos', living: 'Living & Dining', master: 'Master BR', bed: 'Bedrooms', bath: 'Bath', plan: 'Floor Plan', facility: 'Building', video: '🎬 Video Tour' },
           ytOpen: '↗ Open HD Vertical Video on YouTube', ytCaption: 'Walkthrough video tour (or tap link below for HD YouTube app)',
+          mubTitle: (n) => `🏘️ ${n} Units Available in This Community · Quick Compare`,
+          sortDefault: 'Default', sortLow: '💰 Rent: Low → High', sortHigh: '💰 Rent: High → Low',
+          mubJump: 'Jump to unit ↓',
           lblRentBox: 'Monthly Rent & Mgmt Fee', lblUnitCode: 'Unit Code', lblRoom: 'Layout / Rooms', lblArea: 'Floor Area',
           lblFloor: 'Floor Tier', lblFurn: 'Furnishing', lblMgmtNote: 'Mgmt Fee & Utilities',
           lblDeposit: 'Deposit & Lease Term', lblPet: 'Pet Policy', lblParking: 'Car Parking',
@@ -620,6 +723,9 @@
           statusLabels: { available: '🟢 Dọn vào ở ngay', soon: '🟡 Sắp bàn giao / trả nhà' },
           cats: { all: 'Tất cả ảnh', living: 'Phòng khách & Bếp', master: 'Phòng Master', bed: 'Phòng ngủ', bath: 'Phòng tắm', plan: 'Mặt bằng', facility: 'Tòa nhà & Tiện ích', video: '🎬 Video thực tế' },
           ytOpen: '↗ Mở video thực tế HD trên YouTube', ytCaption: 'Video quay thực tế căn hộ (có thể bấm mở trực tiếp trên YouTube)',
+          mubTitle: (n) => `🏘️ Dự án đang có ${n} căn cho thuê · So sánh & Chọn nhanh`,
+          sortDefault: 'Mặc định', sortLow: '💰 Giá: Thấp → Cao', sortHigh: '💰 Giá: Cao → Thấp',
+          mubJump: 'Xem căn này ↓',
           lblRentBox: 'Giá thuê/tháng & Phí quản lý', lblUnitCode: 'Mã căn hộ', lblRoom: 'Loại căn hộ', lblArea: 'Diện tích',
           lblFloor: 'Khoảng tầng', lblFurn: 'Nội thất', lblMgmtNote: 'Chi tiết phí QL & Điện nước',
           lblDeposit: 'Đặt cọc & Thời hạn', lblPet: 'Nuôi thú cưng', lblParking: 'Chỗ đỗ xe ô tô',
@@ -813,6 +919,52 @@
       }
 
       const galleryState = {};
+      let unitSort = 'default';
+
+      function getSortedUnits(units) {
+        const list = (units || []).slice();
+        if (unitSort === 'low') list.sort((a, b) => (a.rentWan || 999999) - (b.rentWan || 999999));
+        else if (unitSort === 'high') list.sort((a, b) => (b.rentWan || 0) - (a.rentWan || 0));
+        return list;
+      }
+
+      function renderMultiUnitBar(sortedUnits, tr) {
+        if (!sortedUnits || sortedUnits.length < 2) return '';
+        return `
+          <section class="multi-unit-bar" aria-label="Multi-unit comparison">
+            <div class="mub-head">
+              <h2>${tr.mubTitle(sortedUnits.length)}</h2>
+              <div class="filter-pills" style="margin:0;">
+                <button type="button" class="tab-pill js-sort-btn ${unitSort === 'default' ? 'active' : ''}" data-sort="default">${tr.sortDefault}</button>
+                <button type="button" class="tab-pill js-sort-btn ${unitSort === 'low' ? 'active' : ''}" data-sort="low">${tr.sortLow}</button>
+                <button type="button" class="tab-pill js-sort-btn ${unitSort === 'high' ? 'active' : ''}" data-sort="high">${tr.sortHigh}</button>
+              </div>
+            </div>
+            <div class="mub-grid">
+              ${sortedUnits.map((u) => {
+                const thumb = (u.photos && u.photos[0] && u.photos[0].src) || '';
+                const rentStr = u.rentWan ? fmtRentWan(u.rentWan) : L(u.rentText);
+                const flrStr = ((tr.floorLabels && tr.floorLabels[u.floorTier]) || '').split('（')[0].split('(')[0].trim();
+                const hl0 = (u.highlights && (u.highlights[lang] || u.highlights.tw) && (u.highlights[lang] || u.highlights.tw)[1]) || '';
+                return `
+                  <button type="button" class="mub-card js-jump-unit" data-jump="${u.id}">
+                    <img src="${thumb}" alt="${u.id}" loading="lazy">
+                    <div class="mub-info">
+                      <div class="mub-top">
+                        <span class="mub-code">${u.id}</span>
+                        <span class="mub-floor">${flrStr}${hl0 ? ' · ' + hl0 : ''}</span>
+                      </div>
+                      <div class="mub-spec">${L(u.roomType).split('（')[0].split('(')[0].trim()} · ${L(u.areaSqm)}</div>
+                      <div class="mub-rent">${rentStr} <small>· ${L(u.mgmtFeeIncluded).split('（')[0].split('(')[0].trim()}</small></div>
+                      <div style="font-size:0.74rem;color:var(--gold-300);margin-top:2px;">${tr.mubJump}</div>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </section>
+        `;
+      }
 
       function renderAll() {
         const tr = I18N[lang];
@@ -843,7 +995,7 @@
 
         // Back links
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=42`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&v=43`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');
@@ -889,8 +1041,25 @@
 
         const container = document.getElementById('rentals-container');
         if (units.length > 0) {
-          container.innerHTML = units.map((u) => renderUnitCard(u, shortName, grabUrl, tr)).join('');
-          units.forEach((u) => bindUnitEvents(u, shortName, tr));
+          const sortedUnits = getSortedUnits(units);
+          container.innerHTML = renderMultiUnitBar(sortedUnits, tr) + sortedUnits.map((u) => renderUnitCard(u, shortName, grabUrl, tr)).join('');
+          container.querySelectorAll('.js-sort-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              unitSort = btn.dataset.sort;
+              renderAll();
+            });
+          });
+          container.querySelectorAll('.js-jump-unit').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const targetCard = document.getElementById(`unit-${btn.dataset.jump}`);
+              if (targetCard) {
+                container.querySelectorAll('.unit-card').forEach((c) => c.classList.remove('is-shared-focus'));
+                targetCard.classList.add('is-shared-focus');
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            });
+          });
+          sortedUnits.forEach((u) => bindUnitEvents(u, shortName, tr));
         } else {
           container.innerHTML = renderMatcherCard(shortName, tr);
           bindMatcherEvents(shortName, tr);
