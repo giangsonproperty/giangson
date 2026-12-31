@@ -1397,7 +1397,7 @@
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=52`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=53`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -2138,8 +2138,8 @@
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=52${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=52${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=53${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=53${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -2199,7 +2199,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=52`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=53`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
