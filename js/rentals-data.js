@@ -17,7 +17,7 @@
 
 window.GS_RENTALS = {
   /** 全部已交屋成屋建案（共 50 案，自動開啟建案頁「社區租屋」入口） */
-  readyProjectIds: ['hcmc', 'grand-marina-saigon', 'vcp-the-central', 'vcp-the-park', 'vcp-the-landmark', 'vcp-landmark-81', 'vgp-the-rainbow', 'vgp-the-origami', 'vgp-beverly-solari', 'vgp-the-beverly', 'vgp-glory-heights', 'vgp-masteri-centre-point', 'vgp-lumiere-boulevard', 'vgp-the-opus-one', 'empire-linden', 'empire-cove', 'lotte-eco-smart-city', 'metropole-crest', 'metropole-opera', 'metropole-opusk', 'thu-thiem-zeit-river', 'new-city-thu-thiem', 'the-sun-avenue', 'estella-heights', 'the-estella', 'feliz-en-vista', 'vista-verde', 'define', 'sunwah-pearl', 'vinhomes-golden-river', 'the-marq', 'thao-dien-pearl', 'masteri-thao-dien', 'masteri-an-phu', 'gateway-thao-dien', 'the-vista-an-phu', 'q7-saigon-riverside', 'an-gia-riverside', 'an-gia-sky89', 'an-gia-river-panorama', 'midtown-grande', 'midtown-symphony', 'midtown-signature', 'midtown-peak', 'riviera-point', 'the-infiniti', 'sunshine-sky-city', 'eco-green-saigon', 'diamond-island', 'imperia-sensa-park'],
+  readyProjectIds: ['lumiere-riverside', 'grand-marina-saigon', 'vcp-the-central', 'vcp-the-park', 'vcp-the-landmark', 'vcp-landmark-81', 'vgp-the-rainbow', 'vgp-the-origami', 'vgp-beverly-solari', 'vgp-the-beverly', 'vgp-glory-heights', 'vgp-masteri-centre-point', 'vgp-lumiere-boulevard', 'vgp-the-opus-one', 'empire-linden', 'empire-cove', 'lotte-eco-smart-city', 'metropole-crest', 'metropole-opera', 'metropole-opusk', 'thu-thiem-zeit-river', 'new-city-thu-thiem', 'the-sun-avenue', 'estella-heights', 'the-estella', 'feliz-en-vista', 'vista-verde', 'define', 'sunwah-pearl', 'vinhomes-golden-river', 'the-marq', 'thao-dien-pearl', 'masteri-thao-dien', 'masteri-an-phu', 'gateway-thao-dien', 'the-vista-an-phu', 'q7-saigon-riverside', 'an-gia-riverside', 'an-gia-sky89', 'an-gia-river-panorama', 'midtown-grande', 'midtown-symphony', 'midtown-signature', 'midtown-peak', 'riviera-point', 'the-infiniti', 'sunshine-sky-city', 'eco-green-saigon', 'diamond-island', 'imperia-sensa-park'],
 
   /** 各社區共通物業與雜費備註（選填，未填者顯示通用標準說明） */
   communityMeta: {
@@ -47,6 +47,26 @@ window.GS_RENTALS = {
         cn: '约 1.1 – 1.21 万越盾 / ㎡ / 月（本社区另有「含管理费」与「不含管理费」房源可选）',
         en: 'Approx. 11,000 – 12,100 VND / m² / month (listings specify whether included)',
         vi: 'Khoảng 11.000 – 12.100 VNĐ / m² / tháng (tùy căn đã gồm hoặc chưa gồm)'
+      },
+      utilities: {
+        tw: '電費、水費與網路費按國營／電信帳單實付',
+        cn: '电费、水费与网络费按国营／电信账单实付',
+        en: 'Electricity, water & internet billed separately per official utility invoices',
+        vi: 'Điện, nước và internet thanh toán theo hóa đơn thực tế nhà cung cấp'
+      },
+      parkingNote: {
+        tw: '車位另租（依社區管委會收費規定）',
+        cn: '车位另租（依社区管委会收费规定）',
+        en: 'Parking rented separately (per building management fee schedule)',
+        vi: 'Thuê chỗ đỗ xe riêng (theo biểu phí Ban quản lý)'
+      }
+    },
+    'lumiere-riverside': {
+      mgmtFee: {
+        tw: '五星級飯店標準物業管理（本社區另有「含管理費」物件可選，實際依屋主租約為準）',
+        cn: '五星级酒店标准物业管理（本社区另有「含管理费」房源可选，实际依房东租约为准）',
+        en: '5-star hotel-standard property management (listings specify whether management fee is included)',
+        vi: 'Quản lý vận hành chuẩn khách sạn 5 sao (tùy căn đã bao gồm phí quản lý trong giá thuê)'
       },
       utilities: {
         tw: '電費、水費與網路費按國營／電信帳單實付',
@@ -696,6 +716,145 @@ window.GS_RENTALS = {
         { src: './assets/rentals/Q7Riverside-04/17-fountain.jpg', cat: 'facility', cap: { tw: '社區中央音樂水舞廣場', cn: '社区中央音乐水舞广场', en: 'Musical Water Fountain Plaza', vi: 'Quảng trường nhạc nước trung tâm' } },
         { src: './assets/rentals/Q7Riverside-04/18-lobby.jpg', cat: 'facility', cap: { tw: '社區原木大理石飯店式迎賓大廳', cn: '社区原木大理石酒店式迎宾大厅', en: 'Warm Wood & Marble Main Lobby', vi: 'Sảnh lễ tân sang trọng chuẩn khách sạn' } },
         { src: './assets/rentals/Q7Riverside-04/19-elevator-hall.jpg', cat: 'facility', cap: { tw: '挑高金屬飾條住戶電梯梯廳', cn: '挑高金属饰条住户电梯梯厅', en: 'High-Ceiling Residential Elevator Lobby', vi: 'Sảnh thang máy cư dân thoáng rộng' } }
+      ]
+    },
+    {
+      id: 'GS-LUM02',
+      projectId: 'lumiere-riverside',
+      status: 'available',
+      floorTier: 'mid',
+      kuulaUrl: 'https://kuula.co/share/collection/7c08F?logo=1&info=1&fs=1&vr=0&sd=1&thumbs=1',
+      moveIn: {
+        tw: '隨時可入住',
+        cn: '随时可入住',
+        en: 'Ready to Move In Now',
+        vi: 'Dọn vào ở ngay'
+      },
+      title: {
+        tw: 'LUMIÈRE Riverside 東塔中樓層・高定輕奢 2 房 2 衛（面地標 81 絕美城景＋衣帽間）',
+        cn: 'LUMIÈRE Riverside 东塔中楼层・高定轻奢 2 房 2 卫（面地标 81 绝美城景＋衣帽间）',
+        en: 'LUMIÈRE Riverside East Tower Mid-Floor · Designer 2BR/2BA (Landmark 81 Skyline View & Walk-in Closet)',
+        vi: 'LUMIÈRE Riverside Tháp East Tầng Trung · Căn 2PN 2WC Nội Thất Sang Trọng (View Landmark 81 & Phòng Thay Đồ)'
+      },
+      roomType: {
+        tw: '2 房 2 衛（East 東塔・主臥玻璃步入式衣帽間＋景觀陽台）',
+        cn: '2 房 2 卫（East 东塔・主卧玻璃步入式衣帽间＋景观阳台）',
+        en: '2BR / 2BA (East Tower · Master Glass Walk-in Closet + Scenic Balcony)',
+        vi: '2PN 2WC (Tháp East · Phòng thay đồ kính Walk-in Closet + Ban công ngắm cảnh)'
+      },
+      areaSqm: {
+        tw: '權狀 75.40 ㎡ ／ 室內淨面積 69.60 ㎡',
+        cn: '权状 75.40 ㎡ ／ 室内净面积 69.60 ㎡',
+        en: '75.40 m² GSA / 69.60 m² NSA',
+        vi: '75,40 m² tim tường / 69,60 m² thông thủy'
+      },
+      furniture: {
+        tw: '設計師高定輕奢精裝＋頂級家電齊全（Full nội thất）',
+        cn: '设计师高定轻奢精装＋顶级家电齐全（Full nội thất）',
+        en: 'Full Luxury Designer Furnished + Premium Appliances (Full nội thất)',
+        vi: 'Đầy đủ nội thất thiết kế sang trọng & điện máy cao cấp (Full nội thất)'
+      },
+      rentWan: 4400, // 44,000,000 VND / 月 = 4,400 萬越盾 / 月
+      rentText: {
+        tw: '4,400 萬越盾 / 月',
+        cn: '4,400 万越盾 / 月',
+        en: '44M VND / month',
+        vi: '44 Triệu VNĐ / tháng'
+      },
+      mgmtFeeIncluded: {
+        tw: '含管理費（水電網另計）',
+        cn: '含管理费（水电网另计）',
+        en: 'Incl. management fee (utilities excl.)',
+        vi: 'Đã bao gồm phí quản lý (chưa gồm điện nước net)'
+      },
+      mgmtFeeDetail: {
+        tw: '本戶租金已含管理費（社區五星級飯店標準物業管理；不包括水電網路，按國營／電信帳單實付）',
+        cn: '本户租金已含管理费（社区五星级酒店标准物业管理；不包括水电网络，按国营／电信账单实付）',
+        en: 'Monthly rent includes building management fee (5-star hotel-grade management; electricity, water & internet billed per official utility receipts)',
+        vi: 'Giá thuê đã bao gồm phí quản lý (tiêu chuẩn khách sạn 5 sao; chưa gồm điện, nước, internet thanh toán theo hóa đơn thực tế nhà cung cấp)'
+      },
+      depositAndTerm: {
+        tw: '押金 2 個月（押二付一）・最短租期 1 年',
+        cn: '押金 2 个月（押二付一）・最短租期 1 年',
+        en: '2 Months Security Deposit (Pay 1, Deposit 2) · Min. 1-Year Lease',
+        vi: 'Đặt cọc 2 tháng (Cọc 2 thanh toán 1) · Hợp đồng tối thiểu 1 năm'
+      },
+      petPolicy: {
+        tw: '禁止飼養寵物',
+        cn: '禁止饲养宠物',
+        en: 'No Pets Allowed',
+        vi: 'Không nuôi thú cưng'
+      },
+      parking: {
+        tw: '車位另租（依社區管委會收費規定）',
+        cn: '车位另租（依社区管委会收费规定）',
+        en: 'Parking rented separately (per building management fee schedule)',
+        vi: 'Thuê chỗ đỗ xe riêng (theo biểu phí Ban quản lý)'
+      },
+      tempResidence: {
+        tw: '可協助外國住戶辦理合法暫住證登記（Tạm trú）',
+        cn: '可协助外国住户办理合法暂住证登记（Tạm trú）',
+        en: 'Temporary Residence Registration (Tạm trú) support for expats',
+        vi: 'Hỗ trợ đăng ký Tạm trú hợp pháp cho người nước ngoài'
+      },
+      vatInvoice: {
+        tw: '可開立公司報帳紅發票（VAT）',
+        cn: '可开立公司报账红发票（VAT）',
+        en: 'Corporate Red VAT Invoice Available',
+        vi: 'Có thể xuất hóa đơn đỏ công ty (VAT)'
+      },
+      highlights: {
+        tw: ['含管理費', '面地標 81 絕美城景', '可開公司紅發票', '🌐 720° 全景看房'],
+        cn: ['含管理费', '面地标 81 绝美城景', '可开公司红发票', '🌐 720° 全景看房'],
+        en: ['Incl. Mgmt Fee', 'Landmark 81 Skyline View', 'VAT Invoice Ready', '🌐 720° VR Tour'],
+        vi: ['Đã gồm phí QL', 'View Landmark 81 tuyệt đẹp', 'Xuất hóa đơn VAT', '🌐 Toàn cảnh 720°']
+      },
+      appliances: {
+        tw: '全屋空調、溫潤人字拼木地板、客廳 Samsung 三星 55 吋電視、主臥 Samsung 三星 50 吋壁掛電視、Samsung 三星 4 門冰箱、Electrolux 伊萊克斯洗衣機、Electrolux 伊萊克斯獨立烘乾機、嵌入式烤箱、電磁爐、抽油煙機、主客雙衛浴智能免治馬桶、熱水器、主臥玻璃步入式衣帽間（Walk-in Closet）、大理石餐桌椅組、雙層窗簾、工作陽台晾衣架...等',
+        cn: '全屋空调、温润人字拼木地板、客厅 Samsung 三星 55 寸电视、主卧 Samsung 三星 50 寸壁挂电视、Samsung 三星 4 门冰箱、Electrolux 伊莱克斯洗衣机、Electrolux 伊莱克斯独立烘干机、嵌入式烤箱、电磁炉、抽油烟机、主客双卫浴智能免治马桶、热水器、主卧玻璃步入式衣帽间（Walk-in Closet）、大理石餐桌椅组、双层窗帘、生活阳台晾衣架...等',
+        en: 'Full air-conditioning, herringbone wood parquet flooring, living room Samsung 55" TV, master bedroom wall-mounted Samsung 50" TV, Samsung 4-door refrigerator, Electrolux washing machine, Electrolux separate tumble dryer, built-in oven, induction hob, range hood, smart bidet toilets in both bathrooms, water heater, master glass walk-in closet, marble dining table set, double-layer curtains & laundry drying rack',
+        vi: 'Máy lạnh toàn căn, sàn gỗ xương cá sang trọng, TV Samsung 55 inch phòng khách, TV Samsung 50 inch phòng ngủ Master, tủ lạnh Samsung 4 cánh, máy giặt Electrolux, máy sấy riêng Electrolux, lò nướng âm tủ, bếp từ, máy hút mùi, bồn cầu nắp rửa thông minh ở cả 2 WC, máy nước nóng, phòng thay đồ kính Walk-in Closet, bộ bàn ăn mặt đá, rèm cửa 2 lớp & giàn phơi đồ'
+      },
+      advisorNote: {
+        tw: '江山實看點評：安富草田捷運站旁指標垂直綠建築豪宅 LUMIÈRE Riverside（East 東塔）稀釋高定輕奢 2 房 2 衛！陽台面城市景觀與地標 Landmark 81 大樓風景絕美；室內鋪設質感人字拼木地板與黑玻精品展示櫃，配備雙三星大電視（客廳 55 吋＋主臥 50 吋）、三星 4 門大冰箱、Electrolux 洗衣機＋獨立烘乾機、嵌入式烤箱與雙衛浴智能免治馬桶，主臥更擁有獨立玻璃步入式衣帽間。月租 4,400 萬已含管理費並可開立公司報帳紅發票（VAT），社區提供五星級飯店標準無邊際泳池、景觀健身房、網球場與商務會議室，並支援 720° 線上實景看房，外派高管拎包即可入住！',
+        cn: '江山实看点评：安富草田地铁站旁指标垂直绿建筑豪宅 LUMIÈRE Riverside（East 东塔）稀释高定轻奢 2 房 2 卫！阳台面城市景观与地标 Landmark 81 大楼风景绝美；室内铺设质感人字拼木地板与黑玻精品展示柜，配备双三星大电视（客厅 55 寸＋主卧 50 寸）、三星 4 门大冰箱、Electrolux 洗衣机＋独立烘干机、嵌入式烤箱与双卫浴智能免治马桶，主卧更拥有独立玻璃步入式衣帽间。月租 4,400 万已含管理费并可开立公司报账红发票（VAT），社区提供五星级酒店标准无边际泳池、景观健身房、网球场与商务会议室，并支持 720° 在线实景看房，外派高管拎包即可入住！',
+        en: 'Advisor Note: Rare designer-appointed 2BR/2BA in LUMIÈRE Riverside East Tower right beside An Phu Metro Station! Enjoy a stunning city skyline and Landmark 81 view from the balcony, herringbone wood floors, custom smoked-glass display cabinets & walk-in closet, dual Samsung TVs (55" + 50"), Samsung 4-door fridge, separate Electrolux washer & dryer, built-in oven, and smart bidet toilets in both baths. Monthly rent of 44M VND includes management fee with corporate red VAT invoice available, backed by 5-star hotel-standard resort facilities and an interactive 720° VR tour!',
+        vi: 'Đánh giá từ Giang Sơn: Căn hộ 2PN 2WC nội thất thiết kế sang trọng tại tháp East dự án LUMIÈRE Riverside ngay cạnh ga Metro An Phú! Ban công sở hữu tầm nhìn thành phố và tòa tháp Landmark 81 tuyệt đẹp; bên trong lát sàn gỗ xương cá ấm cúng, tủ trưng bày kính đen & phòng thay đồ Walk-in Closet riêng ở phòng Master, trang bị sẵn 2 TV Samsung (55" & 50"), tủ lạnh Samsung 4 cánh, máy giặt & máy sấy Electrolux riêng biệt, lò nướng âm tủ cùng bồn cầu thông minh cho cả 2 phòng tắm. Giá thuê 44 triệu/tháng đã bao gồm phí quản lý, xuất được hóa đơn đỏ (VAT) công ty và hưởng trọn tiện ích chuẩn khách sạn 5 sao!'
+      },
+      photos: [
+        { src: './assets/rentals/LumiereRiverside-02/01-living-1.jpg', cat: 'living', cap: { tw: '客廳實景一：格柵電視主牆、溫潤人字拼木地板與落地景觀陽台', cn: '客厅实景一：格栅电视主墙、温润人字拼木地板与落地景观阳台', en: 'Living Room 1: Fluted Feature Wall, Herringbone Wood Floor & Scenic Balcony', vi: 'Phòng khách 1: Vách TV lam gỗ, sàn gỗ xương cá & ban công cửa kính lớn' } },
+        { src: './assets/rentals/LumiereRiverside-02/02-living-2.jpg', cat: 'living', cap: { tw: '客廳實景二：配備 Samsung 三星 55 吋電視與黑玻精品展示櫃', cn: '客厅实景二：配备 Samsung 三星 55 寸电视与黑玻精品展示柜', en: 'Living Room 2: Equipped with Samsung 55" TV & Smoked-Glass Display Cabinet', vi: 'Phòng khách 2: Trang bị TV Samsung 55 inch & hệ tủ kính trưng bày sang trọng' } },
+        { src: './assets/rentals/LumiereRiverside-02/03-living-3.jpg', cat: 'living', cap: { tw: '客廳望向餐廳與入戶玄關寬敞通透動線', cn: '客厅望向餐厅与入户玄关宽敞通透动线', en: 'Open-Plan View from Living Lounge Toward Dining Area & Entry Foyer', vi: 'Góc nhìn thoáng rộng từ sofa phòng khách về bàn ăn và sảnh vào' } },
+        { src: './assets/rentals/LumiereRiverside-02/04-living-dining.jpg', cat: 'living', cap: { tw: '客餐廳一體開闊格局（人字拼木地板與石紋地磚分區設計）', cn: '客餐厅一体开阔户型（人字拼木地板与石纹地砖分区设计）', en: 'Spacious Living & Dining Layout with Herringbone Wood & Stone Tile Transition', vi: 'Không gian phòng khách nối liền bàn ăn rộng rãi, sang trọng' } },
+        { src: './assets/rentals/LumiereRiverside-02/05-dining-kitchen.jpg', cat: 'living', cap: { tw: '黑石紋四人餐桌椅組、灰鏡造型牆與開放式廚房', cn: '黑石纹四人餐桌椅组、灰镜造型墙与开放式厨房', en: 'Black Marble 4-Seater Dining Table, Tinted Mirror Wall & Open Kitchen', vi: 'Bộ bàn ăn mặt đá đen 4 ghế, tường kính trang trí và khu bếp mở' } },
+        { src: './assets/rentals/LumiereRiverside-02/06-dining-foyer-1.jpg', cat: 'living', cap: { tw: '餐廳線型吊燈與智慧電子鎖大門玄關', cn: '餐厅线型吊灯与智慧电子锁大门玄关', en: 'Dining Linear Pendant Light & Smart-Lock Main Entrance', vi: 'Khu vực bàn ăn cùng cửa chính trang bị khóa điện tử thông minh' } },
+        { src: './assets/rentals/LumiereRiverside-02/07-dining-foyer-2.jpg', cat: 'living', cap: { tw: '餐廳與客製化收納櫃體細節實拍', cn: '餐厅与定制化收纳柜体细节实拍', en: 'Custom Built-in Cabinetry & Dining Space Detail', vi: 'Chi tiết hệ tủ âm tường thiết kế đồng bộ quanh khu bàn ăn' } },
+        { src: './assets/rentals/LumiereRiverside-02/08-foyer-fridge.jpg', cat: 'living', cap: { tw: '入戶玄關鞋櫃、Samsung 三星 4 門大冰箱與通往洗烘工作陽台動線', cn: '入户玄关鞋柜、Samsung 三星 4 门大冰箱与通往洗烘生活阳台动线', en: 'Entry Shoe Cabinet, Samsung 4-Door Fridge & Corridor to Laundry Loggia', vi: 'Tủ giày cửa vào, tủ lạnh Samsung 4 cánh lớn & lối ra sân phơi máy giặt sấy' } },
+        { src: './assets/rentals/LumiereRiverside-02/09-kitchen.jpg', cat: 'living', cap: { tw: '一字型石紋檯面廚房（附電磁爐、抽油煙機、雙水槽與嵌入式烤箱）', cn: '一字型石纹台面厨房（附电磁炉、抽油烟机、双水槽与嵌入式烤箱）', en: 'Stone-Countertop Kitchen with Induction Hob, Range Hood, Double Sink & Built-in Oven', vi: 'Bếp mặt đá cao cấp kèm bếp từ, máy hút mùi, chậu rửa đôi & lò nướng âm tủ' } },
+        { src: './assets/rentals/LumiereRiverside-02/10-master-1.jpg', cat: 'master', cap: { tw: '主臥室實景一：大面景觀採光窗、雙人床組與梳妝書桌', cn: '主卧室实景一：大面景观采光窗、双人床组与梳妆书桌', en: 'Master Bedroom 1: Large City-View Window, Double Bed & Vanity/Study Desk', vi: 'Phòng ngủ Master 1: Cửa sổ lớn đón sáng, giường đôi êm ái & bàn trang điểm' } },
+        { src: './assets/rentals/LumiereRiverside-02/11-master-tv.jpg', cat: 'master', cap: { tw: '主臥室實景二：整牆系統收納櫃與 Samsung 三星 50 吋壁掛電視', cn: '主卧室实景二：整墙系统收纳柜与 Samsung 三星 50 寸壁挂电视', en: 'Master Bedroom 2: Full-Wall Storage & Wall-Mounted Samsung 50" TV', vi: 'Phòng ngủ Master 2: Hệ tủ kệ đầu giường và TV Samsung 50 inch treo tường' } },
+        { src: './assets/rentals/LumiereRiverside-02/12-master-closet-1.jpg', cat: 'master', cap: { tw: '主臥獨立黑玻步入式衣帽間（Walk-in Closet）望向臥室區', cn: '主卧独立黑玻步入式衣帽间（Walk-in Closet）望向卧室区', en: 'Master Suite Smoked-Glass Walk-in Closet Looking Toward Sleeping Area', vi: 'Khu vực tủ quần áo kính Walk-in Closet sang trọng trong phòng Master' } },
+        { src: './assets/rentals/LumiereRiverside-02/13-master-closet-2.jpg', cat: 'master', cap: { tw: '主臥雙排玻璃步入式衣帽間連接主臥獨立衛浴', cn: '主卧双排玻璃步入式衣帽间连接主卧独立卫浴', en: 'Dual-Side Glass Walk-in Closet Leading to Master En-suite Bathroom', vi: 'Hệ tủ áo kính hai bên dẫn vào phòng tắm riêng Master' } },
+        { src: './assets/rentals/LumiereRiverside-02/14-master-bath.jpg', cat: 'bath', cap: { tw: '主臥獨立衛浴（深色石紋磚、乾濕分離淋浴間與智能免治馬桶）', cn: '主卧独立卫浴（深色石纹砖、干湿分离淋浴间与智能免治马桶）', en: 'Master En-suite Bathroom with Dark Stone Tiles, Glass Shower & Smart Bidet Toilet', vi: 'Phòng tắm riêng Master ốp đá tối màu, vách kính tắm đứng & bồn cầu thông minh' } },
+        { src: './assets/rentals/LumiereRiverside-02/15-bedroom2-1.jpg', cat: 'bed', cap: { tw: '次臥室實景一：雙人床組、床邊梳妝書桌與大面採光落地窗', cn: '次卧室实景一：双人床组、床边梳妆书桌与大面采光落地窗', en: 'Bedroom 2 View 1: Double Bed, Bedside Desk & Floor-to-Ceiling Window', vi: 'Phòng ngủ 2 góc 1: Giường đôi, bàn làm việc/trang điểm & cửa kính lớn thoáng sáng' } },
+        { src: './assets/rentals/LumiereRiverside-02/16-bedroom2-2.jpg', cat: 'bed', cap: { tw: '次臥室實景二：溫暖燈帶床頭背牆與高空城市景觀窗', cn: '次卧室实景二：温暖灯带床头背墙与高空城市景观窗', en: 'Bedroom 2 View 2: Warm Backlit Headboard & Open City View Window', vi: 'Phòng ngủ 2 góc 2: Vách đầu giường đèn hắt ấm cúng & tầm nhìn thành phố' } },
+        { src: './assets/rentals/LumiereRiverside-02/17-common-bath.jpg', cat: 'bath', cap: { tw: '客用衛浴（乾濕分離玻璃淋浴間、鏡櫃收納與智能免治馬桶）', cn: '客用卫浴（干湿分离玻璃淋浴间、镜柜收纳与智能免治马桶）', en: 'Second Bathroom with Glass Shower Enclosure, Mirror Cabinet & Smart Bidet Toilet', vi: 'Phòng tắm thứ 2 trang bị vách kính tắm đứng, tủ gương & nắp bồn cầu thông minh' } },
+        { src: './assets/rentals/LumiereRiverside-02/18-floorplan.jpg', cat: 'plan', cap: { tw: 'East 東塔 2 房 2 衛平面配置圖（權狀 75.40 ㎡ ／ 室內淨面積 69.60 ㎡）', cn: 'East 东塔 2 房 2 卫平面户型图（权状 75.40 ㎡ ／ 室内净面积 69.60 ㎡）', en: 'East Tower 2BR / 2BA Floor Plan (75.40 m² GSA / 69.60 m² NSA)', vi: 'Mặt bằng căn 2PN 2WC Tháp East (75,40 m² tim tường / 69,60 m² thông thủy)' } },
+        { src: './assets/rentals/LumiereRiverside-02/19-exterior-night.jpg', cat: 'facility', cap: { tw: 'LUMIÈRE Riverside 璀璨雙塔建築外觀與捷運 1 號線夜景', cn: 'LUMIÈRE Riverside 璀璨双塔建筑外观与地铁 1 号线夜景', en: 'LUMIÈRE Riverside Illuminated Twin Towers & Metro Line 1 Night View', vi: 'Phối cảnh đêm lung linh của tháp đôi LUMIÈRE Riverside ngay tuyến Metro số 1' } },
+        { src: './assets/rentals/LumiereRiverside-02/20-exterior-day.jpg', cat: 'facility', cap: { tw: 'LUMIÈRE Riverside 垂直森林建築全景（遠眺地標 Landmark 81 與西貢河灣）', cn: 'LUMIÈRE Riverside 垂直森林建筑全景（远眺地标 Landmark 81 与西贡河湾）', en: 'LUMIÈRE Riverside Leafscape Architecture Overlooking Landmark 81 & Saigon River', vi: 'Toàn cảnh kiến trúc vườn treo LUMIÈRE Riverside hướng Landmark 81 & sông Sài Gòn' } },
+        { src: './assets/rentals/LumiereRiverside-02/21-exterior-podium.jpg', cat: 'facility', cap: { tw: '社區精品商業裙樓與五星級迎賓車道廣場', cn: '社区精品商业裙楼与五星级迎宾车道广场', en: 'Luxury Commercial Podium & 5-Star Drop-Off Entrance Plaza', vi: 'Khối đế thương mại cao cấp và quảng trường đón khách chuẩn 5 sao' } },
+        { src: './assets/rentals/LumiereRiverside-02/22-pool-1.jpg', cat: 'facility', cap: { tw: '社區五星級度假風無邊際景觀泳池實拍一', cn: '社区五星级度假风无边际景观泳池实拍一', en: '5-Star Resort-Style Infinity Swimming Pool View 1', vi: 'Hồ bơi tràn bờ phong cách resort 5 sao nội khu (góc 1)' } },
+        { src: './assets/rentals/LumiereRiverside-02/23-pool-2.jpg', cat: 'facility', cap: { tw: '社區五星級無邊際泳池與池畔發呆亭實拍二', cn: '社区五星级无边际泳池与池畔休闲亭实拍二', en: 'Infinity Pool Deck & Poolside Cabana Loungers View 2', vi: 'Hồ bơi tràn bờ và chòi nghỉ thư giãn dưới tán cây xanh (góc 2)' } },
+        { src: './assets/rentals/LumiereRiverside-02/24-gym-1.jpg', cat: 'facility', cap: { tw: '五星級全景落地窗健身房（配備頂級 Matrix 專業重訓與有氧器材）', cn: '五星级全景落地窗健身房（配备顶级 Matrix 专业重训与有氧器材）', en: 'Panoramic Fitness Center Equipped with Matrix Cardio & Strength Machines', vi: 'Phòng Gym kính tràn tầm nhìn hồ bơi với dàn máy Matrix cao cấp (góc 1)' } },
+        { src: './assets/rentals/LumiereRiverside-02/25-gym-2.jpg', cat: 'facility', cap: { tw: '俯瞰泳池綠意之寬敞住戶專屬健身中心', cn: '俯瞰泳池绿意之宽敞住户专属健身中心', en: 'Residents-Only Gym Overlooking Lush Poolside Gardens', vi: 'Không gian tập luyện rộng thoáng nhìn thẳng ra hồ bơi xanh mát (góc 2)' } },
+        { src: './assets/rentals/LumiereRiverside-02/26-tennis.jpg', cat: 'facility', cap: { tw: '社區戶外標準網球場（住戶可免費預約使用）', cn: '社区户外标准网球场（住户可免费预约使用）', en: 'Outdoor Standard Tennis Court for Residents', vi: 'Sân tennis ngoài trời dành riêng cho cư dân đặt lịch sử dụng' } },
+        { src: './assets/rentals/LumiereRiverside-02/27-lobby.jpg', cat: 'facility', cap: { tw: '五星級飯店規格挑高大理石住戶交誼迎賓大廳', cn: '五星级酒店规格挑高大理石住户交谊迎宾大厅', en: '5-Star Hotel-Grade Marble Reception & Residents Lounge Lobby', vi: 'Sảnh đón khách ốp đá cẩm thạch sang trọng chuẩn khách sạn 5 sao' } },
+        { src: './assets/rentals/LumiereRiverside-02/28-concierge.jpg', cat: 'facility', cap: { tw: '專業禮賓接待櫃檯與全天候五星級物業安管服務', cn: '专业礼宾接待柜台与全天候五星级物业安管服务', en: '24/7 Five-Star Concierge Desk & Property Security Service', vi: 'Quầy lễ tân Concierge chuyên nghiệp phục vụ cư dân 24/7' } },
+        { src: './assets/rentals/LumiereRiverside-02/29-elevator-hall.jpg', cat: 'facility', cap: { tw: '挑高石材金屬飾面住戶專屬電梯梯廳', cn: '挑高石材金属饰面住户专属电梯梯厅', en: 'High-Ceiling Stone & Bronze Residential Elevator Hall', vi: 'Sảnh thang máy cư dân trần cao ốp đá tinh tế' } },
+        { src: './assets/rentals/LumiereRiverside-02/30-coworking-1.jpg', cat: 'facility', cap: { tw: '住戶專屬商務閱覽室與共享辦公空間（Co-working Lounge）一', cn: '住户专属商务阅览室与共享办公空间（Co-working Lounge）一', en: 'Residents Business Lounge & Co-Working Space View 1', vi: 'Phòng làm việc chung Business & Co-working Lounge yên tĩnh (góc 1)' } },
+        { src: './assets/rentals/LumiereRiverside-02/31-coworking-2.jpg', cat: 'facility', cap: { tw: '半包廂式共享辦公卡座與遠距工作空間二', cn: '半包厢式共享办公卡座与远程工作空间二', en: 'Semi-Private Co-Working Booths & Study Lounge View 2', vi: 'Khu ghế sofa làm việc riêng tư cho chuyên gia & cư dân (góc 2)' } },
+        { src: './assets/rentals/LumiereRiverside-02/32-meeting-1.jpg', cat: 'facility', cap: { tw: '社區 VIP 住戶專屬商務會議室一（可預約開會接待）', cn: '社区 VIP 住户专属商务会议室一（可预约开会接待）', en: 'Private VIP Meeting Room 1 (Reservable for Residents)', vi: 'Phòng họp VIP riêng tư trang bị màn hình trình chiếu cho cư dân (góc 1)' } },
+        { src: './assets/rentals/LumiereRiverside-02/33-meeting-2.jpg', cat: 'facility', cap: { tw: '社區 VIP 多人大型會議廳二（附投影電視與景觀落地窗）', cn: '社区 VIP 多人大型会议厅二（附投影电视与景观落地窗）', en: 'Large Boardroom-Style VIP Meeting Room 2 with Presentation Display', vi: 'Phòng họp lớn chuẩn doanh nghiệp dành cho cư dân LUMIÈRE Riverside (góc 2)' } }
       ]
     }
   ],

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=51">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=52">
   <script>
     (function () {
       try {
@@ -376,7 +376,147 @@
       background: #050814;
       aspect-ratio: 16 / 10;
     }
-    .ug-stage iframe.yt-embed {
+    .ug-stage iframe.yt-embed,
+    .ug-stage iframe.vr-embed {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .ug-cat-btn.is-vr-tab {
+      border-color: rgba(56, 189, 248, 0.65);
+      background: rgba(14, 165, 233, 0.16);
+      color: #7dd3fc;
+    }
+    .ug-cat-btn.is-vr-tab.active {
+      background: linear-gradient(135deg, #0ea5e9, #0284c7);
+      border-color: #bae6fd;
+      color: #fff;
+    }
+    .ug-stage.is-vr-mode {
+      cursor: default;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #050814;
+      aspect-ratio: 16 / 10;
+    }
+    .vr-showcase-card {
+      background: linear-gradient(180deg, rgba(11, 19, 38, 0.96), rgba(7, 12, 24, 0.98));
+      border: 1px solid rgba(223, 197, 123, 0.48);
+      border-radius: 16px;
+      overflow: hidden;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.36);
+    }
+    .vr-showcase-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 13px 18px;
+      background: rgba(223, 197, 123, 0.09);
+      border-bottom: 1px solid rgba(223, 197, 123, 0.25);
+    }
+    .vr-showcase-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .vr-showcase-title strong {
+      color: var(--gold-200);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+    .vr-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.6);
+      color: #7dd3fc;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+    .vr-poster {
+      position: relative;
+      min-height: 360px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      text-align: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .vr-poster-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.42) saturate(1.1);
+      transform: scale(1.03);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .vr-poster:hover .vr-poster-bg {
+      transform: scale(1.06);
+      filter: brightness(0.5) saturate(1.15);
+    }
+    .vr-poster-overlay {
+      position: relative;
+      z-index: 2;
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .vr-poster-overlay h3 {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      color: #fff;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.65);
+    }
+    .vr-poster-overlay p {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.75);
+    }
+    .btn-vr-launch {
+      margin-top: 4px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid #f8e5ac;
+      background: linear-gradient(135deg, #f3dea0, #c89d42);
+      color: #10172b;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 24px rgba(223, 197, 123, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-vr-launch:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 32px rgba(223, 197, 123, 0.7);
+    }
+    .vr-iframe-wrap {
+      width: 100%;
+      height: 600px;
+      background: #040812;
+    }
+    .vr-iframe-wrap iframe {
       width: 100%;
       height: 100%;
       border: 0;
@@ -588,8 +728,12 @@
       .brand-text small { display: none; }
       #btn-back-map { display: none; }
       #btn-back-proj { padding: 5px 9px; font-size: 0.74rem; white-space: nowrap; }
+      .vr-poster { min-height: 270px; padding: 20px 14px; }
+      .vr-poster-overlay h3 { font-size: 1.16rem; }
+      .vr-iframe-wrap { height: 460px; }
     }
     @media (max-width: 560px) {
+      #btn-hdr-line { display: none; }
       .wrap { padding-inline: 10px; }
       .unit-specs { grid-template-columns: minmax(0, 1fr); }
       .unit-details-specs { grid-template-columns: minmax(0, 1fr); }
@@ -615,7 +759,7 @@
   <meta property="og:image" content="https://giangsonproperty.github.io/giangson/assets/icons/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://giangsonproperty.github.io/giangson/#organization","name":"越南江山不動產 Giang Son Property","alternateName":"GIANG SON PROPERTY INVESTMENT CO., LTD","url":"https://giangsonproperty.github.io/giangson/","logo":"https://giangsonproperty.github.io/giangson/assets/icons/icon-512.png","image":"https://giangsonproperty.github.io/giangson/assets/icons/og-cover.jpg","telephone":"+84-359-409-139","address":{"@type":"PostalAddress","streetAddress":"Citilight Tower, 45 Vo Thi Sau, Da Kao Ward, District 1","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"sameAs":["https://lin.ee/85DWcn0"]},{"@type":"CollectionPage","name":"胡志明市精選社區出租房源｜越南江山不動產","description":"胡志明市頂級公寓實屋出租清單：實拍照片、管理費明細與一對一預約帶看。","url":"https://giangsonproperty.github.io/giangson/rentals.html"}]}</script>
-  <script src="./js/seo-sem.js?v=51"></script>
+  <script src="./js/seo-sem.js?v=52"></script>
   <!-- === GS-SEO-END === -->
 </head>
 <body>
@@ -692,8 +836,8 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=51"></script>
-  <script src="./js/rentals-data.js?v=51"></script>
+  <script src="./js/data.js?v=52"></script>
+  <script src="./js/rentals-data.js?v=52"></script>
   <script>
     (function () {
       'use strict';
@@ -723,12 +867,16 @@
           fxHint: () => `匯率基準：1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VND ｜ ${rates.TWD.toFixed(1)} TWD`,
           floorLabels: { high: '高樓層（採光視野佳）', mid: '中樓層', low: '低樓層' },
           statusLabels: { available: '🟢 隨時可入住', soon: '🟡 即將釋出可預約' },
-          cats: { all: '全部實拍', living: '客餐廳', master: '主臥', bed: '次臥', bath: '衛浴', plan: '平面圖', facility: '外觀公設', video: '🎬 實屋影片' },
+          cats: { all: '全部實拍', living: '客餐廳', master: '主臥', bed: '次臥', bath: '衛浴', plan: '平面圖', facility: '外觀公設', video: '🎬 實屋影片', vr: '🌐 720° 全景看房' },
           ytOpen: '↗ 前往 YouTube 看高清直式實拍影片', ytCaption: '實屋帶看短影片導覽（點擊下方即可看高清畫質）',
+          vrOpen: '↗ 全螢幕開啟 720° 全景', vrCaption: '🌐 720° 實景互動全景看房（可滑動旋轉視角／切換各房間）',
+          vrCardBadge: '🌐 720° VR 線上實景看房', vrCardTitle: '身歷其境・720° 沉浸式全景線上看房',
+          vrCardSub: '支援手指滑動／滑鼠拖曳 360° 旋轉視角，自由走訪客餐廳、主次臥、衣帽間與雙衛浴實況（點擊下方即刻載入，流暢不卡頓）',
+          vrStartBtn: '🌐 點擊啟動 720° 全景看房', vrCollapseBtn: '✕ 收合全景視窗',
           mubTitle: (n) => `🏘️ 本社區現有 ${n} 戶招租中｜點選任一物件查看完整實景`,
           sortDefault: '預設順序', sortLow: '💰 租金低 → 高', sortHigh: '💰 租金高 → 低',
           dirOpenBtn: '查看完整照片與條件 →', dirBackAll: (n) => `‹ 返回全部 ${n} 戶出租清單`,
-          dirPrev: '‹ 上一戶', dirNext: '下一戶 ›', dirFilterAll: '全部', dirFilterVideo: '🎬 有影片',
+          dirPrev: '‹ 上一戶', dirNext: '下一戶 ›', dirFilterAll: '全部', dirFilterVideo: '🎬 影音 / 720°',
           dirPhotoCnt: (n) => `📷 ${n} 張`,
           lblRentBox: '月租金與管理費', lblUnitCode: '物件編號', lblRoom: '規劃房型', lblArea: '室內面積',
           lblFloor: '所在樓層', lblFurn: '家具配備', lblMgmtNote: '管理費與水電細節',
@@ -764,12 +912,16 @@
           fxHint: () => `汇率基准：1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VND ｜ ${rates.TWD.toFixed(1)} TWD`,
           floorLabels: { high: '高楼层（采光视野佳）', mid: '中楼层', low: '低楼层' },
           statusLabels: { available: '🟢 随时可入住', soon: '🟡 即将释出可预约' },
-          cats: { all: '全部实拍', living: '客餐厅', master: '主卧', bed: '次卧', bath: '卫浴', plan: '平面图', facility: '外观公设', video: '🎬 实屋视频' },
+          cats: { all: '全部实拍', living: '客餐厅', master: '主卧', bed: '次卧', bath: '卫浴', plan: '平面图', facility: '外观公设', video: '🎬 实屋视频', vr: '🌐 720° 全景看房' },
           ytOpen: '↗ 前往 YouTube 看高清竖屏实拍视频', ytCaption: '实屋带看短视频导览（点击下方即可看高清画质）',
+          vrOpen: '↗ 全屏开启 720° 全景', vrCaption: '🌐 720° 实景互动全景看房（可滑动旋转视角／切换各房间）',
+          vrCardBadge: '🌐 720° VR 在线实景看房', vrCardTitle: '身临其境・720° 沉浸式全景在线看房',
+          vrCardSub: '支持手指滑动／鼠标拖拽 360° 旋转视角，自由走访客餐厅、主次卧、衣帽间与双卫浴实况（点击下方即刻加载，流畅不卡顿）',
+          vrStartBtn: '🌐 点击启动 720° 全景看房', vrCollapseBtn: '✕ 收起全景视窗',
           mubTitle: (n) => `🏘️ 本社区现有 ${n} 户招租中｜点选任一房源查看完整实景`,
           sortDefault: '默认顺序', sortLow: '💰 租金低 → 高', sortHigh: '💰 租金高 → 低',
           dirOpenBtn: '查看完整照片与条件 →', dirBackAll: (n) => `‹ 返回全部 ${n} 户出租清单`,
-          dirPrev: '‹ 上一户', dirNext: '下一户 ›', dirFilterAll: '全部', dirFilterVideo: '🎬 有视频',
+          dirPrev: '‹ 上一户', dirNext: '下一户 ›', dirFilterAll: '全部', dirFilterVideo: '🎬 视频 / 720°',
           dirPhotoCnt: (n) => `📷 ${n} 张`,
           lblRentBox: '月租金与管理费', lblUnitCode: '房源编号', lblRoom: '规划户型', lblArea: '室内面积',
           lblFloor: '所在楼层', lblFurn: '家具配备', lblMgmtNote: '管理费与水电细节',
@@ -805,12 +957,16 @@
           fxHint: () => `FX Ref: 1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VND | ${rates.TWD.toFixed(1)} TWD`,
           floorLabels: { high: 'High Floor (Open View)', mid: 'Mid Floor', low: 'Low Floor' },
           statusLabels: { available: '🟢 Ready to Move In', soon: '🟡 Releasing Soon' },
-          cats: { all: 'All Photos', living: 'Living & Dining', master: 'Master BR', bed: 'Bedrooms', bath: 'Bath', plan: 'Floor Plan', facility: 'Building', video: '🎬 Video Tour' },
+          cats: { all: 'All Photos', living: 'Living & Dining', master: 'Master BR', bed: 'Bedrooms', bath: 'Bath', plan: 'Floor Plan', facility: 'Building', video: '🎬 Video Tour', vr: '🌐 720° VR Tour' },
           ytOpen: '↗ Open HD Vertical Video on YouTube', ytCaption: 'Walkthrough video tour (or tap link below for HD YouTube app)',
+          vrOpen: '↗ Open Fullscreen 720° VR', vrCaption: '🌐 Interactive 720° Virtual Tour (Drag to rotate & switch rooms)',
+          vrCardBadge: '🌐 720° Interactive VR Tour', vrCardTitle: 'Immersive 720° Virtual Walkthrough',
+          vrCardSub: 'Rotate 360° freely across the living room, kitchen, walk-in closet, bedrooms & bathrooms — click below to launch on demand with zero page lag.',
+          vrStartBtn: '🌐 Launch 720° Virtual Tour', vrCollapseBtn: '✕ Close VR Viewer',
           mubTitle: (n) => `🏘️ ${n} Units Available · Select a Unit for Full Photos`,
           sortDefault: 'Default', sortLow: '💰 Low → High', sortHigh: '💰 High → Low',
           dirOpenBtn: 'View Full Photos & Terms →', dirBackAll: (n) => `‹ Back to All ${n} Units`,
-          dirPrev: '‹ Prev Unit', dirNext: 'Next Unit ›', dirFilterAll: 'All', dirFilterVideo: '🎬 Video',
+          dirPrev: '‹ Prev Unit', dirNext: 'Next Unit ›', dirFilterAll: 'All', dirFilterVideo: '🎬 Video / 720°',
           dirPhotoCnt: (n) => `📷 ${n}`,
           lblRentBox: 'Monthly Rent & Mgmt Fee', lblUnitCode: 'Unit Code', lblRoom: 'Layout / Rooms', lblArea: 'Floor Area',
           lblFloor: 'Floor Tier', lblFurn: 'Furnishing', lblMgmtNote: 'Mgmt Fee & Utilities',
@@ -846,12 +1002,16 @@
           fxHint: () => `Tỷ giá tham khảo: 1 USD ≈ ${Math.round(rates.VND).toLocaleString()} VNĐ | ${rates.TWD.toFixed(1)} TWD`,
           floorLabels: { high: 'Tầng cao (View thoáng đẹp)', mid: 'Tầng trung', low: 'Tầng thấp' },
           statusLabels: { available: '🟢 Dọn vào ở ngay', soon: '🟡 Sắp bàn giao / trả nhà' },
-          cats: { all: 'Tất cả ảnh', living: 'Phòng khách & Bếp', master: 'Phòng Master', bed: 'Phòng ngủ', bath: 'Phòng tắm', plan: 'Mặt bằng', facility: 'Tòa nhà & Tiện ích', video: '🎬 Video thực tế' },
+          cats: { all: 'Tất cả ảnh', living: 'Phòng khách & Bếp', master: 'Phòng Master', bed: 'Phòng ngủ', bath: 'Phòng tắm', plan: 'Mặt bằng', facility: 'Tòa nhà & Tiện ích', video: '🎬 Video thực tế', vr: '🌐 Toàn cảnh 720°' },
           ytOpen: '↗ Mở video thực tế HD trên YouTube', ytCaption: 'Video quay thực tế căn hộ (có thể bấm mở trực tiếp trên YouTube)',
+          vrOpen: '↗ Mở toàn màn hình 720° VR', vrCaption: '🌐 Xem nhà thực tế ảo 720° (Xoay góc nhìn & chuyển phòng trực tiếp)',
+          vrCardBadge: '🌐 Thực tế ảo 720° VR', vrCardTitle: 'Trải Nghiệm Xem Nhà Toàn Cảnh 720° Trực Tuyến',
+          vrCardSub: 'Xoay 360° mượt mà từng góc phòng khách, bếp, phòng thay đồ, phòng ngủ và phòng tắm thực tế — nhấn nút bên dưới để mở ngay không gây giật lag.',
+          vrStartBtn: '🌐 Bấm mở Toàn cảnh 720° VR', vrCollapseBtn: '✕ Thu gọn khung 720°',
           mubTitle: (n) => `🏘️ Đang có ${n} căn cho thuê · Chọn căn để xem chi tiết`,
           sortDefault: 'Mặc định', sortLow: '💰 Thấp → Cao', sortHigh: '💰 Cao → Thấp',
           dirOpenBtn: 'Xem full ảnh & chi tiết →', dirBackAll: (n) => `‹ Xem tất cả ${n} căn`,
-          dirPrev: '‹ Căn trước', dirNext: 'Căn tiếp ›', dirFilterAll: 'Tất cả', dirFilterVideo: '🎬 Có Video',
+          dirPrev: '‹ Căn trước', dirNext: 'Căn tiếp ›', dirFilterAll: 'Tất cả', dirFilterVideo: '🎬 Video / 720°',
           dirPhotoCnt: (n) => `📷 ${n} ảnh`,
           lblRentBox: 'Giá thuê/tháng & Phí quản lý', lblUnitCode: 'Mã căn hộ', lblRoom: 'Loại căn hộ', lblArea: 'Diện tích',
           lblFloor: 'Khoảng tầng', lblFurn: 'Nội thất', lblMgmtNote: 'Chi tiết phí QL & Điện nước',
@@ -939,8 +1099,9 @@
               `💡 Phí quản lý: ${mgmtStr}`,
               `🛋️ Nội thất: ${L(target.furniture)}`,
               `📝 Điều kiện: ${L(target.depositAndTerm)} · ${L(target.petPolicy)} · ${L(target.vatInvoice)}`,
+              ...(target.kuulaUrl ? ['🌐 Có hỗ trợ xem nhà thực tế ảo Toàn cảnh 720° VR trực tuyến'] : []),
               '',
-              `👇 Nhấn xem ${target.photos.length} ảnh thực tế & đặt lịch xem nhà:`
+              `👇 Nhấn xem ${target.photos.length} ảnh thực tế${target.kuulaUrl ? ' + Toàn cảnh 720°' : ''} & đặt lịch xem nhà:`
             ].join('\n');
           } else if (lang === 'en') {
             title = `[Giang Son Property] For Rent at ${shortName} (${target.id})`;
@@ -954,8 +1115,9 @@
               `💡 Mgmt Fee: ${mgmtStr}`,
               `🛋️ Furnishing: ${L(target.furniture)}`,
               `📝 Terms: ${L(target.depositAndTerm)} · ${L(target.petPolicy)} · ${L(target.vatInvoice)}`,
+              ...(target.kuulaUrl ? ['🌐 Interactive 720° Virtual Walkthrough Included'] : []),
               '',
-              `👇 Tap to view ${target.photos.length} actual photos & book a viewing:`
+              `👇 Tap to view ${target.photos.length} actual photos${target.kuulaUrl ? ' + 720° VR Tour' : ''} & book a viewing:`
             ].join('\n');
           } else {
             const isCn = lang === 'cn';
@@ -970,8 +1132,9 @@
               isCn ? `💡 管理费：${mgmtStr}` : `💡 管理費：${mgmtStr}`,
               `🛋️ ${L(target.furniture)}`,
               isCn ? `📝 条件：${L(target.depositAndTerm)}・${L(target.petPolicy)}・${L(target.vatInvoice)}` : `📝 條件：${L(target.depositAndTerm)}・${L(target.petPolicy)}・${L(target.vatInvoice)}`,
+              ...(target.kuulaUrl ? [isCn ? '🌐 支持 720° 沉浸式在线全景看房' : '🌐 支援 720° 沉浸式線上全景看房'] : []),
               '',
-              isCn ? `👇 点击看 ${target.photos.length} 张实拍照片与预约看房：` : `👇 點擊看 ${target.photos.length} 張實拍照片與預約看房：`
+              isCn ? `👇 点击看 ${target.photos.length} 张实拍照片${target.kuulaUrl ? '＋720° 全景' : ''}与预约看房：` : `👇 點擊看 ${target.photos.length} 張實拍照片${target.kuulaUrl ? '＋720° 全景' : ''}與預約看房：`
             ].join('\n');
           }
         } else {
@@ -1066,7 +1229,7 @@
 
       function getSortedUnits(units) {
         let list = (units || []).slice();
-        if (dirFilter === 'video') list = list.filter((u) => Boolean(u.youtubeId));
+        if (dirFilter === 'video') list = list.filter((u) => Boolean(u.youtubeId || u.kuulaUrl));
         if (unitSort === 'low') list.sort((a, b) => (a.rentWan || 999999) - (b.rentWan || 999999));
         else if (unitSort === 'high') list.sort((a, b) => (b.rentWan || 0) - (a.rentWan || 0));
         return list;
@@ -1074,7 +1237,7 @@
 
       function renderDirectoryView(allUnits, tr) {
         const sortedUnits = getSortedUnits(allUnits);
-        const hasAnyVideo = allUnits.some((u) => Boolean(u.youtubeId));
+        const hasAnyVideo = allUnits.some((u) => Boolean(u.youtubeId || u.kuulaUrl));
         return `
           <div class="dir-toolbar">
             <h2>${tr.mubTitle(allUnits.length)}</h2>
@@ -1100,7 +1263,7 @@
                     <img src="${thumb}" alt="${L(u.title)}" loading="lazy">
                     <div class="dir-media-top">
                       <span class="badge-code">${u.id}</span>
-                      <span class="dir-media-pill">${tr.dirPhotoCnt((u.photos || []).length)}${u.youtubeId ? ' · 🎬' : ''}</span>
+                      <span class="dir-media-pill">${tr.dirPhotoCnt((u.photos || []).length)}${u.youtubeId ? ' · 🎬' : ''}${u.kuulaUrl ? ' · 🌐 720°' : ''}</span>
                     </div>
                   </div>
                   <div class="dir-card-body">
@@ -1186,7 +1349,7 @@
         // Back links
         const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&xl=${xlFlag}&v=51`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&xl=${xlFlag}&v=52`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');
@@ -1268,14 +1431,16 @@
       }
 
       function renderUnitCard(u, shortName, grabUrl, tr) {
-        if (!galleryState[u.id]) galleryState[u.id] = { cat: 'all', idx: 0 };
+        if (!galleryState[u.id]) galleryState[u.id] = { cat: 'all', idx: 0, vrOpen: false };
         const st = galleryState[u.id];
         const isVideoMode = Boolean(u.youtubeId && st.cat === 'video');
-        const filteredPhotos = (st.cat === 'all' || st.cat === 'video') ? u.photos : u.photos.filter((p) => p.cat === st.cat);
+        const isVrMode = Boolean(u.kuulaUrl && st.cat === 'vr');
+        const filteredPhotos = (st.cat === 'all' || st.cat === 'video' || st.cat === 'vr') ? u.photos : u.photos.filter((p) => p.cat === st.cat);
         if (st.idx >= filteredPhotos.length) st.idx = 0;
         const activePhoto = filteredPhotos[st.idx] || u.photos[0];
         const availCats = ['all', ...Array.from(new Set(u.photos.map((p) => p.cat)))];
         const ytDirect = u.youtubeUrl || (u.youtubeId ? `https://youtube.com/shorts/${u.youtubeId}` : '');
+        const vrPosterImg = (u.photos && u.photos[0] && u.photos[0].src) || '';
 
         const statusBadge = u.status === 'soon'
           ? `<span class="badge-status-soon">${tr.statusLabels.soon}</span>`
@@ -1297,6 +1462,14 @@
                   <strong>${tr.ytCaption}</strong>
                   <a href="${ytDirect}" target="_blank" rel="noopener" style="color:#fca5a5;font-weight:700;font-size:0.78rem;text-decoration:underline;">${tr.ytOpen}</a>
                 </div>
+                ` : isVrMode ? `
+                <div class="ug-stage is-vr-mode">
+                  <iframe class="vr-embed" src="${u.kuulaUrl}" title="${L(u.title)} 720 VR" frameborder="0" allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen scrolling="no"></iframe>
+                </div>
+                <div class="ug-caption-bar">
+                  <strong>${tr.vrCaption}</strong>
+                  <a href="${u.kuulaUrl}" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;font-size:0.78rem;text-decoration:underline;">${tr.vrOpen}</a>
+                </div>
                 ` : `
                 <div class="ug-stage" data-zoom="${activePhoto.src}" data-cap="${L(activePhoto.cap)}">
                   <img src="${activePhoto.src}" alt="${L(activePhoto.cap)}" id="stage-img-${u.id}">
@@ -1311,11 +1484,12 @@
                 `}
                 <div class="ug-cats" id="cats-${u.id}">
                   ${availCats.map((c) => `<button type="button" class="ug-cat-btn ${st.cat === c ? 'active' : ''}" data-unit="${u.id}" data-cat="${c}">${tr.cats[c] || c}</button>`).join('')}
+                  ${u.kuulaUrl ? `<button type="button" class="ug-cat-btn is-vr-tab ${isVrMode ? 'active' : ''}" data-unit="${u.id}" data-cat="vr">${tr.cats.vr}</button>` : ''}
                   ${u.youtubeId ? `<button type="button" class="ug-cat-btn is-video-tab ${isVideoMode ? 'active' : ''}" data-unit="${u.id}" data-cat="video">${tr.cats.video}</button>` : ''}
                 </div>
                 <div class="ug-thumbs" id="thumbs-${u.id}">
                   ${filteredPhotos.map((ph, i) => `
-                    <button type="button" class="ug-thumb ${!isVideoMode && i === st.idx ? 'active' : ''}" data-unit="${u.id}" data-idx="${i}">
+                    <button type="button" class="ug-thumb ${!isVideoMode && !isVrMode && i === st.idx ? 'active' : ''}" data-unit="${u.id}" data-idx="${i}">
                       <img src="${ph.src}" alt="${L(ph.cap)}" loading="lazy">
                     </button>
                   `).join('')}
@@ -1359,6 +1533,35 @@
             </div>
 
             <div class="unit-details-full">
+              ${u.kuulaUrl ? `
+              <div class="vr-showcase-card" id="vr-card-${u.id}">
+                <div class="vr-showcase-head">
+                  <div class="vr-showcase-title">
+                    <span class="vr-badge-pill">${tr.vrCardBadge}</span>
+                    <strong>${tr.vrCardTitle}</strong>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <a href="${u.kuulaUrl}" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:5px 11px;font-size:0.78rem;">${tr.vrOpen}</a>
+                    ${st.vrOpen ? `<button type="button" class="tab-pill js-vr-collapse" style="border-color:rgba(248,113,113,0.55);color:#fca5a5;">${tr.vrCollapseBtn}</button>` : ''}
+                  </div>
+                </div>
+                ${st.vrOpen ? `
+                <div class="vr-iframe-wrap">
+                  <iframe src="${u.kuulaUrl}" title="${L(u.title)} 720 VR" frameborder="0" allow="xr-spatial-tracking; gyroscope; accelerometer; fullscreen" allowfullscreen scrolling="no"></iframe>
+                </div>
+                ` : `
+                <div class="vr-poster js-vr-launch" role="button" tabindex="0" aria-label="${tr.vrStartBtn}">
+                  <img src="${vrPosterImg}" alt="${L(u.title)}" class="vr-poster-bg" loading="lazy">
+                  <div class="vr-poster-overlay">
+                    <span class="vr-badge-pill">${tr.vrCardBadge}</span>
+                    <h3>${tr.vrCardTitle}</h3>
+                    <p>${tr.vrCardSub}</p>
+                    <button type="button" class="btn-vr-launch">${tr.vrStartBtn}</button>
+                  </div>
+                </div>
+                `}
+              </div>
+              ` : ''}
               <div class="unit-details-specs">
                 <div class="uspec"><small>📝 ${tr.lblDeposit}</small><strong>${L(u.depositAndTerm)}</strong></div>
                 <div class="uspec"><small>🐾 ${tr.lblPet}</small><strong>${L(u.petPolicy)}</strong></div>
@@ -1397,20 +1600,23 @@
           btn.addEventListener('click', () => {
             st.cat = btn.dataset.cat;
             st.idx = 0;
+            if (st.cat === 'vr' && window.GSAnalytics && window.GSAnalytics.track) {
+              window.GSAnalytics.track('view_vr_720', { project_id: pSlug, unit_id: u.id, entry: 'gallery_tab' });
+            }
             renderAll();
           });
         });
 
         card.querySelectorAll('.ug-thumb').forEach((btn) => {
           btn.addEventListener('click', () => {
-            if (st.cat === 'video') st.cat = 'all';
+            if (st.cat === 'video' || st.cat === 'vr') st.cat = 'all';
             st.idx = parseInt(btn.dataset.idx, 10);
             renderAll();
           });
         });
 
         const stage = card.querySelector('.ug-stage');
-        if (stage) {
+        if (stage && stage.dataset.zoom) {
           stage.addEventListener('click', () => {
             const lb = document.getElementById('lightbox');
             document.getElementById('lb-img').src = stage.dataset.zoom;
@@ -1418,6 +1624,18 @@
             lb.hidden = false;
           });
         }
+
+        card.querySelector('.js-vr-launch')?.addEventListener('click', () => {
+          st.vrOpen = true;
+          if (window.GSAnalytics && window.GSAnalytics.track) {
+            window.GSAnalytics.track('view_vr_720', { project_id: pSlug, unit_id: u.id, entry: 'showcase_card' });
+          }
+          renderAll();
+        });
+        card.querySelector('.js-vr-collapse')?.addEventListener('click', () => {
+          st.vrOpen = false;
+          renderAll();
+        });
 
         const buildUnitMsg = () => {
           const rentStr = u.rentWan ? fmtRentWan(u.rentWan) : L(u.rentText);
