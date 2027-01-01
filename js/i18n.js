@@ -44,20 +44,21 @@ window.GS_I18N = {
         { ico: '🏙️', name: '公寓住宅', sub: '胡志明精選預售＆成屋' },
         { ico: '🏪', name: '精品商舖', sub: '核心商圈店面資產' },
         { ico: '🏢', name: '商辦空間', sub: '企業進駐與收益商辦' },
-        { ico: '🗺️', name: '土地項目', sub: '潛力重劃區土地評估' },
+        { ico: '🗺️', name: '土地項目', sub: '企業設廠／法人開發評估' },
         { ico: '🏛️', name: '全幢物業', sub: '高資產客群整棟配置' }
       ],
       conciergeKicker: 'ONE-STOP CONCIERGE',
-      conciergeTitle: '一站式管家・七大服務讓您輕鬆投資',
-      conciergeSub: '讓海外買家在家即可輕鬆坐享越南置產豐碩成果，從選房、開戶到交屋代租全程無須煩惱：',
+      conciergeTitle: '一站式管家・八大服務讓您輕鬆跨國置產',
+      conciergeSub: '中・英・越三語專屬團隊全程陪伴，讓海外買家從選房、開戶、交屋代管到未來轉售無須煩惱：',
       services: [
-        '免費諮詢及配合客戶預算精準配對越南物業',
-        '專業項目導覽、胡志明實地考察與協助越南銀行開戶',
-        '妥善安排各項買賣合約（SPA）、外國人申請文件等法規資料',
-        '購屋後的付款進度提醒、協助匯款與交屋驗屋點交',
-        '妥善安排交屋後的室內裝潢、代租與長期物業代管服務',
-        '定期回報區域行情與資產評估，達標可協助代理轉售物業',
-        '提供中文、英文、越文等多國語言專屬顧問無障礙服務'
+        '一對一免費諮詢，依預算與置產目標精準配對胡志明優質物業',
+        '專車實地考察導覽、建案周邊機能解析與陪同越南銀行開戶',
+        '嚴格把關外國人 30% 合法配額、正式買賣合約（SPA）與法規文件',
+        '工程付款進度主動提醒、跨國合規匯款水單指導與專業驗屋點交',
+        '交屋後全屋軟硬裝設計統籌、家電配置與免費專業實拍上架招租',
+        '長期物業代管、收租對帳、外籍租客公安暫住證申報與日常修繕',
+        '粉紅書（Sổ Hồng）產權申辦跟進、租賃稅務合規與資產行情回報',
+        '獲利出場估價、海內外買家轉售媒合與完稅售屋款合法匯出指導'
       ],
       ctaBannerTitle: '準備好開始您的越南置產之旅了嗎？',
       ctaBannerDesc: '先打開胡志明精選項目地圖比較各大重劃區與最新旗艦建案，或直接加 LINE 與江山團隊一對一討論！',
@@ -141,12 +142,14 @@ window.GS_I18N = {
       resetRate: '恢復參考匯率',
       quickPresets: '常用房產金額快選',
       presetLabels: [
+        { label: '1,500 萬越盾（月租）', code: 'VND', val: 15000000 },
+        { label: '3,000 萬越盾（月租）', code: 'VND', val: 30000000 },
         { label: '1 億越盾', code: 'VND', val: 100000000 },
         { label: '30 億越盾', code: 'VND', val: 3000000000 },
-        { label: '50 億越盾', code: 'VND', val: 5000000000 },
-        { label: '100 億越盾', code: 'VND', val: 10000000000 },
+        { label: '40 億越盾', code: 'VND', val: 4000000000 },
+        { label: '80 億越盾', code: 'VND', val: 8000000000 },
         { label: '300 萬台幣', code: 'TWD', val: 3000000 },
-        { label: '10 萬美元', code: 'USD', val: 100000 }
+        { label: '20 萬美元', code: 'USD', val: 200000 }
       ],
       currencies: {
         VND: { name: '越南盾', symbol: '₫', unitHint: '億越盾' },
@@ -378,20 +381,21 @@ window.GS_I18N = {
         { ico: '🏙️', name: '公寓住宅', sub: '胡志明精选预售＆现房' },
         { ico: '🏪', name: '精品商铺', sub: '核心商圈店面资产' },
         { ico: '🏢', name: '商办空间', sub: '企业进驻与收益商办' },
-        { ico: '🗺️', name: '土地项目', sub: '潜力重划区土地评估' },
+        { ico: '🗺️', name: '土地项目', sub: '企业设厂／法人开发评估' },
         { ico: '🏛️', name: '全幢物业', sub: '高资产客群整栋配置' }
       ],
       conciergeKicker: 'ONE-STOP CONCIERGE',
-      conciergeTitle: '一站式管家・七大服务让您轻松投资',
-      conciergeSub: '让海外买家在家即可轻松享受投资成果，从选房、开户到交房代租全程无须烦恼：',
+      conciergeTitle: '一站式管家・八大服务让您轻松跨国置产',
+      conciergeSub: '中・英・越三语专属团队全程陪伴，让海外买家从选房、开户、交房代管到未来转售无须烦恼：',
       services: [
-        '免费咨询及配合客户预算精准配对越南物业',
-        '专业项目导览、实地考察与协助越南银行开户',
-        '安排各项买卖合同（SPA）、申请文件等资料',
-        '购房后的付款进度提醒、协助付款与交房点交',
-        '妥善安排交房后的装潢、代租、代管服务',
-        '定期回报项目评估，达标可代理出售物业',
-        '提供中文、英文、越文等多国语言专属服务'
+        '一对一免费咨询，依预算与置产目标精准配对胡志明优质物业',
+        '专车实地考察导览、楼盘周边配套解析与陪同越南银行开户',
+        '严格把关外国人 30% 合法配额、正式买卖合同（SPA）与法规文件',
+        '工程付款进度主动提醒、跨国合规汇款水单指导与专业验房点交',
+        '交房后全屋软硬装设计统筹、家电配置与免费专业实拍上架招租',
+        '长期物业代管、收租对账、外籍租客公安暂住证申报与日常修缮',
+        '粉红书（Sổ Hồng）产权申办跟进、租赁税务合规与资产行情回报',
+        '获利出场估价、海内外买家转售媒合与完税售房款合法汇出指导'
       ],
       ctaBannerTitle: '准备好开始您的越南置产之旅了吗？',
       ctaBannerDesc: '先打开胡志明精选项目地图比较各大重划区与旗舰楼盘，或直接加 LINE 与江山团队一对一交流！',
@@ -475,12 +479,14 @@ window.GS_I18N = {
       resetRate: '恢复参考汇率',
       quickPresets: '常用房产金额快选',
       presetLabels: [
+        { label: '1,500 万越盾（月租）', code: 'VND', val: 15000000 },
+        { label: '3,000 万越盾（月租）', code: 'VND', val: 30000000 },
         { label: '1 亿越盾', code: 'VND', val: 100000000 },
         { label: '30 亿越盾', code: 'VND', val: 3000000000 },
-        { label: '50 亿越盾', code: 'VND', val: 5000000000 },
-        { label: '100 亿越盾', code: 'VND', val: 10000000000 },
+        { label: '40 亿越盾', code: 'VND', val: 4000000000 },
+        { label: '80 亿越盾', code: 'VND', val: 8000000000 },
         { label: '100 万人民币', code: 'CNY', val: 1000000 },
-        { label: '10 万美元', code: 'USD', val: 100000 }
+        { label: '20 万美元', code: 'USD', val: 200000 }
       ],
       currencies: {
         VND: { name: '越南盾', symbol: '₫', unitHint: '亿越盾' },
@@ -712,20 +718,21 @@ window.GS_I18N = {
         { ico: '🏙️', name: 'Condominiums', sub: 'Presale & ready luxury units' },
         { ico: '🏪', name: 'Retail Shophouses', sub: 'Prime commercial storefronts' },
         { ico: '🏢', name: 'Office Spaces', sub: 'Corporate & yield offices' },
-        { ico: '🗺️', name: 'Land Plots', sub: 'Strategic growth corridors' },
+        { ico: '🗺️', name: 'Commercial Land', sub: 'Corporate & FDI evaluation' },
         { ico: '🏛️', name: 'Whole Buildings', sub: 'Institutional & family assets' }
       ],
       conciergeKicker: 'ONE-STOP CONCIERGE',
-      conciergeTitle: '7 End-to-End Concierge Services',
-      conciergeSub: 'Invest effortlessly from overseas while our local District 1 team handles every milestone:',
+      conciergeTitle: '8 End-to-End Overseas Property Concierge Services',
+      conciergeSub: 'Dedicated CN / EN / VN advisors handle every milestone from acquisition and handover to leasing and resale:',
       services: [
-        'Complimentary consultation & tailored property matching to your budget',
-        'Private project tours, on-site inspections & Vietnam bank account setup',
-        'Complete SPA contract coordination & foreign-buyer documentation',
-        'Payment schedule reminders, remittance guidance & handover inspection',
-        'Post-handover interior furnishing, tenant leasing & full property management',
-        'Periodic market valuation updates & resale brokerage when target ROI is met',
-        'Dedicated trilingual advisory in Chinese, English, and Vietnamese'
+        '1-on-1 complimentary advisory & tailored HCMC property matching to your budget',
+        'Private on-site project tours, neighborhood briefings & Vietnam bank account setup',
+        'Strict verification of 30% foreign ownership quota, official SPA contracts & legal filings',
+        'Proactive payment schedule reminders, compliant bank remittance guidance & handover inspection',
+        'Turnkey interior design coordination, appliance packages & free pro photography for leasing',
+        'Full long-term property management, rent accounting, expat police registration & maintenance',
+        'Pink Book (Sổ Hồng) title application tracking, rental tax compliance & market value updates',
+        'Exit valuation, global & local buyer matching, and compliant sale proceeds repatriation guidance'
       ],
       ctaBannerTitle: 'Ready to Explore Ho Chi Minh City Real Estate?',
       ctaBannerDesc: 'Browse our interactive projects map to compare prime districts and flagship developments, or message our advisors directly on LINE.',
@@ -809,12 +816,14 @@ window.GS_I18N = {
       resetRate: 'Reset Rates',
       quickPresets: 'Quick Property Amounts',
       presetLabels: [
+        { label: '15M VND (Rent)', code: 'VND', val: 15000000 },
+        { label: '30M VND (Rent)', code: 'VND', val: 30000000 },
         { label: '100M VND', code: 'VND', val: 100000000 },
         { label: '3B VND', code: 'VND', val: 3000000000 },
-        { label: '5B VND', code: 'VND', val: 5000000000 },
-        { label: '10B VND', code: 'VND', val: 10000000000 },
+        { label: '4B VND', code: 'VND', val: 4000000000 },
+        { label: '8B VND', code: 'VND', val: 8000000000 },
         { label: '$100k USD', code: 'USD', val: 100000 },
-        { label: '$300k USD', code: 'USD', val: 300000 }
+        { label: '$200k USD', code: 'USD', val: 200000 }
       ],
       currencies: {
         VND: { name: 'Vietnamese Dong', symbol: '₫', unitHint: 'B VND' },
@@ -1046,20 +1055,21 @@ window.GS_I18N = {
         { ico: '🏙️', name: 'Căn hộ chung cư', sub: 'Dự án mở bán & bàn giao TP.HCM' },
         { ico: '🏪', name: 'Shophouse thương mại', sub: 'Mặt bằng kinh doanh vị trí lõi' },
         { ico: '🏢', name: 'Văn phòng cho thuê', sub: 'Tài sản doanh nghiệp & dòng tiền' },
-        { ico: '🗺️', name: 'Dự án đất nền', sub: 'Đánh giá quỹ đất khu đô thị mới' },
+        { ico: '🗺️', name: 'Quỹ đất doanh nghiệp', sub: 'Đánh giá đất FDI & phát triển dự án' },
         { ico: '🏛️', name: 'Tòa nhà nguyên căn', sub: 'Danh mục tài sản khách hàng VIP' }
       ],
       conciergeKicker: 'ONE-STOP CONCIERGE',
-      conciergeTitle: 'Quản Gia Trọn Gói • 7 Dịch Vụ Đầu Tư Thảnh Thơi',
-      conciergeSub: 'Hỗ trợ trọn quy trình từ chọn dự án, mở tài khoản ngân hàng đến nhận bàn giao và cho thuê:',
+      conciergeTitle: 'Quản Gia Trọn Gói • 8 Dịch Vụ Đầu Tư Xuyên Biên Giới',
+      conciergeSub: 'Đội ngũ cố vấn Trung • Anh • Việt đồng hành trọn quy trình từ chọn mua, nhận nhà, khai thác thuê đến chuyển nhượng:',
       services: [
-        'Tư vấn miễn phí & chọn lọc dự án phù hợp ngân sách và mục tiêu đầu tư',
-        'Dẫn tham quan dự án thực tế tại TP.HCM & hỗ trợ làm việc với ngân hàng mở tài khoản',
-        'Hỗ trợ hoàn tất hợp đồng mua bán (SPA) và hồ sơ pháp lý dành cho người nước ngoài',
-        'Nhắc tiến độ thanh toán, hỗ trợ chuyển tiền hợp lệ và nghiệm thu nhận bàn giao nhà',
-        'Sắp xếp thiết kế nội thất, tìm khách thuê và quản lý vận hành tài sản dài hạn',
-        'Cập nhật định kỳ giá thị trường và hỗ trợ chuyển nhượng khi đạt mục tiêu lợi nhuận',
-        'Đội ngũ cố vấn đa ngôn ngữ Trung – Anh – Việt phục vụ xuyên suốt không rào cản'
+        'Tư vấn 1-1 miễn phí & chọn lọc dự án TP.HCM phù hợp ngân sách và mục tiêu đầu tư',
+        'Đưa đón khảo sát thực tế dự án, phân tích tiện ích khu vực & hỗ trợ mở tài khoản ngân hàng',
+        'Thẩm định chặt chẽ hạn mức 30% người nước ngoài, hợp đồng mua bán (SPA) & hồ sơ pháp lý',
+        'Nhắc lịch thanh toán chủ động, hướng dẫn chuyển tiền hợp lệ & nghiệm thu nhận bàn giao nhà',
+        'Điều phối thiết kế – thi công nội thất trọn gói & chụp ảnh thực tế chuyên nghiệp đăng cho thuê miễn phí',
+        'Quản lý vận hành dài hạn, thu hộ đối soát tiền thuê, khai báo Tạm trú khách ngoại & bảo trì định kỳ',
+        'Theo dõi hồ sơ cấp Sổ Hồng, hỗ trợ kê khai thuế cho thuê đúng quy định & cập nhật giá thị trường',
+        'Định giá chốt lời, kết nối người mua quốc tế / nội địa & hướng dẫn chuyển tiền bán nhà hợp pháp'
       ],
       ctaBannerTitle: 'Sẵn sàng khám phá cơ hội đầu tư BĐS Việt Nam?',
       ctaBannerDesc: 'Mở ngay Bản đồ dự án TP.HCM để so sánh các khu đô thị trọng điểm và 67 dự án tiêu biểu, hoặc nhắn tin LINE để được đội ngũ Giang Sơn tư vấn 1-1!',
@@ -1143,12 +1153,14 @@ window.GS_I18N = {
       resetRate: 'Khôi phục mặc định',
       quickPresets: 'Mức giá BĐS thường dùng',
       presetLabels: [
+        { label: '15 Triệu (Thuê)', code: 'VND', val: 15000000 },
+        { label: '30 Triệu (Thuê)', code: 'VND', val: 30000000 },
         { label: '100 Triệu VNĐ', code: 'VND', val: 100000000 },
         { label: '3 Tỷ VNĐ', code: 'VND', val: 3000000000 },
-        { label: '5 Tỷ VNĐ', code: 'VND', val: 5000000000 },
-        { label: '10 Tỷ VNĐ', code: 'VND', val: 10000000000 },
+        { label: '4 Tỷ VNĐ', code: 'VND', val: 4000000000 },
+        { label: '8 Tỷ VNĐ', code: 'VND', val: 8000000000 },
         { label: '100k USD', code: 'USD', val: 100000 },
-        { label: '300k USD', code: 'USD', val: 300000 }
+        { label: '200k USD', code: 'USD', val: 200000 }
       ],
       currencies: {
         VND: { name: 'Việt Nam Đồng', symbol: '₫', unitHint: 'Tỷ VNĐ' },

@@ -140,7 +140,103 @@
     }
   }
 
-  // 3. Global SEM Conversion Event Delegation (LINE CTA, Phone Call, Copy Inquiry, Grab, Google Maps, Share, PDF)
+  function showGlobalAutoCopyToast(msg) {
+    try {
+      var existing = document.getElementById('toast');
+      if (existing) {
+        existing.textContent = msg;
+        existing.hidden = false;
+        setTimeout(function () { existing.hidden = true; }, 3200);
+        return;
+      }
+      var el = document.getElementById('gs-global-autocopy-toast');
+      if (!el) {
+        el = document.createElement('div');
+        el.id = 'gs-global-autocopy-toast';
+        el.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%);z-index:99999;background:rgba(15,23,42,0.96);color:#f8fafc;border:1px solid #dfc57b;padding:10px 18px;border-radius:999px;font-size:14px;font-weight:700;box-shadow:0 12px 28px rgba(0,0,0,0.45);pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;';
+        document.body.appendChild(el);
+      }
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(el.__t);
+      el.__t = setTimeout(function () { el.style.display = 'none'; }, 3200);
+    } catch (_) {}
+  }
+
+  function autoCopyFallbackForLineCta(target) {
+    try {
+      var docLang = (document.documentElement.lang || '').toLowerCase();
+      var savedLang = '';
+      try { savedLang = (localStorage.getItem('gs_lang') || '').toLowerCase(); } catch (_) {}
+      var langMode = docLang === 'vi' || savedLang === 'vi' ? 'vi'
+        : docLang === 'en' || savedLang === 'en' ? 'en'
+        : (docLang === 'zh-hans' || savedLang === 'cn' ? 'cn' : 'tw');
+
+      var path = window.location.pathname || '';
+      var pageTitle = (document.title || '').split('｜')[0].split('|')[0].trim();
+      var msg = '';
+      var toast = '';
+
+      if (path.indexOf('/ebooks/') !== -1) {
+        if (langMode === 'vi') {
+          msg = 'Xin chào BĐS Giang Sơn, tôi đang đọc sách điện tử「' + pageTitle + '」trên website và muốn nhờ chuyên viên tư vấn thêm về đầu tư & pháp lý BĐS TP.HCM!';
+          toast = '✅ Đã tự động sao chép nội dung! Hãy nhấn Dán vào khung chat LINE.';
+        } else if (langMode === 'en') {
+          msg = 'Hi Giang Son Property, I am reading "' + pageTitle + '" on your website and would like 1-on-1 advisory on HCMC property & legal rules!';
+          toast = '✅ Inquiry copied! Simply Paste into the LINE chat.';
+        } else if (langMode === 'cn') {
+          msg = '您好，我正在阅读江山不动产电子书《' + pageTitle + '》，想向顾问咨询越南房地产买房法规与胡志明市精选房源！';
+          toast = '✅ 已自动复制询问内容！开启 LINE 后直接粘贴即可发送';
+        } else {
+          msg = '您好，我正在閱讀江山不動產電子書《' + pageTitle + '》，想向顧問諮詢越南房地產買房法規與胡志明市精選房源！';
+          toast = '✅ 已自動複製詢問內容！開啟 LINE 後直接「貼上」即可傳送';
+        }
+      } else {
+        var inGuide = Boolean(target && target.closest && target.closest('#view-guide'));
+        var inAbout = Boolean(target && target.closest && target.closest('#view-about'));
+        if (langMode === 'vi') {
+          msg = 'Xin chào BĐS Giang Sơn, tôi đang xem website chính thức của Giang Sơn và muốn nhờ chuyên viên tư vấn 1-1 về mua bán / thuê BĐS tại TP.HCM!';
+          toast = '✅ Đã tự động sao chép lời nhắn! Hãy nhấn Dán vào khung chat LINE.';
+        } else if (langMode === 'en') {
+          msg = 'Hi Giang Son Property, I am browsing your HCMC real estate portal and would like 1-on-1 consultation on buying / renting / property management!';
+          toast = '✅ Inquiry copied! Simply Paste into the LINE chat.';
+        } else if (langMode === 'cn') {
+          msg = inGuide
+            ? '您好，我在越南江山不动产官网浏览「买房须知与法规指南」，想向顾问一对一咨询越南置产细节与推荐楼盘！'
+            : inAbout
+            ? '您好，我在越南江山不动产官网了解贵司的一站式管家服务，想与顾问咨询胡志明市买房／租屋与实地看房安排！'
+            : '您好，我在越南江山不动产官网浏览胡志明市房产资讯，想请顾问协助一对一咨询与房源配对！';
+          toast = '✅ 已自动复制询问内容！开启 LINE 后直接粘贴即可发送';
+        } else {
+          msg = inGuide
+            ? '您好，我在越南江山不動產官網瀏覽「買房須知與法規指南」，想向顧問一對一諮詢越南置產細節與推薦建案！'
+            : inAbout
+            ? '您好，我在越南江山不動產官網了解貴司的一站式管家服務，想與顧問諮詢胡志明市買房／租屋與實地看房安排！'
+            : '您好，我在越南江山不動產官網瀏覽胡志明市房產資訊，想請顧問協助一對一諮詢與房源配對！';
+          toast = '✅ 已自動複製詢問內容！開啟 LINE 後直接「貼上」即可傳送';
+        }
+      }
+
+      var ta = document.createElement('textarea');
+      ta.value = msg;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, msg.length);
+      try { document.execCommand('copy'); } catch (_) {}
+      document.body.removeChild(ta);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).catch(function () {});
+      }
+      if (window.parent && window.parent !== window) {
+        try { window.parent.postMessage({ type: 'GS_COPY_TEXT', text: msg, toast: '' }, '*'); } catch (_) {}
+      }
+      showGlobalAutoCopyToast(toast);
+    } catch (_) {}
+  }
+
+  // 3. Global SEM Conversion Event Delegation + Universal LINE Auto-Copy Safety Net
   document.addEventListener('click', function (e) {
     var target = e.target && e.target.closest ? e.target.closest('a, button') : null;
     if (!target) return;
@@ -149,8 +245,12 @@
     var cls = target.className || '';
     var label = (target.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
 
-    // A. Primary Conversion: Click LINE Consultation Link
+    // A. Primary Conversion: Click LINE Consultation Link (with universal auto-copy fallback!)
     if (href.includes('lin.ee') || href.includes('line.me')) {
+      if (!e.__gsAutoCopied) {
+        e.__gsAutoCopied = true;
+        autoCopyFallbackForLineCta(target);
+      }
       track('generate_lead', { method: 'LINE_Click', cta_label: label, link_url: href, value: 1, currency: 'USD' });
       track('click_line_cta', { cta_label: label, link_url: href });
       return;
@@ -190,7 +290,7 @@
     if (/js-print-pdf/.test(cls)) {
       track('download_ebook_pdf', { cta_label: label });
     }
-  }, true);
+  }, false);
 
   window.GSAnalytics = {
     track: track,

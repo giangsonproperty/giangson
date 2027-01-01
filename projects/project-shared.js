@@ -65,7 +65,7 @@ window.GSProjectShared = (function () {
     i18nLoading = true;
     try {
       const s = document.createElement('script');
-      s.src = '../js/project-i18n.js?v=58';
+      s.src = '../js/project-i18n.js?v=59';
       s.onload = () => {
         i18nLoading = false;
         while (i18nWaiters.length) {
@@ -91,13 +91,69 @@ window.GSProjectShared = (function () {
   }
 
   function copyText(text, okMsg) {
-    const defOk = currentLang === 'vi' ? 'Đã sao chép!' : currentLang === 'en' ? 'Copied!' : (currentLang === 'cn' ? '已复制！' : '已複製！');
-    const defErr = currentLang === 'vi' ? 'Vui lòng liên hệ LINE @gsproperty!' : currentLang === 'en' ? 'Please message LINE @gsproperty!' : (currentLang === 'cn' ? '请添加 LINE @gsproperty 直接咨询！' : '請加入 LINE @gsproperty 直接諮詢！');
+    if (!text) return;
+    const defOk = currentLang === 'vi' ? '✅ Đã sao chép! Hãy dán vào khung chat LINE.' : currentLang === 'en' ? '✅ Copied! Paste into LINE chat.' : (currentLang === 'cn' ? '✅ 已自动复制！开启 LINE 后直接粘贴发送即可' : '✅ 已自動複製！開啟 LINE 後直接貼上傳送即可');
+    let syncOk = false;
+    try {
+      const prev = document.activeElement;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      syncOk = Boolean(document.execCommand('copy'));
+      document.body.removeChild(ta);
+      if (prev && typeof prev.focus === 'function') {
+        try { prev.focus({ preventScroll: true }); } catch (_) {}
+      }
+    } catch (_) {}
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast(okMsg || defOk));
-    } else {
-      showToast(defErr);
+      navigator.clipboard.writeText(text).catch(() => {});
     }
+    if (window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: 'GS_COPY_TEXT', text: text, toast: '' }, '*'); } catch (_) {}
+    }
+    showToast(okMsg || (syncOk ? defOk : defOk));
+  }
+
+  function getSmallCurrFlagSvg(code) {
+    const st = 'width:15px;height:15px;border-radius:50%;vertical-align:-2.5px;margin-right:5px;border:1px solid rgba(255,255,255,.25);display:inline-block;';
+    if (code === 'VND') return `<svg style="${st}" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#DA251D"/><polygon fill="#FFCD00" points="18,7.8 20.4,15.2 28.2,15.2 21.9,19.8 24.3,27.2 18,22.6 11.7,27.2 14.1,19.8 7.8,15.2 15.6,15.2"/></svg>`;
+    if (code === 'TWD') return `<svg style="${st}" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="pf-tw"><circle cx="18" cy="18" r="18"/></clipPath></defs><g clip-path="url(#pf-tw)"><rect width="36" height="36" fill="#FE0000"/><rect width="19" height="19" fill="#000095"/><circle cx="10.2" cy="10.7" r="4.3" fill="#FFF"/><circle cx="10.2" cy="10.7" r="3.1" fill="#000095"/><circle cx="10.2" cy="10.7" r="2.3" fill="#FFF"/></g></svg>`;
+    return `<svg style="${st}" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="pf-us"><circle cx="18" cy="18" r="18"/></clipPath></defs><g clip-path="url(#pf-us)"><rect width="36" height="36" fill="#FFF"/><rect y="0" width="36" height="4" fill="#B22234"/><rect y="8" width="36" height="4" fill="#B22234"/><rect y="16" width="36" height="4" fill="#B22234"/><rect y="24" width="36" height="4" fill="#B22234"/><rect y="32" width="36" height="4" fill="#B22234"/><rect width="19" height="19.5" fill="#3C3B6E"/><circle cx="6.5" cy="6.5" r="1.4" fill="#FFF"/><circle cx="12.5" cy="6.5" r="1.4" fill="#FFF"/><circle cx="9.5" cy="12" r="1.4" fill="#FFF"/></g></svg>`;
+  }
+
+  let lineAutoCopyBound = false;
+  function bindUniversalProjectLineAutoCopy() {
+    if (lineAutoCopyBound) return;
+    lineAutoCopyBound = true;
+    document.addEventListener('click', (e) => {
+      const a = e.target && e.target.closest ? e.target.closest('a[href*="lin.ee"], a[href*="line.me"]') : null;
+      if (!a || e.__gsAutoCopied) return;
+      e.__gsAutoCopied = true;
+      const docName = (document.title || '').split('｜')[0].split('|')[0].trim();
+      const projTitle = docName || trStr(activePinText, currentLang) || 'HCMC Project';
+      const btnTxt = (a.textContent || '').replace(/\s+/g, ' ').trim();
+      let extra = '';
+      if (btnTxt && !/LINE\s*(預約|预约|索取|官方|諮詢|咨询|Tư vấn|Đặt Lịch|Book|Consult|Inquire)/i.test(btnTxt)) {
+        extra = `（${btnTxt.replace(/^💬\s*/, '')}）`;
+      } else if (/詢問|询问|索取|Yêu cầu|Hỏi giỏ hàng|Request Full|Inquire Units/i.test(btnTxt)) {
+        extra = `（${btnTxt.replace(/^💬\s*/, '')}）`;
+      }
+      let msg = '';
+      if (currentLang === 'vi') {
+        msg = `Xin chào BĐS Giang Sơn, tôi đang xem chuyên trang dự án「${projTitle}」${extra}, muốn nhận bảng giá, mặt bằng giỏ hàng mới nhất và đặt lịch xem nhà thực tế!`;
+      } else if (currentLang === 'en') {
+        msg = `Hi Giang Son Property, I am viewing "${projTitle}"${extra} on your website and would like the latest available units, pricing, and viewing schedule!`;
+      } else if (currentLang === 'cn') {
+        msg = `您好，我在越南江山不动产网站看到「${projTitle}」完整专页${extra}，想了解最新释出户型、实价行情与预约看房资讯！`;
+      } else {
+        msg = `您好，我在越南江山不動產網站看到「${projTitle}」完整專頁${extra}，想了解最新釋出戶型、實價行情與預約看房資訊！`;
+      }
+      copyText(msg);
+    });
   }
 
   function buildGrabUrl(lat, lng, title) {
@@ -143,9 +199,14 @@ window.GSProjectShared = (function () {
     if (curr === 'VND') {
       if (lang === 'vi') return `${Math.round(millionVnd)} Triệu VNĐ / m²`;
       if (lang === 'en') return `${Math.round(millionVnd)}M VND / m²`;
+      const wanSqm = Math.round(millionVnd * 100);
+      if (wanSqm >= 10000) {
+        const yiVal = Number((wanSqm / 10000).toFixed(2));
+        return lang === 'cn' ? `${yiVal} 亿越盾 / ㎡` : `${yiVal} 億越盾 / ㎡`;
+      }
       return lang === 'cn'
-        ? `${Math.round(millionVnd * 100)} 万越盾 / ㎡`
-        : `${Math.round(millionVnd * 100)} 萬越盾 / ㎡`;
+        ? `${wanSqm.toLocaleString()} 万越盾 / ㎡`
+        : `${wanSqm.toLocaleString()} 萬越盾 / ㎡`;
     }
     const usd = vnd / rates.VND;
     if (curr === 'TWD') {
@@ -507,10 +568,26 @@ window.GSProjectShared = (function () {
     const slug = getSlug();
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=58`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=59`;
 
     const shareBtnLbl = currentLang === 'vi' ? '🔗 Chia sẻ dự án' : currentLang === 'en' ? '🔗 Share Project' : (currentLang === 'cn' ? '🔗 分享此楼盘' : '🔗 分享此建案');
     document.querySelectorAll('.js-share-proj').forEach((el) => { el.textContent = shareBtnLbl; });
+
+    // Upgrade #price-curr-tabs flag emojis to crisp circular SVGs on Windows/Mac/Mobile
+    const pTabLabels = {
+      tw: { VND: '越南盾 VND', TWD: '新台幣 TWD', USD: '美元 USD' },
+      cn: { VND: '越南盾 VND', TWD: '新台币 TWD', USD: '美元 USD' },
+      en: { VND: 'VND', TWD: 'TWD', USD: 'USD' },
+      vi: { VND: 'Việt Nam Đồng (VND)', TWD: 'Đài tệ (TWD)', USD: 'Đô la Mỹ (USD)' }
+    }[currentLang] || { VND: '越南盾 VND', TWD: '新台幣 TWD', USD: '美元 USD' };
+    document.querySelectorAll('#price-curr-tabs [data-pcurr]').forEach((btn) => {
+      const c = btn.getAttribute('data-pcurr');
+      if (c && pTabLabels[c]) {
+        btn.classList.add('gs-shared-ui');
+        btn.innerHTML = `${getSmallCurrFlagSvg(c)}<span>${pTabLabels[c]}</span>`;
+      }
+    });
+    bindUniversalProjectLineAutoCopy();
 
     // Rental, Sale & Consignment widgets live strings (active on ALL 67 projects!)
     const db = window.GS_RENTALS;
@@ -882,7 +959,7 @@ window.GSProjectShared = (function () {
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
     const modeHint = saleCnt > 0 && cnt === 0 ? '&mode=sale' : (cnt === 0 && saleCnt === 0 && !isReady ? '&role=buyer' : '');
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}${modeHint}&v=58`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}${modeHint}&v=59`;
     const txt = getRentalStrings(cnt, isReady, trStr((cfg && cfg.pinText) || activePinText || slug, currentLang), saleCnt);
 
     const heroCtas = document.querySelector('.hero-ctas');
@@ -1057,7 +1134,7 @@ window.GSProjectShared = (function () {
       const ensureSales = (next) => {
         if (window.GS_SALES) { next(); return; }
         const s2 = document.createElement('script');
-        s2.src = '../js/sales-data.js?v=58';
+        s2.src = '../js/sales-data.js?v=59';
         s2.onload = next;
         s2.onerror = next;
         document.head.appendChild(s2);
@@ -1067,7 +1144,7 @@ window.GSProjectShared = (function () {
         return;
       }
       const s = document.createElement('script');
-      s.src = '../js/rentals-data.js?v=58';
+      s.src = '../js/rentals-data.js?v=59';
       s.onload = () => ensureSales(done);
       document.head.appendChild(s);
     } catch (_) {}

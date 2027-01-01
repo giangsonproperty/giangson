@@ -8,12 +8,29 @@
   const I18N = window.GS_I18N;
   const LAYERS_DATA = window.GS_MAP_LAYERS || null;
   const CURRENCIES = [
-    { code: 'VND', flag: '🇻🇳', decimals: 0 },
-    { code: 'TWD', flag: '🇹🇼', decimals: 0 },
-    { code: 'CNY', flag: '🇨🇳', decimals: 0 },
-    { code: 'USD', flag: '🇺🇸', decimals: 0 },
-    { code: 'HKD', flag: '🇭🇰', decimals: 0 }
+    { code: 'VND', decimals: 0 },
+    { code: 'TWD', decimals: 0 },
+    { code: 'CNY', decimals: 0 },
+    { code: 'USD', decimals: 0 },
+    { code: 'HKD', decimals: 0 }
   ];
+
+  function getCurrencyFlagSvg(code, isSm) {
+    const cls = isSm ? 'curr-flag-svg is-sm' : 'curr-flag-svg';
+    if (code === 'VND') {
+      return `<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#DA251D"/><polygon fill="#FFCD00" points="18,7.8 20.4,15.2 28.2,15.2 21.9,19.8 24.3,27.2 18,22.6 11.7,27.2 14.1,19.8 7.8,15.2 15.6,15.2"/></svg>`;
+    }
+    if (code === 'TWD') {
+      return `<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="cf-tw"><circle cx="18" cy="18" r="18"/></clipPath></defs><g clip-path="url(#cf-tw)"><rect width="36" height="36" fill="#FE0000"/><rect width="19" height="19" fill="#000095"/><polygon fill="#FFF" points="10.2,4.2 11.4,7.6 14.5,5.6 13,8.9 16.5,9.5 13.5,11.4 15.8,14.2 12.2,13.6 12.2,17.2 10.2,14.3 8.2,17.2 8.2,13.6 4.6,14.2 6.9,11.4 3.9,9.5 7.4,8.9 5.9,5.6 9,7.6"/><circle cx="10.2" cy="10.7" r="3.4" fill="#000095"/><circle cx="10.2" cy="10.7" r="2.6" fill="#FFF"/></g></svg>`;
+    }
+    if (code === 'CNY') {
+      return `<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#EE1C25"/><polygon fill="#FFDE00" points="10.5,8.5 11.8,12.5 16,12.5 12.6,15 13.9,19 10.5,16.5 7.1,19 8.4,15 5,12.5 9.2,12.5"/><circle cx="18.8" cy="7.8" r="1.4" fill="#FFDE00"/><circle cx="21.6" cy="11.2" r="1.4" fill="#FFDE00"/><circle cx="21.4" cy="15.4" r="1.4" fill="#FFDE00"/><circle cx="18.6" cy="18.6" r="1.4" fill="#FFDE00"/></svg>`;
+    }
+    if (code === 'HKD') {
+      return `<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#DE2910"/><g fill="#FFF" transform="translate(18,18)"><ellipse cx="0" cy="-5.8" rx="2.4" ry="4.6" transform="rotate(0)"/><ellipse cx="0" cy="-5.8" rx="2.4" ry="4.6" transform="rotate(72)"/><ellipse cx="0" cy="-5.8" rx="2.4" ry="4.6" transform="rotate(144)"/><ellipse cx="0" cy="-5.8" rx="2.4" ry="4.6" transform="rotate(216)"/><ellipse cx="0" cy="-5.8" rx="2.4" ry="4.6" transform="rotate(288)"/></g><circle cx="18" cy="18" r="1.7" fill="#DE2910"/></svg>`;
+    }
+    return `<svg class="${cls}" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="cf-us"><circle cx="18" cy="18" r="18"/></clipPath></defs><g clip-path="url(#cf-us)"><rect width="36" height="36" fill="#FFF"/><rect y="0" width="36" height="4" fill="#B22234"/><rect y="8" width="36" height="4" fill="#B22234"/><rect y="16" width="36" height="4" fill="#B22234"/><rect y="24" width="36" height="4" fill="#B22234"/><rect y="32" width="36" height="4" fill="#B22234"/><rect width="19" height="19.5" fill="#3C3B6E"/><circle cx="5.5" cy="5.5" r="1.2" fill="#FFF"/><circle cx="10" cy="5.5" r="1.2" fill="#FFF"/><circle cx="14.5" cy="5.5" r="1.2" fill="#FFF"/><circle cx="7.8" cy="9.8" r="1.2" fill="#FFF"/><circle cx="12.2" cy="9.8" r="1.2" fill="#FFF"/><circle cx="5.5" cy="14" r="1.2" fill="#FFF"/><circle cx="10" cy="14" r="1.2" fill="#FFF"/><circle cx="14.5" cy="14" r="1.2" fill="#FFF"/></g></svg>`;
+  }
 
   // 應用程式狀態
   const state = {
@@ -111,25 +128,38 @@
   }
 
   function copyText(text, successMsg) {
+    if (!text) return;
+    const copiedSync = fallbackCopySync(text);
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
-    } else {
-      fallbackCopy(text, successMsg);
+      navigator.clipboard.writeText(text).then(() => {
+        if (successMsg) showToast(successMsg);
+      }).catch(() => {
+        if (copiedSync && successMsg) showToast(successMsg);
+      });
+      if (copiedSync && successMsg) showToast(successMsg);
+    } else if (successMsg) {
+      showToast(successMsg);
     }
   }
 
-  function fallbackCopy(text, successMsg) {
-    const ta = document.createElement('textarea');
-    ta.value = text;
-    ta.style.position = 'fixed';
-    ta.style.opacity = '0';
-    document.body.appendChild(ta);
-    ta.select();
+  function fallbackCopySync(text) {
+    let ok = false;
     try {
-      document.execCommand('copy');
-      showToast(successMsg);
+      const prev = document.activeElement;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      ok = Boolean(document.execCommand('copy'));
+      document.body.removeChild(ta);
+      if (prev && typeof prev.focus === 'function') {
+        try { prev.focus({ preventScroll: true }); } catch (_) {}
+      }
     } catch (_) {}
-    document.body.removeChild(ta);
+    return ok;
   }
 
   function getPublicBaseUrl() {
@@ -352,13 +382,19 @@
 
   function formatVndShort(vnd) {
     if (state.lang === 'vi') {
+      if (vnd >= 1e9) return `${Number((vnd / 1e9).toFixed(2)).toString().replace('.', ',')} tỷ`;
       return `${Math.round(vnd / 1e6)} triệu`;
     }
     if (state.lang === 'en') {
       return `${Math.round(vnd / 1e6)}M VND`;
     }
+    const wan = Math.round(vnd / 1e4);
+    if (wan >= 10000) {
+      const yiUnit = state.lang === 'cn' ? '亿越盾' : '億越盾';
+      return `${Number((wan / 10000).toFixed(2))} ${yiUnit}`;
+    }
     const unit = state.lang === 'cn' ? '万越盾' : '萬越盾';
-    return `${Math.round(vnd / 1e4)} ${unit}`;
+    return `${wan.toLocaleString()} ${unit}`;
   }
 
   // =========================================================================
@@ -1253,7 +1289,7 @@
       listEl.innerHTML = list.map((p) => {
         const sUnits = window.GS_SALES.getActiveByProject(p.id);
         const firstPhoto = (sUnits[0] && sUnits[0].photos && sUnits[0].photos[0] && sUnits[0].photos[0].src) || (p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=58`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
         const prices = sUnits.map((u) => u.priceVnd).filter(Boolean).sort((a, b) => a - b);
         const priceMain = sUnits.length === 1
           ? fmtSaleVndMap(prices[0], false)
@@ -1326,7 +1362,7 @@
       listEl.innerHTML = list.map((p) => {
         const units = window.GS_RENTALS.getActiveByProject(p.id);
         const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=58`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
         const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
         let rentMain = '';
         let rentSub = '';
@@ -1487,7 +1523,7 @@
       } else if (isSaleMode && window.GS_SALES) {
         const sUnits = window.GS_SALES.getActiveByProject(target.id);
         const firstPhoto = (sUnits[0] && sUnits[0].photos && sUnits[0].photos[0] && sUnits[0].photos[0].src) || (target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=58`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
         const prices = sUnits.map((u) => u.priceVnd).filter(Boolean).sort((a, b) => a - b);
         const salePriceTxt = prices.length ? `${fmtSaleVndMap(prices[0], false)}${sUnits.length > 1 ? '+' : ''}` : '';
         const goTxt = state.lang === 'vi' ? '💎 Xem bán ›' : state.lang === 'en' ? '💎 For Sale ›' : '💎 看實屋 ›';
@@ -1505,7 +1541,7 @@
       } else if (isRentMode && window.GS_RENTALS) {
         const units = window.GS_RENTALS.getActiveByProject(target.id);
         const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=58`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
         const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
         const rentPriceTxt = wans.length ? `${fmtRentWanMap(wans[0], true)}${units.length > 1 ? '+' : ''}` : '';
         const goTxt = state.lang === 'vi' ? '🔑 Xem thuê ›' : state.lang === 'en' ? '🔑 Rentals ›' : (state.lang === 'cn' ? '🔑 看实屋 ›' : '🔑 看實屋 ›');
@@ -1769,7 +1805,7 @@
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=58`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=59`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1780,7 +1816,7 @@
           <button type="button" id="modal-embed-roi" class="modal-back-btn modal-back-btn-sub">🧮 ${roiLabel}</button>
         </div>
       </div>
-      <iframe id="modal-embed-frame" class="embed-brochure-frame" src="${safeUrl}" title="${Ltext(p.name)}"></iframe>
+      <iframe id="modal-embed-frame" class="embed-brochure-frame" src="${safeUrl}" title="${Ltext(p.name)}" allow="clipboard-write; fullscreen; xr-spatial-tracking; gyroscope; accelerometer"></iframe>
     `;
 
     const backBtn = $('#modal-back-btn');
@@ -2025,6 +2061,15 @@
       copyText(msg, t('map.copiedInquiry'));
     });
 
+    const modalLineBtn = $('#modal-body .btn-line-primary');
+    if (modalLineBtn) {
+      modalLineBtn.addEventListener('click', (e) => {
+        e.__gsAutoCopied = true;
+        const msg = t('map.inquiryTemplate', { name: Ltext(p.name) });
+        copyText(msg, t('map.copiedInquiry'));
+      });
+    }
+
     const openFlagshipBtn = $('#modal-open-flagship');
     if (openFlagshipBtn && p.detailPageUrl) {
       openFlagshipBtn.addEventListener('click', () => {
@@ -2078,6 +2123,8 @@
         if (window._gsSwitchTab) window._gsSwitchTab(e.data.tab);
       } else if (e && e.data && e.data.type === 'GS_SET_TITLE' && e.data.title) {
         document.title = e.data.title;
+      } else if (e && e.data && e.data.type === 'GS_COPY_TEXT' && e.data.text) {
+        copyText(e.data.text, e.data.toast || '');
       } else if (e && e.data && e.data.type === 'GS_LANG_SYNC' && e.data.lang) {
         const nl = String(e.data.lang).toLowerCase();
         if (['tw', 'cn', 'en', 'vi'].includes(nl) && state.lang !== nl) {
@@ -2159,10 +2206,19 @@
   function formatReadableUnit(code, amount) {
     if (!isFinite(amount) || amount <= 0) return '';
     if (code === 'VND') {
-      if (state.lang === 'en' || state.lang === 'vi') {
+      if (state.lang === 'en') {
+        if (amount < 1e9) return `≈ ${Number((amount / 1e6).toFixed(1))} Million VND`;
         return t('rate.readableVnd', { n: (amount / 1e9).toFixed(2) });
       }
-      return t('rate.readableVnd', { n: (amount / 1e8).toFixed(2) });
+      if (state.lang === 'vi') {
+        if (amount < 1e9) return `≈ ${Number((amount / 1e6).toFixed(1)).toString().replace('.', ',')} Triệu VNĐ`;
+        return t('rate.readableVnd', { n: (amount / 1e9).toFixed(2) });
+      }
+      if (amount < 1e8) {
+        const wanVal = Math.round(amount / 1e4).toLocaleString();
+        return state.lang === 'cn' ? `约 ${wanVal} 万越盾` : `約 ${wanVal} 萬越盾`;
+      }
+      return t('rate.readableVnd', { n: Number((amount / 1e8).toFixed(2)) });
     }
     if (state.lang !== 'en' && state.lang !== 'vi' && amount >= 10000) {
       return `${t('rate.readableWan', { n: (amount / 10000).toFixed(1) })} ${t(`rate.currencies.${code}.name`)}`;
@@ -2192,7 +2248,7 @@
     // 自訂匯率欄位
     $('#custom-rate-inputs').innerHTML = CURRENCIES.filter((c) => c.code !== 'USD').map((c) => `
       <div class="custom-rate-item">
-        <label>${c.flag} ${c.code}</label>
+        <label>${getCurrencyFlagSvg(c.code, true)} ${c.code}</label>
         <input type="number" step="any" data-rate-code="${c.code}" value="${Number(state.rates[c.code].toFixed(2))}">
       </div>
     `).join('');
@@ -2217,7 +2273,7 @@
       return `
         <div class="currency-card">
           <div class="curr-code">
-            <span class="curr-flag">${c.flag}</span>
+            <span class="curr-flag">${getCurrencyFlagSvg(c.code, false)}</span>
             <div>
               <strong>${c.code}</strong>
               <small>${info.name}</small>
@@ -2423,9 +2479,22 @@
       ? `${Number((annualNetVnd / 1e9).toFixed(2))}B VND (≈ $${Math.round(annualNetUsd).toLocaleString()})`
       : `${Number((annualNetVnd / 1e8).toFixed(2))} ${t('roi.billionVnd')}（≈ NT$${Number(annualNetTwdWan.toFixed(1))}${wanChar} / $${Math.round(annualNetUsd).toLocaleString()}）`;
     $('#res-payback').textContent = payback > 0 ? `${Number(payback.toFixed(1))} ${t('roi.yearsUnit')}` : '-';
+    const sqmWan = Math.round(pricePerSqmVnd / 1e4);
     $('#res-unit-sqm').textContent = state.lang === 'vi'
       ? `${Math.round(pricePerSqmVnd / 1e6)} Triệu VNĐ / m²`
-      : `${Math.round(pricePerSqmVnd / 1e4)} ${t('roi.millionVnd')} / ㎡`;
+      : state.lang === 'en'
+      ? `${Math.round(pricePerSqmVnd / 1e6)}M VND / m²`
+      : (sqmWan >= 10000
+        ? `${Number((sqmWan / 10000).toFixed(2))} ${t('roi.billionVnd')} / ㎡`
+        : `${sqmWan.toLocaleString()} ${t('roi.millionVnd')} / ㎡`);
+    const roiBtnLbl = $('#roi-line-label');
+    if (roiBtnLbl) {
+      roiBtnLbl.textContent = state.lang === 'vi'
+        ? 'Tự động sao chép kết quả ROI & mở LINE tư vấn'
+        : state.lang === 'en'
+        ? 'Auto-Copy ROI Summary & Open LINE Advisor'
+        : (state.lang === 'cn' ? '自动复制试算条件并开启 LINE 预约看房' : '自動複製試算條件並開啟 LINE 預約看房');
+    }
     $('#res-unit-ping').textContent = (state.lang === 'en' || state.lang === 'vi')
       ? `≈ NT$ ${Math.round(pricePerPingTwdWan * 10000).toLocaleString()} / ${pingChar}`
       : `≈ NT$ ${Number(pricePerPingTwdWan.toFixed(1))} ${t('roi.wanTwd')} / ${pingChar}`;
@@ -2460,6 +2529,37 @@
       const el = $(id);
       if (el) el.addEventListener('input', calculateRoi);
     });
+
+    const roiLineBtn = $('#roi-line-link');
+    if (roiLineBtn) {
+      roiLineBtn.addEventListener('click', (e) => {
+        e.__gsAutoCopied = true;
+        const sel = $('#roi-project-select');
+        const pObj = sel && sel.value ? DATA.projects.find((x) => x.id === sel.value) : null;
+        const pTag = pObj ? `「${Ltext(pObj.name).replace(/（[^）]*）/g, '').trim()}」` : '';
+        const pBil = $('#roi-price')?.value || '';
+        const area = $('#roi-area')?.value || '';
+        const rentW = $('#roi-rent')?.value || '';
+        const gross = $('#res-gross-yield')?.textContent || '';
+        const net = $('#res-net-yield')?.textContent || '';
+        let msg = '';
+        let okToast = '';
+        if (state.lang === 'vi') {
+          msg = `Xin chào BĐS Giang Sơn, tôi vừa tính thử ROI ${pTag ? `dự án ${pTag} ` : ''}(Tổng giá: ${Number((parseFloat(pBil || 0) / 10).toFixed(2))} Tỷ VNĐ, Diện tích: ${area}m², Giá thuê dự kiến: ${Math.round(parseFloat(rentW || 0) / 100)} Triệu/tháng → Tỷ suất gộp ${gross} / ròng ${net}). Nhờ chuyên viên tư vấn căn thực tế giúp tôi!`;
+          okToast = '✅ Đã sao chép kết quả ROI! Hãy nhấn "Dán (Paste)" vào khung chat LINE.';
+        } else if (state.lang === 'en') {
+          msg = `Hi Giang Son Property, I ran an ROI estimate ${pTag ? `for ${pTag} ` : ''}(Price: ${Number((parseFloat(pBil || 0) / 10).toFixed(2))}B VND, Area: ${area}m², Est. Rent: ${Math.round(parseFloat(rentW || 0) / 100)}M VND/mo → Gross ${gross} / Net ${net}). Please share matching available units!`;
+          okToast = '✅ ROI summary copied! Simply Paste it into the LINE chat.';
+        } else if (state.lang === 'cn') {
+          msg = `您好，我在越南江山不动产官网使用投报试算${pTag ? `（套用楼盘：${pTag}）` : ''}：总价 ${pBil} 亿越盾、面积 ${area}㎡、预估月租 ${rentW} 万越盾（毛投报 ${gross}／净投报 ${net}），想请顾问协助推荐符合预算的房源与预约看房！`;
+          okToast = '✅ 已自动复制试算条件！开启 LINE 后直接「粘贴」即可发送给顾问';
+        } else {
+          msg = `您好，我在越南江山不動產官網使用投報試算${pTag ? `（套用建案：${pTag}）` : ''}：總價 ${pBil} 億越盾、面積 ${area}㎡、預估月租 ${rentW} 萬越盾（毛投報 ${gross}／淨投報 ${net}），想請顧問協助推薦符合預算的房源與預約看房！`;
+          okToast = '✅ 已自動複製試算條件！開啟 LINE 後直接「貼上」即可傳送給顧問';
+        }
+        copyText(msg, okToast);
+      });
+    }
   }
 
   // =========================================================================
@@ -2554,8 +2654,8 @@
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=58${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=58${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=59${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=59${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -2615,7 +2715,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=58`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=59`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
@@ -2827,7 +2927,7 @@
         </div>
 
         <footer class="site-footer">
-          © 2026 GIANG SON PROPERTY INVESTMENT CO.,LTD ・ ${Ltext(DATA.brand.name)}
+          © 2026–2027 GIANG SON PROPERTY INVESTMENT CO.,LTD ・ ${Ltext(DATA.brand.name)}
         </footer>
       </div>
     `;
@@ -2840,28 +2940,516 @@
   }
 
   // =========================================================================
-  // 8. 聯絡我們與 PWA 手機桌面設定
+  // 8. 聯絡我們（原地展開 3 步極速配對＆屋主委託工作台）與 PWA 手機桌面設定
   // =========================================================================
+  const contactHubState = {
+    role: 'tenant',
+    projId: 'any',
+    projFilter: '',
+    f1Idx: 0,
+    f2Idx: 0,
+    f3Idx: 0,
+    note: ''
+  };
+
+  const CONTACT_HUB_DICT = {
+    tw: {
+      title: '🤝 租售找房配對 ＆ 屋主委託專區（代租・代管・代售）',
+      desc: '免跳頁、免打字！點選您的身分與條件，系統即時幫您組好專業需求單，一鍵自動複製並直通江山官方 LINE（@gsproperty）：',
+      step1: 'STEP 1', step1Txt: '請選擇您的身分',
+      step2: 'STEP 2', step2Txt: '選擇目標社區與條件（有實拍房源會自動亮燈提示）',
+      step3: 'STEP 3', step3Txt: '即時預覽已組好的專屬訊息（點綠色按鈕自動複製並開啟 LINE，直接貼上即可傳送）',
+      searchPh: '🔍 輸入關鍵字快篩社區（如 草田、Q7）…',
+      anyProj: '✨ 不限社區（請江山顧問依我的區域與預算推薦）',
+      otherProj: '✍️ 其他胡志明市社區（請於下方備註填寫社區名）',
+      liveRentTag: '🔑實屋出租',
+      liveSaleTag: '💎實屋出售',
+      liveRentBanner: (n, nm) => `🔥 「${nm}」目前有 ${n} 戶江山 100% 室內實拍出租房源！`,
+      liveSaleBanner: (n, nm) => `💎 「${nm}」目前有 ${n} 戶江山嚴審外國人配額實屋出售中！`,
+      liveViewBtn: '👀 直接看實拍照片與價格 ›',
+      btnSendLine: '💬 自動複製需求並開啟 LINE 傳給顧問',
+      btnCopyOnly: '📋 僅複製需求文字',
+      copiedToast: '✅ 已自動複製您的專屬需求單！開啟 LINE 後直接「貼上」傳送即可',
+      officeSub: '45 Võ Thị Sáu, Phường Đa Kao, Quận 1, TP. Hồ Chí Minh（胡志明市第一郡直營實體辦公室・歡迎 LINE 預約來訪）',
+      copyAddrBtn: '複製完整地址（給司機看）',
+      copiedAddrToast: '✅ 已複製第一郡辦公室完整越文地址！',
+      roles: {
+        tenant: {
+          ico: '🔑', title: '我要租房', sub: '租客找房・實拍＆退租優先配對',
+          f1: '希望承租房型', o1: ['1 房 / Studio', '2 房主力戶', '3 房家庭大戶', '4 房 / Penthouse / 店面'],
+          f2: '家具與配備偏好', o2: ['全套精美家具（拎包入住）', '基本冷氣廚櫃空屋（自備家具）', '皆可，優先看視野與屋況'],
+          f3: '預計入住時間', o3: ['越快越好（隨時可看屋）', '1 個月內入住', '2～3 個月內入住', '先了解行情與即將釋出戶'],
+          noteLbl: '月租預算、偏好區域或特殊需求（選填）', notePh: '例如：偏好第二郡草田或第七郡富美興、月租 2,500 萬內、需公司紅發票（VAT）、高樓層…',
+          trust: ['🔍 內部即將退租好房優先媒合', '📸 100% 室內實拍＆管理費透明公開', '🌏 中英越三語帶看＆外國人暫住證協助']
+        },
+        buyer: {
+          ico: '🏢', title: '我要買房', sub: '買家選戶・預售＆外國人30%配額',
+          f1: '欲購房型格局', o1: ['1 房 / Studio', '2 房主力戶', '3 房景觀大戶', '4 房 / Penthouse / 商舖店面'],
+          f2: '買方身分資格（影響配額）', o2: ['外國護照買家（需合法外國人 30% 配額戶）', '越南籍公民／越配身分（可購長期產權戶）', '外資／越南公司名義購置'],
+          f3: '置產目的與階段偏好', o3: ['成屋現買現收租（看外國人配額二手屋）', '潛力預售／興建中新盤（分期輕鬆付）', '成屋與預售皆可比較・自住兼資產配置'],
+          noteLbl: '總價預算、偏好分郡或樓層景觀（選填）', notePh: '例如：總價預算約 40～80 億越盾、偏好守添或第二郡捷運沿線、希望連租約一起買…',
+          trust: ['⚖️ 嚴格把關外國人 30% 合法配額戶', '📑 SPA 合約與粉紅書產權盡職調查', '🏦 陪同越南銀行開戶與合法跨國匯款水單指導']
+        },
+        landlord: {
+          ico: '🏠', title: '我有房要出租', sub: '房東委託・免費實拍＆長期代管',
+          f1: '您持有的房型', o1: ['1 房 / Studio', '2 房', '3 房', '4 房 / Penthouse / 店面'],
+          f2: '目前家具與屋況', o2: ['全套家具家電齊全（隨時可租）', '基本冷氣廚櫃空屋', '尚未裝潢（需江山協助軟硬裝統籌）', '即將交屋（提前委託招租）'],
+          f3: '希望委託服務模式', o3: ['委託代租＋長期物業代管（收租／報修／暫住證全包）', '純委託代租（媒合優質外派高管房客）', '先請江山顧問評估本社區最新租金行情'],
+          noteLbl: '棟別／面積／期望月租金（選填）', notePh: '例如：W 棟高樓層 48㎡、期望月租 3,000 萬越盾，或請顧問協助定價與預約實拍…',
+          trust: ['📸 江山免費到府專業實拍＆浮水印保護', '🌏 台灣／外商高素質長租客源精準媒合', '🧾 合約簽署、每月收租對帳＆外籍租客暫住證代辦']
+        },
+        seller: {
+          ico: '💎', title: '我有房要出售', sub: '屋主委託・實價估價＆買家對接',
+          f1: '您欲出售的房型', o1: ['1 房 / Studio', '2 房', '3 房', '4 房 / Penthouse / 店面'],
+          f2: '目前產權／合約類別', o2: ['外國人 50 年配額戶（SPA 合約／粉紅書）', '越南公民長期產權戶（已領粉紅書／SPA）', '預售／興建中合約轉讓（換約轉售）'],
+          f3: '目前房屋現況', o3: ['空屋（可隨時安排看屋／免費專業實拍）', '目前帶租約穩定收租中（連租約轉售）', '興建中尚未交屋'],
+          noteLbl: '棟別／面積／期望售價（選填）', notePh: '例如：GH6 棟中樓層 59㎡、期望售價 40 億越盾，或請江山提供最新成交行情估價…',
+          trust: ['⚖️ 嚴謹法規審核與 2% 轉售稅費透明試算', '🤝 直通台灣、香港與國際全現金買家客群', '💸 完稅售屋款合法匯回海外流程全程指導']
+        }
+      }
+    },
+    cn: {
+      title: '🤝 租售找房配对 ＆ 业主委托专区（代租・代管・代售）',
+      desc: '免跳页、免打字！点选您的身份与条件，系统实时帮您组好专业需求单，一键自动复制并直通江山官方 LINE（@gsproperty）：',
+      step1: 'STEP 1', step1Txt: '请选择您的身份',
+      step2: 'STEP 2', step2Txt: '选择目标社区与条件（有实拍房源会自动亮灯提示）',
+      step3: 'STEP 3', step3Txt: '实时预览已组好的专属信息（点绿色按钮自动复制并开启 LINE，直接粘贴即可发送）',
+      searchPh: '🔍 输入关键字快筛社区（如 草田、Q7）…',
+      anyProj: '✨ 不限社区（请江山顾问依我的区域与预算推荐）',
+      otherProj: '✍️ 其他胡志明市社区（请于下方备注填写楼盘名）',
+      liveRentTag: '🔑实屋出租',
+      liveSaleTag: '💎实屋出售',
+      liveRentBanner: (n, nm) => `🔥 「${nm}」目前有 ${n} 户江山 100% 室内实拍出租房源！`,
+      liveSaleBanner: (n, nm) => `💎 「${nm}」目前有 ${n} 户江山严审外国人配额实屋出售中！`,
+      liveViewBtn: '👀 直接看实拍照片与价格 ›',
+      btnSendLine: '💬 自动复制需求并开启 LINE 传给顾问',
+      btnCopyOnly: '📋 仅复制需求文字',
+      copiedToast: '✅ 已自动复制您的专属需求单！开启 LINE 后直接「粘贴」发送即可',
+      officeSub: '45 Võ Thị Sáu, Phường Đa Kao, Quận 1, TP. Hồ Chí Minh（胡志明市第一郡直营实体办公室・欢迎 LINE 预约来访）',
+      copyAddrBtn: '复制完整地址（给司机看）',
+      copiedAddrToast: '✅ 已复制第一郡办公室完整越文地址！',
+      roles: {
+        tenant: {
+          ico: '🔑', title: '我要租房', sub: '租客找房・实拍＆退租优先配对',
+          f1: '希望承租户型', o1: ['1 房 / Studio', '2 房主力户', '3 房家庭大户', '4 房 / Penthouse / 店面'],
+          f2: '家具与配备偏好', o2: ['全套精美家具（拎包入住）', '基本冷气厨柜空房（自备家具）', '皆可，优先看视野与屋况'],
+          f3: '预计入住时间', o3: ['越快越好（随时可看房）', '1 个月内入住', '2～3 个月内入住', '先了解行情与即将释出户'],
+          noteLbl: '月租预算、偏好区域或特殊需求（选填）', notePh: '例如：偏好第二郡草田或第七郡富美兴、月租 2,500 万内、需公司红发票（VAT）、高楼层…',
+          trust: ['🔍 内部即将退租好房优先媒合', '📸 100% 室内实拍＆物业费透明公开', '🌏 中英越三语带看＆外国人暂住证协助']
+        },
+        buyer: {
+          ico: '🏢', title: '我要买房', sub: '买家选户・预售＆外国人30%配额',
+          f1: '欲购户型格局', o1: ['1 房 / Studio', '2 房主力户', '3 房景观大户', '4 房 / Penthouse / 商铺店面'],
+          f2: '买方身份资格（影响配额）', o2: ['外国护照买家（需合法外国人 30% 配额户）', '越南籍公民／越配身份（可购长期产权户）', '外资／越南公司名义购置'],
+          f3: '置产目的与阶段偏好', o3: ['现房即买即收租（看外国人配额二手房）', '潜力预售／在建新盘（分期轻松付）', '现房与预售皆可比较・自住兼资产配置'],
+          noteLbl: '总价预算、偏好分郡或楼层景观（选填）', notePh: '例如：总价预算约 40～80 亿越盾、偏好守添或第二郡地铁沿线、希望带租约购买…',
+          trust: ['⚖️ 严格把关外国人 30% 合法配额户', '📑 SPA 合同与粉红书产权尽职调查', '🏦 陪同越南银行开户与合法跨国汇款水单指导']
+        },
+        landlord: {
+          ico: '🏠', title: '我有房要出租', sub: '房东委托・免费实拍＆长期代管',
+          f1: '您持有的户型', o1: ['1 房 / Studio', '2 房', '3 房', '4 房 / Penthouse / 店面'],
+          f2: '目前家具与屋况', o2: ['全套家具家电齐全（随时可租）', '基本冷气厨柜空房', '尚未装修（需江山协助软硬装统筹）', '即将交房（提前委托招租）'],
+          f3: '希望委托服务模式', o3: ['委托代租＋长期物业代管（收租／报修／暂住证全包）', '纯委托代租（媒合优质外派高管租客）', '先请江山顾问评估本社区最新租金行情'],
+          noteLbl: '栋别／面积／期望月租金（选填）', notePh: '例如：W 栋高楼层 48㎡、期望月租 3,000 万越盾，或请顾问协助定价与预约实拍…',
+          trust: ['📸 江山免费上门专业实拍＆水印保护', '🌏 华人／外企高素质长租客源精准媒合', '🧾 合同签署、每月收租对账＆外籍租客暂住证代办']
+        },
+        seller: {
+          ico: '💎', title: '我有房要出售', sub: '业主委托・实价估价＆买家对接',
+          f1: '您欲出售的户型', o1: ['1 房 / Studio', '2 房', '3 房', '4 房 / Penthouse / 店面'],
+          f2: '目前产权／合同类别', o2: ['外国人 50 年配额户（SPA 合同／粉红书）', '越南公民长期产权户（已领粉红书／SPA）', '预售／在建合同转让（换约转售）'],
+          f3: '目前房屋现况', o3: ['空房（可随时安排看房／免费专业实拍）', '目前带租约稳定收租中（带租约转售）', '在建尚未交房'],
+          noteLbl: '栋别／面积／期望售价（选填）', notePh: '例如：GH6 栋中楼层 59㎡、期望售价 40 亿越盾，或请江山提供最新成交行情估价…',
+          trust: ['⚖️ 严谨法规审核与 2% 转售税费透明试算', '🤝 直通华人与国际全款实力买家客群', '💸 完税售房款合法汇回海外流程全程指导']
+        }
+      }
+    },
+    en: {
+      title: '🤝 Rent, Buy & Owner Consignment Workbench (Leasing · Management · Resale)',
+      desc: 'No page redirects or typing needed! Pick your role and criteria below—your structured request is auto-composed and copied in 1 click as LINE (@gsproperty) opens:',
+      step1: 'STEP 1', step1Txt: 'Select Your Role',
+      step2: 'STEP 2', step2Txt: 'Choose Target Community & Preferences',
+      step3: 'STEP 3', step3Txt: 'Live Message Preview (Click the green button to Auto-Copy & Open LINE, then Paste)',
+      searchPh: '🔍 Filter community by name or district…',
+      anyProj: '✨ Open to Recommendations (Match by my budget & preferred area)',
+      otherProj: '✍️ Other HCMC Community (Specify project name in notes below)',
+      liveRentTag: '🔑Verified Rental',
+      liveSaleTag: '💎Verified Sale',
+      liveRentBanner: (n, nm) => `🔥 "${nm}" currently has ${n} verified Giang Son rental listing(s)!`,
+      liveSaleBanner: (n, nm) => `💎 "${nm}" currently has ${n} verified foreign-quota resale listing(s)!`,
+      liveViewBtn: '👀 View Verified Photos & Pricing ›',
+      btnSendLine: '💬 Auto-Copy Request & Open LINE Advisor',
+      btnCopyOnly: '📋 Copy Text Only',
+      copiedToast: '✅ Request copied! Simply Paste it into the LINE chat window.',
+      officeSub: '45 Vo Thi Sau, Da Kao Ward, District 1, Ho Chi Minh City (Direct physical office — message on LINE to book a visit)',
+      copyAddrBtn: 'Copy Full Address (for Grab/Taxi)',
+      copiedAddrToast: '✅ District 1 office address copied!',
+      roles: {
+        tenant: {
+          ico: '🔑', title: 'I Want to Rent', sub: 'Tenant Matching & Verified Units',
+          f1: 'Preferred Layout', o1: ['Studio / 1BR', '2 Bedrooms', '3 Bedrooms (Family)', '4BR / Penthouse / Shophouse'],
+          f2: 'Furnishing Preference', o2: ['Full Designer Furnished (Move-in ready)', 'Semi-Furnished (A/C & Kitchen only)', 'Flexible — Prioritize View & Condition'],
+          f3: 'Target Move-in', o3: ['ASAP (Ready to View)', 'Within 1 Month', 'Within 2–3 Months', 'Exploring Market & Upcoming Releases'],
+          noteLbl: 'Monthly Budget, Preferred District or Requests (Optional)', notePh: 'e.g. District 2 Thao Dien or District 7 PMH, under 25M VND/mo, corporate VAT invoice…',
+          trust: ['🔍 Priority Off-Market Lease Releases', '📸 100% Real Photos & Transparent Mgmt Fees', '🌏 CN/EN/VN Viewing & Expat Police Reg.']
+        },
+        buyer: {
+          ico: '🏢', title: 'I Want to Buy', sub: 'Presale & 30% Foreign Quota',
+          f1: 'Target Unit Type', o1: ['Studio / 1BR', '2 Bedrooms', '3 Bedrooms (Prime View)', '4BR / Penthouse / Shophouse'],
+          f2: 'Buyer Eligibility (Quota Type)', o2: ['Foreign Passport Buyer (Requires 30% Foreign Quota)', 'Vietnamese Citizen / Viet Spouse (Freehold)', 'Corporate Entity Purchase'],
+          f3: 'Investment Goal & Stage', o3: ['Ready Condo for Immediate Rental Yield', 'Presale / Under-Construction Growth (Installments)', 'Compare Both Ready & Presale Options'],
+          noteLbl: 'Total Budget, Preferred District or View (Optional)', notePh: 'e.g. Budget ~4B–8B VND, Thu Thiem or Metro Line 1 corridor, unit with active lease…',
+          trust: ['⚖️ Verified 30% Legal Foreign Quota Units', '📑 Strict SPA & Pink Book Due Diligence', '🏦 Vietnam Bank Account & Remittance Guidance']
+        },
+        landlord: {
+          ico: '🏠', title: 'Lease My Unit', sub: 'Landlord Leasing & Full Mgmt',
+          f1: 'Your Unit Layout', o1: ['Studio / 1BR', '2 Bedrooms', '3 Bedrooms', '4BR / Penthouse / Shophouse'],
+          f2: 'Current Furnishing Status', o2: ['Fully Furnished (Ready to Lease)', 'Semi-Furnished (Basic A/C & Kitchen)', 'Unfurnished (Need Turnkey Interior Advice)', 'Handing Over Soon (Pre-list Now)'],
+          f3: 'Service Requested', o3: ['Leasing + Full Property Management (Rent/Repairs/Police Reg.)', 'Tenant Placement Only (Vetted Expat Tenants)', 'Request Market Rental Valuation First'],
+          noteLbl: 'Tower / Area / Target Monthly Rent (Optional)', notePh: 'e.g. West Tower high floor 48m², target 30M VND/mo, or request free photo shoot…',
+          trust: ['📸 Free Pro Photography & Watermark Protection', '🌏 Vetted Multinational Expat Tenant Network', '🧾 Lease Signing, Accounting & Expat Reg.']
+        },
+        seller: {
+          ico: '💎', title: 'Sell My Unit', sub: 'Owner Valuation & Global Buyers',
+          f1: 'Unit Layout to Sell', o1: ['Studio / 1BR', '2 Bedrooms', '3 Bedrooms', '4BR / Penthouse / Shophouse'],
+          f2: 'Ownership / Contract Type', o2: ['Foreign 50-Year Quota Unit (SPA / Pink Book)', 'Vietnamese Freehold Unit (Pink Book / SPA)', 'Presale / Under-Construction SPA Assignment'],
+          f3: 'Current Occupancy', o3: ['Vacant (Ready for Viewing / Free Photo Shoot)', 'Tenanted (Selling with Active Lease)', 'Under Construction (Pre-handover)'],
+          noteLbl: 'Tower / Area / Asking Price (Optional)', notePh: 'e.g. GH6 mid-floor 59m², asking 4B VND, or request recent comp valuation…',
+          trust: ['⚖️ Legal Review & 2% Transfer Tax Calculation', '🤝 Direct Overseas & Local Cash Buyer Network', '💸 Compliant Sale Proceeds Repatriation Guidance']
+        }
+      }
+    },
+    vi: {
+      title: '🤝 Trung Tâm Tìm Thuê · Mua Bán & Ký Gửi Chủ Nhà (Cho Thuê · Quản Lý · Chuyển Nhượng)',
+      desc: 'Không cần chuyển trang hay tự gõ phím! Chọn vai trò và nhu cầu bên dưới — hệ thống tự động soạn sẵn nội dung và sao chép ngay khi mở LINE (@gsproperty):',
+      step1: 'BƯỚC 1', step1Txt: 'Chọn vai trò của bạn',
+      step2: 'BƯỚC 2', step2Txt: 'Chọn dự án mục tiêu & tiêu chí chi tiết',
+      step3: 'BƯỚC 3', step3Txt: 'Xem trước nội dung tự động (Nhấn nút màu xanh để Tự động sao chép & mở LINE gửi tư vấn)',
+      searchPh: '🔍 Nhập tên dự án hoặc quận để lọc nhanh…',
+      anyProj: '✨ Chưa cố định dự án (Nhờ cố vấn Giang Sơn gợi ý theo ngân sách & khu vực)',
+      otherProj: '✍️ Dự án khác tại TP.HCM (Ghi rõ tên dự án ở ô ghi chú bên dưới)',
+      liveRentTag: '🔑Có căn thuê',
+      liveSaleTag: '💎Có căn bán',
+      liveRentBanner: (n, nm) => `🔥 「${nm}」hiện có ${n} căn hộ chụp thực tế 100% đang cho thuê!`,
+      liveSaleBanner: (n, nm) => `💎 「${nm}」hiện có ${n} căn suất người nước ngoài đang mở bán thực tế!`,
+      liveViewBtn: '👀 Xem ngay ảnh thật & giá ›',
+      btnSendLine: '💬 Tự động sao chép nhu cầu & Mở LINE gửi cố vấn',
+      btnCopyOnly: '📋 Chỉ sao chép văn bản',
+      copiedToast: '✅ Đã tự động sao chép nhu cầu! Khi LINE mở ra, bạn chỉ cần nhấn "Dán (Paste)" để gửi.',
+      officeSub: '45 Võ Thị Sáu, Phường Đa Kao, Quận 1, TP. Hồ Chí Minh (Văn phòng trực tiếp tại Quận 1 — vui lòng hẹn trước qua LINE)',
+      copyAddrBtn: 'Sao chép địa chỉ văn phòng',
+      copiedAddrToast: '✅ Đã sao chép địa chỉ văn phòng Quận 1!',
+      roles: {
+        tenant: {
+          ico: '🔑', title: 'Tôi muốn thuê', sub: 'Khách thuê · Ảnh thật & căn sắp trống',
+          f1: 'Loại căn mong muốn', o1: ['Studio / 1 Phòng ngủ', '2 Phòng ngủ', '3 Phòng ngủ (gia đình)', '4PN / Penthouse / Shophouse'],
+          f2: 'Tình trạng nội thất', o2: ['Đầy đủ nội thất cao cấp (vào ở ngay)', 'Nội thất cơ bản (máy lạnh, bếp)', 'Linh hoạt — ưu tiên view đẹp & giá tốt'],
+          f3: 'Thời gian dự kiến dọn vào', o3: ['Càng sớm càng tốt (xem nhà ngay)', 'Trong vòng 1 tháng', 'Trong 2–3 tháng tới', 'Tham khảo giá & giỏ hàng sắp trống'],
+          noteLbl: 'Ngân sách thuê, khu vực ưu tiên hoặc yêu cầu riêng (Tùy chọn)', notePh: 'VD: Khu Thảo Điền Q.2 hoặc Phú Mỹ Hưng Q.7, dưới 25 triệu/tháng, cần hóa đơn VAT…',
+          trust: ['🔍 Ưu tiên ghép căn sắp trống nội bộ', '📸 Ảnh thật 100% & minh bạch phí quản lý', '🌏 Hỗ trợ song ngữ & đăng ký Tạm trú']
+        },
+        buyer: {
+          ico: '🏢', title: 'Tôi muốn mua', sub: 'Người mua · Sơ cấp & Suất ngoại 30%',
+          f1: 'Loại căn cần mua', o1: ['Studio / 1 Phòng ngủ', '2 Phòng ngủ', '3 Phòng ngủ (view đẹp)', '4PN / Penthouse / Shophouse'],
+          f2: 'Đối tượng đứng tên mua', o2: ['Khách hộ chiếu nước ngoài (Cần suất ngoại 30%)', 'Công dân Việt Nam / Vợ chồng Việt (Sở hữu lâu dài)', 'Mua đứng tên doanh nghiệp'],
+          f3: 'Mục tiêu & giai đoạn dự án', o3: ['Căn hộ đã bàn giao khai thác thuê ngay', 'Dự án mở bán mới / đang xây (trả góp giãn tiến độ)', 'So sánh cả nhà sẵn & dự án mới'],
+          noteLbl: 'Ngân sách tổng, khu vực hoặc tầng / view mong muốn (Tùy chọn)', notePh: 'VD: Ngân sách 4–8 tỷ, ưu tiên Thủ Thiêm hoặc dọc Metro số 1, căn sẵn hợp đồng thuê…',
+          trust: ['⚖️ Rà soát chuẩn hạn mức 30% người nước ngoài', '📑 Thẩm định kỹ HĐMB (SPA) & Sổ Hồng', '🏦 Đồng hành mở tài khoản & chuyển tiền hợp lệ']
+        },
+        landlord: {
+          ico: '🏠', title: 'Ký gửi cho thuê', sub: 'Chủ nhà gửi thuê & Quản lý trọn gói',
+          f1: 'Loại căn hộ của bạn', o1: ['Studio / 1 Phòng ngủ', '2 Phòng ngủ', '3 Phòng ngủ', '4PN / Penthouse / Shophouse'],
+          f2: 'Hiện trạng nội thất', o2: ['Đầy đủ nội thất & điện máy (cho thuê ngay)', 'Nội thất cơ bản chủ đầu tư', 'Chưa làm nội thất (cần tư vấn trọn gói)', 'Sắp nhận bàn giao (ký gửi trước)'],
+          f3: 'Dịch vụ mong muốn', o3: ['Ký gửi cho thuê + Quản lý vận hành dài hạn trọn gói', 'Chỉ ký gửi tìm khách thuê chuyên gia uy tín', 'Nhờ Giang Sơn thẩm định giá thuê thị trường trước'],
+          noteLbl: 'Tòa / Diện tích / Giá thuê kỳ vọng (Tùy chọn)', notePh: 'VD: Tòa W tầng cao 48m², mong muốn 30 triệu/tháng, đặt lịch chụp ảnh thực tế…',
+          trust: ['📸 Chụp ảnh thực tế & đóng dấu bảo vệ miễn phí', '🌏 Tệp khách thuê chuyên gia Đài Loan / Quốc tế', '🧾 Ký hợp đồng, thu hộ & khai báo Tạm trú']
+        },
+        seller: {
+          ico: '💎', title: 'Ký gửi bán lại', sub: 'Chủ nhà gửi bán · Định giá & Kết nối khách',
+          f1: 'Loại căn hộ cần bán', o1: ['Studio / 1 Phòng ngủ', '2 Phòng ngủ', '3 Phòng ngủ', '4PN / Penthouse / Shophouse'],
+          f2: 'Loại pháp lý hiện tại', o2: ['Suất người nước ngoài 50 năm (HĐMB SPA / Sổ Hồng)', 'Suất người Việt sở hữu lâu dài (Sổ Hồng / SPA)', 'Chuyển nhượng HĐMB dự án đang xây dựng'],
+          f3: 'Tình trạng căn hộ', o3: ['Nhà trống (thuận tiện xem nhà / chụp ảnh miễn phí)', 'Đang sẵn hợp đồng thuê ổn định', 'Đang xây dựng chưa bàn giao'],
+          noteLbl: 'Tòa / Diện tích / Giá bán kỳ vọng (Tùy chọn)', notePh: 'VD: Tòa GH6 tầng trung 59m², giá mong muốn 4 tỷ, hoặc nhờ định giá giao dịch mới nhất…',
+          trust: ['⚖️ Tư vấn pháp lý & tính thuế chuyển nhượng 2%', '🤝 Kết nối trực tiếp người mua Đài Loan & Quốc tế', '💸 Hướng dẫn chuyển tiền bán nhà hợp pháp ra nước ngoài']
+        }
+      }
+    }
+  };
+
+  function composeContactHubMessage() {
+    const d = CONTACT_HUB_DICT[state.lang] || CONTACT_HUB_DICT.tw;
+    const r = d.roles[contactHubState.role] || d.roles.tenant;
+    let targetName = '';
+    if (contactHubState.projId === 'any') {
+      targetName = state.lang === 'vi' ? 'Chưa cố định dự án (Nhờ gợi ý theo nhu cầu)' : state.lang === 'en' ? 'Open to Advisor Recommendations' : (state.lang === 'cn' ? '不限社区（请顾问依需求推荐）' : '不限社區（請顧問依需求推薦）');
+    } else if (contactHubState.projId === 'other') {
+      targetName = state.lang === 'vi' ? 'Dự án khác tại TP.HCM' : state.lang === 'en' ? 'Other HCMC Community' : (state.lang === 'cn' ? '其他胡志明市社区' : '其他胡志明市社區');
+    } else {
+      const pObj = DATA.projects.find((x) => x.id === contactHubState.projId);
+      targetName = pObj ? `${Ltext(pObj.name).replace(/（[^）]*）/g, '').trim()} (${Ltext(pObj.district)})` : contactHubState.projId;
+    }
+    const v1 = r.o1[contactHubState.f1Idx] || r.o1[0];
+    const v2 = r.o2[contactHubState.f2Idx] || r.o2[0];
+    const v3 = r.o3[contactHubState.f3Idx] || r.o3[0];
+    const note = (contactHubState.note || '').trim();
+    const noteTail = note ? (state.lang === 'vi' ? ` | Ghi chú: ${note}` : state.lang === 'en' ? ` | Note: ${note}` : (state.lang === 'cn' ? `｜备注：${note}` : `｜備註：${note}`)) : '';
+
+    if (state.lang === 'vi') {
+      if (contactHubState.role === 'buyer') return `Xin chào BĐS Giang Sơn, tôi【MUỐN MUA】tại「${targetName}」｜Loại căn: ${v1}｜Đối tượng: ${v2}｜Mục tiêu: ${v3}${noteTail}. Nhờ cố vấn gợi ý giỏ hàng phù hợp!`;
+      if (contactHubState.role === 'landlord') return `Xin chào BĐS Giang Sơn, tôi là chủ nhà【KÝ GỬI CHO THUÊ】tại「${targetName}」｜Loại căn: ${v1}｜Nội thất: ${v2}｜Dịch vụ: ${v3}${noteTail}. Nhờ đội ngũ Giang Sơn hỗ trợ!`;
+      if (contactHubState.role === 'seller') return `Xin chào BĐS Giang Sơn, tôi là chủ nhà【KÝ GỬI BÁN LẠI】tại「${targetName}」｜Loại căn: ${v1}｜Pháp lý: ${v2}｜Hiện trạng: ${v3}${noteTail}. Nhờ Giang Sơn định giá & kết nối khách mua!`;
+      return `Xin chào BĐS Giang Sơn, tôi【MUỐN THUÊ】tại「${targetName}」｜Loại căn: ${v1}｜Nội thất: ${v2}｜Dự kiến vào ở: ${v3}${noteTail}. Nhờ gửi giỏ hàng thực tế giúp tôi!`;
+    }
+    if (state.lang === 'en') {
+      if (contactHubState.role === 'buyer') return `Hi Giang Son Property, I want to [BUY] at "${targetName}" | Layout: ${v1} | Eligibility: ${v2} | Goal: ${v3}${noteTail}. Please share matching available units!`;
+      if (contactHubState.role === 'landlord') return `Hi Giang Son Property, I am an owner wishing to [LEASE OUT / CONSIGN] at "${targetName}" | Layout: ${v1} | Status: ${v2} | Service: ${v3}${noteTail}. Please assist!`;
+      if (contactHubState.role === 'seller') return `Hi Giang Son Property, I am an owner wishing to [SELL / CONSIGN] at "${targetName}" | Layout: ${v1} | Title: ${v2} | Status: ${v3}${noteTail}. Please assist with valuation & resale!`;
+      return `Hi Giang Son Property, I want to [RENT] at "${targetName}" | Layout: ${v1} | Furnishing: ${v2} | Move-in: ${v3}${noteTail}. Please share verified listings!`;
+    }
+    const isCn = state.lang === 'cn';
+    if (contactHubState.role === 'buyer') {
+      return isCn
+        ? `您好，我想【买房置产】目标社区：「${targetName}」｜房型：【${v1}】｜买方资格：【${v2}】｜规划：【${v3}】${noteTail}，请江山顾问协助配对合法房源与报价！`
+        : `您好，我想【買房置產】目標社區：「${targetName}」｜房型：【${v1}】｜買方資格：【${v2}】｜規劃：【${v3}】${noteTail}，請江山顧問協助配對合法房源與報價！`;
+    }
+    if (contactHubState.role === 'landlord') {
+      return isCn
+        ? `您好，我是业主【有房要委托出租】社区：「${targetName}」｜户型：【${v1}】｜屋况：【${v2}】｜委托服务：【${v3}】${noteTail}，想了解江山免费实拍招租与物业代管服务！`
+        : `您好，我是屋主【有房要委託出租】社區：「${targetName}」｜房型：【${v1}】｜屋況：【${v2}】｜委託服務：【${v3}】${noteTail}，想了解江山免費實拍招租與物業代管服務！`;
+    }
+    if (contactHubState.role === 'seller') {
+      return isCn
+        ? `您好，我是业主【有房要委托出售】社区：「${targetName}」｜户型：【${v1}】｜产权类别：【${v2}】｜现况：【${v3}】${noteTail}，请江山顾问协助实价估价与买家媒合！`
+        : `您好，我是屋主【有房要委託出售】社區：「${targetName}」｜房型：【${v1}】｜產權類別：【${v2}】｜現況：【${v3}】${noteTail}，請江山顧問協助實價估價與買家媒合！`;
+    }
+    return isCn
+      ? `您好，我想【找租房】目标社区：「${targetName}」｜房型：【${v1}】｜配备：【${v2}】｜入住时间：【${v3}】${noteTail}，请江山顾问协助配对实拍房源！`
+      : `您好，我想【找租屋】目標社區：「${targetName}」｜房型：【${v1}】｜配備：【${v2}】｜入住時間：【${v3}】${noteTail}，請江山顧問協助配對實拍房源！`;
+  }
+
+  function renderContactHubWorkbench() {
+    const panel = $('#contact-hub-panel');
+    if (!panel) return;
+    const d = CONTACT_HUB_DICT[state.lang] || CONTACT_HUB_DICT.tw;
+    const r = d.roles[contactHubState.role] || d.roles.tenant;
+    const isOwner = contactHubState.role === 'landlord' || contactHubState.role === 'seller';
+    if (isOwner && contactHubState.projId === 'any') {
+      contactHubState.projId = 'lumiere-riverside';
+    }
+
+    const buildGroupedProjectOptions = (kwRaw) => {
+      const kw = (kwRaw || '').trim().toLowerCase();
+      let html = '';
+      if (!isOwner) {
+        html += `<option value="any" ${contactHubState.projId === 'any' ? 'selected' : ''}>${d.anyProj}</option>`;
+      }
+      const filtered = DATA.projects.filter((p) => {
+        if (!kw) return true;
+        const hay = `${p.name.tw} ${p.name.cn} ${p.name.en} ${p.district.tw} ${p.district.en} ${p.developer}`.toLowerCase();
+        return hay.includes(kw);
+      });
+      const byDist = new Map();
+      filtered.forEach((p) => {
+        const dt = Ltext(p.district) || 'HCMC';
+        if (!byDist.has(dt)) byDist.set(dt, []);
+        byDist.get(dt).push(p);
+      });
+      byDist.forEach((items, dt) => {
+        html += `<optgroup label="📍 ${dt}（${items.length}）">`;
+        items.forEach((p) => {
+          const nm = Ltext(p.name).replace(/（[^）]*）/g, '').trim();
+          const rCnt = (window.GS_RENTALS && window.GS_RENTALS.getActiveByProject(p.id).length) || 0;
+          const sCnt = (window.GS_SALES && window.GS_SALES.getActiveByProject(p.id).length) || 0;
+          const tags = [
+            sCnt > 0 ? `${d.liveSaleTag}×${sCnt}` : '',
+            rCnt > 0 ? `${d.liveRentTag}×${rCnt}` : ''
+          ].filter(Boolean).join(' ');
+          html += `<option value="${p.id}" ${contactHubState.projId === p.id ? 'selected' : ''}>${nm}${tags ? ` 【${tags}】` : ''}</option>`;
+        });
+        html += `</optgroup>`;
+      });
+      html += `<option value="other" ${contactHubState.projId === 'other' ? 'selected' : ''}>${d.otherProj}</option>`;
+      return html;
+    };
+
+    const selProjObj = (contactHubState.projId !== 'any' && contactHubState.projId !== 'other')
+      ? DATA.projects.find((x) => x.id === contactHubState.projId)
+      : null;
+    const activeRentCnt = selProjObj && window.GS_RENTALS ? window.GS_RENTALS.getActiveByProject(selProjObj.id).length : 0;
+    const activeSaleCnt = selProjObj && window.GS_SALES ? window.GS_SALES.getActiveByProject(selProjObj.id).length : 0;
+    const shortSelName = selProjObj ? Ltext(selProjObj.name).replace(/（[^）]*）/g, '').trim() : '';
+
+    let liveBannerHtml = '';
+    if (selProjObj && (contactHubState.role === 'buyer' || contactHubState.role === 'seller') && activeSaleCnt > 0) {
+      liveBannerHtml = `
+        <div class="chub-live-banner">
+          <span>${d.liveSaleBanner(activeSaleCnt, shortSelName)}</span>
+          <button type="button" class="chub-live-btn" id="chub-jump-live" data-mode="sale" data-pid="${selProjObj.id}">${d.liveViewBtn}</button>
+        </div>`;
+    } else if (selProjObj && activeRentCnt > 0) {
+      liveBannerHtml = `
+        <div class="chub-live-banner">
+          <span>${d.liveRentBanner(activeRentCnt, shortSelName)}</span>
+          <button type="button" class="chub-live-btn" id="chub-jump-live" data-mode="rent" data-pid="${selProjObj.id}">${d.liveViewBtn}</button>
+        </div>`;
+    } else if (selProjObj && activeSaleCnt > 0) {
+      liveBannerHtml = `
+        <div class="chub-live-banner">
+          <span>${d.liveSaleBanner(activeSaleCnt, shortSelName)}</span>
+          <button type="button" class="chub-live-btn" id="chub-jump-live" data-mode="sale" data-pid="${selProjObj.id}">${d.liveViewBtn}</button>
+        </div>`;
+    }
+
+    const previewMsg = composeContactHubMessage();
+
+    panel.innerHTML = `
+      <div class="chub-head">
+        <h3 class="gold-heading">${d.title}</h3>
+        <p class="panel-desc" style="margin-bottom:0;">${d.desc}</p>
+      </div>
+
+      <div class="chub-step-tag"><span class="chub-step-badge">${d.step1}</span><span>${d.step1Txt}</span></div>
+      <div class="chub-roles" role="tablist">
+        ${['tenant', 'buyer', 'landlord', 'seller'].map((rk) => {
+          const item = d.roles[rk];
+          const isAct = contactHubState.role === rk;
+          return `
+            <button type="button" class="chub-role-btn ${isAct ? 'active' : ''}" data-crole="${rk}" role="tab" aria-selected="${isAct}">
+              <span class="chub-role-ico">${item.ico}</span>
+              <span class="chub-role-txt">
+                <strong>${item.title}</strong>
+                <small>${item.sub}</small>
+              </span>
+              <span class="chub-role-check">✓</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="chub-trust-bar">
+        ${r.trust.map((trItem) => `<span class="chub-trust-pill">${trItem}</span>`).join('')}
+      </div>
+
+      <div class="chub-workbench">
+        <div class="chub-step-tag"><span class="chub-step-badge">${d.step2}</span><span>${d.step2Txt}</span></div>
+        <div class="chub-proj-row">
+          <input type="search" id="chub-proj-search" class="chub-input" value="${contactHubState.projFilter.replace(/"/g, '&quot;')}" placeholder="${d.searchPh}" autocomplete="off">
+          <select id="chub-proj-select" class="chub-select">${buildGroupedProjectOptions(contactHubState.projFilter)}</select>
+        </div>
+
+        ${liveBannerHtml}
+
+        <div class="chub-fields-grid">
+          <div class="chub-field">
+            <label for="chub-f1">${r.f1}</label>
+            <select id="chub-f1" class="chub-select">
+              ${r.o1.map((opt, idx) => `<option value="${idx}" ${contactHubState.f1Idx === idx ? 'selected' : ''}>${opt}</option>`).join('')}
+            </select>
+          </div>
+          <div class="chub-field">
+            <label for="chub-f2">${r.f2}</label>
+            <select id="chub-f2" class="chub-select">
+              ${r.o2.map((opt, idx) => `<option value="${idx}" ${contactHubState.f2Idx === idx ? 'selected' : ''}>${opt}</option>`).join('')}
+            </select>
+          </div>
+          <div class="chub-field">
+            <label for="chub-f3">${r.f3}</label>
+            <select id="chub-f3" class="chub-select">
+              ${r.o3.map((opt, idx) => `<option value="${idx}" ${contactHubState.f3Idx === idx ? 'selected' : ''}>${opt}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+
+        <div class="chub-field chub-note-wrap">
+          <label for="chub-note">${r.noteLbl}</label>
+          <input type="text" id="chub-note" class="chub-input" value="${contactHubState.note.replace(/"/g, '&quot;')}" placeholder="${r.notePh}">
+        </div>
+
+        <div class="chub-preview-box">
+          <div class="chub-preview-head">📝 ${d.step3}・${d.step3Txt}</div>
+          <div class="chub-preview-text" id="chub-preview-msg">${previewMsg}</div>
+        </div>
+
+        <div class="chub-actions-row">
+          <a href="${DATA.brand.lineUrl}" target="_blank" rel="noopener" class="chub-btn-line-send" id="chub-send-line">${d.btnSendLine}</a>
+          <button type="button" class="chub-btn-copy-only" id="chub-copy-only">${d.btnCopyOnly}</button>
+        </div>
+      </div>
+    `;
+
+    const refreshPreviewOnly = () => {
+      const box = $('#chub-preview-msg');
+      if (box) box.textContent = composeContactHubMessage();
+    };
+
+    panel.querySelectorAll('[data-crole]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        contactHubState.role = btn.dataset.crole;
+        contactHubState.f1Idx = 0;
+        contactHubState.f2Idx = 0;
+        contactHubState.f3Idx = 0;
+        renderContactHubWorkbench();
+      });
+    });
+
+    const searchInp = $('#chub-proj-search');
+    const projSel = $('#chub-proj-select');
+    if (searchInp && projSel) {
+      searchInp.addEventListener('input', () => {
+        contactHubState.projFilter = searchInp.value;
+        projSel.innerHTML = buildGroupedProjectOptions(contactHubState.projFilter);
+        contactHubState.projId = projSel.value || (isOwner ? 'lumiere-riverside' : 'any');
+        refreshPreviewOnly();
+      });
+      projSel.addEventListener('change', () => {
+        contactHubState.projId = projSel.value;
+        renderContactHubWorkbench();
+      });
+    }
+
+    $('#chub-f1')?.addEventListener('change', (e) => { contactHubState.f1Idx = Number(e.target.value) || 0; refreshPreviewOnly(); });
+    $('#chub-f2')?.addEventListener('change', (e) => { contactHubState.f2Idx = Number(e.target.value) || 0; refreshPreviewOnly(); });
+    $('#chub-f3')?.addEventListener('change', (e) => { contactHubState.f3Idx = Number(e.target.value) || 0; refreshPreviewOnly(); });
+    $('#chub-note')?.addEventListener('input', (e) => { contactHubState.note = e.target.value; refreshPreviewOnly(); });
+
+    $('#chub-jump-live')?.addEventListener('click', (e) => {
+      const pid = e.currentTarget.dataset.pid;
+      const mode = e.currentTarget.dataset.mode;
+      if (mode === 'sale') openSaleModal(pid, '');
+      else openRentalModal(pid, '');
+    });
+
+    const fireHubLead = (ch) => {
+      try {
+        if (window.GSAnalytics && window.GSAnalytics.track) {
+          window.GSAnalytics.track('generate_lead', { lead_type: `contact_hub_${contactHubState.role}`, channel: ch, project_id: contactHubState.projId });
+        }
+      } catch (_) {}
+    };
+
+    $('#chub-send-line')?.addEventListener('click', (e) => {
+      e.__gsAutoCopied = true;
+      fireHubLead('line_auto_copy');
+      copyText(composeContactHubMessage(), d.copiedToast);
+    });
+    $('#chub-copy-only')?.addEventListener('click', () => {
+      fireHubLead('copy_only');
+      copyText(composeContactHubMessage(), d.copiedToast);
+    });
+  }
+
   function renderContactDynamic() {
     const off = DATA.brand.office;
     $('#contact-office-addr').textContent = Ltext(off.address);
     $('#contact-office-nav').href = off.mapsUrl;
     $('#contact-office-grab').href = buildGrabUrl(off.lat, off.lng, 'Citilight Tower - Giang Son Property');
 
-    const hubSel = $('#contact-hub-project');
-    if (hubSel) {
-      const prevVal = hubSel.value;
-      hubSel.innerHTML = DATA.projects.map((p) => {
-        const nm = Ltext(p.name).replace(/（[^）]*）/g, '').trim();
-        const dt = Ltext(p.district);
-        return `<option value="${p.id}">${nm}${dt ? ` (${dt})` : ''}</option>`;
-      }).join('');
-      if (prevVal && DATA.projects.some((p) => p.id === prevVal)) {
-        hubSel.value = prevVal;
-      } else if (DATA.projects.some((p) => p.id === 'lumiere-riverside')) {
-        hubSel.value = 'lumiere-riverside';
-      }
-    }
+    const d = CONTACT_HUB_DICT[state.lang] || CONTACT_HUB_DICT.tw;
+    const offSub = $('#contact-office-sub');
+    if (offSub) offSub.textContent = d.officeSub;
+    const offCopyLbl = $('#lbl-copy-office-addr');
+    if (offCopyLbl) offCopyLbl.textContent = d.copyAddrBtn;
+
+    renderContactHubWorkbench();
 
     const iosSteps = t('contact.iosSteps') || [];
     const androidSteps = t('contact.androidSteps') || [];
@@ -2874,19 +3462,15 @@
       copyText(DATA.brand.lineId, t('contact.copiedLineId'));
     });
 
+    $('#btn-copy-office-addr')?.addEventListener('click', () => {
+      const d = CONTACT_HUB_DICT[state.lang] || CONTACT_HUB_DICT.tw;
+      copyText('Citilight Tower, 45 Võ Thị Sáu, Phường Đa Kao, Quận 1, TP. Hồ Chí Minh', d.copiedAddrToast);
+    });
+
     $('#btn-copy-share').addEventListener('click', () => {
       const base = window.location.origin + window.location.pathname;
       const shareUrl = `${base}?openExternalBrowser=1`;
       copyText(shareUrl, t('contact.copiedShare'));
-    });
-
-    $$('.js-contact-hub-role').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const role = btn.dataset.hubRole || 'tenant';
-        const sel = $('#contact-hub-project');
-        const pid = (sel && sel.value) ? sel.value : 'lumiere-riverside';
-        openRentalModal(pid, '', role);
-      });
     });
   }
 

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=58">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=59">
   <script>
     (function () {
       try {
@@ -876,7 +876,7 @@
   <meta name="twitter:description" content="胡志明市精選社區 100% 室內實拍出租與外國人配額出售房源，支援代租・代管・代售一站式委託。">
   <meta name="twitter:image" content="https://giangsonproperty.github.io/giangson/assets/icons/og-cover.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://giangsonproperty.github.io/giangson/#organization","name":"越南江山不動產 Giang Son Property","alternateName":["GIANG SON PROPERTY INVESTMENT CO., LTD","江山不動產","越南房地產顧問 越南江山不動產","越南不動產仲介 越南江山不動產"],"description":"專營越南房地產、越南不動產買賣與租賃代管的一站式華語顧問團隊，位於胡志明市第一郡 Citilight Tower，嚴格審核外國人 30% 合法配額、SPA 買賣合約與粉紅書（Sổ Hồng）產權安全。","url":"https://giangsonproperty.github.io/giangson/","logo":"https://giangsonproperty.github.io/giangson/assets/icons/icon-512.png","image":"https://giangsonproperty.github.io/giangson/assets/icons/og-cover.jpg","telephone":"+84-359-409-139","address":{"@type":"PostalAddress","streetAddress":"Citilight Tower, 45 Vo Thi Sau, Da Kao Ward, District 1","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"areaServed":[{"@type":"City","name":"Ho Chi Minh City"},{"@type":"Country","name":"Vietnam"}],"knowsAbout":["越南房地產","越南不動產","越南買房","胡志明市買房","胡志明市租房","越南外國人買房 30% 配額法規","越南粉紅書產權（Sổ Hồng）","越南不動產代租代管代售"],"sameAs":["https://lin.ee/85DWcn0"]},{"@type":"CollectionPage","name":"越南不動產實屋租售中心｜胡志明市精選公寓出租・外國人配額二手屋出售｜越南江山不動產","description":"越南房地產與越南不動產實屋租售清單：100% 室內實拍照片、管理費與外國人 50 年配額產權透明公開，提供租客找房、買家選戶與屋主委託代租代管代售。","url":"https://giangsonproperty.github.io/giangson/rentals.html"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"越南房地產・越南江山不動產首頁","item":"https://giangsonproperty.github.io/giangson/"},{"@type":"ListItem","position":2,"name":"越南不動產實屋租售中心","item":"https://giangsonproperty.github.io/giangson/rentals.html"}]}]}</script>
-  <script src="./js/seo-sem.js?v=58"></script>
+  <script src="./js/seo-sem.js?v=59"></script>
   <!-- === GS-SEO-END === -->
 </head>
 <body>
@@ -953,9 +953,9 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=58"></script>
-  <script src="./js/rentals-data.js?v=58"></script>
-  <script src="./js/sales-data.js?v=58"></script>
+  <script src="./js/data.js?v=59"></script>
+  <script src="./js/rentals-data.js?v=59"></script>
+  <script src="./js/sales-data.js?v=59"></script>
   <script>
     (function () {
       'use strict';
@@ -1311,13 +1311,40 @@
         setTimeout(() => { t.hidden = true; }, 2600);
       }
 
+      function getCurrFlagSvgSmall(code) {
+        const st = 'width:16px;height:16px;border-radius:50%;vertical-align:-3px;margin-right:4px;border:1px solid rgba(255,255,255,.25);display:inline-block;';
+        if (code === 'VND') return `<svg style="${st}" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="18" fill="#DA251D"/><polygon fill="#FFCD00" points="18,7.8 20.4,15.2 28.2,15.2 21.9,19.8 24.3,27.2 18,22.6 11.7,27.2 14.1,19.8 7.8,15.2 15.6,15.2"/></svg>`;
+        if (code === 'TWD') return `<svg style="${st}" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="rf-tw"><circle cx="18" cy="18" r="18"/></clipPath></defs><g clip-path="url(#rf-tw)"><rect width="36" height="36" fill="#FE0000"/><rect width="19" height="19" fill="#000095"/><circle cx="10.2" cy="10.7" r="4.3" fill="#FFF"/><circle cx="10.2" cy="10.7" r="3.1" fill="#000095"/><circle cx="10.2" cy="10.7" r="2.3" fill="#FFF"/></g></svg>`;
+        return `<svg style="${st}" viewBox="0 0 36 36" aria-hidden="true"><defs><clipPath id="rf-us"><circle cx="18" cy="18" r="18"/></clipPath></defs><g clip-path="url(#rf-us)"><rect width="36" height="36" fill="#FFF"/><rect y="0" width="36" height="4" fill="#B22234"/><rect y="8" width="36" height="4" fill="#B22234"/><rect y="16" width="36" height="4" fill="#B22234"/><rect y="24" width="36" height="4" fill="#B22234"/><rect y="32" width="36" height="4" fill="#B22234"/><rect width="19" height="19.5" fill="#3C3B6E"/><circle cx="6.5" cy="6.5" r="1.4" fill="#FFF"/><circle cx="12.5" cy="6.5" r="1.4" fill="#FFF"/><circle cx="9.5" cy="12" r="1.4" fill="#FFF"/></g></svg>`;
+      }
+
       function copyMsg(text, customToast) {
+        if (!text) return;
         const tr = I18N[lang];
+        const msgToast = customToast || tr.copiedToast;
+        let syncOk = false;
+        try {
+          const prev = document.activeElement;
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;top:0;left:0;width:1px;height:1px;opacity:0;pointer-events:none;';
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          syncOk = Boolean(document.execCommand('copy'));
+          document.body.removeChild(ta);
+          if (prev && typeof prev.focus === 'function') {
+            try { prev.focus({ preventScroll: true }); } catch (_) {}
+          }
+        } catch (_) {}
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast(customToast || tr.copiedToast));
-        } else {
-          showToast('LINE @gsproperty');
+          navigator.clipboard.writeText(text).catch(() => {});
         }
+        if (window.parent && window.parent !== window) {
+          try { window.parent.postMessage({ type: 'GS_COPY_TEXT', text: text, toast: '' }, '*'); } catch (_) {}
+        }
+        showToast(msgToast || (syncOk ? 'Copied!' : 'LINE @gsproperty'));
       }
 
       function fmtSalePriceTotal(priceVnd, fallbackObj) {
@@ -1344,7 +1371,11 @@
         if (curr === 'VND') {
           if (lang === 'vi') return `≈ ${Number((perSqm / 1e6).toFixed(1)).toString().replace('.', ',')} Triệu VNĐ / m²`;
           if (lang === 'en') return `≈ ${Number((perSqm / 1e6).toFixed(1))}M VND / m²`;
-          return `${isCn ? '换算单价约' : '換算單價約'} ${Math.round(perSqm / 1e4).toLocaleString()} ${isCn ? '万越盾' : '萬越盾'} / ㎡`;
+          const wanSqm = Math.round(perSqm / 1e4);
+          if (wanSqm >= 10000) {
+            return `${isCn ? '换算单价约' : '換算單價約'} ${Number((wanSqm / 10000).toFixed(2))} ${isCn ? '亿越盾' : '億越盾'} / ㎡`;
+          }
+          return `${isCn ? '换算单价约' : '換算單價約'} ${wanSqm.toLocaleString()} ${isCn ? '万越盾' : '萬越盾'} / ㎡`;
         }
         const usdSqm = perSqm / rates.VND;
         if (curr === 'TWD') {
@@ -1639,7 +1670,7 @@
 
         card.querySelector('.js-share-sale')?.addEventListener('click', () => shareSaleLink(u));
         card.querySelector('.js-copy-sale')?.addEventListener('click', () => copyMsg(buildSaleMsg()));
-        card.querySelector('.js-line-sale')?.addEventListener('click', () => copyMsg(buildSaleMsg()));
+        card.querySelector('.js-line-sale')?.addEventListener('click', (e) => { e.__gsAutoCopied = true; copyMsg(buildSaleMsg()); });
         card.querySelector('.js-roi-sale')?.addEventListener('click', () => {
           const priceYi = u.priceVnd ? Number((u.priceVnd / 1e8).toFixed(2)) : 40;
           const area = u.areaGsa || 59.2;
@@ -1937,19 +1968,47 @@
         document.getElementById('rent-disclaimer').innerHTML = isSaleView ? strSale.disclaimerSale : tr.disclaimer;
 
         const currLabels = {
-          tw: { VND: '🇻🇳 越南盾 VNĐ', TWD: '🇹🇼 新台幣 TWD', USD: '🇺🇸 美元 USD' },
-          cn: { VND: '🇻🇳 越南盾 VNĐ', TWD: '🇹🇼 新台币 TWD', USD: '🇺🇸 美元 USD' },
-          en: { VND: '🇻🇳 VND', TWD: '🇹🇼 TWD', USD: '🇺🇸 USD' },
-          vi: { VND: '🇻🇳 Việt Nam Đồng (VNĐ)', TWD: '🇹🇼 Đài tệ (TWD)', USD: '🇺🇸 Đô la Mỹ (USD)' }
+          tw: { VND: '越南盾 VNĐ', TWD: '新台幣 TWD', USD: '美元 USD' },
+          cn: { VND: '越南盾 VNĐ', TWD: '新台币 TWD', USD: '美元 USD' },
+          en: { VND: 'VND', TWD: 'TWD', USD: 'USD' },
+          vi: { VND: 'Việt Nam Đồng (VNĐ)', TWD: 'Đài tệ (TWD)', USD: 'Đô la Mỹ (USD)' }
         }[lang];
         document.querySelectorAll('#curr-tabs .tab-pill').forEach((b) => {
-          if (currLabels && currLabels[b.dataset.curr]) b.textContent = currLabels[b.dataset.curr];
+          if (currLabels && currLabels[b.dataset.curr]) {
+            b.innerHTML = `${getCurrFlagSvgSmall(b.dataset.curr)}<span>${currLabels[b.dataset.curr]}</span>`;
+          }
         });
+
+        const buildPageContextLineMsg = () => {
+          if (isSaleView && saleUnits.length > 0) {
+            const su = (selectedUnitId && saleUnits.find((x) => x.id === selectedUnitId)) || saleUnits[0];
+            const pStr = fmtSalePriceTotal(su.priceVnd, su.priceText);
+            if (lang === 'vi') return `Xin chào BĐS Giang Sơn, tôi quan tâm căn hộ đang bán [${su.id}] tại ${shortName} (${L(su.roomType)}, giá ${pStr}). Tôi muốn đặt lịch xem nhà!`;
+            if (lang === 'en') return `Hi Giang Son Property, I am interested in resale unit [${su.id}] at ${shortName} (${L(su.roomType)}, ${pStr}). I would like to book a viewing!`;
+            return `您好，我在越南江山不動產網站看到「${shortName}」出售物件【${su.id}】（${L(su.roomType)}・開價 ${pStr}），想預約看屋與了解過戶細節！`;
+          }
+          if (rentUnits.length > 0) {
+            const ru = (selectedUnitId && rentUnits.find((x) => x.id === selectedUnitId)) || (rentUnits.length === 1 ? rentUnits[0] : null);
+            if (ru) {
+              const rStr = ru.rentWan ? fmtRentWan(ru.rentWan) : L(ru.rentText);
+              if (lang === 'vi') return `Xin chào BĐS Giang Sơn, tôi muốn đặt lịch xem căn hộ cho thuê [${ru.id}] tại ${shortName} (${L(ru.roomType)}, ${rStr}).`;
+              if (lang === 'en') return `Hi Giang Son Property, I would like to book a viewing for rental unit [${ru.id}] at ${shortName} (${L(ru.roomType)}, ${rStr}).`;
+              return `您好，我在越南江山不動產網站看到「${shortName}」出租物件【${ru.id}】（${L(ru.roomType)}・${rStr}），想預約實地看屋！`;
+            }
+          }
+          if (lang === 'vi') return `Xin chào BĐS Giang Sơn, tôi đang xem trang thuê / mua bán dự án「${shortName}」, nhờ chuyên viên tư vấn giỏ hàng mới nhất!`;
+          if (lang === 'en') return `Hi Giang Son Property, I am viewing "${shortName}" listings and would like 1-on-1 assistance with available units!`;
+          return `您好，我在越南江山不動產網站查看「${shortName}」租售專區，想了解目前最新可租／可買房源或委託服務！`;
+        };
+        const hdrLineEl = document.getElementById('btn-hdr-line');
+        const bbLineEl = document.getElementById('bb-line');
+        if (hdrLineEl) hdrLineEl.onclick = (e) => { e.__gsAutoCopied = true; copyMsg(buildPageContextLineMsg()); };
+        if (bbLineEl) bbLineEl.onclick = (e) => { e.__gsAutoCopied = true; copyMsg(buildPageContextLineMsg()); };
 
         // Back links
         const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&xl=${xlFlag}&v=58`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&xl=${xlFlag}&v=59`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');
@@ -2312,7 +2371,7 @@
 
         card.querySelector('.js-share-unit')?.addEventListener('click', () => shareRentalLink(u));
         card.querySelector('.js-copy-unit')?.addEventListener('click', () => copyMsg(buildUnitMsg()));
-        card.querySelector('.js-line-unit')?.addEventListener('click', () => copyMsg(buildUnitMsg()));
+        card.querySelector('.js-line-unit')?.addEventListener('click', (e) => { e.__gsAutoCopied = true; copyMsg(buildUnitMsg()); });
       }
 
       const initRoleParam = (qs.get('role') || '').toLowerCase();
@@ -2339,7 +2398,7 @@
               f3Lbl: '預計入住時間', f3Opts: ['越快越好（隨時可看）', '1 個月內入住', '2～3 個月內入住', '預約交屋首波招租通知'],
               noteLbl: '預算或特殊需求（選填）', notePh: '例如：預算 2,500 萬內、需開公司紅發票（VAT）、可養寵物、指定高樓層…',
               trust: ['🔍 內部即將退租戶優先媒合', '📸 100% 真實屋況與管理費透明', '🌏 中英越三語帶看與暫住證協助'],
-              btnLine: '💬 傳送租屋需求給 LINE 顧問配對', btnCopy: '📋 複製我的租屋需求'
+              btnLine: '💬 自動複製需求並開啟 LINE 傳給顧問', btnCopy: '📋 僅複製文字'
             },
             buyer: {
               ico: '🏢', tabTitle: '我要買房', tabSub: '買家選戶／外國配額',
@@ -2348,7 +2407,7 @@
               f3Lbl: '置產目的與規劃', f3Opts: ['收租現金流＋東協資產配置', '自住／外派家庭居住', '預售潛力增值投資'],
               noteLbl: '總價預算或樓層偏好（選填）', notePh: '例如：希望高樓層河景、連現成租約一起買、預算約 60～90 億越盾…',
               trust: ['⚖️ 嚴審外國人 30% 合法配額釋出戶', '📑 SPA 合約與粉紅書產權盡職查核', '🏦 全程陪同越南銀行開戶與合法匯款'],
-              btnLine: '💬 傳送購屋需求給 LINE 顧問選戶', btnCopy: '📋 複製我的購屋需求'
+              btnLine: '💬 自動複製需求並開啟 LINE 傳給顧問', btnCopy: '📋 僅複製文字'
             },
             landlord: {
               ico: '🏠', tabTitle: '我有房要出租', tabSub: '房東委託代租／代管',
@@ -2357,7 +2416,7 @@
               f3Lbl: '希望委託服務模式', f3Opts: ['委託代租＋長期物業代管（收租／報修／暫住證全包）', '純委託代租媒合優質外派房客', '先請江山顧問評估本社區最新租金行情'],
               noteLbl: '棟別／面積／期望月租金（選填）', notePh: '例如：W 棟高樓層 48㎡、期望月租 3,000 萬越盾，或請顧問協助定價…',
               trust: ['📸 江山免費專業實拍＆品牌浮水印保護', '🌏 外商高管與優質長租客源媒合', '🧾 協助租約簽署、收租與外國租客暫住證'],
-              btnLine: '💬 聯絡 LINE 顧問委託出租／代管', btnCopy: '📋 複製我的出租委託資訊'
+              btnLine: '💬 自動複製委託單並開啟 LINE 傳給顧問', btnCopy: '📋 僅複製文字'
             },
             seller: {
               ico: '💎', tabTitle: '我有房要出售', tabSub: '屋主委託估價／轉售',
@@ -2366,7 +2425,7 @@
               f3Lbl: '目前房屋現況', f3Opts: ['空屋（可安排實地看屋／拍攝）', '目前帶租約穩定收租中', '興建中尚未交屋'],
               noteLbl: '棟別／面積／期望售價（選填）', notePh: '例如：HR2 棟高樓層 65㎡、期望售價，或請江山提供最新成交行情估價…',
               trust: ['⚖️ 嚴謹法規查核與 2% 轉售稅費試算', '🤝 精準對接台灣／華人與國際實力買家', '💸 完稅售屋款合法匯出流程陪同指導'],
-              btnLine: '💬 聯絡 LINE 顧問委託估價／出售', btnCopy: '📋 複製我的出售委託資訊'
+              btnLine: '💬 自動複製委託單並開啟 LINE 傳給顧問', btnCopy: '📋 僅複製文字'
             }
           }
         },
@@ -2385,7 +2444,7 @@
               f3Lbl: '预计入住时间', f3Opts: ['越快越好（随时可看）', '1 个月内入住', '2～3 个月内入住', '预约交房首波招租通知'],
               noteLbl: '预算或特殊需求（选填）', notePh: '例如：预算 2,500 万内、需开公司红发票（VAT）、可养宠物、指定高楼层…',
               trust: ['🔍 内部即将退租户优先媒合', '📸 100% 真实屋况与物业费透明', '🌏 中英越三语带看与暂住证协助'],
-              btnLine: '💬 发送租房需求给 LINE 顾问配对', btnCopy: '📋 复制我的租房需求'
+              btnLine: '💬 自动复制需求并开启 LINE 传给顾问', btnCopy: '📋 仅复制文字'
             },
             buyer: {
               ico: '🏢', tabTitle: '我要买房', tabSub: '买家选户／外国配额',
@@ -2394,7 +2453,7 @@
               f3Lbl: '置产目的与规划', f3Opts: ['收租现金流＋东盟资产配置', '自住／外派家庭居住', '预售潜力增值投资'],
               noteLbl: '总价预算或楼层偏好（选填）', notePh: '例如：希望高楼层河景、带现成租约购买、预算约 60～90 亿越盾…',
               trust: ['⚖️ 严审外国人 30% 合法配额释出户', '📑 SPA 合同与粉红书产权尽职查核', '🏦 全程陪同越南银行开户与合法汇款'],
-              btnLine: '💬 发送购房需求给 LINE 顾问选户', btnCopy: '📋 复制我的购房需求'
+              btnLine: '💬 自动复制需求并开启 LINE 传给顾问', btnCopy: '📋 仅复制文字'
             },
             landlord: {
               ico: '🏠', tabTitle: '我有房要出租', tabSub: '房东委托代租／代管',
@@ -2403,7 +2462,7 @@
               f3Lbl: '希望委托服务模式', f3Opts: ['委托代租＋长期物业代管（收租／报修／暂住证全包）', '纯委托代租媒合优质外派租客', '先请江山顾问评估本社区最新租金行情'],
               noteLbl: '栋别／面积／期望月租金（选填）', notePh: '例如：W 栋高楼层 48㎡、期望月租 3,000 万越盾，或请顾问协助定价…',
               trust: ['📸 江山免费专业实拍＆品牌水印保护', '🌏 外企高管与优质长租客源媒合', '🧾 协助租约签署、收租与外国租客暂住证'],
-              btnLine: '💬 联系 LINE 顾问委托出租／代管', btnCopy: '📋 复制我的出租委托信息'
+              btnLine: '💬 自动复制委托单并开启 LINE 传给顾问', btnCopy: '📋 仅复制文字'
             },
             seller: {
               ico: '💎', tabTitle: '我有房要出售', tabSub: '业主委托估价／转售',
@@ -2412,7 +2471,7 @@
               f3Lbl: '目前房屋现况', f3Opts: ['空房（可安排实地看房／拍摄）', '目前带租约稳定收租中', '在建尚未交房'],
               noteLbl: '栋别／面积／期望售价（选填）', notePh: '例如：HR2 栋高楼层 65㎡、期望售价，或请江山提供最新成交行情估价…',
               trust: ['⚖️ 严谨法规查核与 2% 转售税费试算', '🤝 精准对接华人与国际实力买家', '💸 完税售房款合法汇出流程陪同指导'],
-              btnLine: '💬 联系 LINE 顾问委托估价／出售', btnCopy: '📋 复制我的出售委托信息'
+              btnLine: '💬 自动复制委托单并开启 LINE 传给顾问', btnCopy: '📋 仅复制文字'
             }
           }
         },
@@ -2431,7 +2490,7 @@
               f3Lbl: 'Target Move-in', f3Opts: ['ASAP (Ready to View)', 'Within 1 Month', 'Within 2–3 Months', 'Pre-register for Handover Release'],
               noteLbl: 'Budget or Special Requests (Optional)', notePh: 'e.g. Budget under 25M VND, corporate VAT invoice needed, pet-friendly, high floor…',
               trust: ['🔍 Off-Market Upcoming Lease Releases', '📸 100% Verified Photos & Fee Transparency', '🌏 Trilingual Viewing & Expat Police Reg.'],
-              btnLine: '💬 Send Rental Criteria via LINE', btnCopy: '📋 Copy My Rental Request'
+              btnLine: '💬 Auto-Copy & Open LINE Advisor', btnCopy: '📋 Copy Text Only'
             },
             buyer: {
               ico: '🏢', tabTitle: 'I Want to Buy', tabSub: 'Buyer / Foreign Quota',
@@ -2440,7 +2499,7 @@
               f3Lbl: 'Investment Goal', f3Opts: ['Rental Yield + ASEAN Asset Allocation', 'Own Stay / Expat Family Residence', 'Capital Appreciation / Presale Growth'],
               noteLbl: 'Budget Range or Preferences (Optional)', notePh: 'e.g. High-floor river view, unit with existing lease, budget ~6B–9B VND…',
               trust: ['⚖️ Verified 30% Legal Foreign Quota Units', '📑 Strict SPA & Pink Book Due Diligence', '🏦 Vietnam Bank Account & Legal Remittance Guide'],
-              btnLine: '💬 Send Purchase Inquiry via LINE', btnCopy: '📋 Copy My Purchase Inquiry'
+              btnLine: '💬 Auto-Copy & Open LINE Advisor', btnCopy: '📋 Copy Text Only'
             },
             landlord: {
               ico: '🏠', tabTitle: 'Lease My Unit', tabSub: 'Landlord Consignment',
@@ -2449,7 +2508,7 @@
               f3Lbl: 'Service Requested', f3Opts: ['Leasing + Full Property Management (Rent/Repairs/Police Reg.)', 'Tenant Placement Only (Corporate Expat Tenants)', 'Request Market Rental Valuation First'],
               noteLbl: 'Tower / Area / Target Monthly Rent (Optional)', notePh: 'e.g. West Tower high floor 48m², asking 30M VND/mo, or request valuation…',
               trust: ['📸 Free Pro Photography & Watermark Protection', '🌏 Vetted Multinational Expat Tenant Network', '🧾 Lease Execution, Billing & Expat Reg.'],
-              btnLine: '💬 Consign Rental Unit via LINE', btnCopy: '📋 Copy My Landlord Consignment'
+              btnLine: '💬 Auto-Copy & Open LINE Advisor', btnCopy: '📋 Copy Text Only'
             },
             seller: {
               ico: '💎', tabTitle: 'Sell My Unit', tabSub: 'Owner Resale Valuation',
@@ -2458,7 +2517,7 @@
               f3Lbl: 'Current Occupancy', f3Opts: ['Vacant (Ready for Viewing / Photo Shoot)', 'Tenanted (Selling with Active Lease)', 'Under Construction (Pre-handover)'],
               noteLbl: 'Tower / Area / Asking Price (Optional)', notePh: 'e.g. HR2 Tower high floor 65m², asking price, or request recent comp valuation…',
               trust: ['⚖️ Legal Review & 2% Transfer Tax Calculation', '🤝 Direct Access to Overseas & Local Cash Buyers', '💸 Compliant Sale Proceeds Repatriation Guidance'],
-              btnLine: '💬 Consign Property Sale via LINE', btnCopy: '📋 Copy My Seller Consignment'
+              btnLine: '💬 Auto-Copy & Open LINE Advisor', btnCopy: '📋 Copy Text Only'
             }
           }
         },
@@ -2477,7 +2536,7 @@
               f3Lbl: 'Thời gian dọn vào', f3Opts: ['Càng sớm càng tốt (xem ngay)', 'Trong vòng 1 tháng', 'Trong 2–3 tháng tới', 'Đăng ký trước đợt bàn giao mới'],
               noteLbl: 'Ngân sách hoặc yêu cầu riêng (Tùy chọn)', notePh: 'VD: Ngân sách dưới 25 triệu, cần xuất hóa đơn đỏ VAT, nuôi thú cưng, tầng cao…',
               trust: ['🔍 Ưu tiên ghép căn sắp trống nội bộ', '📸 Ảnh thật 100% & minh bạch phí quản lý', '🌏 Hỗ trợ hợp đồng song ngữ & đăng ký Tạm trú'],
-              btnLine: '💬 Gửi nhu cầu thuê qua LINE', btnCopy: '📋 Sao chép yêu cầu tìm thuê'
+              btnLine: '💬 Tự động sao chép & Mở LINE gửi cố vấn', btnCopy: '📋 Chỉ sao chép'
             },
             buyer: {
               ico: '🏢', tabTitle: 'Tôi muốn mua', tabSub: 'Người mua / Suất ngoại',
@@ -2486,7 +2545,7 @@
               f3Lbl: 'Mục đích mua', f3Opts: ['Đầu tư cho thuê dòng tiền & tích sản', 'Mua ở thực / gia đình chuyên gia', 'Đầu tư đón sóng tăng giá'],
               noteLbl: 'Ngân sách hoặc yêu cầu tầng / view (Tùy chọn)', notePh: 'VD: Ưu tiên tầng cao view sông, mua căn đang sẵn hợp đồng thuê, ngân sách 6–9 tỷ…',
               trust: ['⚖️ Rà soát chuẩn pháp lý suất người nước ngoài 30%', '📑 Thẩm định kỹ HĐMB (SPA) & Sổ Hồng', '🏦 Đồng hành mở tài khoản ngân hàng & chuyển tiền hợp lệ'],
-              btnLine: '💬 Gửi nhu cầu mua qua LINE', btnCopy: '📋 Sao chép yêu cầu tìm mua'
+              btnLine: '💬 Tự động sao chép & Mở LINE gửi cố vấn', btnCopy: '📋 Chỉ sao chép'
             },
             landlord: {
               ico: '🏠', tabTitle: 'Ký gửi cho thuê', tabSub: 'Chủ nhà gửi thuê / Quản lý',
@@ -2495,7 +2554,7 @@
               f3Lbl: 'Dịch vụ mong muốn', f3Opts: ['Ký gửi tìm khách + Quản lý vận hành trọn gói dài hạn', 'Ký gửi tìm khách thuê chuyên gia nước ngoài', 'Nhờ Giang Sơn thẩm định giá thuê thị trường trước'],
               noteLbl: 'Tòa / Diện tích / Giá thuê kỳ vọng (Tùy chọn)', notePh: 'VD: Tòa W tầng cao 48m², mong muốn 30 triệu/tháng, hoặc nhờ tư vấn giá…',
               trust: ['📸 Chụp ảnh thực tế chuyên nghiệp & đóng dấu bảo vệ miễn phí', '🌏 Tệp khách thuê chuyên gia Đài Loan / Quốc tế chất lượng', '🧾 Hỗ trợ ký hợp đồng, thu hộ & đăng ký Tạm trú'],
-              btnLine: '💬 Liên hệ LINE ký gửi cho thuê', btnCopy: '📋 Sao chép thông tin ký gửi thuê'
+              btnLine: '💬 Tự động sao chép & Mở LINE gửi cố vấn', btnCopy: '📋 Chỉ sao chép'
             },
             seller: {
               ico: '💎', tabTitle: 'Ký gửi bán lại', tabSub: 'Chủ nhà gửi bán / Định giá',
@@ -2504,14 +2563,16 @@
               f3Lbl: 'Tình trạng căn hộ', f3Opts: ['Nhà trống (thuận tiện xem nhà / chụp ảnh)', 'Đang có hợp đồng thuê dòng tiền ổn định', 'Đang xây dựng chưa bàn giao'],
               noteLbl: 'Tòa / Diện tích / Giá bán kỳ vọng (Tùy chọn)', notePh: 'VD: Tòa HR2 tầng cao 65m², giá mong muốn hoặc nhờ Giang Sơn định giá thị trường…',
               trust: ['⚖️ Tư vấn pháp lý chuyển nhượng & tính thuế phí 2% minh bạch', '🤝 Kết nối trực tiếp tệp người mua Đài Loan / Quốc tế sẵn tài chính', '💸 Hướng dẫn thủ tục chuyển tiền bán nhà hợp pháp ra nước ngoài'],
-              btnLine: '💬 Liên hệ LINE ký gửi bán nhà', btnCopy: '📋 Sao chép thông tin ký gửi bán'
+              btnLine: '💬 Tự động sao chép & Mở LINE gửi cố vấn', btnCopy: '📋 Chỉ sao chép'
             }
           }
         }
       };
 
       function getHubTargetName() {
-        const hc = HUB_CONFIG[lang] || HUB_CONFIG.tw;
+        if (hubCustomProjSlug === 'any') {
+          return lang === 'vi' ? 'Chưa cố định dự án (Nhờ cố vấn gợi ý)' : lang === 'en' ? 'Open to Advisor Recommendations' : (lang === 'cn' ? '不限社区（请顾问依需求推荐）' : '不限社區（請顧問依需求推薦）');
+        }
         if (hubCustomProjSlug === 'other') {
           return lang === 'vi' ? 'Dự án khác tại TP.HCM' : lang === 'en' ? 'Other HCMC Community' : (lang === 'cn' ? '其他胡志明市社区' : '其他胡志明市社區');
         }
@@ -2523,14 +2584,23 @@
       function renderMatcherCard(shortName, tr, hasUnitsAbove) {
         const hc = HUB_CONFIG[lang] || HUB_CONFIG.tw;
         const roleCfg = hc.roles[activeHubRole] || hc.roles.tenant;
+        const isOwnerRole = activeHubRole === 'landlord' || activeHubRole === 'seller';
+        if (isOwnerRole && hubCustomProjSlug === 'any') hubCustomProjSlug = pSlug;
         const targetProjObj = data && data.projects.find((x) => x.id === hubCustomProjSlug);
-        const targetIsReady = hubCustomProjSlug === 'other' ? true : (rentDb ? rentDb.isReadyProject(hubCustomProjSlug) : true);
+        const targetIsReady = (hubCustomProjSlug === 'other' || hubCustomProjSlug === 'any') ? true : (rentDb ? rentDb.isReadyProject(hubCustomProjSlug) : true);
         const showPresaleBanner = activeHubRole === 'tenant' && !targetIsReady && targetProjObj && targetProjObj.handover;
-        const projOpts = (data && data.projects ? data.projects : []).map((p) => {
-          const nm = L(p.name).replace(/（[^）]*）/g, '').trim();
-          const dt = L(p.district);
-          return `<option value="${p.id}" ${p.id === hubCustomProjSlug ? 'selected' : ''}>${nm}${dt ? ` (${dt})` : ''}</option>`;
-        }).join('') + `<option value="other" ${hubCustomProjSlug === 'other' ? 'selected' : ''}>${hc.otherProjOpt}</option>`;
+        const anyOptLabel = lang === 'vi' ? '✨ Chưa cố định dự án (Nhờ cố vấn gợi ý theo ngân sách)' : lang === 'en' ? '✨ Open to Recommendations (Match by my budget)' : (lang === 'cn' ? '✨ 不限社区（请江山顾问依预算与区域推荐）' : '✨ 不限社區（請江山顧問依預算與區域推薦）');
+        const projOpts = (!isOwnerRole ? `<option value="any" ${hubCustomProjSlug === 'any' ? 'selected' : ''}>${anyOptLabel}</option>` : '')
+          + (data && data.projects ? data.projects : []).map((p) => {
+            const nm = L(p.name).replace(/（[^）]*）/g, '').trim();
+            const dt = L(p.district);
+            return `<option value="${p.id}" ${p.id === hubCustomProjSlug ? 'selected' : ''}>${nm}${dt ? ` (${dt})` : ''}</option>`;
+          }).join('') + `<option value="other" ${hubCustomProjSlug === 'other' ? 'selected' : ''}>${hc.otherProjOpt}</option>`;
+        const previewHdr = lang === 'vi'
+          ? '📝 Nội dung đã được soạn sẵn tự động (Nhấn nút màu xanh để sao chép & mở LINE, sau đó chỉ cần Dán):'
+          : lang === 'en'
+          ? '📝 Live Auto-Composed Message (Click the green button to Auto-Copy & Open LINE, then Paste):'
+          : (lang === 'cn' ? '📝 已为您自动组好专属需求单（点下方绿色按钮会自动复制，开启 LINE 直接粘贴即可）：' : '📝 已為您自動組好專屬需求單（點下方綠色按鈕會自動複製，開啟 LINE 直接貼上即可）：');
 
         return `
           <section class="matcher-card" id="hub-service-section">
@@ -2585,8 +2655,13 @@
               ${roleCfg.trust.map((tItem) => `<span class="hub-trust-pill">${tItem}</span>`).join('')}
             </div>
 
+            <div style="padding:11px 14px;border-radius:12px;background:rgba(6,199,85,0.09);border:1px dashed rgba(6,199,85,0.48);margin-bottom:14px;">
+              <div style="font-size:0.78rem;font-weight:700;color:#86efac;margin-bottom:4px;">${previewHdr}</div>
+              <div id="m-preview-text" style="font-size:0.89rem;line-height:1.58;color:var(--text-main);word-break:break-word;"></div>
+            </div>
+
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
-              <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line" id="m-line-btn">${roleCfg.btnLine}</a>
+              <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line" id="m-line-btn" style="flex:1.4;justify-content:center;padding:13px 18px;font-size:0.95rem;">${roleCfg.btnLine}</a>
               <button type="button" class="btn-primary-gold" id="m-copy-btn">${roleCfg.btnCopy}</button>
               <button type="button" class="btn-outline-gold" id="m-share-btn">${tr.btnShareComm}</button>
             </div>
@@ -2660,8 +2735,18 @@
           } catch (_) {}
         };
 
+        const syncHubPreview = () => {
+          const pv = document.getElementById('m-preview-text');
+          if (pv) pv.textContent = compose();
+        };
+        ['m-f1', 'm-f2', 'm-f3'].forEach((fid) => {
+          document.getElementById(fid)?.addEventListener('change', syncHubPreview);
+        });
+        document.getElementById('m-note')?.addEventListener('input', syncHubPreview);
+        syncHubPreview();
+
         document.getElementById('m-copy-btn')?.addEventListener('click', () => { fireLead('copy'); copyMsg(compose()); });
-        document.getElementById('m-line-btn')?.addEventListener('click', () => { fireLead('line'); copyMsg(compose()); });
+        document.getElementById('m-line-btn')?.addEventListener('click', (e) => { e.__gsAutoCopied = true; fireLead('line'); copyMsg(compose()); });
         document.getElementById('m-share-btn')?.addEventListener('click', () => shareRentalLink(null));
       }
 
