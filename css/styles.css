@@ -3256,3 +3256,31 @@ html.font-xl body {
   color: var(--gold-300);
   text-decoration: underline;
 }
+.seo-pillar-intro {
+  margin-top: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(12, 18, 36, 0.72);
+  border: 1px solid rgba(223, 197, 123, 0.22);
+}
+.seo-pillar-intro h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  color: var(--gold-300);
+}
+.seo-pillar-intro p {
+  margin: 0 0 8px;
+  font-size: 0.86rem;
+  line-height: 1.68;
+  color: var(--text-sub);
+}
+.seo-pillar-intro p:last-child {
+  margin-bottom: 0;
+}
+.seo-pillar-subhead {
+  margin: 14px 0 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--gold-400);
+}

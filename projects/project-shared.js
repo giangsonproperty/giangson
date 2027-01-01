@@ -65,7 +65,7 @@ window.GSProjectShared = (function () {
     i18nLoading = true;
     try {
       const s = document.createElement('script');
-      s.src = '../js/project-i18n.js?v=56';
+      s.src = '../js/project-i18n.js?v=57';
       s.onload = () => {
         i18nLoading = false;
         while (i18nWaiters.length) {
@@ -415,7 +415,10 @@ window.GSProjectShared = (function () {
 
     const db = window.GS_PROJ_I18N;
     if (db && db.dict) {
-      const pair = db.dict[norm] || db.dict[norm.replace(/&/g, '&amp;')];
+      const legacyTitleNorm = norm.includes('｜越南房地產・越南江山不動產')
+        ? norm.replace('｜越南房地產・越南江山不動產', '｜越南江山不動產')
+        : '';
+      const pair = db.dict[norm] || db.dict[norm.replace(/&/g, '&amp;')] || (legacyTitleNorm && db.dict[legacyTitleNorm]);
       if (pair) {
         const hit = lang === 'en' ? pair[0] : pair[1];
         if (hit) return `${lead}${hit}${trail}`;
@@ -504,7 +507,7 @@ window.GSProjectShared = (function () {
     const slug = getSlug();
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=56`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=57`;
 
     const shareBtnLbl = currentLang === 'vi' ? '🔗 Chia sẻ dự án' : currentLang === 'en' ? '🔗 Share Project' : (currentLang === 'cn' ? '🔗 分享此楼盘' : '🔗 分享此建案');
     document.querySelectorAll('.js-share-proj').forEach((el) => { el.textContent = shareBtnLbl; });
@@ -879,7 +882,7 @@ window.GSProjectShared = (function () {
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
     const modeHint = saleCnt > 0 && cnt === 0 ? '&mode=sale' : (cnt === 0 && saleCnt === 0 && !isReady ? '&role=buyer' : '');
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}${modeHint}&v=56`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}${modeHint}&v=57`;
     const txt = getRentalStrings(cnt, isReady, trStr((cfg && cfg.pinText) || activePinText || slug, currentLang), saleCnt);
 
     const heroCtas = document.querySelector('.hero-ctas');
@@ -1054,7 +1057,7 @@ window.GSProjectShared = (function () {
       const ensureSales = (next) => {
         if (window.GS_SALES) { next(); return; }
         const s2 = document.createElement('script');
-        s2.src = '../js/sales-data.js?v=56';
+        s2.src = '../js/sales-data.js?v=57';
         s2.onload = next;
         s2.onerror = next;
         document.head.appendChild(s2);
@@ -1064,7 +1067,7 @@ window.GSProjectShared = (function () {
         return;
       }
       const s = document.createElement('script');
-      s.src = '../js/rentals-data.js?v=56';
+      s.src = '../js/rentals-data.js?v=57';
       s.onload = () => ensureSales(done);
       document.head.appendChild(s);
     } catch (_) {}

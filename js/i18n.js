@@ -5,7 +5,7 @@
 
 window.GS_I18N = {
   tw: {
-    appTitle: '越南江山不動產｜精選項目地圖與置產工具',
+    appTitle: '越南房地產・越南不動產第一站｜越南江山不動產（胡志明市67建案地圖＆實屋租售）',
     loading: '載入精選項目地圖…',
     tabs: {
       about: '關於江山',
@@ -18,10 +18,10 @@ window.GS_I18N = {
     about: {
       eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
       heroTitle: '越南江山不動產',
-      heroSubtitle: '真正站在買方立場・嚴格審核法規安全・越南房產一站式管家',
+      heroSubtitle: '真正站在買方立場・嚴格審核法規安全・越南房地產與越南不動產一站式管家',
       ctaMap: '探索胡志明精選項目地圖',
       ctaLine: 'LINE 官方顧問諮詢',
-      badges: ['精耕越南房產', '嚴審法規零孤兒', '中.英.越三語團隊'],
+      badges: ['精耕越南房地產', '嚴審法規零孤兒', '中.英.越三語團隊'],
       originTitle: '江山緣起',
       originSubtitle: '守護海外置產安全，杜絕海外孤兒',
       originBody: '近幾年由於越南房地產起飛，房地產業者雨後春筍般冒出，卻又於疫情期間消失，導致許多的越南海外孤兒產生。然而一般大眾沒有能力具備繁瑣的房地產相關法律知識，在海外的投資者往往處於弱勢地位，經常付出許多不必要的時間、精力與金錢。針對這種狀況，建立了江山不動產——一個真正站在買方立場上保護消費者利益，同時保障在越南房地產買賣安全、合法的負責任專業業者。',
@@ -184,8 +184,8 @@ window.GS_I18N = {
       disclaimer: '免責聲明：\n※ 本試算工具僅供投資評估參考，未計入增值稅（VAT）、維修基金（2%）、裝潢費及匯率波動，實際房屋總價以開發商合約為準。\n※ 文內所載之預估租金與投報率係依現行市場行情推算，僅供參考，不代表未來實際收益保證。實際投報將視市場波動、空置率、稅費及持有成本而定，投資前請審慎評估風險。'
     },
     guide: {
-      title: '越南買房須知・稅費與法規指南',
-      subtitle: '為台灣、中國及海外置產客戶整理的實務重點與最新建案動態。',
+      title: '越南房地產買房須知・越南不動產稅費與法規指南',
+      subtitle: '為台灣、香港、中國及海外投資買家整理的越南房地產實務重點、外國人 30% 配額法規與最新建案動態。',
       ebookHeading: '📚 江山精品電子書（免費線上全文閱讀）',
       ebookReadBtn: '立即線上閱讀',
       ebookShareBtn: '複製分享連結',
@@ -339,7 +339,7 @@ window.GS_I18N = {
   },
 
   cn: {
-    appTitle: '越南江山不动产｜精选项目地图与置产工具',
+    appTitle: '越南房地产・越南不动产第一站｜越南江山不动产（胡志明市67楼盘地图＆实屋租售）',
     loading: '载入精选项目地图…',
     tabs: {
       about: '关于江山',
@@ -352,10 +352,10 @@ window.GS_I18N = {
     about: {
       eyebrow: 'GIANG SON PROPERTY INVESTMENT CO.,LTD',
       heroTitle: '越南江山不动产',
-      heroSubtitle: '真正站在买方立场・严格审核法规安全・越南房产一站式管家',
+      heroSubtitle: '真正站在买方立场・严格审核法规安全・越南房地产与越南不动产一站式管家',
       ctaMap: '探索胡志明精选项目地图',
       ctaLine: 'LINE 官方顾问咨询',
-      badges: ['精耕越南房产', '严审法规零孤儿', '中.英.越三语团队'],
+      badges: ['精耕越南房地产', '严审法规零孤儿', '中.英.越三语团队'],
       originTitle: '江山缘起',
       originSubtitle: '守护海外置产安全，杜绝海外孤儿',
       originBody: '近几年由于越南房地产起飞，房地产从业者雨后春笋般冒出，却又于疫情期间消失，导致许多越南海外孤儿产生。一般大众难以具备繁琐的房地产法律知识，海外投资者往往处于弱势地位。针对这种状况，建立了江山不动产——真正站在买方立场保护消费者利益，同时保障越南房地产买卖安全、合法的负责任专业团队。',
@@ -518,8 +518,8 @@ window.GS_I18N = {
       disclaimer: '免责声明：\n※ 本试算工具仅供投资评估参考，未计入增值税（VAT）、维修基金（2%）、装潢费及汇率波动，实际房屋总价以开发商合同为准。\n※ 文内所载之预估租金与投报率系依现行市场行情推算，仅供参考，不代表未来实际收益保证。实际投报将视市场波动、空置率、税费及持有成本而定，投资前请审慎评估风险。'
     },
     guide: {
-      title: '越南买房须知・税费与法规指南',
-      subtitle: '为台湾、中国及海外置产客户整理的实务重点与最新楼盘动态。',
+      title: '越南房地产买房须知・越南不动产税费与法规指南',
+      subtitle: '为台湾、香港、中国及海外投资买家整理的越南房地产实务重点、外国人 30% 配额法规与最新楼盘动态。',
       ebookHeading: '📚 江山精品电子书（免费在线全文阅读）',
       ebookReadBtn: '立即在线阅读',
       ebookShareBtn: '复制分享链接',
@@ -673,7 +673,7 @@ window.GS_I18N = {
   },
 
   en: {
-    appTitle: 'Giang Son Property | Vietnam Projects Map & Investment Toolkit',
+    appTitle: 'Vietnam Real Estate & HCMC 67 Projects Map | Giang Son Property',
     loading: 'Loading Premier Projects Map…',
     tabs: {
       about: 'About Us',
@@ -1007,7 +1007,7 @@ window.GS_I18N = {
   },
 
   vi: {
-    appTitle: 'Bất Động Sản Giang Sơn | Bản Đồ Dự Án & Công Cụ Đầu Tư',
+    appTitle: 'Bất Động Sản Việt Nam & Bản Đồ 67 Dự Án TP.HCM | Bất Động Sản Giang Sơn',
     loading: 'Đang tải bản đồ dự án…',
     tabs: {
       about: 'Về Giang Sơn',
