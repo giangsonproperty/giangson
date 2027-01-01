@@ -80,6 +80,26 @@ window.GS_RENTALS = {
         en: 'Parking rented separately (per building management fee schedule)',
         vi: 'Thuê chỗ đỗ xe riêng (theo biểu phí Ban quản lý)'
       }
+    },
+    'eco-green-saigon': {
+      mgmtFee: {
+        tw: '約 1.5 – 1.65 萬越盾 / ㎡ / 月（實際依管委會每月帳單為準）',
+        cn: '约 1.5 – 1.65 万越盾 / ㎡ / 月（实际依管委会每月账单为准）',
+        en: 'Approx. 15,000 – 16,500 VND / m² / month (per monthly Management Office bill)',
+        vi: 'Khoảng 15.000 – 16.500 VNĐ / m² / tháng (theo hóa đơn Ban quản lý hằng tháng)'
+      },
+      utilities: {
+        tw: '水、電、網路費按國營／電信帳單實付',
+        cn: '水、电、网络费按国营／电信账单实付',
+        en: 'Water, electricity & internet billed separately per official utility invoices',
+        vi: 'Nước, điện và internet thanh toán theo hóa đơn thực tế nhà cung cấp'
+      },
+      parkingNote: {
+        tw: '車位另租（依社區管委會收費規定）',
+        cn: '车位另租（依社区管委会收费规定）',
+        en: 'Parking rented separately (per building management fee schedule)',
+        vi: 'Thuê chỗ đỗ xe riêng (theo biểu phí Ban quản lý)'
+      }
     }
   },
 
@@ -987,6 +1007,122 @@ window.GS_RENTALS = {
         { src: './assets/rentals/LumiereRiverside-02/31-coworking-2.jpg', cat: 'facility', cap: { tw: '半包廂式共享辦公卡座與遠距工作空間二', cn: '半包厢式共享办公卡座与远程工作空间二', en: 'Semi-Private Co-Working Booths & Study Lounge View 2', vi: 'Khu ghế sofa làm việc riêng tư cho chuyên gia & cư dân (góc 2)' } },
         { src: './assets/rentals/LumiereRiverside-02/32-meeting-1.jpg', cat: 'facility', cap: { tw: '社區 VIP 住戶專屬商務會議室一（可預約開會接待）', cn: '社区 VIP 住户专属商务会议室一（可预约开会接待）', en: 'Private VIP Meeting Room 1 (Reservable for Residents)', vi: 'Phòng họp VIP riêng tư trang bị màn hình trình chiếu cho cư dân (góc 1)' } },
         { src: './assets/rentals/LumiereRiverside-02/33-meeting-2.jpg', cat: 'facility', cap: { tw: '社區 VIP 多人大型會議廳二（附投影電視與景觀落地窗）', cn: '社区 VIP 多人大型会议厅二（附投影电视与景观落地窗）', en: 'Large Boardroom-Style VIP Meeting Room 2 with Presentation Display', vi: 'Phòng họp lớn chuẩn doanh nghiệp dành cho cư dân LUMIÈRE Riverside (góc 2)' } }
+      ]
+    },
+    {
+      id: 'GS-ECO01',
+      projectId: 'eco-green-saigon',
+      status: 'available',
+      floorTier: 'high',
+      moveIn: {
+        tw: '隨時可入住',
+        cn: '随时可入住',
+        en: 'Ready to Move In Now',
+        vi: 'Dọn vào ở ngay'
+      },
+      title: {
+        tw: 'Eco Green Sài Gòn 高樓層（HR2 棟）・景觀採光 2 房 2 衛精裝美宅（全室木地板＋雙陽台）',
+        cn: 'Eco Green Sài Gòn 高楼层（HR2 栋）・景观采光 2 房 2 卫精装美宅（全室木地板＋双阳台）',
+        en: 'Eco Green Saigon High-Floor (HR2 Tower) · Bright City-View 2BR/2BA Semi-Furnished Residence',
+        vi: 'Eco Green Sài Gòn Tầng Cao (Tòa HR2) · Căn 2PN 2WC Sáng Thoáng View Thành Phố Đẹp'
+      },
+      roomType: {
+        tw: '2 房 2 衛（HR2 棟・雙陽台＋獨立廚房＋次臥 L 型轉角落地景觀窗）',
+        cn: '2 房 2 卫（HR2 栋・双阳台＋独立厨房＋次卧 L 型转角落地景观窗）',
+        en: '2BR / 2BA (HR2 Tower · Dual Balconies + Separate Kitchen + Corner Window in BR2)',
+        vi: '2PN 2WC (Tòa HR2 · 2 Ban công/Logia + Bếp riêng + Cửa kính góc chữ L phòng ngủ 2)'
+      },
+      areaSqm: {
+        tw: '權狀 65.11 ㎡ ／ 室內淨面積 60.25 ㎡',
+        cn: '权状 65.11 ㎡ ／ 室内净面积 60.25 ㎡',
+        en: '65.11 m² GSA / 60.25 m² NSA',
+        vi: '65,11 m² tim tường / 60,25 m² thông thủy'
+      },
+      furniture: {
+        tw: '基本精裝（附全屋冷氣、系統廚櫃、主臥到頂大衣櫃；不含活動家具）',
+        cn: '基本精装（附全屋冷气、系统厨柜、主卧到顶大衣柜；不含活动家具）',
+        en: 'Semi-Furnished (Full A/C, Fitted Kitchen & Master Built-in Wardrobe; excl. loose furniture)',
+        vi: 'Nội thất cơ bản (Full máy lạnh, tủ bếp, bếp từ, tủ áo lớn phòng Master; chưa gồm nội thất rời)'
+      },
+      rentWan: 1400, // 14,000,000 VND / 月 = 1,400 萬越盾 / 月
+      rentText: {
+        tw: '1,400 萬越盾 / 月',
+        cn: '1,400 万越盾 / 月',
+        en: '14M VND / month',
+        vi: '14 Triệu VNĐ / tháng'
+      },
+      mgmtFeeIncluded: {
+        tw: '不含管理費（水電網另計）',
+        cn: '不含管理费（水电网另计）',
+        en: 'Excl. management fee & utilities',
+        vi: 'Chưa bao gồm phí quản lý & điện nước'
+      },
+      mgmtFeeDetail: {
+        tw: '不含管理費（管理費約 1.5 – 1.65 萬越盾 / ㎡ / 月，依管委會每月帳單；水、電、網路按國營／電信帳單實付）',
+        cn: '不含管理费（管理费约 1.5 – 1.65 万越盾 / ㎡ / 月，依管委会每月账单；水、电、网络按国营／电信账单实付）',
+        en: 'Excl. management fee (~15,000 – 16,500 VND / m² / mo per Management bill; water, electricity & internet billed per official utility receipts)',
+        vi: 'Chưa bao gồm phí quản lý (~15.000 – 16.500 VNĐ / m² / tháng theo BQL; nước, điện, internet thanh toán theo hóa đơn nhà nước/nhà mạng thực tế)'
+      },
+      depositAndTerm: {
+        tw: '押金 2 個月（押二付一）・最短租期 1 年',
+        cn: '押金 2 个月（押二付一）・最短租期 1 年',
+        en: '2 Months Security Deposit (Pay 1, Deposit 2) · Min. 1-Year Lease',
+        vi: 'Đặt cọc 2 tháng (Cọc 2 thanh toán 1) · Hợp đồng tối thiểu 1 năm'
+      },
+      petPolicy: {
+        tw: '禁止飼養寵物',
+        cn: '禁止饲养宠物',
+        en: 'No Pets Allowed',
+        vi: 'Không nuôi thú cưng'
+      },
+      parking: {
+        tw: '車位另租（依社區管委會收費規定）',
+        cn: '车位另租（依社区管委会收费规定）',
+        en: 'Parking rented separately (per building management fee schedule)',
+        vi: 'Thuê chỗ đỗ xe riêng (theo biểu phí Ban quản lý)'
+      },
+      tempResidence: {
+        tw: '可協助外國住戶辦理合法暫住證登記（Tạm trú）',
+        cn: '可协助外国住户办理合法暂住证登记（Tạm trú）',
+        en: 'Temporary Residence Registration (Tạm trú) support for expats',
+        vi: 'Hỗ trợ đăng ký Tạm trú hợp pháp cho người nước ngoài'
+      },
+      vatInvoice: {
+        tw: '可協助開立公司報帳紅發票（VAT，相關條件另談）',
+        cn: '可协助开立公司报账红发票（VAT，相关条件另谈）',
+        en: 'Corporate Red VAT Invoice available (terms negotiable)',
+        vi: 'Hỗ trợ xuất hóa đơn đỏ VAT công ty (thỏa thuận)'
+      },
+      highlights: {
+        tw: ['HR2 棟高樓層城景', '全室溫潤木地板', '次臥 L 型大景觀窗', '超值 1,400 萬'],
+        cn: ['HR2 栋高楼层城景', '全室温润木地板', '次卧 L 型大景观窗', '超值 1,400 万'],
+        en: ['HR2 High-Floor View', 'Full Wood Flooring', 'Corner Window BR2', '14M Great Value'],
+        vi: ['Tòa HR2 tầng cao', 'Full sàn gỗ ấm áp', 'Cửa kính góc thoáng sáng', 'Giá tốt 14 triệu']
+      },
+      appliances: {
+        tw: '全屋空調（客餐廳隱藏式吊隱冷氣＋臥室壁掛變頻冷氣）、全室溫潤木地板、雙排上下系統廚櫃、電磁爐、抽油煙機、熱水器、主臥整面白色到頂滑門大衣櫃、雙衛浴乾濕分離玻璃淋浴間、大門智能電子鎖與影像對講機（本戶為基本精裝屋，不含沙發、床組、冰箱、洗衣機、窗簾等活動家具家電）',
+        cn: '全屋空调（客餐厅隐藏式吊隐冷气＋卧室壁挂变频冷气）、全室温润木地板、双排上下系统厨柜、电磁炉、抽油烟机、热水器、主卧整面白色到顶滑门大衣柜、双卫浴干湿分离玻璃淋浴间、大门智能电子锁与可视对讲机（本户为基本精装屋，不含沙发、床组、冰箱、洗衣机、窗帘等活动家具家电）',
+        en: 'Full air-conditioning (concealed ducted A/C in living/dining + wall-mounted A/C in bedrooms), full wood flooring, dual-row fitted kitchen cabinets, induction hob, range hood, water heater, full-height sliding-door wardrobe in master bedroom, glass shower enclosures in both baths, smart digital door lock & video intercom (semi-furnished unit without loose furniture, fridge, washer or curtains)',
+        vi: 'Máy lạnh toàn căn (máy lạnh âm trần phòng khách + máy lạnh treo tường phòng ngủ), sàn gỗ toàn bộ phòng khách & phòng ngủ, hệ tủ bếp trên dưới hai bên, bếp từ, máy hút mùi, máy nước nóng, tủ quần áo kịch trần cửa lùa phòng Master, vách kính tắm đứng 2 WC, khóa vân tay điện tử & chuông hình (nhà nội thất cơ bản, chưa gồm sofa, giường, tủ lạnh, máy giặt, rèm)'
+      },
+      advisorNote: {
+        tw: '江山實看點評：第七郡門戶指標大城 Eco Green Sài Gòn（HR2 棟）高樓層採光 2 房 2 衛！約 10 分鐘直達第一郡與富美興核心，社區坐擁 3.5 公頃中央生態公園、日夜度假泳池與完善商業機能。本戶位於高樓層，客廳大面落地陽台與次臥 L 型轉角景觀窗帶來極佳採光與開闊城市視野；全室鋪設溫潤木地板，配備客廳吊隱式冷氣、全屋空調、獨立廚房（含電磁爐／抽油煙機）、熱水器與主臥到頂大衣櫃，屋況乾淨明亮，月租僅 1,400 萬越盾，非常適合自備家具或喜歡自由佈置居家風格的家庭與外派長租客！',
+        cn: '江山实看点评：第七郡门户指标大城 Eco Green Sài Gòn（HR2 栋）高楼层采光 2 房 2 卫！约 10 分钟直达第一郡与富美兴核心，社区坐拥 3.5 公顷中央生态公园、日夜度假泳池与完善商业机能。本户位于高楼层，客厅大面落地阳台与次卧 L 型转角景观窗带来极佳采光与开阔城市视野；全室铺设温润木地板，配备客厅吊隐式冷气、全屋空调、独立厨房（含电磁炉／抽油烟机）、热水器与主卧到顶大衣柜，屋况干净明亮，月租仅 1,400 万越盾，非常适合自备家具或喜欢自由布置居家风格的家庭与外派长租客！',
+        en: 'Advisor Note: Bright high-floor 2BR/2BA in Eco Green Saigon (HR2 Tower), ideally positioned at District 7’s gateway just ~10 minutes from District 1 and Phu My Hung! Surrounded by a lush 3.5-hectare central park and resort pools, this clean semi-furnished unit features full wood flooring throughout, floor-to-ceiling balcony doors, a corner panoramic window in Bedroom 2, concealed ducted A/C in the living room, fitted kitchen with induction hob & hood, water heater, and a full-height master wardrobe — superb value at 14M VND/month for tenants bringing their own furniture!',
+        vi: 'Đánh giá từ Giang Sơn: Căn hộ 2PN 2WC tầng cao thoáng sáng tại tòa HR2 khu đô thị xanh Eco Green Sài Gòn — vị trí cửa ngõ Quận 7 chỉ khoảng 10 phút kết nối Quận 1 và Phú Mỹ Hưng! Căn hộ sở hữu ban công kính tràn đón nắng gió, phòng ngủ phụ có cửa kính góc chữ L view thành phố rộng mở; toàn bộ sàn lát gỗ ấm cúng, trang bị sẵn máy lạnh âm trần phòng khách, máy lạnh các phòng, bếp riêng (bếp từ, hút mùi), máy nước nóng và hệ tủ áo lớn phòng Master. Nhà sạch đẹp, giá chỉ 14 triệu/tháng cực kỳ hợp lý cho gia đình có sẵn nội thất rời!'
+      },
+      photos: [
+        { src: './assets/rentals/EcoGreenSaigon-01/01-living-1.jpg', cat: 'living', cap: { tw: '高樓層客餐廳實拍一：整面落地玻璃景觀陽台、吊隱式冷氣與全室溫潤木地板', cn: '高楼层客餐厅实拍一：整面落地玻璃景观阳台、吊隐式冷气与全室温润木地板', en: 'High-Floor Living & Dining 1: Floor-to-Ceiling Balcony, Concealed Ducted A/C & Wood Floor', vi: 'Phòng khách tầng cao 1: Cửa kính lớn ra ban công view thoáng, máy lạnh âm trần & sàn gỗ' } },
+        { src: './assets/rentals/EcoGreenSaigon-01/02-living-2.jpg', cat: 'living', cap: { tw: '客餐廳實拍二：寬敞方正格局連接獨立廚房區與乾濕分離客用衛浴', cn: '客餐厅实拍二：宽敞方正户型连接独立厨房区与干湿分离客用卫浴', en: 'Living & Dining 2: Spacious Layout Connecting to Separate Kitchen & Guest Bathroom', vi: 'Phòng khách 2: Không gian vuông vức nối liền khu bếp riêng và phòng tắm chung vách kính' } },
+        { src: './assets/rentals/EcoGreenSaigon-01/03-living-3.jpg', cat: 'living', cap: { tw: '客餐廳實拍三：望向入戶玄關與智能電子鎖大門，陽光灑落採光極佳', cn: '客餐厅实拍三：望向入户玄关与智能电子锁大门，阳光洒落采光极佳', en: 'Living & Dining 3: Sunlit Space Looking Toward Entry Foyer & Smart Digital Door Lock', vi: 'Phòng khách 3: Ánh nắng tự nhiên ngập tràn, hướng về cửa chính gắn khóa điện tử thông minh' } },
+        { src: './assets/rentals/EcoGreenSaigon-01/04-kitchen.jpg', cat: 'living', cap: { tw: '獨立雙排系統廚房（附雙槽流理台、電磁爐、抽油煙機）外接通風工作陽台', cn: '独立双排系统厨房（附双槽流理台、电磁炉、抽油烟机）外接通风生活阳台', en: 'Separate Dual-Row Kitchen (Double Sink, Induction Hob & Range Hood) with Laundry Loggia', vi: 'Khu bếp riêng hai dãy tủ (bồn rửa đôi, bếp từ, máy hút mùi) thông ra sân phơi thoáng gió' } },
+        { src: './assets/rentals/EcoGreenSaigon-01/05-master-1.jpg', cat: 'master', cap: { tw: '主臥室實拍一：高樓層大面落地城市景觀窗、壁掛冷氣與整面到頂滑門大衣櫃', cn: '主卧室实拍一：高楼层大面落地城市景观窗、壁挂冷气与整面到顶滑门大衣柜', en: 'Master Bedroom 1: High-Floor City-View Window, Wall A/C & Full-Height Sliding Wardrobe', vi: 'Phòng ngủ Master 1: Cửa kính lớn view thành phố tầng cao, máy lạnh & tủ áo kịch trần' } },
+        { src: './assets/rentals/EcoGreenSaigon-01/06-master-2.jpg', cat: 'master', cap: { tw: '主臥室實拍二：溫潤木地板空間、系統衣櫃與主臥獨立乾濕分離衛浴入口', cn: '主卧室实拍二：温润木地板空间、系统衣柜与主卧独立干湿分离卫浴入口', en: 'Master Bedroom 2: Warm Wood Flooring, Built-in Wardrobe & En-suite Bathroom Entrance', vi: 'Phòng ngủ Master 2: Không gian rộng thoáng lát sàn gỗ kèm phòng tắm riêng bên trong' } },
+        { src: './assets/rentals/EcoGreenSaigon-01/07-bedroom2.jpg', cat: 'bed', cap: { tw: '次臥室實拍：L 型轉角大面落地玻璃景觀窗，採光與高空視野極為通透', cn: '次卧室实拍：L 型转角大面落地玻璃景观窗，采光与高空视野极为通透', en: 'Bedroom 2: L-Shape Corner Floor-to-Ceiling Window with Bright Open City View', vi: 'Phòng ngủ 2: Cửa kính góc chữ L tràn viền đón trọn ánh sáng tự nhiên và tầm nhìn thoáng' } },
+        { src: './assets/rentals/EcoGreenSaigon-01/08-floorplan.jpg', cat: 'plan', cap: { tw: 'HR2 棟 A4 戶型 2 房 2 衛平面配置圖（權狀 65.11 ㎡ ／ 室內淨面積 60.25 ㎡）', cn: 'HR2 栋 A4 户型 2 房 2 卫平面配置图（权状 65.11 ㎡ ／ 室内净面积 60.25 ㎡）', en: 'HR2 Tower Unit A4 2BR / 2BA Floor Plan (65.11 m² GSA / 60.25 m² NSA)', vi: 'Mặt bằng căn A4 Tòa HR2 2PN 2WC (65,11 m² tim tường / 60,25 m² thông thủy)' } },
+        { src: './assets/rentals/EcoGreenSaigon-01/09-park-view.jpg', cat: 'facility', cap: { tw: '社區 3.5 公頃中央生態公園水景廣場（高樓層遠眺第一郡與 Landmark 81 天際線）', cn: '社区 3.5 公顷中央生态公园水景广场（高楼层远眺第一郡与 Landmark 81 天际线）', en: '3.5-Hectare Central Eco Park Plaza Overlooking District 1 & Landmark 81 Skyline', vi: 'Công viên nội khu Eco Green rộng 3,5ha với tầm nhìn hướng Quận 1 & Landmark 81' } },
+        { src: './assets/rentals/EcoGreenSaigon-01/10-pool-day.jpg', cat: 'facility', cap: { tw: '社區戶外度假風陽光泳池與池畔躺椅實景', cn: '社区户外度假风阳光泳池与池畔躺椅实景', en: 'Outdoor Resort-Style Swimming Pool & Sun Lounger Deck', vi: 'Hồ bơi tràn ngoài trời xanh mát và ghế tắm nắng dành riêng cho cư dân' } },
+        { src: './assets/rentals/EcoGreenSaigon-01/11-pool-night.jpg', cat: 'facility', cap: { tw: '社區夜間燈光景觀泳池與熱帶棕櫚中庭夜景', cn: '社区夜间灯光景观泳池与热带棕榈中庭夜景', en: 'Illuminated Resort Swimming Pool & Palm Courtyard at Night', vi: 'Khung cảnh lung linh về đêm tại hồ bơi nội khu Eco Green Sài Gòn' } }
       ]
     }
   ],
