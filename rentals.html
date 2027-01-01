@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap">
-  <link rel="stylesheet" href="./projects/project-shared.css?v=55">
+  <link rel="stylesheet" href="./projects/project-shared.css?v=56">
   <script>
     (function () {
       try {
@@ -871,7 +871,7 @@
   <meta property="og:image" content="https://giangsonproperty.github.io/giangson/assets/icons/og-cover.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://giangsonproperty.github.io/giangson/#organization","name":"越南江山不動產 Giang Son Property","alternateName":"GIANG SON PROPERTY INVESTMENT CO., LTD","url":"https://giangsonproperty.github.io/giangson/","logo":"https://giangsonproperty.github.io/giangson/assets/icons/icon-512.png","image":"https://giangsonproperty.github.io/giangson/assets/icons/og-cover.jpg","telephone":"+84-359-409-139","address":{"@type":"PostalAddress","streetAddress":"Citilight Tower, 45 Vo Thi Sau, Da Kao Ward, District 1","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"sameAs":["https://lin.ee/85DWcn0"]},{"@type":"CollectionPage","name":"胡志明市精選社區出租房源｜越南江山不動產","description":"胡志明市頂級公寓實屋出租清單：實拍照片、管理費明細與一對一預約帶看。","url":"https://giangsonproperty.github.io/giangson/rentals.html"}]}</script>
-  <script src="./js/seo-sem.js?v=55"></script>
+  <script src="./js/seo-sem.js?v=56"></script>
   <!-- === GS-SEO-END === -->
 </head>
 <body>
@@ -948,8 +948,9 @@
   </div>
   <div id="toast" class="toast" hidden></div>
 
-  <script src="./js/data.js?v=55"></script>
-  <script src="./js/rentals-data.js?v=55"></script>
+  <script src="./js/data.js?v=56"></script>
+  <script src="./js/rentals-data.js?v=56"></script>
+  <script src="./js/sales-data.js?v=56"></script>
   <script>
     (function () {
       'use strict';
@@ -1162,8 +1163,134 @@
 
       const data = window.GS_DATA;
       const rentDb = window.GS_RENTALS;
+      const saleDb = window.GS_SALES;
       const project = (data && data.projects.find((p) => p.id === projId)) || (data && data.projects.find((p) => p.id === 'define')) || (data && data.projects[0]);
       const pSlug = project ? project.id : 'define';
+
+      const initSaleUnits = saleDb ? saleDb.getActiveByProject(pSlug) : [];
+      const initRentUnits = rentDb ? rentDb.getActiveByProject(pSlug) : [];
+      const initUnitParam = qs.get('unit') || '';
+      const initModeParam = (qs.get('mode') || '').toLowerCase();
+      let listingMode = (
+        initModeParam === 'sale' ||
+        (initUnitParam && initSaleUnits.some((x) => x.id === initUnitParam)) ||
+        (initSaleUnits.length > 0 && initRentUnits.length === 0 && initModeParam !== 'rent')
+      ) ? 'sale' : 'rent';
+
+      const SALE_I18N = {
+        tw: {
+          sub: 'GIANG SON PROPERTY・精選實屋出售',
+          hdrLine: '💬 LINE 洽詢購屋', bbLine: '💬 LINE 預約看屋',
+          pillSale: '💎 精選實屋出售專區',
+          pillSaleCnt: (n) => `🟢 現有 ${n} 戶實屋出售中`,
+          heroTitleSale: (n) => `${n}｜現有實屋出售`,
+          heroSubSale: '以下為江山不動產嚴格審核之社區實屋出售清單，100% 現場實拍、產權配額資格、稅費與尾款結構透明公開，歡迎直接預約實地看屋。',
+          modeSwitchSale: (n) => `💎 現有實屋出售 (${n})`,
+          modeSwitchRent: (n) => `🔑 現有實屋出租 (${n})`,
+          metaPriceRef: '社區成交單價參考',
+          metaHandover: '社區交屋現況',
+          mubTitleSale: (n) => `💎 本社區現有 ${n} 戶實屋出售中｜點選查看完整實拍與產權明細`,
+          sortLowSale: '💰 總價低 → 高', sortHighSale: '💰 總價高 → 低',
+          dirBackAllSale: (n) => `‹ 返回全部 ${n} 戶出售清單`,
+          lblPriceBox: '開價總價與稅費條件',
+          lblQuota: '產權與購買資格',
+          lblTowerFloor: '棟別與樓層',
+          lblView: '陽台景觀面向',
+          lblCondition: '屋況與交屋條件',
+          lblPaymentTax: '稅費與尾款付款明細（透明公開）',
+          lblQuotaDetail: '外國人配額與申辦粉紅書優勢',
+          lblSaleItems: '隨屋附贈家具與家電配備',
+          btnLineSale: '💬 LINE 預約看屋／洽詢過戶',
+          btnShareSale: '🔗 分享此出售物件',
+          btnShareSaleComm: '🔗 分享出售清單',
+          btnRoiCalc: '🧮 帶入總價試算收租投報率',
+          disclaimerSale: '<strong>免責聲明</strong>本頁所示出售物件總價、稅費負擔、開發商已繳比例、5% 粉紅書尾款及室內附贈配備係依現行屋主委託條件整理；實際交易總價、過戶稅費明細及合約條款悉以看屋確認及正式轉讓公證合約為準。'
+        },
+        cn: {
+          sub: 'GIANG SON PROPERTY・精选实屋出售',
+          hdrLine: '💬 LINE 洽询购房', bbLine: '💬 LINE 预约看房',
+          pillSale: '💎 精选实屋出售专区',
+          pillSaleCnt: (n) => `🟢 现有 ${n} 户实屋出售中`,
+          heroTitleSale: (n) => `${n}｜现有实屋出售`,
+          heroSubSale: '以下为江山不动产严格审核的社区实屋出售清单，100% 现场实拍、产权配额资格、税费与尾款结构透明公开，欢迎直接预约实地看房。',
+          modeSwitchSale: (n) => `💎 现有实屋出售 (${n})`,
+          modeSwitchRent: (n) => `🔑 现有实屋出租 (${n})`,
+          metaPriceRef: '社区参考单价',
+          metaHandover: '社区交房现况',
+          mubTitleSale: (n) => `💎 本社区现有 ${n} 户实屋出售中｜点选查看完整实拍与产权明细`,
+          sortLowSale: '💰 总价低 → 高', sortHighSale: '💰 总价高 → 低',
+          dirBackAllSale: (n) => `‹ 返回全部 ${n} 户出售清单`,
+          lblPriceBox: '开价总价与税费条件',
+          lblQuota: '产权与购买资格',
+          lblTowerFloor: '栋别与楼层',
+          lblView: '阳台景观面向',
+          lblCondition: '屋况与交房条件',
+          lblPaymentTax: '税费与尾款付款明细（透明公开）',
+          lblQuotaDetail: '外国人配额与申办粉红书优势',
+          lblSaleItems: '随屋附赠家具与家电配备',
+          btnLineSale: '💬 LINE 预约看房／洽询过户',
+          btnShareSale: '🔗 分享此出售房源',
+          btnShareSaleComm: '🔗 分享出售清单',
+          btnRoiCalc: '🧮 带入总价试算收租回报率',
+          disclaimerSale: '<strong>免责声明</strong>本页所示出售房源总价、税费负担、开发商已缴比例、5% 粉红书尾款及室内附赠配备系依现行业主委托条件整理；实际交易总价、过户税费明细及合同条款悉以看房确认及正式转让公证合同为准。'
+        },
+        en: {
+          sub: 'GIANG SON PROPERTY · VERIFIED RESALE LISTINGS',
+          hdrLine: '💬 LINE Buy Inquiry', bbLine: '💬 LINE Viewing',
+          pillSale: '💎 Verified Resale Listings',
+          pillSaleCnt: (n) => `🟢 ${n} Unit(s) For Sale`,
+          heroTitleSale: (n) => `${n} · Verified Units For Sale`,
+          heroSubSale: 'Vetted resale listings with 100% real interior & view photos, transparent foreign-quota SPA eligibility, transfer tax coverage, and remaining 5% Pink Book balance breakdown.',
+          modeSwitchSale: (n) => `💎 Units For Sale (${n})`,
+          modeSwitchRent: (n) => `🔑 Units For Rent (${n})`,
+          metaPriceRef: 'Market Unit Price Ref',
+          metaHandover: 'Project Status',
+          mubTitleSale: (n) => `💎 ${n} Verified Units For Sale · Select a Unit for Full Details`,
+          sortLowSale: '💰 Lowest Price', sortHighSale: '💰 Highest Price',
+          dirBackAllSale: (n) => `‹ Back to All ${n} Sale Units`,
+          lblPriceBox: 'Asking Total Price & Tax Terms',
+          lblQuota: 'Quota & Buyer Eligibility',
+          lblTowerFloor: 'Tower & Floor Tier',
+          lblView: 'Balcony Orientation & View',
+          lblCondition: 'Condition & Handover',
+          lblPaymentTax: 'Payment Progress & Transfer Tax Breakdown',
+          lblQuotaDetail: 'Foreign Quota & Pink Book Application Advantage',
+          lblSaleItems: 'Included Furniture & Appliances',
+          btnLineSale: '💬 Book Viewing / Purchase via LINE',
+          btnShareSale: '🔗 Share Sale Listing',
+          btnShareSaleComm: '🔗 Share Sale List',
+          btnRoiCalc: '🧮 Calculate Rental Yield (ROI)',
+          disclaimerSale: '<strong>Disclaimer</strong> Asking prices, tax inclusions, developer payment ratios, final 5% Pink Book installments, and included furnishings are compiled from current seller mandates; final closing terms are subject to viewing confirmation and notarized transfer agreement.'
+        },
+        vi: {
+          sub: 'GIANG SON PROPERTY · GIỎ HÀNG CHUYỂN NHƯỢNG',
+          hdrLine: '💬 LINE Tư vấn mua', bbLine: '💬 LINE xem nhà',
+          pillSale: '💎 Giỏ Hàng Bán Chuyển Nhượng Thực Tế',
+          pillSaleCnt: (n) => `🟢 Đang có ${n} căn bán chuyển nhượng`,
+          heroTitleSale: (n) => `${n} · Căn hộ đang bán chuyển nhượng`,
+          heroSubSale: 'Danh sách căn hộ chuyển nhượng thực tế đã qua thẩm định pháp lý của Giang Sơn: ảnh thật 100%, minh bạch suất người nước ngoài, thuế phí sang tên và khoản 5% nhận Sổ Hồng.',
+          modeSwitchSale: (n) => `💎 Căn đang bán (${n})`,
+          modeSwitchRent: (n) => `🔑 Căn cho thuê (${n})`,
+          metaPriceRef: 'Đơn giá thị trường',
+          metaHandover: 'Hiện trạng bàn giao',
+          mubTitleSale: (n) => `💎 Đang có ${n} căn bán chuyển nhượng · Chọn căn để xem chi tiết`,
+          sortLowSale: '💰 Giá thấp → cao', sortHighSale: '💰 Giá cao → thấp',
+          dirBackAllSale: (n) => `‹ Xem tất cả ${n} căn đang bán`,
+          lblPriceBox: 'Tổng giá bán & Điều kiện thuế phí',
+          lblQuota: 'Pháp lý & Đối tượng mua',
+          lblTowerFloor: 'Tòa & Khoảng tầng',
+          lblView: 'Tầm nhìn ban công',
+          lblCondition: 'Hiện trạng & Bàn giao',
+          lblPaymentTax: 'Chi tiết tiến độ thanh toán & Thuế phí sang tên',
+          lblQuotaDetail: 'Lợi thế Suất người nước ngoài & Nộp hồ sơ Sổ Hồng',
+          lblSaleItems: 'Nội thất & Điện máy bàn giao kèm theo',
+          btnLineSale: '💬 LINE Đặt lịch xem & Mua căn này',
+          btnShareSale: '🔗 Chia sẻ căn bán này',
+          btnShareSaleComm: '🔗 Chia sẻ giỏ hàng bán',
+          btnRoiCalc: '🧮 Tính tỷ suất cho thuê (ROI)',
+          disclaimerSale: '<strong>Lưu ý miễn trừ trách nhiệm</strong> Giá bán, điều kiện bao thuế phí, tỷ lệ đã thanh toán với CĐT, khoản 5% nhận Sổ Hồng và danh mục nội thất được tổng hợp theo thông tin chủ nhà ký gửi hiện hành; giao dịch thực tế căn cứ theo xác nhận khi xem nhà và hợp đồng chuyển nhượng công chứng.'
+        }
+      };
 
       function L(obj) {
         if (!obj) return '';
@@ -1186,6 +1313,340 @@
         } else {
           showToast('LINE @gsproperty');
         }
+      }
+
+      function fmtSalePriceTotal(priceVnd, fallbackObj) {
+        if (!priceVnd) return L(fallbackObj);
+        const isCn = lang === 'cn';
+        if (curr === 'VND') {
+          if (lang === 'vi') return `${Number((priceVnd / 1e9).toFixed(2)).toString().replace('.', ',')} Tỷ VNĐ`;
+          if (lang === 'en') return `${Number((priceVnd / 1e9).toFixed(2))}B VND`;
+          return `${Number((priceVnd / 1e8).toFixed(2))} ${isCn ? '亿越盾' : '億越盾'}`;
+        }
+        const usd = priceVnd / rates.VND;
+        if (curr === 'TWD') {
+          const twd = usd * rates.TWD;
+          if (lang === 'vi' || lang === 'en') return `~NT$ ${Number((twd / 1e6).toFixed(2))}M`;
+          return `${isCn ? '约' : '約'} NT$ ${Math.round(twd / 10000).toLocaleString()} ${isCn ? '万' : '萬'}`;
+        }
+        return `~US$ ${Math.round(usd).toLocaleString()}`;
+      }
+
+      function fmtSalePerSqm(priceVnd, areaGsa) {
+        if (!priceVnd || !areaGsa) return '';
+        const perSqm = priceVnd / areaGsa;
+        const isCn = lang === 'cn';
+        if (curr === 'VND') {
+          if (lang === 'vi') return `≈ ${Number((perSqm / 1e6).toFixed(1)).toString().replace('.', ',')} Triệu VNĐ / m²`;
+          if (lang === 'en') return `≈ ${Number((perSqm / 1e6).toFixed(1))}M VND / m²`;
+          return `${isCn ? '换算单价约' : '換算單價約'} ${Math.round(perSqm / 1e4).toLocaleString()} ${isCn ? '万越盾' : '萬越盾'} / ㎡`;
+        }
+        const usdSqm = perSqm / rates.VND;
+        if (curr === 'TWD') {
+          const twdSqm = usdSqm * rates.TWD;
+          if (lang === 'vi' || lang === 'en') return `≈ NT$ ${Math.round(twdSqm).toLocaleString()} / m²`;
+          return `${isCn ? '换算约' : '換算約'} NT$ ${Number((twdSqm / 10000).toFixed(1))} ${isCn ? '万' : '萬'} / ㎡`;
+        }
+        return `≈ US$ ${Math.round(usdSqm).toLocaleString()} / m²`;
+      }
+
+      function shareSaleLink(u) {
+        const tr = I18N[lang];
+        const pName = project ? L(project.name) : projId.toUpperCase();
+        const shortName = pName.replace(/（[^）]*）/g, '').trim();
+        const dist = project ? L(project.district) : '';
+        const sUnits = saleDb ? saleDb.getActiveByProject(pSlug) : [];
+        const target = u || (sUnits.length === 1 ? sUnits[0] : null);
+
+        let baseRoot = 'https://giangsonproperty.github.io/giangson/';
+        try {
+          if (window.location.protocol === 'http:' || window.location.protocol === 'https:') {
+            baseRoot = new URL('./', window.location.href).href.split('?')[0];
+          }
+        } catch (_) {}
+        const urlObj = new URL(baseRoot);
+        urlObj.searchParams.set('sale', pSlug);
+        if (target && target.id) urlObj.searchParams.set('unit', target.id);
+        urlObj.searchParams.set('lang', lang);
+        urlObj.searchParams.set('openExternalBrowser', '1');
+        const urlStr = urlObj.toString();
+
+        let title, shareBody;
+        if (target) {
+          const priceStr = fmtSalePriceTotal(target.priceVnd, target.priceText);
+          const sqmStr = fmtSalePerSqm(target.priceVnd, target.areaGsa);
+          const flrStr = `${target.tower ? target.tower + ' · ' : ''}${(tr.floorLabels && tr.floorLabels[target.floorTier]) || target.floorTier}`;
+          if (lang === 'vi') {
+            title = `[BĐS Giang Sơn] Bán căn hộ ${shortName} (${target.id})`;
+            shareBody = [
+              `💎 【${tr.brand}｜Căn hộ chuyển nhượng thực tế】`,
+              `📌 Dự án: ${shortName} (${dist}) · Mã ${target.id}`,
+              `🏢 Vị trí: ${flrStr} · ${L(target.availabilityText)}`,
+              `🛏️ Loại căn: ${L(target.roomType)} (${L(target.areaSqm)})`,
+              `💰 Giá bán: ${priceStr} (${sqmStr})`,
+              `⚖️ Pháp lý: ${L(target.quotaType)}`,
+              `🧾 Thanh toán & Thuế phí: ${L(target.paymentDetail)}`,
+              `🌅 Tầm nhìn: ${L(target.viewFacing)}`,
+              '',
+              `👇 Nhấn xem ${target.photos.length} ảnh thực tế & đặt lịch xem nhà:`
+            ].join('\n');
+          } else if (lang === 'en') {
+            title = `[Giang Son Property] For Sale at ${shortName} (${target.id})`;
+            shareBody = [
+              `💎 [${tr.brand} | Verified Resale Listing]`,
+              `📌 Project: ${shortName} (${dist}) · Unit ${target.id}`,
+              `🏢 Tower/Floor: ${flrStr} · ${L(target.availabilityText)}`,
+              `🛏️ Layout: ${L(target.roomType)} (${L(target.areaSqm)})`,
+              `💰 Asking Price: ${priceStr} (${sqmStr})`,
+              `⚖️ Quota: ${L(target.quotaType)}`,
+              `🧾 Tax & Payment Terms: ${L(target.paymentDetail)}`,
+              `🌅 View: ${L(target.viewFacing)}`,
+              '',
+              `👇 Tap to view ${target.photos.length} real photos & book a viewing:`
+            ].join('\n');
+          } else {
+            const isCn = lang === 'cn';
+            title = `【${tr.brand}】${shortName} 精選出售 (${target.id})`;
+            shareBody = [
+              isCn ? `💎 【${tr.brand}｜精选实屋出售】` : `💎 【${tr.brand}｜精選實屋出售】`,
+              isCn ? `📌 建案：${shortName}（${dist}）｜编号 ${target.id}` : `📌 建案：${shortName}（${dist}）｜編號 ${target.id}`,
+              `🏢 ${flrStr} · ${L(target.availabilityText)}`,
+              `🛏️ ${L(target.roomType)}｜${L(target.areaSqm)}`,
+              isCn ? `💰 开价总价：${priceStr}（${sqmStr}）` : `💰 開價總價：${priceStr}（${sqmStr}）`,
+              isCn ? `⚖️ 产权资格：${L(target.quotaDetail)}` : `⚖️ 產權資格：${L(target.quotaDetail)}`,
+              isCn ? `🧾 税费与尾款：${L(target.paymentDetail)}` : `🧾 稅費與尾款：${L(target.paymentDetail)}`,
+              `🌅 ${L(target.viewFacing)}`,
+              '',
+              isCn ? `👇 点击查看 ${target.photos.length} 张实拍照片与预约看房：` : `👇 點擊查看 ${target.photos.length} 張實拍照片與預約看屋：`
+            ].join('\n');
+          }
+        } else {
+          title = `【${tr.brand}】${shortName}`;
+          shareBody = `💎 【${tr.brand}｜${shortName}（${dist}）】\n👇 點擊查看社區實屋出售清單與預約看屋：`;
+        }
+        const fullCopy = `${shareBody}\n${urlStr}`;
+        if (navigator.share) {
+          navigator.share({ title, text: shareBody, url: urlStr }).catch((err) => {
+            if (err && err.name !== 'AbortError') copyMsg(fullCopy, tr.sharedToast);
+          });
+        } else {
+          copyMsg(fullCopy, tr.sharedToast);
+        }
+      }
+
+      function renderSaleDirectoryView(allSaleUnits, tr, strSale) {
+        let list = (allSaleUnits || []).slice();
+        if (unitSort === 'low') list.sort((a, b) => (a.priceVnd || 9e15) - (b.priceVnd || 9e15));
+        else if (unitSort === 'high') list.sort((a, b) => (b.priceVnd || 0) - (a.priceVnd || 0));
+        return `
+          <div class="dir-toolbar">
+            <h2>${strSale.mubTitleSale(allSaleUnits.length)}</h2>
+            <div class="dir-controls">
+              <button type="button" class="tab-pill js-sort-btn ${unitSort === 'default' ? 'active' : ''}" data-sort="default">${tr.sortDefault}</button>
+              <button type="button" class="tab-pill js-sort-btn ${unitSort === 'low' ? 'active' : ''}" data-sort="low">${strSale.sortLowSale}</button>
+              <button type="button" class="tab-pill js-sort-btn ${unitSort === 'high' ? 'active' : ''}" data-sort="high">${strSale.sortHighSale}</button>
+            </div>
+          </div>
+          <div class="dir-grid">
+            ${list.map((u) => {
+              const thumb = (u.photos && u.photos[0] && u.photos[0].src) || '';
+              const priceStr = fmtSalePriceTotal(u.priceVnd, u.priceText);
+              const flrStr = `${u.tower ? u.tower + ' · ' : ''}${((tr.floorLabels && tr.floorLabels[u.floorTier]) || '').split('（')[0].split('(')[0].trim()}`;
+              const hls = (u.highlights && (u.highlights[lang] || u.highlights.tw) || []).slice(0, 3);
+              return `
+                <article class="dir-card" data-open-unit="${u.id}">
+                  <div class="dir-media js-open-unit" data-unit="${u.id}">
+                    <img src="${thumb}" alt="${L(u.title)}" loading="lazy">
+                    <div class="dir-media-top">
+                      <span class="badge-code">${u.id}</span>
+                      <span class="dir-media-pill">${tr.dirPhotoCnt((u.photos || []).length)}</span>
+                    </div>
+                  </div>
+                  <div class="dir-card-body">
+                    <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span class="badge-status-ok">🟢 ${L(u.availabilityText)}</span>
+                      <span class="pill-navy">${flrStr}</span>
+                      ${hls.map((h) => `<span class="pill-navy">${h}</span>`).join('')}
+                    </div>
+                    <h3 class="dir-title js-open-unit" data-unit="${u.id}">${L(u.title)}</h3>
+                    <div class="dir-meta-line">
+                      🛏️ ${L(u.roomType)}<br>
+                      📐 ${L(u.areaSqm)}
+                    </div>
+                    <div class="dir-rent-row">
+                      <strong>${priceStr}</strong>
+                      <span>${L(u.taxBadgeShort).split('（')[0].split('(')[0].trim()}</span>
+                    </div>
+                    <div class="dir-actions">
+                      <button type="button" class="btn-primary-gold js-open-unit" data-unit="${u.id}" style="flex:1;justify-content:center;">${tr.dirOpenBtn}</button>
+                      <button type="button" class="btn-outline-gold js-dir-share-sale" data-unit="${u.id}">${strSale.btnShareSale}</button>
+                    </div>
+                  </div>
+                </article>
+              `;
+            }).join('')}
+          </div>
+        `;
+      }
+
+      function renderSaleUnitCard(u, shortName, grabUrl, tr, strSale) {
+        if (!galleryState[u.id]) galleryState[u.id] = { cat: 'all', idx: 0, vrOpen: false };
+        const st = galleryState[u.id];
+        const isVideoMode = Boolean(u.youtubeId && st.cat === 'video');
+        const isVrMode = Boolean(u.kuulaUrl && st.cat === 'vr');
+        const filteredPhotos = (st.cat === 'all' || st.cat === 'video' || st.cat === 'vr') ? u.photos : u.photos.filter((p) => p.cat === st.cat);
+        if (st.idx >= filteredPhotos.length) st.idx = 0;
+        const activePhoto = filteredPhotos[st.idx] || u.photos[0];
+        const availCats = ['all', ...Array.from(new Set(u.photos.map((p) => p.cat)))];
+        const priceDisplay = fmtSalePriceTotal(u.priceVnd, u.priceText);
+        const sqmDisplay = fmtSalePerSqm(u.priceVnd, u.areaGsa);
+        const towerFloorDisplay = `${u.tower ? u.tower + (lang === 'vi' ? ' · ' : lang === 'en' ? ' · ' : ' 棟・') : ''}${(tr.floorLabels && tr.floorLabels[u.floorTier]) || u.floorTier}`;
+        const hlBadges = (u.highlights && (u.highlights[lang] || u.highlights.tw) || [])
+          .map((h) => `<span class="pill-navy">${h}</span>`).join('');
+
+        return `
+          <article class="unit-card" id="unit-${u.id}">
+            <div class="unit-grid">
+              <div class="unit-gallery">
+                <div class="ug-stage" data-zoom="${activePhoto.src}" data-cap="${L(activePhoto.cap)}">
+                  <img src="${activePhoto.src}" alt="${L(activePhoto.cap)}" id="stage-img-${u.id}">
+                  <button type="button" class="ug-arrow ug-prev" data-unit="${u.id}" data-dir="-1" aria-label="Prev">‹</button>
+                  <button type="button" class="ug-arrow ug-next" data-unit="${u.id}" data-dir="1" aria-label="Next">›</button>
+                  <span class="ug-counter" id="stage-cnt-${u.id}">${st.idx + 1} / ${filteredPhotos.length}</span>
+                </div>
+                <div class="ug-caption-bar">
+                  <strong id="stage-cap-${u.id}">${L(activePhoto.cap)}</strong>
+                  <span style="font-size:0.73rem;">🔍 ${tr.btnZoom}</span>
+                </div>
+                <div class="ug-cats" id="cats-${u.id}">
+                  ${availCats.map((c) => `<button type="button" class="ug-cat-btn ${st.cat === c ? 'active' : ''}" data-unit="${u.id}" data-cat="${c}">${tr.cats[c] || c}</button>`).join('')}
+                </div>
+                <div class="ug-thumbs" id="thumbs-${u.id}">
+                  ${filteredPhotos.map((ph, i) => `
+                    <button type="button" class="ug-thumb ${i === st.idx ? 'active' : ''}" data-unit="${u.id}" data-idx="${i}">
+                      <img src="${ph.src}" alt="${L(ph.cap)}" loading="lazy">
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="unit-body">
+                <div class="unit-head-badges">
+                  <span class="badge-code">${tr.lblUnitCode} ${u.id}</span>
+                  <span class="badge-status-ok">🟢 ${L(u.availabilityText)}</span>
+                  ${hlBadges}
+                </div>
+                <h2 class="unit-title">${L(u.title)}</h2>
+
+                <div class="unit-price-box">
+                  <div class="unit-price-main">
+                    <small>${strSale.lblPriceBox}</small>
+                    <strong>${priceDisplay}</strong>
+                    <span style="display:block;font-size:0.88rem;color:#cbd5e1;margin-top:3px;font-weight:600;">${sqmDisplay}</span>
+                  </div>
+                  <span class="unit-price-sub">${L(u.taxBadgeShort)}</span>
+                </div>
+
+                <div class="unit-specs">
+                  <div class="uspec"><small>🛏️ ${tr.lblRoom}</small><strong>${L(u.roomType)}</strong></div>
+                  <div class="uspec"><small>📐 ${tr.lblArea}</small><strong>${L(u.areaSqm)}</strong></div>
+                  <div class="uspec"><small>🏢 ${strSale.lblTowerFloor}</small><strong>${towerFloorDisplay}</strong></div>
+                  <div class="uspec" style="border-color:rgba(223,197,123,0.55);background:rgba(223,197,123,0.1);"><small style="color:var(--gold-200);">⚖️ ${strSale.lblQuota}</small><strong style="color:var(--gold-200);">${L(u.quotaType)}</strong></div>
+                </div>
+
+                <div class="unit-actions">
+                  <a href="https://lin.ee/85DWcn0" target="_blank" rel="noopener" class="btn-primary-line js-line-sale" data-unit="${u.id}">${strSale.btnLineSale}（${u.id}）</a>
+                  <button type="button" class="btn-primary-gold js-share-sale" data-unit="${u.id}">${strSale.btnShareSale}</button>
+                  <button type="button" class="btn-outline-gold js-roi-sale" data-unit="${u.id}">${strSale.btnRoiCalc}</button>
+                  <button type="button" class="btn-outline-gold js-copy-sale" data-unit="${u.id}">${tr.btnCopyUnit}</button>
+                  <a href="${grabUrl}" target="_blank" rel="noopener" class="btn-outline-gold">${tr.metaGrab}</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="unit-details-full">
+              <div class="unit-details-specs">
+                <div class="uspec full" style="border-color:rgba(223,197,123,0.55);background:linear-gradient(135deg,rgba(223,197,123,0.12),rgba(12,18,34,0.88));">
+                  <small style="color:var(--gold-200);">💰 ${strSale.lblPaymentTax}</small>
+                  <strong style="color:#fef3c7;">${L(u.paymentDetail)}</strong>
+                </div>
+                <div class="uspec full" style="border-color:rgba(52,211,153,0.45);background:rgba(16,185,129,0.08);">
+                  <small style="color:#86efac;">🪪 ${strSale.lblQuotaDetail}</small>
+                  <strong>${L(u.quotaDetail)}</strong>
+                </div>
+                <div class="uspec" style="grid-column: span 2;"><small>🌅 ${strSale.lblView}</small><strong>${L(u.viewFacing)}</strong></div>
+                <div class="uspec"><small>🛋️ ${strSale.lblCondition}</small><strong>${L(u.furniture)}</strong></div>
+                <div class="uspec full"><small>🔌 ${strSale.lblSaleItems}</small><strong>${L(u.appliances)}</strong></div>
+              </div>
+
+              <div class="advisor-box">
+                <strong>⭐ ${tr.lblAdvisor}：</strong>${L(u.advisorNote)}
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function bindSaleUnitEvents(u, shortName, tr) {
+        const card = document.getElementById(`unit-${u.id}`);
+        if (!card) return;
+        const st = galleryState[u.id];
+        const filtered = () => st.cat === 'all' ? u.photos : u.photos.filter((p) => p.cat === st.cat);
+
+        card.querySelectorAll('.ug-arrow').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const list = filtered();
+            const dir = parseInt(btn.dataset.dir, 10);
+            st.idx = (st.idx + dir + list.length) % list.length;
+            renderAll();
+          });
+        });
+        card.querySelectorAll('.ug-cat-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            st.cat = btn.dataset.cat;
+            st.idx = 0;
+            renderAll();
+          });
+        });
+        card.querySelectorAll('.ug-thumb').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            st.idx = parseInt(btn.dataset.idx, 10);
+            renderAll();
+          });
+        });
+        const stage = card.querySelector('.ug-stage');
+        if (stage && stage.dataset.zoom) {
+          stage.addEventListener('click', () => {
+            const lb = document.getElementById('lightbox');
+            document.getElementById('lb-img').src = stage.dataset.zoom;
+            document.getElementById('lb-cap').textContent = stage.dataset.cap || '';
+            lb.hidden = false;
+          });
+        }
+
+        const buildSaleMsg = () => {
+          const priceStr = fmtSalePriceTotal(u.priceVnd, u.priceText);
+          if (lang === 'vi') return `Xin chào BĐS Giang Sơn, tôi quan tâm căn hộ bán chuyển nhượng [${u.id}] tại ${shortName} (${L(u.roomType)}, ${L(u.areaSqm)}, giá ${priceStr} - ${L(u.quotaType)}). Tôi muốn đặt lịch xem nhà & tư vấn thủ tục sang tên!`;
+          if (lang === 'en') return `Hi Giang Son Property, I am interested in purchasing resale unit [${u.id}] at ${shortName} (${L(u.roomType)}, ${L(u.areaSqm)}, asking ${priceStr} - ${L(u.quotaType)}). I would like to book a viewing & confirm transfer details!`;
+          return `您好，我在越南江山不動產網站看到「${shortName}」精選出售物件【${u.id}】（${L(u.roomType)}・${L(u.areaSqm)}・開價 ${priceStr}・${L(u.quotaType)}），想預約看屋並了解過戶與申辦粉紅書細節！`;
+        };
+
+        card.querySelector('.js-share-sale')?.addEventListener('click', () => shareSaleLink(u));
+        card.querySelector('.js-copy-sale')?.addEventListener('click', () => copyMsg(buildSaleMsg()));
+        card.querySelector('.js-line-sale')?.addEventListener('click', () => copyMsg(buildSaleMsg()));
+        card.querySelector('.js-roi-sale')?.addEventListener('click', () => {
+          const priceYi = u.priceVnd ? Number((u.priceVnd / 1e8).toFixed(2)) : 40;
+          const area = u.areaGsa || 59.2;
+          const rentWan = u.estRentWan || (project && project.defaultCalcRentVnd ? Math.round(project.defaultCalcRentVnd / 1e4) : 1200);
+          if (isEmbedded && window.parent && window.parent !== window) {
+            try {
+              window.parent.postMessage({ type: 'GS_OPEN_ROI_CUSTOM', projectId: pSlug, priceYi, area, rentWan }, '*');
+              return;
+            } catch (_) {}
+          }
+          window.location.href = `./index.html?tab=roi&roiProj=${encodeURIComponent(pSlug)}&priceYi=${priceYi}&area=${area}&rentWan=${rentWan}&lang=${lang}`;
+        });
       }
 
       function shareRentalLink(u) {
@@ -1449,20 +1910,25 @@
 
       function renderAll() {
         const tr = I18N[lang];
+        const strSale = SALE_I18N[lang] || SALE_I18N.tw;
+        const rentUnits = rentDb ? rentDb.getActiveByProject(pSlug) : [];
+        const saleUnits = saleDb ? saleDb.getActiveByProject(pSlug) : [];
+        const isSaleView = listingMode === 'sale' && saleUnits.length > 0;
+
         document.documentElement.lang = lang === 'vi' ? 'vi' : lang === 'en' ? 'en' : lang === 'cn' ? 'zh-Hans' : 'zh-Hant';
         const pName = project ? L(project.name) : projId.toUpperCase();
         const shortName = pName.replace(/（[^）]*）/g, '').trim();
-        document.title = `${shortName}｜${tr.pillRent}｜${tr.brand}`;
+        document.title = `${shortName}｜${isSaleView ? strSale.pillSale : tr.pillRent}｜${tr.brand}`;
 
         document.getElementById('hdr-brand').textContent = tr.brand;
-        document.getElementById('hdr-sub').textContent = tr.sub;
+        document.getElementById('hdr-sub').textContent = isSaleView ? strSale.sub : tr.sub;
         document.getElementById('btn-back-proj').textContent = tr.backProj;
         document.getElementById('btn-back-map').textContent = tr.backMap;
-        document.getElementById('btn-hdr-line').textContent = tr.hdrLine;
+        document.getElementById('btn-hdr-line').textContent = isSaleView ? strSale.hdrLine : tr.hdrLine;
         document.getElementById('bb-back-proj').textContent = tr.bbProj;
         document.getElementById('bb-back-map').textContent = tr.bbMap;
-        document.getElementById('bb-line').textContent = tr.bbLine;
-        document.getElementById('rent-disclaimer').innerHTML = tr.disclaimer;
+        document.getElementById('bb-line').textContent = isSaleView ? strSale.bbLine : tr.bbLine;
+        document.getElementById('rent-disclaimer').innerHTML = isSaleView ? strSale.disclaimerSale : tr.disclaimer;
 
         const currLabels = {
           tw: { VND: '🇻🇳 越南盾 VNĐ', TWD: '🇹🇼 新台幣 TWD', USD: '🇺🇸 美元 USD' },
@@ -1477,15 +1943,15 @@
         // Back links
         const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
         const projPageHref = (project && project.detailPageUrl ? project.detailPageUrl : `./projects/${pSlug}.html`)
-          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&xl=${xlFlag}&v=55`;
+          + `?lang=${lang}${isEmbedded ? '&embed=1' : ''}&xl=${xlFlag}&v=56`;
         document.getElementById('btn-back-proj').href = projPageHref;
         document.getElementById('bb-back-proj').href = projPageHref;
         const embedBack = document.getElementById('btn-embed-back-proj');
         if (embedBack) { embedBack.href = projPageHref; embedBack.textContent = tr.backProj; }
         const embedShare = document.getElementById('btn-embed-share-rent');
         if (embedShare) {
-          embedShare.textContent = tr.btnShareComm;
-          embedShare.onclick = () => shareRentalLink(null);
+          embedShare.textContent = isSaleView ? strSale.btnShareSaleComm : tr.btnShareComm;
+          embedShare.onclick = () => isSaleView ? shareSaleLink(null) : shareRentalLink(null);
         }
 
         const mapUrl = (project && project.mapsUrl) || `https://www.google.com/maps/search/?api=1&query=${project.lat},${project.lng}`;
@@ -1498,22 +1964,34 @@
         document.getElementById('fx-hint').textContent = tr.fxHint();
         if (typeof syncFontBtn === 'function') syncFontBtn();
 
-        const units = rentDb ? rentDb.getActiveByProject(pSlug) : [];
+        const units = rentUnits;
         const isReadyProj = rentDb ? rentDb.isReadyProject(pSlug) : true;
         const commMeta = (rentDb && rentDb.communityMeta && rentDb.communityMeta[pSlug]) || {};
 
-        const topPill = units.length > 0 ? tr.pillRent : (isReadyProj ? tr.pillHubReady : tr.pillHubPresale);
-        document.getElementById('hero-badges').innerHTML = `
-          <span class="pill-gold">${topPill}</span>
-          <span class="pill-navy">${tr.pillCount(units.length, isReadyProj)}</span>
-          ${project ? `<span class="pill-navy">${L(project.district)}</span>` : ''}
-        `;
-        document.getElementById('hero-title').textContent = units.length > 0 ? tr.heroTitleHave(shortName) : tr.heroTitleNone(shortName, isReadyProj);
-        document.getElementById('hero-sub').textContent = units.length > 0 ? tr.heroSubHave : tr.heroSubNone;
+        if (isSaleView) {
+          document.getElementById('hero-badges').innerHTML = `
+            <span class="pill-gold">${strSale.pillSale}</span>
+            <span class="pill-navy">${strSale.pillSaleCnt(saleUnits.length)}</span>
+            ${project ? `<span class="pill-navy">${L(project.district)}</span>` : ''}
+          `;
+          document.getElementById('hero-title').textContent = strSale.heroTitleSale(shortName);
+          document.getElementById('hero-sub').textContent = strSale.heroSubSale;
+        } else {
+          const topPill = units.length > 0 ? tr.pillRent : (isReadyProj ? tr.pillHubReady : tr.pillHubPresale);
+          document.getElementById('hero-badges').innerHTML = `
+            <span class="pill-gold">${topPill}</span>
+            <span class="pill-navy">${tr.pillCount(units.length, isReadyProj)}</span>
+            ${project ? `<span class="pill-navy">${L(project.district)}</span>` : ''}
+          `;
+          document.getElementById('hero-title').textContent = units.length > 0 ? tr.heroTitleHave(shortName) : tr.heroTitleNone(shortName, isReadyProj);
+          document.getElementById('hero-sub').textContent = units.length > 0 ? tr.heroSubHave : tr.heroSubNone;
+        }
 
-        const fourthRow = (!isReadyProj && units.length === 0 && project && project.handover)
-          ? `<div class="rcm-row"><strong>${tr.metaHandover}</strong><span style="color:var(--gold-200);font-weight:700;">${L(project.handover)}</span></div>`
-          : `<div class="rcm-row"><strong>${tr.metaRentRef}</strong><span style="color:var(--gold-200);font-weight:700;">${fmtFallbackRentRange()}</span></div>`;
+        const fourthRow = isSaleView
+          ? `<div class="rcm-row"><strong>${strSale.metaHandover}</strong><span style="color:var(--gold-200);font-weight:700;">${project && project.handover ? L(project.handover) : '—'}</span></div>`
+          : ((!isReadyProj && units.length === 0 && project && project.handover)
+            ? `<div class="rcm-row"><strong>${tr.metaHandover}</strong><span style="color:var(--gold-200);font-weight:700;">${L(project.handover)}</span></div>`
+            : `<div class="rcm-row"><strong>${tr.metaRentRef}</strong><span style="color:var(--gold-200);font-weight:700;">${fmtFallbackRentRange()}</span></div>`);
 
         document.getElementById('comm-meta-box').innerHTML = `
           <div class="rcm-row"><strong>${tr.metaDist}</strong><span>${project ? L(project.locationText) : ''}</span></div>
@@ -1523,18 +2001,54 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">
             <a href="${mapUrl}" target="_blank" rel="noopener" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">${tr.metaNav}</a>
             <a href="${grabUrl}" target="_blank" rel="noopener" class="btn-primary-grab" style="padding:6px 12px;font-size:0.78rem;">${tr.metaGrab}</a>
-            <button type="button" id="btn-comm-share" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">${tr.btnShareComm}</button>
-            ${units.length > 0 ? `<a href="#hub-service-section" class="btn-primary-gold" style="padding:6px 12px;font-size:0.78rem;">${tr.jumpHubBtn}</a>` : ''}
+            <button type="button" id="btn-comm-share" class="btn-outline-gold" style="padding:6px 12px;font-size:0.78rem;">${isSaleView ? strSale.btnShareSaleComm : tr.btnShareComm}</button>
+            ${(units.length > 0 || saleUnits.length > 0) ? `<a href="#hub-service-section" class="btn-primary-gold" style="padding:6px 12px;font-size:0.78rem;">${tr.jumpHubBtn}</a>` : ''}
           </div>
         `;
-        document.getElementById('btn-comm-share')?.addEventListener('click', () => shareRentalLink(null));
+        document.getElementById('btn-comm-share')?.addEventListener('click', () => isSaleView ? shareSaleLink(null) : shareRentalLink(null));
+
+        // Dual mode switcher bar when a community has BOTH active sales AND active rentals!
+        const dualSwitchHtml = (saleUnits.length > 0 && units.length > 0) ? `
+          <div class="dir-toolbar" style="margin-bottom:16px;justify-content:flex-start;gap:10px;">
+            <button type="button" class="tab-pill js-switch-mode ${isSaleView ? 'active' : ''}" data-mode="sale" style="padding:9px 18px;font-size:0.95rem;">${strSale.modeSwitchSale(saleUnits.length)}</button>
+            <button type="button" class="tab-pill js-switch-mode ${!isSaleView ? 'active' : ''}" data-mode="rent" style="padding:9px 18px;font-size:0.95rem;">${strSale.modeSwitchRent(units.length)}</button>
+          </div>
+        ` : '';
 
         const container = document.getElementById('rentals-container');
-        if (units.length > 0) {
+        if (isSaleView) {
+          const activeSale = selectedUnitId ? saleUnits.find((u) => u.id === selectedUnitId) : (saleUnits.length === 1 ? saleUnits[0] : null);
+          if (activeSale) {
+            const navHtml = saleUnits.length >= 2 ? renderSingleUnitNav(saleUnits, activeSale, { ...tr, dirBackAll: strSale.dirBackAllSale }) : '';
+            container.innerHTML = dualSwitchHtml + navHtml + renderSaleUnitCard(activeSale, shortName, grabUrl, tr, strSale) + renderMatcherCard(shortName, tr, true);
+            bindSaleUnitEvents(activeSale, shortName, tr);
+            bindMatcherEvents(shortName, tr);
+            container.querySelector('.js-back-all')?.addEventListener('click', () => openUnitPage(''));
+            container.querySelectorAll('.js-open-unit').forEach((btn) => {
+              btn.addEventListener('click', () => openUnitPage(btn.dataset.unit));
+            });
+          } else {
+            container.innerHTML = dualSwitchHtml + renderSaleDirectoryView(saleUnits, tr, strSale) + renderMatcherCard(shortName, tr, true);
+            bindMatcherEvents(shortName, tr);
+            container.querySelectorAll('.js-sort-btn').forEach((btn) => {
+              btn.addEventListener('click', () => { unitSort = btn.dataset.sort; renderAll(); });
+            });
+            container.querySelectorAll('.js-open-unit').forEach((el) => {
+              el.addEventListener('click', () => openUnitPage(el.dataset.unit));
+            });
+            container.querySelectorAll('.js-dir-share-sale').forEach((btn) => {
+              btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const uObj = saleUnits.find((x) => x.id === btn.dataset.unit);
+                shareSaleLink(uObj || null);
+              });
+            });
+          }
+        } else if (units.length > 0) {
           // 1 unit => show directly; 2+ units => Directory List unless a specific unit is selected; ALWAYS append 4-Role Hub below!
           const activeUnit = selectedUnitId ? units.find((u) => u.id === selectedUnitId) : (units.length === 1 ? units[0] : null);
           if (activeUnit) {
-            container.innerHTML = renderSingleUnitNav(units, activeUnit, tr) + renderUnitCard(activeUnit, shortName, grabUrl, tr) + renderMatcherCard(shortName, tr, true);
+            container.innerHTML = dualSwitchHtml + renderSingleUnitNav(units, activeUnit, tr) + renderUnitCard(activeUnit, shortName, grabUrl, tr) + renderMatcherCard(shortName, tr, true);
             bindUnitEvents(activeUnit, shortName, tr);
             bindMatcherEvents(shortName, tr);
             container.querySelector('.js-back-all')?.addEventListener('click', () => openUnitPage(''));
@@ -1542,7 +2056,7 @@
               btn.addEventListener('click', () => openUnitPage(btn.dataset.unit));
             });
           } else {
-            container.innerHTML = renderDirectoryView(units, tr) + renderMatcherCard(shortName, tr, true);
+            container.innerHTML = dualSwitchHtml + renderDirectoryView(units, tr) + renderMatcherCard(shortName, tr, true);
             bindMatcherEvents(shortName, tr);
             container.querySelectorAll('.js-dfilter').forEach((btn) => {
               btn.addEventListener('click', () => { dirFilter = btn.dataset.df; renderAll(); });
@@ -1565,6 +2079,15 @@
           container.innerHTML = renderMatcherCard(shortName, tr, false);
           bindMatcherEvents(shortName, tr);
         }
+
+        container.querySelectorAll('.js-switch-mode').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            listingMode = btn.dataset.mode;
+            selectedUnitId = '';
+            unitSort = 'default';
+            renderAll();
+          });
+        });
       }
 
       function renderUnitCard(u, shortName, grabUrl, tr) {
@@ -1789,7 +2312,7 @@
       const initRoleParam = (qs.get('role') || '').toLowerCase();
       const defaultRole = ['tenant', 'buyer', 'landlord', 'seller'].includes(initRoleParam)
         ? initRoleParam
-        : ((rentDb && !rentDb.isReadyProject(pSlug) && rentDb.getActiveByProject(pSlug).length === 0) ? 'buyer' : 'tenant');
+        : ((listingMode === 'sale' || (rentDb && !rentDb.isReadyProject(pSlug) && rentDb.getActiveByProject(pSlug).length === 0)) ? 'buyer' : 'tenant');
       let activeHubRole = defaultRole;
       let hubCustomProjSlug = pSlug;
       let hubSavedNote = '';

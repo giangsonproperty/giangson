@@ -65,7 +65,7 @@ window.GSProjectShared = (function () {
     i18nLoading = true;
     try {
       const s = document.createElement('script');
-      s.src = '../js/project-i18n.js?v=55';
+      s.src = '../js/project-i18n.js?v=56';
       s.onload = () => {
         i18nLoading = false;
         while (i18nWaiters.length) {
@@ -504,22 +504,28 @@ window.GSProjectShared = (function () {
     const slug = getSlug();
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=55`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=56`;
 
     const shareBtnLbl = currentLang === 'vi' ? '🔗 Chia sẻ dự án' : currentLang === 'en' ? '🔗 Share Project' : (currentLang === 'cn' ? '🔗 分享此楼盘' : '🔗 分享此建案');
     document.querySelectorAll('.js-share-proj').forEach((el) => { el.textContent = shareBtnLbl; });
 
-    // Rental & Consignment widgets live strings (active on ALL 67 projects!)
+    // Rental, Sale & Consignment widgets live strings (active on ALL 67 projects!)
     const db = window.GS_RENTALS;
+    const sdb = window.GS_SALES;
     if (db && slug && slug !== 'rentals') {
       const cnt = db.getActiveByProject(slug).length;
+      const saleCnt = sdb ? sdb.getActiveByProject(slug).length : 0;
       const isReady = db.isReadyProject(slug);
-      const roleHint = cnt > 0 ? '' : (isReady ? '' : '&role=buyer');
-      const fullHref = `${rentHref}${roleHint}`;
+      const modeHint = saleCnt > 0 && cnt === 0 ? '&mode=sale' : (cnt === 0 && saleCnt === 0 && !isReady ? '&role=buyer' : '');
+      const fullHref = `${rentHref}${modeHint}`;
       const pinTitle = trStr(activePinText || slug, currentLang);
-      const rTxt = getRentalStrings(cnt, isReady, pinTitle);
+      const rTxt = getRentalStrings(cnt, isReady, pinTitle, saleCnt);
       const heroR = document.querySelector('.js-rental-entry');
-      if (heroR) { heroR.href = fullHref; heroR.textContent = cnt > 0 ? rTxt.heroHot : rTxt.heroMatch; }
+      if (heroR) {
+        heroR.href = fullHref;
+        heroR.className = ((cnt > 0 || saleCnt > 0) ? 'btn-primary-gold' : 'btn-outline-gold') + ' js-rental-entry gs-shared-ui';
+        heroR.textContent = (cnt > 0 || saleCnt > 0) ? rTxt.heroHot : rTxt.heroMatch;
+      }
       const tocR = document.querySelector('.js-rental-toc');
       if (tocR) { tocR.href = fullHref; tocR.textContent = rTxt.toc; }
       const ban = document.querySelector('.js-rental-banner');
@@ -529,7 +535,11 @@ window.GSProjectShared = (function () {
         const bEl = ban.querySelector('.js-rb-btn');
         if (tEl) tEl.textContent = rTxt.bannerTitle;
         if (sEl) sEl.textContent = rTxt.bannerSub;
-        if (bEl) { bEl.href = fullHref; bEl.textContent = rTxt.bannerBtn; }
+        if (bEl) {
+          bEl.href = fullHref;
+          bEl.className = ((cnt > 0 || saleCnt > 0) ? 'btn-primary-gold' : 'btn-outline-gold') + ' js-rb-btn';
+          bEl.textContent = rTxt.bannerBtn;
+        }
       }
     }
 
@@ -713,7 +723,56 @@ window.GSProjectShared = (function () {
     return slug;
   }
 
-  function getRentalStrings(cnt, isReady, pinTitle) {
+  function getRentalStrings(cnt, isReady, pinTitle, saleCnt = 0) {
+    if (saleCnt > 0) {
+      const both = cnt > 0;
+      if (currentLang === 'vi') {
+        return {
+          heroHot: both ? `💎 ${saleCnt} căn bán · 🔑 ${cnt} căn thuê | Xem nhà thật →` : `💎 Đang có ${saleCnt} căn bán chuyển nhượng | Xem ảnh thật & Pháp lý →`,
+          heroMatch: '',
+          toc: both ? `💎 Bán (${saleCnt}) · 🔑 Thuê (${cnt})` : `💎 Đang bán (${saleCnt}) · Ký gửi`,
+          bannerTitle: both
+            ? `💎「${pinTitle}」đang có ${saleCnt} căn bán chuyển nhượng & ${cnt} căn cho thuê thực tế!`
+            : `💎 Bạn muốn mua căn hộ「${pinTitle}」? Giang Sơn đang có ${saleCnt} căn thực tế bán chuyển nhượng (Suất người nước ngoài)!`,
+          bannerSub: 'Hình ảnh thực tế 100%, minh bạch suất người nước ngoài SPA, bao thuế phí chuyển nhượng & khoản 5% nhận Sổ Hồng — hỗ trợ nhận ký gửi chủ nhà.',
+          bannerBtn: both ? `💎 Xem ${saleCnt} căn bán & ${cnt} căn thuê →` : `💎 Xem ${saleCnt} căn đang bán chuyển nhượng →`
+        };
+      }
+      if (currentLang === 'en') {
+        return {
+          heroHot: both ? `💎 ${saleCnt} For Sale · 🔑 ${cnt} For Rent | View Units →` : `💎 ${saleCnt} Verified Unit(s) For Sale (Foreign Quota) →`,
+          heroMatch: '',
+          toc: both ? `💎 Sale (${saleCnt}) · 🔑 Rent (${cnt})` : `💎 For Sale (${saleCnt}) · Consign`,
+          bannerTitle: both
+            ? `💎 "${pinTitle}" — ${saleCnt} verified unit(s) for sale & ${cnt} rental(s) available!`
+            : `💎 Looking to buy at "${pinTitle}"? ${saleCnt} verified Foreign-Quota resale unit(s) available now!`,
+          bannerSub: '100% real interior & view photos, transparent SPA foreign quota eligibility, transfer tax inclusion & remaining 5% Pink Book balance breakdown.',
+          bannerBtn: both ? `💎 View ${saleCnt} Sale & ${cnt} Rental Unit(s) →` : `💎 View ${saleCnt} Verified Resale Unit(s) →`
+        };
+      }
+      if (currentLang === 'cn') {
+        return {
+          heroHot: both ? `💎 ${saleCnt} 户出售・🔑 ${cnt} 户出租｜看实屋 →` : `💎 现有 ${saleCnt} 户实屋出售中（外国人配额）｜看实拍 →`,
+          heroMatch: '',
+          toc: both ? `💎 出售 (${saleCnt})・🔑 出租 (${cnt})` : `💎 现有出售 (${saleCnt})・租售委托`,
+          bannerTitle: both
+            ? `💎「${pinTitle}」现有 ${saleCnt} 户实屋出售 ＆ ${cnt} 户实屋出租开放预约！`
+            : `💎 想直接入手「${pinTitle}」现成实屋吗？江山现有 ${saleCnt} 户稀有外国人配额实屋出售中！`,
+          bannerSub: '100% 现场与阳台景观实拍、含税费过户费、95% 已缴与 5% 粉红书尾款结构透明公开；同页提供租售与业主委托服务。',
+          bannerBtn: both ? `💎 查看 ${saleCnt} 户出售＆${cnt} 户出租 →` : `💎 查看 ${saleCnt} 户实屋出售详情 →`
+        };
+      }
+      return {
+        heroHot: both ? `💎 ${saleCnt} 戶出售・🔑 ${cnt} 戶出租｜看實屋 →` : `💎 現有 ${saleCnt} 戶實屋出售中（外國人配額）｜看實拍 →`,
+        heroMatch: '',
+        toc: both ? `💎 出售 (${saleCnt})・🔑 出租 (${cnt})` : `💎 現有出售 (${saleCnt})・租售委託`,
+        bannerTitle: both
+          ? `💎「${pinTitle}」現有 ${saleCnt} 戶實屋出售 ＆ ${cnt} 戶實屋出租開放預約！`
+          : `💎 想直接入手「${pinTitle}」現成實屋嗎？江山現有 ${saleCnt} 戶稀有外國人配額實屋出售中！`,
+        bannerSub: '100% 現場與陽台景觀實拍、含稅費過戶費、95% 已繳與 5% 粉紅書尾款結構透明公開；同頁提供租售與屋主委託服務。',
+        bannerBtn: both ? `💎 查看 ${saleCnt} 戶出售＆${cnt} 戶出租 →` : `💎 查看 ${saleCnt} 戶實屋出售詳情 →`
+      };
+    }
     if (currentLang === 'vi') {
       if (!isReady && cnt === 0) {
         return {
@@ -814,19 +873,21 @@ window.GSProjectShared = (function () {
     if (!db || !slug || slug === 'rentals') return;
     const units = db.getActiveByProject(slug);
     const cnt = units.length;
+    const saleCnt = window.GS_SALES ? window.GS_SALES.getActiveByProject(slug).length : 0;
+    const hasActive = cnt > 0 || saleCnt > 0;
     const isReady = db.isReadyProject(slug);
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
-    const roleHint = cnt > 0 ? '' : (isReady ? '' : '&role=buyer');
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}${roleHint}&v=55`;
-    const txt = getRentalStrings(cnt, isReady, trStr((cfg && cfg.pinText) || activePinText || slug, currentLang));
+    const modeHint = saleCnt > 0 && cnt === 0 ? '&mode=sale' : (cnt === 0 && saleCnt === 0 && !isReady ? '&role=buyer' : '');
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}${modeHint}&v=56`;
+    const txt = getRentalStrings(cnt, isReady, trStr((cfg && cfg.pinText) || activePinText || slug, currentLang), saleCnt);
 
     const heroCtas = document.querySelector('.hero-ctas');
     if (heroCtas && !heroCtas.querySelector('.js-rental-entry')) {
       const a = document.createElement('a');
       a.href = rentHref;
-      a.className = (cnt > 0 ? 'btn-primary-gold' : 'btn-outline-gold') + ' js-rental-entry gs-shared-ui';
-      a.textContent = cnt > 0 ? txt.heroHot : txt.heroMatch;
+      a.className = (hasActive ? 'btn-primary-gold' : 'btn-outline-gold') + ' js-rental-entry gs-shared-ui';
+      a.textContent = hasActive ? txt.heroHot : txt.heroMatch;
       heroCtas.appendChild(a);
     }
 
@@ -836,7 +897,7 @@ window.GSProjectShared = (function () {
       pill.href = rentHref;
       pill.className = 'toc-pill js-rental-toc gs-shared-ui';
       pill.textContent = txt.toc;
-      pill.style.cssText = cnt > 0
+      pill.style.cssText = hasActive
         ? 'background:linear-gradient(135deg,rgba(223,197,123,.22),rgba(201,155,70,.16));border-color:rgba(223,197,123,.65);color:#f3dea0;font-weight:700;'
         : 'border-color:rgba(223,197,123,.38);color:#dfc57b;';
       const pricePill = tocInner.querySelector('a[href="#sec-price"]');
@@ -854,7 +915,7 @@ window.GSProjectShared = (function () {
           <div class="js-rb-title" style="font-size:1.02rem;font-weight:700;color:var(--gold-300);margin-bottom:4px;">${txt.bannerTitle}</div>
           <div class="js-rb-sub" style="font-size:0.84rem;color:var(--text-sub);line-height:1.5;">${txt.bannerSub}</div>
         </div>
-        <a href="${rentHref}" class="${cnt > 0 ? 'btn-primary-gold' : 'btn-outline-gold'} js-rb-btn" style="flex:none;">${txt.bannerBtn}</a>
+        <a href="${rentHref}" class="${hasActive ? 'btn-primary-gold' : 'btn-outline-gold'} js-rb-btn" style="flex:none;">${txt.bannerBtn}</a>
       `;
       const cfHeading = secPrice.querySelector('.card');
       if (cfHeading) secPrice.insertBefore(card, cfHeading);
@@ -989,13 +1050,22 @@ window.GSProjectShared = (function () {
     try {
       const slug = getSlug();
       if (!slug || slug === 'rentals') return;
+      const done = () => { if (window.GS_RENTALS) renderRentalWidgets(cfg, slug, window.GS_RENTALS); };
+      const ensureSales = (next) => {
+        if (window.GS_SALES) { next(); return; }
+        const s2 = document.createElement('script');
+        s2.src = '../js/sales-data.js?v=56';
+        s2.onload = next;
+        s2.onerror = next;
+        document.head.appendChild(s2);
+      };
       if (window.GS_RENTALS) {
-        renderRentalWidgets(cfg, slug, window.GS_RENTALS);
+        ensureSales(done);
         return;
       }
       const s = document.createElement('script');
-      s.src = '../js/rentals-data.js?v=55';
-      s.onload = () => { if (window.GS_RENTALS) renderRentalWidgets(cfg, slug, window.GS_RENTALS); };
+      s.src = '../js/rentals-data.js?v=56';
+      s.onload = () => ensureSales(done);
       document.head.appendChild(s);
     } catch (_) {}
   }

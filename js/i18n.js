@@ -68,7 +68,8 @@ window.GS_I18N = {
       presale: '預售屋',
       construction: '興建中',
       ready: '成屋',
-      rent: '🔑 有出租物件'
+      rent: '🔑 有出租物件',
+      sale: '💎 有出售物件'
     },
     map: {
       searchPlaceholder: '搜尋建案名稱、開發商、區域或特色…',
@@ -102,6 +103,7 @@ window.GS_I18N = {
       distanceKm: '距您 {d} km',
       detailBtn: '查看詳情',
       rentAvailable: '🔑 {n} 戶出租中',
+      saleAvailable: '💎 {n} 戶出售中',
       pricePerSqm: '參考單價',
       totalPrice: '參考總價',
       area: '面積區間',
@@ -400,7 +402,8 @@ window.GS_I18N = {
       presale: '预售屋',
       construction: '兴建中',
       ready: '现房',
-      rent: '🔑 有出租房源'
+      rent: '🔑 有出租房源',
+      sale: '💎 有出售房源'
     },
     map: {
       searchPlaceholder: '搜索楼盘名称、开发商、区域或特色…',
@@ -434,6 +437,7 @@ window.GS_I18N = {
       distanceKm: '距您 {d} km',
       detailBtn: '查看详情',
       rentAvailable: '🔑 {n} 户出租中',
+      saleAvailable: '💎 {n} 户出售中',
       pricePerSqm: '参考单价',
       totalPrice: '参考总价',
       area: '面积区间',
@@ -732,7 +736,8 @@ window.GS_I18N = {
       presale: 'Presale',
       construction: 'Under Construction',
       ready: 'Ready to Move',
-      rent: '🔑 For Rent'
+      rent: '🔑 For Rent',
+      sale: '💎 For Sale'
     },
     map: {
       searchPlaceholder: 'Search project, developer, district, or features…',
@@ -766,6 +771,7 @@ window.GS_I18N = {
       distanceKm: '{d} km away',
       detailBtn: 'Details',
       rentAvailable: '🔑 {n} Rental(s)',
+      saleAvailable: '💎 {n} For Sale',
       pricePerSqm: 'Ref. Price / sqm',
       totalPrice: 'Total Price Range',
       area: 'Unit Size',
@@ -1064,7 +1070,8 @@ window.GS_I18N = {
       presale: 'Mở bán',
       construction: 'Đang xây dựng',
       ready: 'Đã bàn giao',
-      rent: '🔑 Có căn cho thuê'
+      rent: '🔑 Có căn cho thuê',
+      sale: '💎 Có căn đang bán'
     },
     map: {
       searchPlaceholder: 'Tìm tên dự án, chủ đầu tư, quận hoặc tiện ích…',
@@ -1098,6 +1105,7 @@ window.GS_I18N = {
       distanceKm: 'Cách bạn {d} km',
       detailBtn: 'Xem chi tiết',
       rentAvailable: '🔑 {n} căn cho thuê',
+      saleAvailable: '💎 {n} căn đang bán',
       pricePerSqm: 'Đơn giá tham khảo',
       totalPrice: 'Khoảng giá tham khảo',
       area: 'Diện tích',
