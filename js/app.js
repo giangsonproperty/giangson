@@ -1253,7 +1253,7 @@
       listEl.innerHTML = list.map((p) => {
         const sUnits = window.GS_SALES.getActiveByProject(p.id);
         const firstPhoto = (sUnits[0] && sUnits[0].photos && sUnits[0].photos[0] && sUnits[0].photos[0].src) || (p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=57`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=58`;
         const prices = sUnits.map((u) => u.priceVnd).filter(Boolean).sort((a, b) => a - b);
         const priceMain = sUnits.length === 1
           ? fmtSaleVndMap(prices[0], false)
@@ -1326,7 +1326,7 @@
       listEl.innerHTML = list.map((p) => {
         const units = window.GS_RENTALS.getActiveByProject(p.id);
         const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=57`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=58`;
         const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
         let rentMain = '';
         let rentSub = '';
@@ -1487,7 +1487,7 @@
       } else if (isSaleMode && window.GS_SALES) {
         const sUnits = window.GS_SALES.getActiveByProject(target.id);
         const firstPhoto = (sUnits[0] && sUnits[0].photos && sUnits[0].photos[0] && sUnits[0].photos[0].src) || (target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=57`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=58`;
         const prices = sUnits.map((u) => u.priceVnd).filter(Boolean).sort((a, b) => a - b);
         const salePriceTxt = prices.length ? `${fmtSaleVndMap(prices[0], false)}${sUnits.length > 1 ? '+' : ''}` : '';
         const goTxt = state.lang === 'vi' ? '💎 Xem bán ›' : state.lang === 'en' ? '💎 For Sale ›' : '💎 看實屋 ›';
@@ -1505,7 +1505,7 @@
       } else if (isRentMode && window.GS_RENTALS) {
         const units = window.GS_RENTALS.getActiveByProject(target.id);
         const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=57`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=58`;
         const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
         const rentPriceTxt = wans.length ? `${fmtRentWanMap(wans[0], true)}${units.length > 1 ? '+' : ''}` : '';
         const goTxt = state.lang === 'vi' ? '🔑 Xem thuê ›' : state.lang === 'en' ? '🔑 Rentals ›' : (state.lang === 'cn' ? '🔑 看实屋 ›' : '🔑 看實屋 ›');
@@ -1769,7 +1769,7 @@
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=57`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=58`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -2554,8 +2554,8 @@
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=57${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=57${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=58${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=58${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -2615,7 +2615,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=57`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=58`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
