@@ -65,7 +65,7 @@ window.GSProjectShared = (function () {
     i18nLoading = true;
     try {
       const s = document.createElement('script');
-      s.src = '../js/project-i18n.js?v=54';
+      s.src = '../js/project-i18n.js?v=55';
       s.onload = () => {
         i18nLoading = false;
         while (i18nWaiters.length) {
@@ -504,21 +504,24 @@ window.GSProjectShared = (function () {
     const slug = getSlug();
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=54`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=55`;
 
     const shareBtnLbl = currentLang === 'vi' ? '🔗 Chia sẻ dự án' : currentLang === 'en' ? '🔗 Share Project' : (currentLang === 'cn' ? '🔗 分享此楼盘' : '🔗 分享此建案');
     document.querySelectorAll('.js-share-proj').forEach((el) => { el.textContent = shareBtnLbl; });
 
-    // Rental widgets live strings
+    // Rental & Consignment widgets live strings (active on ALL 67 projects!)
     const db = window.GS_RENTALS;
-    if (db && db.isReadyProject(slug)) {
+    if (db && slug && slug !== 'rentals') {
       const cnt = db.getActiveByProject(slug).length;
+      const isReady = db.isReadyProject(slug);
+      const roleHint = cnt > 0 ? '' : (isReady ? '' : '&role=buyer');
+      const fullHref = `${rentHref}${roleHint}`;
       const pinTitle = trStr(activePinText || slug, currentLang);
-      const rTxt = getRentalStrings(cnt, pinTitle);
+      const rTxt = getRentalStrings(cnt, isReady, pinTitle);
       const heroR = document.querySelector('.js-rental-entry');
-      if (heroR) { heroR.href = rentHref; heroR.textContent = cnt > 0 ? rTxt.heroHot : rTxt.heroMatch; }
+      if (heroR) { heroR.href = fullHref; heroR.textContent = cnt > 0 ? rTxt.heroHot : rTxt.heroMatch; }
       const tocR = document.querySelector('.js-rental-toc');
-      if (tocR) { tocR.href = rentHref; tocR.textContent = rTxt.toc; }
+      if (tocR) { tocR.href = fullHref; tocR.textContent = rTxt.toc; }
       const ban = document.querySelector('.js-rental-banner');
       if (ban) {
         const tEl = ban.querySelector('.js-rb-title');
@@ -526,7 +529,7 @@ window.GSProjectShared = (function () {
         const bEl = ban.querySelector('.js-rb-btn');
         if (tEl) tEl.textContent = rTxt.bannerTitle;
         if (sEl) sEl.textContent = rTxt.bannerSub;
-        if (bEl) { bEl.href = rentHref; bEl.textContent = rTxt.bannerBtn; }
+        if (bEl) { bEl.href = fullHref; bEl.textContent = rTxt.bannerBtn; }
       }
     }
 
@@ -710,71 +713,113 @@ window.GSProjectShared = (function () {
     return slug;
   }
 
-  function getRentalStrings(cnt, pinTitle) {
+  function getRentalStrings(cnt, isReady, pinTitle) {
     if (currentLang === 'vi') {
+      if (!isReady && cnt === 0) {
+        return {
+          heroHot: '',
+          heroMatch: '🤝 Mua bán chọn căn / Ký gửi chuyển nhượng & Cho thuê',
+          toc: '🤝 Mua bán & Ký gửi',
+          bannerTitle: `🤝 Bạn muốn mua căn hộ「${pinTitle}」hoặc chủ nhà cần ký gửi chuyển nhượng / quản lý cho thuê?`,
+          bannerSub: 'Hỗ trợ trọn gói 4 nhu cầu: Người mua chọn căn suất ngoại giao · Chủ nhà ký gửi bán lại · Đặt trước quản lý cho thuê khi bàn giao.',
+          bannerBtn: '🤝 Trung tâm Mua bán & Ký gửi chủ nhà →'
+        };
+      }
       return {
-        heroHot: `🔑 Đang có ${cnt} căn cho thuê | Xem nhà thật →`,
-        heroMatch: '🔑 Tìm thuê căn hộ tại dự án này',
-        toc: cnt > 0 ? `🔑 Cho thuê (${cnt})` : '🔑 Thuê căn hộ',
+        heroHot: `🔑 Đang có ${cnt} căn cho thuê | Mua bán & Ký gửi →`,
+        heroMatch: '🏠 Thuê & Mua bán căn hộ / Ký gửi chủ nhà',
+        toc: cnt > 0 ? `🔑 Cho thuê (${cnt}) · Ký gửi` : '🏠 Thuê · Mua · Ký gửi',
         bannerTitle: cnt > 0
-          ? `🏠 Bạn muốn thuê căn hộ「${pinTitle}」? Hiện có ${cnt} căn thực tế sẵn sàng xem nhà!`
-          : `🏠 Bạn đang tìm thuê căn hộ tại「${pinTitle}」?`,
+          ? `🏠「${pinTitle}」đang có ${cnt} căn thực tế cho thuê · Hỗ trợ mua chuyển nhượng & nhận ký gửi chủ nhà!`
+          : `🏠 Bạn muốn Thuê, Mua căn hộ tại「${pinTitle}」hoặc có nhà cần Ký gửi cho thuê / bán lại?`,
         bannerSub: cnt > 0
-          ? 'Xem đầy đủ ảnh thật từng phòng, phí quản lý, điều kiện cọc & đặt lịch xem nhà ngay.'
-          : 'Xem mức giá thuê thực tế theo loại căn và gửi nhu cầu để đội ngũ Giang Sơn tìm đúng căn phù hợp.',
-        bannerBtn: cnt > 0 ? `🔑 Xem ${cnt} căn đang cho thuê →` : '🔑 Xem giá thuê & Đăng ký tìm căn →'
+          ? 'Xem ảnh thật từng phòng, phí quản lý & đặt lịch xem nhà; đồng thời hỗ trợ tìm mua căn suất người nước ngoài và nhận ký gửi cho thuê / bán lại.'
+          : 'Chọn ngay 1 trong 4 vai trò: Tìm thuê · Tìm mua · Chủ nhà gửi cho thuê · Chủ nhà gửi bán lại để đội ngũ Giang Sơn hỗ trợ 1-1!',
+        bannerBtn: cnt > 0 ? `🔑 Xem ${cnt} căn thật & Ký gửi mua bán →` : '🏠 Mở Trung tâm Thuê · Mua & Ký gửi →'
       };
     }
     if (currentLang === 'en') {
+      if (!isReady && cnt === 0) {
+        return {
+          heroHot: '',
+          heroMatch: '🤝 Buy / Resale Matching & Owner Consignment',
+          toc: '🤝 Buy · Sell · Consign',
+          bannerTitle: `🤝 Looking to buy at "${pinTitle}" or an owner wishing to consign for resale / handover leasing?`,
+          bannerSub: 'Dedicated 4-role hub for Buyers (foreign quota & prime units), Resale Sellers, and Landlords planning post-handover property management.',
+          bannerBtn: '🤝 Open Sales & Owner Consignment Hub →'
+        };
+      }
       return {
-        heroHot: `🔑 ${cnt} Rental(s) Available | View Photos →`,
-        heroMatch: '🔑 Rentals & Matching Inquiry',
-        toc: cnt > 0 ? `🔑 For Rent (${cnt})` : '🔑 Rentals',
+        heroHot: `🔑 ${cnt} Rental(s) Live | Buy, Rent & Owner Consign →`,
+        heroMatch: '🏠 Rent / Buy Inquiry & Owner Consignment',
+        toc: cnt > 0 ? `🔑 For Rent (${cnt}) · Consign` : '🏠 Rent · Buy · Consign',
         bannerTitle: cnt > 0
-          ? `🏠 Looking to rent at "${pinTitle}"? ${cnt} verified unit(s) available now!`
-          : `🏠 Looking to rent at "${pinTitle}"?`,
+          ? `🏠 "${pinTitle}" — ${cnt} verified rental(s) available + Resale Buyer Matching & Owner Consignment!`
+          : `🏠 Looking to Rent or Buy at "${pinTitle}", or an Owner with a unit to Lease / Sell?`,
         bannerSub: cnt > 0
-          ? 'Inspect real interior photos, building management fees, lease terms & book a viewing.'
-          : 'Check community rental rates and let Giang Son match upcoming landlord releases for you.',
-        bannerBtn: cnt > 0 ? `🔑 View ${cnt} Available Rental(s) →` : '🔑 Check Rentals & Request Match →'
+          ? 'Inspect real photos, management fees & lease terms — plus 1-click matching for resale buyers and landlords/sellers consigning their property.'
+          : 'Switch seamlessly between Tenant, Buyer, Landlord (Lease Out), and Seller (Resale) to connect 1-on-1 with Giang Son advisors.',
+        bannerBtn: cnt > 0 ? `🔑 View ${cnt} Rental(s) & Consignment Hub →` : '🏠 Open Rent / Buy & Owner Hub →'
       };
     }
     if (currentLang === 'cn') {
+      if (!isReady && cnt === 0) {
+        return {
+          heroHot: '',
+          heroMatch: '🤝 预约选户买卖／业主委托转售・交房代管',
+          toc: '🤝 买卖＆业主委托',
+          bannerTitle: `🤝 想入手「${pinTitle}」外国人配额户，或已购业主想委托转售／预约交房代租？`,
+          bannerSub: '涵盖「买家选户配对・已购业主合约转售估价・交房前预约软装代租代管」，江山团队全程法规把关。',
+          bannerBtn: '🤝 前往买卖配对＆业主委托中心 →'
+        };
+      }
       return {
-        heroHot: `🔑 现有 ${cnt} 户出租中｜看实屋与租金 →`,
-        heroMatch: '🔑 查询社区租房／预约找房',
-        toc: cnt > 0 ? `🔑 现有出租 (${cnt})` : '🔑 社区租房',
+        heroHot: `🔑 现有 ${cnt} 户出租中｜租售＆业主委托 →`,
+        heroMatch: '🏠 社区租售查询／业主委托（租房・买房・代租代售）',
+        toc: cnt > 0 ? `🔑 现有出租 (${cnt})・租售委托` : '🏠 租售＆业主委托',
         bannerTitle: cnt > 0
-          ? `🏠 想直接承租「${pinTitle}」吗？江山现有 ${cnt} 户实景房源开放预约！`
-          : `🏠 想在「${pinTitle}」找租房或委托配对吗？`,
+          ? `🏠 想承租、购买「${pinTitle}」或有房想委托出租／出售吗？现有 ${cnt} 户实屋招租中！`
+          : `🏠 想在「${pinTitle}」租房、买二手释出户，或有房想委托江山出租／出售？`,
         bannerSub: cnt > 0
-          ? '查看多张室内实拍照片、物业费明细、押金租期与直接预约看房。'
-          : '点击查看该社区真实月租行情，并一键请江山顾问为您配对最新待租户。',
-        bannerBtn: cnt > 0 ? `🔑 查看 ${cnt} 户现成出租房源 →` : '🔑 查询社区租房／预约找房 →'
+          ? '查看多张室内实拍照片、物业费明细与租约重点；同页提供买家配对、房东免费实拍代租代管与业主转售估价委托。'
+          : '一键切换「我要租房・我要买房・我有房要出租・我有房要出售」四大身份，由江山顾问一对一精准媒合！',
+        bannerBtn: cnt > 0 ? `🔑 查看 ${cnt} 户实屋＆租售委托 →` : '🏠 前往社区租售＆业主委托中心 →'
+      };
+    }
+    if (!isReady && cnt === 0) {
+      return {
+        heroHot: '',
+        heroMatch: '🤝 預約選戶買賣／屋主委託轉售・交屋代管',
+        toc: '🤝 買賣＆屋主委託',
+        bannerTitle: `🤝 想入手「${pinTitle}」外國人配額戶，或已購屋主想委託轉售／預約交屋代租？`,
+        bannerSub: '涵蓋「買家選戶配對・已購屋主合約轉售估價・交屋前預約軟裝代租代管」，江山團隊全程法規把關。',
+        bannerBtn: '🤝 前往買賣配對＆屋主委託中心 →'
       };
     }
     return {
-      heroHot: `🔑 現有 ${cnt} 戶出租中｜看實屋與租金 →`,
-      heroMatch: '🔑 查詢社區租屋／預約找房',
-      toc: cnt > 0 ? `🔑 現有出租 (${cnt})` : '🔑 社區租屋',
+      heroHot: `🔑 現有 ${cnt} 戶出租中｜租售＆屋主委託 →`,
+      heroMatch: '🏠 社區租售查詢／屋主委託（租屋・買房・代租代售）',
+      toc: cnt > 0 ? `🔑 現有出租 (${cnt})・租售委託` : '🏠 租售＆屋主委託',
       bannerTitle: cnt > 0
-        ? `🏠 想直接承租「${pinTitle}」嗎？江山現有 ${cnt} 戶實景房源開放預約！`
-        : `🏠 想在「${pinTitle}」找租屋或委託配對嗎？`,
+        ? `🏠 想承租、購買「${pinTitle}」或有房想委託出租／出售嗎？現有 ${cnt} 戶實屋招租中！`
+        : `🏠 想在「${pinTitle}」租屋、買二手釋出戶，或有房想委託江山出租／出售？`,
       bannerSub: cnt > 0
-        ? '查看多張室內實拍照片、管理費明細、押金租期與直接預約看房。'
-        : '點擊查看該社區真實月租行情，並一鍵請江山顧問為您配對最新待租戶。',
-      bannerBtn: cnt > 0 ? `🔑 查看 ${cnt} 戶現成出租物件 →` : '🔑 查詢社區租屋／預約找房 →'
+        ? '查看多張室內實拍照片、管理費明細與租約重點；同頁提供買家配對、房東免費實拍代租代管與屋主轉售估價委託。'
+        : '一鍵切換「我要租房・我要買房・我有房要出租・我有房要出售」四大身分，由江山顧問一對一精準媒合！',
+      bannerBtn: cnt > 0 ? `🔑 查看 ${cnt} 戶實屋＆租售委託 →` : '🏠 前往社區租售＆屋主委託中心 →'
     };
   }
 
   function renderRentalWidgets(cfg, slug, db) {
-    if (!db || !db.isReadyProject(slug)) return;
+    if (!db || !slug || slug === 'rentals') return;
     const units = db.getActiveByProject(slug);
     const cnt = units.length;
+    const isReady = db.isReadyProject(slug);
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=54`;
-    const txt = getRentalStrings(cnt, trStr(cfg.pinText || slug, currentLang));
+    const roleHint = cnt > 0 ? '' : (isReady ? '' : '&role=buyer');
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}${roleHint}&v=55`;
+    const txt = getRentalStrings(cnt, isReady, trStr((cfg && cfg.pinText) || activePinText || slug, currentLang));
 
     const heroCtas = document.querySelector('.hero-ctas');
     if (heroCtas && !heroCtas.querySelector('.js-rental-entry')) {
@@ -949,7 +994,7 @@ window.GSProjectShared = (function () {
         return;
       }
       const s = document.createElement('script');
-      s.src = '../js/rentals-data.js?v=54';
+      s.src = '../js/rentals-data.js?v=55';
       s.onload = () => { if (window.GS_RENTALS) renderRentalWidgets(cfg, slug, window.GS_RENTALS); };
       document.head.appendChild(s);
     } catch (_) {}
@@ -1087,6 +1132,7 @@ window.GSProjectShared = (function () {
     activePinText = pinText || '';
     injectLangToggle();
     injectProjectShareButtons(pinText);
+    injectRentalEntry({ pinText: activePinText });
     enhanceMobileTables();
     applyLanguageAll();
     startDomObserver();

@@ -79,11 +79,11 @@
 - `js/app.js`：互動地圖聚合、匯率換算、ROI 試算、買房須知與電子書雙書架
 - `projects/*.html` ＋ `projects/project-shared.css` / `.js`：67 個獨立建案旗艦專頁
 - `ebooks/hcmc-property-guide-2026.html`、`ebooks/vietnam-tax-legal-guide.html` ＋ `ebooks/ebook-shared.css` / `.js`：2 本免費精品電子書
-- `sw.js`：Service Worker 離線快取（目前基準版本：**`giang-son-v54`**）
+- `sw.js`：Service Worker 離線快取（目前基準版本：**`giang-son-v55`**）
 
 ### ⚠️ 每次修改程式碼後的 3 個必做檢查
 1. **同步 `index.html`**：只要修改過 `css/styles.css`、`js/data.js`、`js/map-layers.js`、`js/i18n.js` 或 `js/app.js`，**務必將更新後的內容同步寫回 `index.html` 對應的 `<style>` 與 `<script>` 區塊內**，否則正式網站不會生效！
-2. **升級快取版本號**：每次發版請將 `sw.js` 的 `CACHE_NAME`（如 `giang-son-v54` → `v30`），以及 `js/app.js`、電子書／專頁引用連結的 `?v=` 版本號同步遞增 `+1`，確保手機與獨立視窗立即抓到最新版。
+2. **升級快取版本號**：每次發版請將 `sw.js` 的 `CACHE_NAME`（如 `giang-son-v55` → `v30`），以及 `js/app.js`、電子書／專頁引用連結的 `?v=` 版本號同步遞增 `+1`，確保手機與獨立視窗立即抓到最新版。
 3. **檔案編碼**：所有 `.html`、`.css`、`.js`、`.md` 請一律存成 **UTF-8（無 BOM）**；若操作 PowerShell `.ps1` 批次腳本則須存為 **UTF-8（含 BOM）**。
 
 ---

@@ -36,7 +36,7 @@
   <meta name="twitter:description" content="真正站在買方立場・嚴格審核法規安全・越南房產一站式管家。">
   <meta name="twitter:image" content="https://giangsonproperty.github.io/giangson/assets/icons/og-cover.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://giangsonproperty.github.io/giangson/#organization","name":"越南江山不動產 Giang Son Property","alternateName":"GIANG SON PROPERTY INVESTMENT CO., LTD","url":"https://giangsonproperty.github.io/giangson/","logo":"https://giangsonproperty.github.io/giangson/assets/icons/icon-512.png","image":"https://giangsonproperty.github.io/giangson/assets/icons/og-cover.jpg","telephone":"+84-359-409-139","address":{"@type":"PostalAddress","streetAddress":"Citilight Tower, 45 Vo Thi Sau, Da Kao Ward, District 1","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"sameAs":["https://lin.ee/85DWcn0"]},{"@type":"WebSite","@id":"https://giangsonproperty.github.io/giangson/#website","url":"https://giangsonproperty.github.io/giangson/","name":"越南江山不動產｜胡志明市精選項目地圖與置產工具","publisher":{"@id":"https://giangsonproperty.github.io/giangson/#organization"},"inLanguage":["zh-Hant","zh-Hans","en","vi"]}]}</script>
-  <script src="./js/seo-sem.js?v=54"></script>
+  <script src="./js/seo-sem.js?v=55"></script>
   <!-- === GS-SEO-END === -->
   <style>
 /* ==========================================================================
@@ -620,6 +620,175 @@ input { font: inherit; color: inherit; }
 .card-detail-cta {
   color: var(--gold-400);
   font-weight: 700;
+}
+
+/* 租屋直達模式卡片與迷你房源列 */
+.project-card.is-rent-card {
+  border-color: rgba(223, 197, 123, 0.45);
+  background: linear-gradient(155deg, #1b274b 0%, #111932 100%);
+}
+.project-card.is-rent-card:hover,
+.project-card.is-rent-card.active {
+  border-color: #f3dea0;
+  box-shadow: 0 14px 30px rgba(4, 8, 20, 0.6), 0 0 0 1px rgba(223, 197, 123, 0.35);
+}
+.badge-rent {
+  background: linear-gradient(135deg, #f3dea0 0%, #d4af5a 100%);
+  color: #131a31;
+  box-shadow: 0 2px 10px rgba(223, 197, 123, 0.38);
+}
+.badge-rent.js-card-rent-jump {
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.badge-rent.js-card-rent-jump:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 14px rgba(243, 222, 160, 0.65);
+}
+.rent-mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 10px;
+}
+.rent-mini-unit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  background: rgba(10, 16, 33, 0.72);
+  border: 1px solid rgba(223, 197, 123, 0.24);
+  transition: border-color 0.16s ease, background 0.16s ease;
+  cursor: pointer;
+}
+.rent-mini-unit:hover {
+  background: rgba(223, 197, 123, 0.14);
+  border-color: var(--gold-300);
+}
+.rmu-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.rmu-id {
+  flex: none;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: rgba(223, 197, 123, 0.18);
+  color: var(--gold-200);
+  border: 1px solid rgba(223, 197, 123, 0.38);
+}
+.rmu-spec {
+  font-size: 0.79rem;
+  color: #dce4f7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rmu-rent {
+  flex: none;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--gold-300);
+}
+.rent-card-proj-btn {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(223, 197, 123, 0.35);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-sub);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.rent-card-proj-btn:hover {
+  border-color: var(--gold-300);
+  color: var(--gold-200);
+  background: rgba(223, 197, 123, 0.14);
+}
+.gs-pin.is-rent-pin {
+  background: linear-gradient(135deg, #1b2d48 0%, #101d35 100%);
+  border-color: #f3dea0;
+  color: #f8e8b6;
+  box-shadow: 0 8px 24px rgba(5, 9, 20, 0.7), 0 0 0 3px rgba(223, 197, 123, 0.22);
+}
+
+/* 聯絡我們頁：四大身分快速配對＆屋主委託專區 */
+.contact-hub-card {
+  border: 1px solid rgba(223, 197, 123, 0.55) !important;
+  background: linear-gradient(160deg, rgba(27, 38, 74, 0.96) 0%, rgba(15, 23, 45, 0.98) 100%) !important;
+  box-shadow: 0 16px 38px rgba(4, 8, 20, 0.45);
+}
+.contact-hub-select-wrap {
+  margin: 12px 0 14px;
+}
+.contact-hub-select-wrap label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--gold-300);
+  margin-bottom: 6px;
+}
+.contact-hub-select {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(223, 197, 123, 0.45);
+  background: #0d152a;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.contact-hub-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+@media (max-width: 600px) {
+  .contact-hub-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.btn-hub-role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  border: 1px solid rgba(223, 197, 123, 0.35);
+  background: rgba(11, 18, 36, 0.78);
+  color: var(--text-main);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.18s ease, background 0.18s ease;
+}
+.btn-hub-role:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold-300);
+  background: rgba(223, 197, 123, 0.14);
+}
+.btn-hub-role .hub-ico {
+  font-size: 1.45rem;
+  flex: none;
+}
+.btn-hub-role strong {
+  display: block;
+  font-size: 0.98rem;
+  color: var(--gold-200);
+  margin-bottom: 2px;
+}
+.btn-hub-role small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-sub);
+  line-height: 1.35;
 }
 
 .empty-state {
@@ -3423,6 +3592,45 @@ html.font-xl body {
           </div>
         </div>
 
+        <!-- 租售找房配對 ＆ 屋主委託專區 -->
+        <div class="panel-card contact-hub-card" id="contact-hub-panel">
+          <h3 class="gold-heading" data-i18n="contact.hubTitle">🤝 租售找房配對 ＆ 屋主委託專區（代租・代管・代售）</h3>
+          <p class="panel-desc" data-i18n="contact.hubDesc"></p>
+          <div class="contact-hub-select-wrap">
+            <label for="contact-hub-project" data-i18n="contact.hubSelectLbl">📌 選擇目標社區（全站 67 個精選建案皆可選）：</label>
+            <select id="contact-hub-project" class="contact-hub-select"></select>
+          </div>
+          <div class="contact-hub-grid">
+            <button type="button" class="btn-hub-role js-contact-hub-role" data-hub-role="tenant">
+              <span class="hub-ico">🔑</span>
+              <div>
+                <strong data-i18n="contact.hubTenantTitle">我要租房</strong>
+                <small data-i18n="contact.hubTenantSub">租客找房・內部即將退租戶優先配對</small>
+              </div>
+            </button>
+            <button type="button" class="btn-hub-role js-contact-hub-role" data-hub-role="buyer">
+              <span class="hub-ico">🏢</span>
+              <div>
+                <strong data-i18n="contact.hubBuyerTitle">我要買房</strong>
+                <small data-i18n="contact.hubBuyerSub">買家選戶・外國人 30% 合法配額媒合</small>
+              </div>
+            </button>
+            <button type="button" class="btn-hub-role js-contact-hub-role" data-hub-role="landlord">
+              <span class="hub-ico">🏠</span>
+              <div>
+                <strong data-i18n="contact.hubLandlordTitle">我有房要出租</strong>
+                <small data-i18n="contact.hubLandlordSub">房東委託・免費實拍上架＆長期物業代管</small>
+              </div>
+            </button>
+            <button type="button" class="btn-hub-role js-contact-hub-role" data-hub-role="seller">
+              <span class="hub-ico">💎</span>
+              <div>
+                <strong data-i18n="contact.hubSellerTitle">我有房要出售</strong>
+                <small data-i18n="contact.hubSellerSub">屋主委託・最新成交估價＆海內外買家對接</small>
+              </div>
+            </button>
+          </div>
+        </div>
         <!-- 辦公室位置卡片 -->
         <div class="panel-card">
           <h3 class="gold-heading" data-i18n="contact.officeTitle">公司辦公室位置</h3>
@@ -9420,6 +9628,17 @@ window.GS_I18N = {
       copyLineId: '複製 ID：@gsproperty',
       copiedLineId: '已複製 LINE ID：@gsproperty',
       callBtn: '撥打諮詢電話',
+      hubTitle: '🤝 租售找房配對 ＆ 屋主委託專區（代租・代管・代售）',
+      hubDesc: '無論您想在胡志明市找租屋、買外國人配額成屋，或手上有房產想委託江山團隊「免費專業實拍招租、長期物業代管、估價轉售」，請選擇社區與您的身分立即開始：',
+      hubSelectLbl: '📌 選擇目標社區（全站 67 個精選建案皆可選）：',
+      hubTenantTitle: '我要租房',
+      hubTenantSub: '租客找房・內部即將退租戶優先配對',
+      hubBuyerTitle: '我要買房',
+      hubBuyerSub: '買家選戶・外國人 30% 合法配額媒合',
+      hubLandlordTitle: '我有房要出租',
+      hubLandlordSub: '房東委託・免費實拍上架＆長期物業代管',
+      hubSellerTitle: '我有房要出售',
+      hubSellerSub: '屋主委託・最新成交估價＆海內外買家對接',
       officeTitle: '公司辦公室位置',
       navOffice: 'Google 導航到辦公室',
       grabOffice: 'Grab 叫車到辦公室',
@@ -9741,6 +9960,17 @@ window.GS_I18N = {
       copyLineId: '复制 ID：@gsproperty',
       copiedLineId: '已复制 LINE ID：@gsproperty',
       callBtn: '拨打咨询电话',
+      hubTitle: '🤝 租售找房配对 ＆ 业主委托专区（代租・代管・代售）',
+      hubDesc: '无论您想在胡志明市找租房、买外国人配额现房，或手上有房产想委托江山团队「免费专业实拍招租、长期物业代管、估价转售」，请选择社区与您的身份立即开始：',
+      hubSelectLbl: '📌 选择目标社区（全站 67 个精选楼盘皆可选）：',
+      hubTenantTitle: '我要租房',
+      hubTenantSub: '租客找房・内部即将退租户优先配对',
+      hubBuyerTitle: '我要买房',
+      hubBuyerSub: '买家选户・外国人 30% 合法配额媒合',
+      hubLandlordTitle: '我有房要出租',
+      hubLandlordSub: '房东委托・免费实拍上架＆长期物业代管',
+      hubSellerTitle: '我有房要出售',
+      hubSellerSub: '业主委托・最新成交估价＆海内外买家对接',
       officeTitle: '公司办公室位置',
       navOffice: 'Google 导航到办公室',
       grabOffice: 'Grab 叫车到办公室',
@@ -10062,6 +10292,17 @@ window.GS_I18N = {
       copyLineId: 'Copy ID: @gsproperty',
       copiedLineId: 'Copied LINE ID: @gsproperty',
       callBtn: 'Call Advisor',
+      hubTitle: '🤝 Rent / Buy Matching & Owner Consignment Hub',
+      hubDesc: 'Whether you are looking to rent, purchase a 30% foreign-quota condo, or consign your HCMC property for free photography, leasing management, or resale valuation — choose your community & role below:',
+      hubSelectLbl: '📌 Select Community (All 67 Premier Projects):',
+      hubTenantTitle: 'I Want to Rent',
+      hubTenantSub: 'Tenant Matching · Off-market upcoming releases',
+      hubBuyerTitle: 'I Want to Buy',
+      hubBuyerSub: 'Buyer Matching · Verified 30% foreign quota units',
+      hubLandlordTitle: 'Lease My Unit',
+      hubLandlordSub: 'Landlord Consignment · Free photo shoot & full mgmt',
+      hubSellerTitle: 'Sell My Unit',
+      hubSellerSub: 'Seller Consignment · Valuation & international buyers',
       officeTitle: 'Office Location',
       navOffice: 'Navigate via Google Maps',
       grabOffice: 'Book Grab to Office',
@@ -10383,6 +10624,17 @@ window.GS_I18N = {
       copyLineId: 'Sao chép ID: @gsproperty',
       copiedLineId: 'Đã sao chép LINE ID: @gsproperty',
       callBtn: 'Gọi điện tư vấn',
+      hubTitle: '🤝 Trung Tâm Tìm Thuê · Mua Bán & Ký Gửi Chủ Nhà',
+      hubDesc: 'Dù bạn đang tìm thuê căn hộ, tìm mua suất người nước ngoài 30%, hay là Chủ nhà muốn ký gửi cho thuê (chụp ảnh thực tế miễn phí, quản lý dài hạn) / ký gửi chuyển nhượng bán lại — hãy chọn dự án & vai trò bên dưới:',
+      hubSelectLbl: '📌 Chọn dự án mục tiêu (67 dự án tiêu biểu TP.HCM):',
+      hubTenantTitle: 'Tôi muốn thuê',
+      hubTenantSub: 'Khách thuê · Ghép nhanh giỏ hàng sắp trống',
+      hubBuyerTitle: 'Tôi muốn mua',
+      hubBuyerSub: 'Người mua · Chọn căn đẹp & suất người nước ngoài',
+      hubLandlordTitle: 'Ký gửi cho thuê',
+      hubLandlordSub: 'Chủ nhà gửi thuê · Chụp ảnh miễn phí & quản lý trọn gói',
+      hubSellerTitle: 'Ký gửi bán lại',
+      hubSellerSub: 'Chủ nhà gửi bán · Định giá chuẩn & tệp khách quốc tế',
       officeTitle: 'Địa chỉ văn phòng',
       navOffice: 'Chỉ đường Google đến văn phòng',
       grabOffice: 'Đặt xe Grab đến văn phòng',
@@ -10856,6 +11108,18 @@ window.GS_I18N = {
       const tabParam = qs.get('tab');
       if (tabParam && $(`#view-${tabParam}`) && window._gsSwitchTab) {
         window._gsSwitchTab(tabParam);
+      }
+      const statusParam = qs.get('status');
+      if (statusParam && ['all', 'presale', 'construction', 'ready', 'rent'].includes(statusParam)) {
+        state.status = statusParam;
+        renderStatusChips();
+        renderProjectsAndMarkers();
+        if (statusParam === 'rent' && map && typeof L !== 'undefined') {
+          const rList = getFilteredProjects();
+          if (rList.length > 1) {
+            map.fitBounds(L.latLngBounds(rList.map((p) => [p.lat, p.lng])), { padding: [60, 60], maxZoom: 13.5 });
+          }
+        }
       }
       const rentPid = qs.get('rent');
       const rentUnit = qs.get('unit') || '';
@@ -11482,15 +11746,27 @@ window.GS_I18N = {
   function renderStatusChips() {
     const container = $('#status-chips');
     const statuses = ['all', 'presale', 'construction', 'ready', 'rent'];
-    container.innerHTML = statuses.map((s) =>
-      `<button type="button" class="chip ${state.status === s ? 'active' : ''}" data-status="${s}">${t(`status.${s}`)}</button>`
-    ).join('');
+    const rentProjCnt = window.GS_RENTALS ? DATA.projects.filter((p) => window.GS_RENTALS.getActiveByProject(p.id).length > 0).length : 0;
+    container.innerHTML = statuses.map((s) => {
+      const label = t(`status.${s}`);
+      const cntHtml = (s === 'rent' && rentProjCnt > 0) ? ` <span class="chip-count">${rentProjCnt}</span>` : '';
+      return `<button type="button" class="chip ${state.status === s ? 'active' : ''}" data-status="${s}">${label}${cntHtml}</button>`;
+    }).join('');
 
     container.querySelectorAll('.chip').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.status = btn.dataset.status;
         renderStatusChips();
         renderProjectsAndMarkers();
+        if (state.status === 'rent' && map && typeof L !== 'undefined') {
+          const rList = getFilteredProjects();
+          if (rList.length > 1) {
+            const b = L.latLngBounds(rList.map((p) => [p.lat, p.lng]));
+            map.flyToBounds(b, { padding: [60, 60], maxZoom: 13.5, duration: 0.65 });
+          } else if (rList.length === 1) {
+            map.flyTo([rList[0].lat, rList[0].lng], 14, { duration: 0.65 });
+          }
+        }
       });
     });
   }
@@ -11520,12 +11796,50 @@ window.GS_I18N = {
     });
   }
 
+  function fmtRentWanMap(wan, withPerMo) {
+    if (!wan) return '';
+    const isCn = state.lang === 'cn';
+    if (state.lang === 'vi') {
+      const tr = Number((wan / 100).toFixed(1)).toString().replace('.', ',');
+      return `${tr} Tr${withPerMo ? '/tháng' : ''}`;
+    }
+    if (state.lang === 'en') {
+      return `${Number((wan / 100).toFixed(1))}M${withPerMo ? ' VND/mo' : ''}`;
+    }
+    const base = wan >= 10000
+      ? `${Number((wan / 10000).toFixed(2))} ${isCn ? '亿' : '億'}`
+      : `${Math.round(wan).toLocaleString()} ${isCn ? '万' : '萬'}`;
+    return withPerMo ? `${base}越盾 / 月` : base;
+  }
+
+  function summarizeUnitSpecShort(u) {
+    const rtRaw = Ltext(u.roomType) || '';
+    const rtShort = rtRaw.split('（')[0].split('(')[0].trim();
+    const arRaw = Ltext(u.areaSqm) || '';
+    const m = arRaw.match(/(\d+(?:[.,]\d+)?)\s*(?:㎡|m²)/);
+    const arShort = m ? `${m[1]}㎡` : '';
+    const mediaTag = `${u.kuulaUrl ? ' 🌐720°' : ''}${u.youtubeId ? ' 🎬' : ''}`;
+    return [rtShort, arShort].filter(Boolean).join(' · ') + mediaTag;
+  }
+
   function renderProjectsAndMarkers() {
     const list = getFilteredProjects();
     const listEl = $('#project-list');
+    const isRentMode = state.status === 'rent';
     const hasFilter = state.search.trim() !== '' || state.cityId !== 'all' || state.status !== 'all' || state.district !== 'all';
 
-    $('#project-count').textContent = t('map.projectsCount', { n: list.length });
+    if (isRentMode && window.GS_RENTALS) {
+      const totalUnits = list.reduce((acc, p) => acc + window.GS_RENTALS.getActiveByProject(p.id).length, 0);
+      $('#project-count').textContent = state.lang === 'vi'
+        ? `${list.length} dự án · ${totalUnits} căn thực tế đang cho thuê`
+        : state.lang === 'en'
+        ? `${list.length} communities · ${totalUnits} verified rentals`
+        : state.lang === 'cn'
+        ? `共 ${list.length} 个社区・${totalUnits} 户实屋招租中`
+        : `共 ${list.length} 個社區・${totalUnits} 戶實屋招租中`;
+    } else {
+      $('#project-count').textContent = t('map.projectsCount', { n: list.length });
+    }
     $('#reset-filters-btn').hidden = !hasFilter;
 
     // 重繪清單
@@ -11539,6 +11853,91 @@ window.GS_I18N = {
           <a href="${DATA.brand.lineUrl}" target="_blank" rel="noopener" class="btn-outline" style="margin-bottom:8px;">💬 ${t('map.btnLine')}</a>
         </div>
       `;
+    } else if (isRentMode && window.GS_RENTALS) {
+      const projBtnLbl = state.lang === 'vi' ? 'Hồ sơ dự án' : state.lang === 'en' ? 'Project Info' : (state.lang === 'cn' ? '楼盘介绍' : '建案介紹');
+      const openRentLbl = state.lang === 'vi' ? 'Xem ảnh thật & Giá thuê' : state.lang === 'en' ? 'View Rental Photos' : (state.lang === 'cn' ? '看实屋照片与租约' : '看實屋照片與租約');
+
+      listEl.innerHTML = list.map((p) => {
+        const units = window.GS_RENTALS.getActiveByProject(p.id);
+        const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg');
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=55`;
+        const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
+        let rentMain = '';
+        let rentSub = '';
+        if (units.length === 1) {
+          rentMain = wans.length ? fmtRentWanMap(wans[0], true) : Ltext(units[0].rentText);
+          rentSub = (Ltext(units[0].mgmtFeeIncluded) || '').split('（')[0].split('(')[0].trim();
+        } else {
+          if (wans.length >= 2 && wans[0] !== wans[wans.length - 1]) {
+            rentMain = `${fmtRentWanMap(wans[0], false)} – ${fmtRentWanMap(wans[wans.length - 1], true)}`;
+          } else if (wans.length) {
+            rentMain = fmtRentWanMap(wans[0], true);
+          }
+          rentSub = state.lang === 'vi' ? `Chọn từ ${units.length} căn` : state.lang === 'en' ? `${units.length} units available` : (state.lang === 'cn' ? `现有 ${units.length} 户可选` : `現有 ${units.length} 戶可選`);
+        }
+        const hasVr = units.some((u) => Boolean(u.kuulaUrl));
+        const hasVid = units.some((u) => Boolean(u.youtubeId));
+        const mediaBadge = hasVr
+          ? `<span class="badge badge-dist" style="border-color:rgba(56,189,248,.6);color:#7dd3fc;">🌐 720° VR</span>`
+          : (hasVid ? `<span class="badge badge-dist" style="border-color:rgba(248,113,113,.6);color:#fca5a5;">🎬 Video</span>` : '');
+        const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
+        const shortProjName = Ltext(p.name).replace(/（[^）]*）/g, '').trim();
+
+        return `
+          <article class="project-card is-rent-card ${state.selectedProjectId === p.id ? 'active' : ''}" data-id="${p.id}" role="button" tabindex="0">
+            <div class="project-card-media">
+              <img src="${cover}" alt="${shortProjName}" loading="lazy">
+              <div class="card-badges">
+                <span class="badge badge-rent">${t('map.rentAvailable', { n: units.length })}</span>
+                <span class="badge badge-dist">${Ltext(p.district)}</span>
+                ${mediaBadge}${distBadge}
+              </div>
+              <div class="card-price-ribbon">
+                <span class="card-price-main">💰 ${rentMain}</span>
+                <span class="card-price-sub">${rentSub}</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-card-title">${shortProjName}</h3>
+              <div class="rent-mini-list">
+                ${units.map((u) => `
+                  <div class="rent-mini-unit" data-unit-id="${u.id}">
+                    <div class="rmu-left">
+                      <span class="rmu-id">${u.id}</span>
+                      <span class="rmu-spec">${summarizeUnitSpecShort(u)}</span>
+                    </div>
+                    <span class="rmu-rent">${u.rentWan ? fmtRentWanMap(u.rentWan, false) : Ltext(u.rentText)} ›</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="card-footer-row">
+                <button type="button" class="rent-card-proj-btn" data-open-proj="${p.id}">🏢 ${projBtnLbl}</button>
+                <span class="card-detail-cta">🔑 ${openRentLbl} ›</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.project-card.is-rent-card').forEach((card) => {
+        const pid = card.dataset.id;
+        card.addEventListener('click', () => {
+          focusProjectOnMap(pid);
+          openRentalModal(pid, '');
+        });
+        card.querySelectorAll('.rent-mini-unit').forEach((row) => {
+          row.addEventListener('click', (e) => {
+            e.stopPropagation();
+            focusProjectOnMap(pid);
+            openRentalModal(pid, row.dataset.unitId || '');
+          });
+        });
+        card.querySelector('.rent-card-proj-btn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          focusProjectOnMap(pid);
+          openProjectModal(pid);
+        });
+      });
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
@@ -11546,7 +11945,7 @@ window.GS_I18N = {
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const rentCnt = (window.GS_RENTALS && window.GS_RENTALS.getActiveByProject(p.id).length) || 0;
-        const rentBadge = rentCnt > 0 ? `<span class="badge badge-rent">${t('map.rentAvailable', { n: rentCnt })}</span>` : '';
+        const rentBadge = rentCnt > 0 ? `<span class="badge badge-rent js-card-rent-jump" data-rent-pid="${p.id}" title="點擊直接查看出租實屋">${t('map.rentAvailable', { n: rentCnt })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'vi' ? '✨ Chi tiết' : state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
         const tags = (p.tags[state.lang] || (state.lang === 'vi' ? p.tags.en : null) || p.tags.tw || []).slice(0, 3);
 
@@ -11590,6 +11989,14 @@ window.GS_I18N = {
           openProjectModal(pid);
         });
       });
+      listEl.querySelectorAll('.js-card-rent-jump').forEach((badge) => {
+        badge.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pid = badge.dataset.rentPid;
+          focusProjectOnMap(pid);
+          openRentalModal(pid, '');
+        });
+      });
     }
 
     // 重繪地圖地標（依縮放層級自動智慧分群聚合，遠景整潔不重疊）
@@ -11601,6 +12008,24 @@ window.GS_I18N = {
       const target = list.find((item) => item.id === state.selectedProjectId) || list[0];
       if (!target) {
         peekEl.hidden = true;
+      } else if (isRentMode && window.GS_RENTALS) {
+        const units = window.GS_RENTALS.getActiveByProject(target.id);
+        const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg');
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=55`;
+        const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
+        const rentPriceTxt = wans.length ? `${fmtRentWanMap(wans[0], true)}${units.length > 1 ? '+' : ''}` : '';
+        const goTxt = state.lang === 'vi' ? '🔑 Xem thuê ›' : state.lang === 'en' ? '🔑 Rentals ›' : (state.lang === 'cn' ? '🔑 看实屋 ›' : '🔑 看實屋 ›');
+        peekEl.hidden = false;
+        peekEl.innerHTML = `
+          <img src="${cover}" alt="${Ltext(target.name)}">
+          <div class="mobile-peek-info">
+            <div class="mobile-peek-title">${Ltext(target.name).replace(/（[^）]*）/g, '').trim()}</div>
+            <div class="mobile-peek-sub">${Ltext(target.district)} ・ ${t('map.rentAvailable', { n: units.length })}</div>
+            <div class="mobile-peek-price">${rentPriceTxt}</div>
+          </div>
+          <span class="mobile-peek-go">${goTxt}</span>
+        `;
+        peekEl.onclick = () => openRentalModal(target.id, '');
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
         const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=33`;
@@ -11627,25 +12052,43 @@ window.GS_I18N = {
     if (!list || list.length === 0) return;
 
     const zoom = map.getZoom();
-    const unitWord = (state.lang === 'en' || state.lang === 'vi') ? '' : '案';
+    const isRentMode = state.status === 'rent';
 
     const addSinglePin = (p, compact) => {
-      const pinText = p.pinLabel ? Ltext(p.pinLabel) : `🏢 ${Ltext(p.name).split('–')[0].trim()}`;
+      let pinText = p.pinLabel ? Ltext(p.pinLabel) : `🏢 ${Ltext(p.name).split('–')[0].trim()}`;
+      if (isRentMode && window.GS_RENTALS) {
+        const units = window.GS_RENTALS.getActiveByProject(p.id);
+        const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
+        const cleanBase = pinText.replace(/^[^\wA-Za-z\u00C0-\u024F\u1E00-\u1EFF\u4e00-\u9fff]+/, '').trim();
+        if (wans.length) {
+          const minTxt = fmtRentWanMap(wans[0], false);
+          if (units.length > 1) {
+            const cntSuffix = state.lang === 'vi' ? `${units.length} căn · từ ${minTxt}` : state.lang === 'en' ? `${units.length}u · ${minTxt}+` : `${units.length}戶・${minTxt}起`;
+            pinText = `🔑 ${cleanBase}（${cntSuffix}）`;
+          } else {
+            const moSuffix = state.lang === 'vi' ? '/th' : state.lang === 'en' ? '/mo' : '/月';
+            pinText = `🔑 ${cleanBase}（${minTxt}${moSuffix}）`;
+          }
+        } else {
+          pinText = `🔑 ${cleanBase}`;
+        }
+      }
       const icon = L.divIcon({
         className: 'gs-pin-wrap',
-        html: `<div class="gs-pin ${p.isFlagship ? 'is-flagship' : ''} ${compact ? 'is-compact' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}">${pinText}</div>`,
+        html: `<div class="gs-pin ${p.isFlagship ? 'is-flagship' : ''} ${isRentMode ? 'is-rent-pin' : ''} ${compact ? 'is-compact' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}">${pinText}</div>`,
         iconSize: [0, 0]
       });
-      const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: p.isFlagship ? 540 : 480 }).addTo(markersLayer);
+      const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: isRentMode ? 650 : (p.isFlagship ? 540 : 480) }).addTo(markersLayer);
       marker.on('click', () => {
         focusProjectOnMap(p.id);
-        openProjectModal(p.id);
+        if (isRentMode) openRentalModal(p.id, '');
+        else openProjectModal(p.id);
       });
       projectMarkers.set(p.id, marker);
     };
 
-    // 1) 遠景與中距模式（zoom < 14.5 且篩選後超過 4 案）：依螢幕像素距離自動聚合，任何縮放層級皆零重疊！
-    if (zoom < 14.5 && list.length > 4) {
+    // 1) 遠景與中距模式（租屋模式下若社區數 <= 15 直接全數展開顯示每案月租釘子，不收合成圓球！）
+    if (zoom < 14.5 && list.length > (isRentMode ? 15 : 4)) {
       const radiusPx = zoom < 11 ? 54 : (zoom < 12.5 ? 58 : (zoom < 13.5 ? 54 : 38));
       const visited = new Array(list.length).fill(false);
       const pts = list.map((p) => map.latLngToLayerPoint([p.lat, p.lng]));
@@ -11817,7 +12260,7 @@ window.GS_I18N = {
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=54`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=55`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -11867,6 +12310,17 @@ window.GS_I18N = {
       });
     }
     $('#project-modal').hidden = false;
+  }
+
+  function openRentalModal(projectId, unitId, role) {
+    const p = DATA.projects.find((item) => item.id === projectId) || DATA.projects.find((item) => item.id === 'define') || DATA.projects[0];
+    if (!p) return;
+    state.selectedProjectId = p.id;
+    let rUrl = `./rentals.html?id=${encodeURIComponent(p.id)}`;
+    if (unitId) rUrl += `&unit=${encodeURIComponent(unitId)}`;
+    if (role) rUrl += `&role=${encodeURIComponent(role)}`;
+    rUrl += '&embed=1';
+    openEmbeddedBrochure(p, rUrl);
   }
 
   function openProjectModal(projectId) {
@@ -12558,8 +13012,8 @@ window.GS_I18N = {
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=54${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=54${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=55${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=55${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -12619,7 +13073,7 @@ window.GS_I18N = {
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=54`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=55`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
@@ -12932,6 +13386,21 @@ window.GS_I18N = {
     $('#contact-office-nav').href = off.mapsUrl;
     $('#contact-office-grab').href = buildGrabUrl(off.lat, off.lng, 'Citilight Tower - Giang Son Property');
 
+    const hubSel = $('#contact-hub-project');
+    if (hubSel) {
+      const prevVal = hubSel.value;
+      hubSel.innerHTML = DATA.projects.map((p) => {
+        const nm = Ltext(p.name).replace(/（[^）]*）/g, '').trim();
+        const dt = Ltext(p.district);
+        return `<option value="${p.id}">${nm}${dt ? ` (${dt})` : ''}</option>`;
+      }).join('');
+      if (prevVal && DATA.projects.some((p) => p.id === prevVal)) {
+        hubSel.value = prevVal;
+      } else if (DATA.projects.some((p) => p.id === 'lumiere-riverside')) {
+        hubSel.value = 'lumiere-riverside';
+      }
+    }
+
     const iosSteps = t('contact.iosSteps') || [];
     const androidSteps = t('contact.androidSteps') || [];
     $('#ios-steps').innerHTML = iosSteps.map((s) => `<li>${s}</li>`).join('');
@@ -12947,6 +13416,15 @@ window.GS_I18N = {
       const base = window.location.origin + window.location.pathname;
       const shareUrl = `${base}?openExternalBrowser=1`;
       copyText(shareUrl, t('contact.copiedShare'));
+    });
+
+    $$('.js-contact-hub-role').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const role = btn.dataset.hubRole || 'tenant';
+        const sel = $('#contact-hub-project');
+        const pid = (sel && sel.value) ? sel.value : 'lumiere-riverside';
+        openRentalModal(pid, '', role);
+      });
     });
   }
 

@@ -437,6 +437,18 @@
       if (tabParam && $(`#view-${tabParam}`) && window._gsSwitchTab) {
         window._gsSwitchTab(tabParam);
       }
+      const statusParam = qs.get('status');
+      if (statusParam && ['all', 'presale', 'construction', 'ready', 'rent'].includes(statusParam)) {
+        state.status = statusParam;
+        renderStatusChips();
+        renderProjectsAndMarkers();
+        if (statusParam === 'rent' && map && typeof L !== 'undefined') {
+          const rList = getFilteredProjects();
+          if (rList.length > 1) {
+            map.fitBounds(L.latLngBounds(rList.map((p) => [p.lat, p.lng])), { padding: [60, 60], maxZoom: 13.5 });
+          }
+        }
+      }
       const rentPid = qs.get('rent');
       const rentUnit = qs.get('unit') || '';
       const pid = qs.get('project');
@@ -1062,15 +1074,27 @@
   function renderStatusChips() {
     const container = $('#status-chips');
     const statuses = ['all', 'presale', 'construction', 'ready', 'rent'];
-    container.innerHTML = statuses.map((s) =>
-      `<button type="button" class="chip ${state.status === s ? 'active' : ''}" data-status="${s}">${t(`status.${s}`)}</button>`
-    ).join('');
+    const rentProjCnt = window.GS_RENTALS ? DATA.projects.filter((p) => window.GS_RENTALS.getActiveByProject(p.id).length > 0).length : 0;
+    container.innerHTML = statuses.map((s) => {
+      const label = t(`status.${s}`);
+      const cntHtml = (s === 'rent' && rentProjCnt > 0) ? ` <span class="chip-count">${rentProjCnt}</span>` : '';
+      return `<button type="button" class="chip ${state.status === s ? 'active' : ''}" data-status="${s}">${label}${cntHtml}</button>`;
+    }).join('');
 
     container.querySelectorAll('.chip').forEach((btn) => {
       btn.addEventListener('click', () => {
         state.status = btn.dataset.status;
         renderStatusChips();
         renderProjectsAndMarkers();
+        if (state.status === 'rent' && map && typeof L !== 'undefined') {
+          const rList = getFilteredProjects();
+          if (rList.length > 1) {
+            const b = L.latLngBounds(rList.map((p) => [p.lat, p.lng]));
+            map.flyToBounds(b, { padding: [60, 60], maxZoom: 13.5, duration: 0.65 });
+          } else if (rList.length === 1) {
+            map.flyTo([rList[0].lat, rList[0].lng], 14, { duration: 0.65 });
+          }
+        }
       });
     });
   }
@@ -1100,12 +1124,50 @@
     });
   }
 
+  function fmtRentWanMap(wan, withPerMo) {
+    if (!wan) return '';
+    const isCn = state.lang === 'cn';
+    if (state.lang === 'vi') {
+      const tr = Number((wan / 100).toFixed(1)).toString().replace('.', ',');
+      return `${tr} Tr${withPerMo ? '/tháng' : ''}`;
+    }
+    if (state.lang === 'en') {
+      return `${Number((wan / 100).toFixed(1))}M${withPerMo ? ' VND/mo' : ''}`;
+    }
+    const base = wan >= 10000
+      ? `${Number((wan / 10000).toFixed(2))} ${isCn ? '亿' : '億'}`
+      : `${Math.round(wan).toLocaleString()} ${isCn ? '万' : '萬'}`;
+    return withPerMo ? `${base}越盾 / 月` : base;
+  }
+
+  function summarizeUnitSpecShort(u) {
+    const rtRaw = Ltext(u.roomType) || '';
+    const rtShort = rtRaw.split('（')[0].split('(')[0].trim();
+    const arRaw = Ltext(u.areaSqm) || '';
+    const m = arRaw.match(/(\d+(?:[.,]\d+)?)\s*(?:㎡|m²)/);
+    const arShort = m ? `${m[1]}㎡` : '';
+    const mediaTag = `${u.kuulaUrl ? ' 🌐720°' : ''}${u.youtubeId ? ' 🎬' : ''}`;
+    return [rtShort, arShort].filter(Boolean).join(' · ') + mediaTag;
+  }
+
   function renderProjectsAndMarkers() {
     const list = getFilteredProjects();
     const listEl = $('#project-list');
+    const isRentMode = state.status === 'rent';
     const hasFilter = state.search.trim() !== '' || state.cityId !== 'all' || state.status !== 'all' || state.district !== 'all';
 
-    $('#project-count').textContent = t('map.projectsCount', { n: list.length });
+    if (isRentMode && window.GS_RENTALS) {
+      const totalUnits = list.reduce((acc, p) => acc + window.GS_RENTALS.getActiveByProject(p.id).length, 0);
+      $('#project-count').textContent = state.lang === 'vi'
+        ? `${list.length} dự án · ${totalUnits} căn thực tế đang cho thuê`
+        : state.lang === 'en'
+        ? `${list.length} communities · ${totalUnits} verified rentals`
+        : state.lang === 'cn'
+        ? `共 ${list.length} 个社区・${totalUnits} 户实屋招租中`
+        : `共 ${list.length} 個社區・${totalUnits} 戶實屋招租中`;
+    } else {
+      $('#project-count').textContent = t('map.projectsCount', { n: list.length });
+    }
     $('#reset-filters-btn').hidden = !hasFilter;
 
     // 重繪清單
@@ -1119,6 +1181,91 @@
           <a href="${DATA.brand.lineUrl}" target="_blank" rel="noopener" class="btn-outline" style="margin-bottom:8px;">💬 ${t('map.btnLine')}</a>
         </div>
       `;
+    } else if (isRentMode && window.GS_RENTALS) {
+      const projBtnLbl = state.lang === 'vi' ? 'Hồ sơ dự án' : state.lang === 'en' ? 'Project Info' : (state.lang === 'cn' ? '楼盘介绍' : '建案介紹');
+      const openRentLbl = state.lang === 'vi' ? 'Xem ảnh thật & Giá thuê' : state.lang === 'en' ? 'View Rental Photos' : (state.lang === 'cn' ? '看实屋照片与租约' : '看實屋照片與租約');
+
+      listEl.innerHTML = list.map((p) => {
+        const units = window.GS_RENTALS.getActiveByProject(p.id);
+        const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg');
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=55`;
+        const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
+        let rentMain = '';
+        let rentSub = '';
+        if (units.length === 1) {
+          rentMain = wans.length ? fmtRentWanMap(wans[0], true) : Ltext(units[0].rentText);
+          rentSub = (Ltext(units[0].mgmtFeeIncluded) || '').split('（')[0].split('(')[0].trim();
+        } else {
+          if (wans.length >= 2 && wans[0] !== wans[wans.length - 1]) {
+            rentMain = `${fmtRentWanMap(wans[0], false)} – ${fmtRentWanMap(wans[wans.length - 1], true)}`;
+          } else if (wans.length) {
+            rentMain = fmtRentWanMap(wans[0], true);
+          }
+          rentSub = state.lang === 'vi' ? `Chọn từ ${units.length} căn` : state.lang === 'en' ? `${units.length} units available` : (state.lang === 'cn' ? `现有 ${units.length} 户可选` : `現有 ${units.length} 戶可選`);
+        }
+        const hasVr = units.some((u) => Boolean(u.kuulaUrl));
+        const hasVid = units.some((u) => Boolean(u.youtubeId));
+        const mediaBadge = hasVr
+          ? `<span class="badge badge-dist" style="border-color:rgba(56,189,248,.6);color:#7dd3fc;">🌐 720° VR</span>`
+          : (hasVid ? `<span class="badge badge-dist" style="border-color:rgba(248,113,113,.6);color:#fca5a5;">🎬 Video</span>` : '');
+        const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
+        const shortProjName = Ltext(p.name).replace(/（[^）]*）/g, '').trim();
+
+        return `
+          <article class="project-card is-rent-card ${state.selectedProjectId === p.id ? 'active' : ''}" data-id="${p.id}" role="button" tabindex="0">
+            <div class="project-card-media">
+              <img src="${cover}" alt="${shortProjName}" loading="lazy">
+              <div class="card-badges">
+                <span class="badge badge-rent">${t('map.rentAvailable', { n: units.length })}</span>
+                <span class="badge badge-dist">${Ltext(p.district)}</span>
+                ${mediaBadge}${distBadge}
+              </div>
+              <div class="card-price-ribbon">
+                <span class="card-price-main">💰 ${rentMain}</span>
+                <span class="card-price-sub">${rentSub}</span>
+              </div>
+            </div>
+            <div class="project-card-body">
+              <h3 class="project-card-title">${shortProjName}</h3>
+              <div class="rent-mini-list">
+                ${units.map((u) => `
+                  <div class="rent-mini-unit" data-unit-id="${u.id}">
+                    <div class="rmu-left">
+                      <span class="rmu-id">${u.id}</span>
+                      <span class="rmu-spec">${summarizeUnitSpecShort(u)}</span>
+                    </div>
+                    <span class="rmu-rent">${u.rentWan ? fmtRentWanMap(u.rentWan, false) : Ltext(u.rentText)} ›</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="card-footer-row">
+                <button type="button" class="rent-card-proj-btn" data-open-proj="${p.id}">🏢 ${projBtnLbl}</button>
+                <span class="card-detail-cta">🔑 ${openRentLbl} ›</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('.project-card.is-rent-card').forEach((card) => {
+        const pid = card.dataset.id;
+        card.addEventListener('click', () => {
+          focusProjectOnMap(pid);
+          openRentalModal(pid, '');
+        });
+        card.querySelectorAll('.rent-mini-unit').forEach((row) => {
+          row.addEventListener('click', (e) => {
+            e.stopPropagation();
+            focusProjectOnMap(pid);
+            openRentalModal(pid, row.dataset.unitId || '');
+          });
+        });
+        card.querySelector('.rent-card-proj-btn')?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          focusProjectOnMap(pid);
+          openProjectModal(pid);
+        });
+      });
     } else {
       listEl.innerHTML = list.map((p) => {
         const coverRaw = p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg';
@@ -1126,7 +1273,7 @@
         const statusLabel = t(`status.${p.status}`);
         const distBadge = p._distKm !== undefined ? `<span class="badge badge-dist">${t('map.distanceKm', { d: p._distKm.toFixed(1) })}</span>` : '';
         const rentCnt = (window.GS_RENTALS && window.GS_RENTALS.getActiveByProject(p.id).length) || 0;
-        const rentBadge = rentCnt > 0 ? `<span class="badge badge-rent">${t('map.rentAvailable', { n: rentCnt })}</span>` : '';
+        const rentBadge = rentCnt > 0 ? `<span class="badge badge-rent js-card-rent-jump" data-rent-pid="${p.id}" title="點擊直接查看出租實屋">${t('map.rentAvailable', { n: rentCnt })}</span>` : '';
         const flagshipBadge = p.isFlagship ? `<span class="badge badge-flagship">${state.lang === 'vi' ? '✨ Chi tiết' : state.lang === 'en' ? '✨ Full Page' : (state.lang === 'cn' ? '✨ 完整专页' : '✨ 完整專頁')}</span>` : '';
         const tags = (p.tags[state.lang] || (state.lang === 'vi' ? p.tags.en : null) || p.tags.tw || []).slice(0, 3);
 
@@ -1170,6 +1317,14 @@
           openProjectModal(pid);
         });
       });
+      listEl.querySelectorAll('.js-card-rent-jump').forEach((badge) => {
+        badge.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const pid = badge.dataset.rentPid;
+          focusProjectOnMap(pid);
+          openRentalModal(pid, '');
+        });
+      });
     }
 
     // 重繪地圖地標（依縮放層級自動智慧分群聚合，遠景整潔不重疊）
@@ -1181,6 +1336,24 @@
       const target = list.find((item) => item.id === state.selectedProjectId) || list[0];
       if (!target) {
         peekEl.hidden = true;
+      } else if (isRentMode && window.GS_RENTALS) {
+        const units = window.GS_RENTALS.getActiveByProject(target.id);
+        const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg');
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=55`;
+        const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
+        const rentPriceTxt = wans.length ? `${fmtRentWanMap(wans[0], true)}${units.length > 1 ? '+' : ''}` : '';
+        const goTxt = state.lang === 'vi' ? '🔑 Xem thuê ›' : state.lang === 'en' ? '🔑 Rentals ›' : (state.lang === 'cn' ? '🔑 看实屋 ›' : '🔑 看實屋 ›');
+        peekEl.hidden = false;
+        peekEl.innerHTML = `
+          <img src="${cover}" alt="${Ltext(target.name)}">
+          <div class="mobile-peek-info">
+            <div class="mobile-peek-title">${Ltext(target.name).replace(/（[^）]*）/g, '').trim()}</div>
+            <div class="mobile-peek-sub">${Ltext(target.district)} ・ ${t('map.rentAvailable', { n: units.length })}</div>
+            <div class="mobile-peek-price">${rentPriceTxt}</div>
+          </div>
+          <span class="mobile-peek-go">${goTxt}</span>
+        `;
+        peekEl.onclick = () => openRentalModal(target.id, '');
       } else {
         const coverRaw = target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg';
         const cover = coverRaw.includes('?') ? coverRaw : `${coverRaw}?v=33`;
@@ -1207,25 +1380,43 @@
     if (!list || list.length === 0) return;
 
     const zoom = map.getZoom();
-    const unitWord = (state.lang === 'en' || state.lang === 'vi') ? '' : '案';
+    const isRentMode = state.status === 'rent';
 
     const addSinglePin = (p, compact) => {
-      const pinText = p.pinLabel ? Ltext(p.pinLabel) : `🏢 ${Ltext(p.name).split('–')[0].trim()}`;
+      let pinText = p.pinLabel ? Ltext(p.pinLabel) : `🏢 ${Ltext(p.name).split('–')[0].trim()}`;
+      if (isRentMode && window.GS_RENTALS) {
+        const units = window.GS_RENTALS.getActiveByProject(p.id);
+        const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
+        const cleanBase = pinText.replace(/^[^\wA-Za-z\u00C0-\u024F\u1E00-\u1EFF\u4e00-\u9fff]+/, '').trim();
+        if (wans.length) {
+          const minTxt = fmtRentWanMap(wans[0], false);
+          if (units.length > 1) {
+            const cntSuffix = state.lang === 'vi' ? `${units.length} căn · từ ${minTxt}` : state.lang === 'en' ? `${units.length}u · ${minTxt}+` : `${units.length}戶・${minTxt}起`;
+            pinText = `🔑 ${cleanBase}（${cntSuffix}）`;
+          } else {
+            const moSuffix = state.lang === 'vi' ? '/th' : state.lang === 'en' ? '/mo' : '/月';
+            pinText = `🔑 ${cleanBase}（${minTxt}${moSuffix}）`;
+          }
+        } else {
+          pinText = `🔑 ${cleanBase}`;
+        }
+      }
       const icon = L.divIcon({
         className: 'gs-pin-wrap',
-        html: `<div class="gs-pin ${p.isFlagship ? 'is-flagship' : ''} ${compact ? 'is-compact' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}">${pinText}</div>`,
+        html: `<div class="gs-pin ${p.isFlagship ? 'is-flagship' : ''} ${isRentMode ? 'is-rent-pin' : ''} ${compact ? 'is-compact' : ''} ${state.selectedProjectId === p.id ? 'active' : ''}">${pinText}</div>`,
         iconSize: [0, 0]
       });
-      const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: p.isFlagship ? 540 : 480 }).addTo(markersLayer);
+      const marker = L.marker([p.lat, p.lng], { icon, zIndexOffset: isRentMode ? 650 : (p.isFlagship ? 540 : 480) }).addTo(markersLayer);
       marker.on('click', () => {
         focusProjectOnMap(p.id);
-        openProjectModal(p.id);
+        if (isRentMode) openRentalModal(p.id, '');
+        else openProjectModal(p.id);
       });
       projectMarkers.set(p.id, marker);
     };
 
-    // 1) 遠景與中距模式（zoom < 14.5 且篩選後超過 4 案）：依螢幕像素距離自動聚合，任何縮放層級皆零重疊！
-    if (zoom < 14.5 && list.length > 4) {
+    // 1) 遠景與中距模式（租屋模式下若社區數 <= 15 直接全數展開顯示每案月租釘子，不收合成圓球！）
+    if (zoom < 14.5 && list.length > (isRentMode ? 15 : 4)) {
       const radiusPx = zoom < 11 ? 54 : (zoom < 12.5 ? 58 : (zoom < 13.5 ? 54 : 38));
       const visited = new Array(list.length).fill(false);
       const pts = list.map((p) => map.latLngToLayerPoint([p.lat, p.lng]));
@@ -1397,7 +1588,7 @@
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=54`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=55`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -1447,6 +1638,17 @@
       });
     }
     $('#project-modal').hidden = false;
+  }
+
+  function openRentalModal(projectId, unitId, role) {
+    const p = DATA.projects.find((item) => item.id === projectId) || DATA.projects.find((item) => item.id === 'define') || DATA.projects[0];
+    if (!p) return;
+    state.selectedProjectId = p.id;
+    let rUrl = `./rentals.html?id=${encodeURIComponent(p.id)}`;
+    if (unitId) rUrl += `&unit=${encodeURIComponent(unitId)}`;
+    if (role) rUrl += `&role=${encodeURIComponent(role)}`;
+    rUrl += '&embed=1';
+    openEmbeddedBrochure(p, rUrl);
   }
 
   function openProjectModal(projectId) {
@@ -2138,8 +2340,8 @@
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=54${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=54${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=55${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=55${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -2199,7 +2401,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=54`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=55`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
@@ -2432,6 +2634,21 @@
     $('#contact-office-nav').href = off.mapsUrl;
     $('#contact-office-grab').href = buildGrabUrl(off.lat, off.lng, 'Citilight Tower - Giang Son Property');
 
+    const hubSel = $('#contact-hub-project');
+    if (hubSel) {
+      const prevVal = hubSel.value;
+      hubSel.innerHTML = DATA.projects.map((p) => {
+        const nm = Ltext(p.name).replace(/（[^）]*）/g, '').trim();
+        const dt = Ltext(p.district);
+        return `<option value="${p.id}">${nm}${dt ? ` (${dt})` : ''}</option>`;
+      }).join('');
+      if (prevVal && DATA.projects.some((p) => p.id === prevVal)) {
+        hubSel.value = prevVal;
+      } else if (DATA.projects.some((p) => p.id === 'lumiere-riverside')) {
+        hubSel.value = 'lumiere-riverside';
+      }
+    }
+
     const iosSteps = t('contact.iosSteps') || [];
     const androidSteps = t('contact.androidSteps') || [];
     $('#ios-steps').innerHTML = iosSteps.map((s) => `<li>${s}</li>`).join('');
@@ -2447,6 +2664,15 @@
       const base = window.location.origin + window.location.pathname;
       const shareUrl = `${base}?openExternalBrowser=1`;
       copyText(shareUrl, t('contact.copiedShare'));
+    });
+
+    $$('.js-contact-hub-role').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const role = btn.dataset.hubRole || 'tenant';
+        const sel = $('#contact-hub-project');
+        const pid = (sel && sel.value) ? sel.value : 'lumiere-riverside';
+        openRentalModal(pid, '', role);
+      });
     });
   }
 
