@@ -110,6 +110,7 @@ window.GS_RENTALS = {
       projectId: 'define',
       status: 'available', // 'available' | 'soon' | 'rented'
       floorTier: 'high',   // 'low' | 'mid' | 'high'
+      kuulaUrl: 'https://giangsonproperty.github.io/giangson-vr-media/vr.html?unit=GS-Define-01',
       moveIn: {
         tw: '隨時可入住',
         cn: '随时可入住',
@@ -190,10 +191,10 @@ window.GS_RENTALS = {
         vi: 'Xuất hóa đơn đỏ (VAT) cho công ty'
       },
       highlights: {
-        tw: ['空中花園露台', '高樓層視野', '私人電梯入戶', '可開紅發票'],
-        cn: ['空中花园露台', '高楼层视野', '私人电梯入户', '可开发票'],
-        en: ['Private Sky Garden', 'High Floor', 'Private Lift Lobby', 'VAT Invoice'],
-        vi: ['Vườn trên không', 'Tầng cao', 'Thang máy riêng', 'Xuất hóa đơn VAT']
+        tw: ['空中花園露台', '高樓層視野', '私人電梯入戶', '可開紅發票', '🌐 720° 全景看房'],
+        cn: ['空中花园露台', '高楼层视野', '私人电梯入户', '可开发票', '🌐 720° 全景看房'],
+        en: ['Private Sky Garden', 'High Floor', 'Private Lift Lobby', 'VAT Invoice', '🌐 720° VR Tour'],
+        vi: ['Vườn trên không', 'Tầng cao', 'Thang máy riêng', 'Xuất hóa đơn VAT', '🌐 Toàn cảnh 720°']
       },
       appliances: {
         tw: '義大利 Poliform 訂製系統櫃、瑞士 V-ZUG 嵌壁廚電、中島吧台＋中式熱炒內廚、大尺寸液晶電視、全屋空調、主臥獨立景觀浴缸與雙面盆、各室完整床組書桌衣櫃',
@@ -202,10 +203,10 @@ window.GS_RENTALS = {
         vi: 'Hệ tủ Poliform (Ý), bếp từ/lò nướng V-ZUG (Thụy Sĩ), bếp đảo kết hợp bếp kín nấu ăn, Smart TV lớn, điều hòa âm trần, bồn tắm nằm đôi & nội thất 3 phòng ngủ đầy đủ'
       },
       advisorNote: {
-        tw: '江山實看點評：全棟僅 88 戶的超隱私摩納哥豪宅！本戶為高樓層 3 房 4 衛 Jardin 格局，屋主全新精裝、實木地板配大理石客餐廳極具質感，專屬私人電梯直接入戶，另有獨立內外雙廚房與空中花園露台，非常適合跨國高管家庭或企業主直接拎包入住。',
-        cn: '江山实看点评：全栋仅 88 户的超隐私摩纳哥豪宅！本户为高楼层 3 房 4 卫 Jardin 户型，屋主全新精装、实木地板配大理石客餐厅极具质感，专属私人电梯直接入户，另有独立内外双厨房与空中花园露台，非常适合跨国高管家庭或企业主直接拎包入住。',
-        en: 'Advisor Note: Ultra-private 88-unit Monaco-inspired residence on a high floor. Brand-new custom interior with marble living/dining area, private elevator access into the foyer, dual wet/dry kitchens, and sky garden terrace — ideal for expat executives and families.',
-        vi: 'Đánh giá từ Giang Sơn: Dự án siêu riêng tư chỉ 88 căn hộ phong cách Monaco. Căn hộ tầng cao layout Jardin 3PN 4WC bàn giao nội thất thiết kế mới tinh, thang máy riêng lên tận sảnh nhà, 2 bếp khô/ướt tiện nghi và sân vườn trên không.'
+        tw: '江山實看點評：全棟僅 88 戶的超隱私摩納哥豪宅！本戶為高樓層 3 房 4 衛 Jardin 格局，屋主全新精裝、實木地板配大理石客餐廳極具質感，專屬私人電梯直接入戶，另有獨立內外雙廚房與空中花園露台，並支援 720° 線上實景全景賞屋，非常適合跨國高管家庭或企業主直接拎包入住。',
+        cn: '江山实看点评：全栋仅 88 户的超隐私摩纳哥豪宅！本户为高楼层 3 房 4 卫 Jardin 户型，屋主全新精装、实木地板配大理石客餐厅极具质感，专属私人电梯直接入户，另有独立内外双厨房与空中花园露台，并支持 720° 在线实景全景看房，非常适合跨国高管家庭或企业主直接拎包入住。',
+        en: 'Advisor Note: Ultra-private 88-unit Monaco-inspired residence on a high floor. Brand-new custom interior with marble living/dining area, private elevator access into the foyer, dual wet/dry kitchens, sky garden terrace, and an interactive 720° VR walkthrough — ideal for expat executives and families.',
+        vi: 'Đánh giá từ Giang Sơn: Dự án siêu riêng tư chỉ 88 căn hộ phong cách Monaco. Căn hộ tầng cao layout Jardin 3PN 4WC bàn giao nội thất thiết kế mới tinh, thang máy riêng lên tận sảnh nhà, 2 bếp khô/ướt tiện nghi, sân vườn trên không và hỗ trợ xem nhà thực tế ảo Toàn cảnh 720° VR trực tuyến.'
       },
       photos: [
         { src: './assets/rentals/Define-01/01-living-1.jpg', cat: 'living', cap: { tw: '高挑高客廳實景（採光極佳）', cn: '高挑高客厅实景（采光极佳）', en: 'Bright High-Ceiling Living Room', vi: 'Phòng khách trần cao thoáng sáng' } },
