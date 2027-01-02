@@ -65,7 +65,7 @@ window.GSProjectShared = (function () {
     i18nLoading = true;
     try {
       const s = document.createElement('script');
-      s.src = '../js/project-i18n.js?v=59';
+      s.src = '../js/project-i18n.js?v=60';
       s.onload = () => {
         i18nLoading = false;
         while (i18nWaiters.length) {
@@ -568,7 +568,7 @@ window.GSProjectShared = (function () {
     const slug = getSlug();
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=59`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}&v=60`;
 
     const shareBtnLbl = currentLang === 'vi' ? '🔗 Chia sẻ dự án' : currentLang === 'en' ? '🔗 Share Project' : (currentLang === 'cn' ? '🔗 分享此楼盘' : '🔗 分享此建案');
     document.querySelectorAll('.js-share-proj').forEach((el) => { el.textContent = shareBtnLbl; });
@@ -959,10 +959,10 @@ window.GSProjectShared = (function () {
     const isEmbed = document.documentElement.classList.contains('is-embedded');
     const xlFlag = document.documentElement.classList.contains('font-xl') ? '1' : '0';
     const modeHint = saleCnt > 0 && cnt === 0 ? '&mode=sale' : (cnt === 0 && saleCnt === 0 && !isReady ? '&role=buyer' : '');
-    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}${modeHint}&v=59`;
+    const rentHref = `../rentals.html?id=${encodeURIComponent(slug)}&lang=${encodeURIComponent(currentLang)}${isEmbed ? '&embed=1' : ''}&xl=${xlFlag}${modeHint}&v=60`;
     const txt = getRentalStrings(cnt, isReady, trStr((cfg && cfg.pinText) || activePinText || slug, currentLang), saleCnt);
 
-    const heroCtas = document.querySelector('.hero-ctas');
+    const heroCtas = document.querySelector('.hero-ctas, .hero-cta-row');
     if (heroCtas && !heroCtas.querySelector('.js-rental-entry')) {
       const a = document.createElement('a');
       a.href = rentHref;
@@ -980,16 +980,20 @@ window.GSProjectShared = (function () {
       pill.style.cssText = hasActive
         ? 'background:linear-gradient(135deg,rgba(223,197,123,.22),rgba(201,155,70,.16));border-color:rgba(223,197,123,.65);color:#f3dea0;font-weight:700;'
         : 'border-color:rgba(223,197,123,.38);color:#dfc57b;';
-      const pricePill = tocInner.querySelector('a[href="#sec-price"]');
+      const pricePill = tocInner.querySelector('a[href="#sec-price"], a[href="#sec-pricing"], a[href="#sec-strategy"], a[href="#sec-policy"]');
       if (pricePill && pricePill.nextSibling) tocInner.insertBefore(pill, pricePill.nextSibling);
       else tocInner.appendChild(pill);
     }
 
-    const secPrice = document.getElementById('sec-price');
+    const secPrice = document.getElementById('sec-price')
+      || document.getElementById('sec-pricing')
+      || document.getElementById('sec-strategy')
+      || document.getElementById('sec-policy')
+      || document.querySelector('main section:last-of-type');
     if (secPrice && !secPrice.querySelector('.js-rental-banner')) {
       const card = document.createElement('div');
       card.className = 'card js-rental-banner gs-shared-ui';
-      card.style.cssText = 'margin:14px 0 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-color:rgba(223,197,123,.5);background:linear-gradient(135deg,rgba(223,197,123,.12),rgba(14,23,45,.88));';
+      card.style.cssText = 'margin:16px 0 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-color:rgba(223,197,123,.5);background:linear-gradient(135deg,rgba(223,197,123,.12),rgba(14,23,45,.88));';
       card.innerHTML = `
         <div style="min-width:220px;flex:1;">
           <div class="js-rb-title" style="font-size:1.02rem;font-weight:700;color:var(--gold-300);margin-bottom:4px;">${txt.bannerTitle}</div>
@@ -998,7 +1002,7 @@ window.GSProjectShared = (function () {
         <a href="${rentHref}" class="${hasActive ? 'btn-primary-gold' : 'btn-outline-gold'} js-rb-btn" style="flex:none;">${txt.bannerBtn}</a>
       `;
       const cfHeading = secPrice.querySelector('.card');
-      if (cfHeading) secPrice.insertBefore(card, cfHeading);
+      if (cfHeading && cfHeading.parentElement === secPrice) secPrice.insertBefore(card, cfHeading);
       else secPrice.appendChild(card);
     }
   }
@@ -1105,7 +1109,7 @@ window.GSProjectShared = (function () {
       }
     };
 
-    const heroCtas = document.querySelector('.hero-ctas');
+    const heroCtas = document.querySelector('.hero-ctas, .hero-cta-row');
     if (heroCtas && !heroCtas.querySelector('.js-share-proj')) {
       const btn = document.createElement('button');
       btn.type = 'button';
@@ -1134,7 +1138,7 @@ window.GSProjectShared = (function () {
       const ensureSales = (next) => {
         if (window.GS_SALES) { next(); return; }
         const s2 = document.createElement('script');
-        s2.src = '../js/sales-data.js?v=59';
+        s2.src = '../js/sales-data.js?v=60';
         s2.onload = next;
         s2.onerror = next;
         document.head.appendChild(s2);
@@ -1144,7 +1148,7 @@ window.GSProjectShared = (function () {
         return;
       }
       const s = document.createElement('script');
-      s.src = '../js/rentals-data.js?v=59';
+      s.src = '../js/rentals-data.js?v=60';
       s.onload = () => ensureSales(done);
       document.head.appendChild(s);
     } catch (_) {}

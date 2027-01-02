@@ -37,7 +37,7 @@
   <meta name="twitter:description" content="真正站在買方立場・嚴格審核法規安全・越南房地產與越南不動產一站式管家。">
   <meta name="twitter:image" content="https://giangsonproperty.github.io/giangson/assets/icons/og-cover.jpg">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"RealEstateAgent","@id":"https://giangsonproperty.github.io/giangson/#organization","name":"越南江山不動產 Giang Son Property","alternateName":["GIANG SON PROPERTY INVESTMENT CO., LTD","江山不動產","越南房地產顧問 越南江山不動產","越南不動產仲介 越南江山不動產"],"description":"專營越南房地產、越南不動產買賣與租賃代管的一站式華語顧問團隊，位於胡志明市第一郡 Citilight Tower，嚴格審核外國人 30% 合法配額、SPA 買賣合約與粉紅書（Sổ Hồng）產權安全。","url":"https://giangsonproperty.github.io/giangson/","logo":"https://giangsonproperty.github.io/giangson/assets/icons/icon-512.png","image":"https://giangsonproperty.github.io/giangson/assets/icons/og-cover.jpg","telephone":"+84-359-409-139","address":{"@type":"PostalAddress","streetAddress":"Citilight Tower, 45 Vo Thi Sau, Da Kao Ward, District 1","addressLocality":"Ho Chi Minh City","addressCountry":"VN"},"areaServed":[{"@type":"City","name":"Ho Chi Minh City"},{"@type":"Country","name":"Vietnam"}],"knowsAbout":["越南房地產","越南不動產","越南買房","胡志明市買房","胡志明市租房","越南外國人買房 30% 配額法規","越南粉紅書產權（Sổ Hồng）","越南不動產代租代管代售"],"sameAs":["https://lin.ee/85DWcn0"]},{"@type":"WebSite","@id":"https://giangsonproperty.github.io/giangson/#website","url":"https://giangsonproperty.github.io/giangson/","name":"越南房地產・越南不動產第一站｜越南江山不動產（胡志明市67建案地圖＆實屋租售）","alternateName":"越南江山不動產 Giang Son Property","description":"越南房地產、越南不動產投資置產首選平台：胡志明市 67 個精選公寓建案地圖、實拍出租與外國人配額二手出售、跨國匯率與租金投報試算、越南買房稅費法規電子書。","publisher":{"@id":"https://giangsonproperty.github.io/giangson/#organization"},"inLanguage":["zh-Hant","zh-Hans","en","vi"]},{"@type":"FAQPage","@id":"https://giangsonproperty.github.io/giangson/#faq","mainEntity":[{"@type":"Question","name":"外國人可以買越南房地產與越南不動產嗎？產權幾年？","acceptedAnswer":{"@type":"Answer","text":"外國人持有效護照合法入境越南，即可購買具備外國人配額（每棟公寓上限 30%）的合法商業住宅公寓；外國人產權為 50 年（期滿可依法申請續期一次），日後若轉售予越南公民則自動恢復為長期永久產權。依 2027 年 7 月施行之新住宅法，外國人新購越南不動產將聚焦合法商業公寓，不開放新購獨棟別墅或透天土地。"}},{"@type":"Question","name":"投資越南房地產（胡志明市買房）有哪些核心推薦區域與行情？","acceptedAnswer":{"@type":"Answer","text":"胡志明市不動產以六大核心板塊最具保值與收租潛力：第一郡金融中心與巴松河岸、第二郡守添新金融中心（Thủ Thiêm）與草田／安富外籍生活圈（Thảo Điền / An Phú）、The Global City 國際新中心、第七郡富美興國際學區與南西貢水岸、平盛郡地標 81 周邊，以及第九郡 Vinhomes Grand Park 大型造鎮區。越南江山不動產官網地圖完整收錄 67 個精選建案實查買賣單價與全套家具租金行情。"}},{"@type":"Question","name":"買賣與出租越南不動產需要繳納哪些稅費？有每年房屋稅嗎？","acceptedAnswer":{"@type":"Answer","text":"越南不動產目前無高額年度房屋持有稅。新屋買入主要稅費為增值稅（VAT）10%、交屋公共維修基金 2% 與辦理粉紅書契稅約 0.5%；轉售過戶按合約總價課徵 2% 個人所得稅；出租年租金逾 10 億越盾才達課稅門檻（VAT 5%＋超過門檻部分 PIT 5%）。"}},{"@type":"Question","name":"外國人買越南成屋二手房有什麼限制？什麼是粉紅書（Sổ Hồng）？","acceptedAnswer":{"@type":"Answer","text":"外國人購買越南二手成屋，必須承接「原外國人 30% 配額釋出戶」，不可直接向越南籍屋主購買。粉紅書（Sổ Hồng）即越南官方核發之房屋所有權與土地使用權證書；領證前則以合法簽署之正式買賣合約（SPA）保障產權。越南江山不動產提供嚴格法規盡職調查、實屋租售媒合與長期代租代管服務。"}}]}]}</script>
-  <script src="./js/seo-sem.js?v=59"></script>
+  <script src="./js/seo-sem.js?v=60"></script>
   <!-- === GS-SEO-END === -->
   <style>
 /* ==========================================================================
@@ -11707,19 +11707,24 @@ window.GS_I18N = {
           }
         }
       }
-      const salePid = qs.get('sale');
-      const rentPid = qs.get('rent');
+      const resolvePid = (raw) => {
+        if (!raw) return '';
+        const hit = DATA.projects.find((p) => p.id === raw || (p.detailPageUrl && p.detailPageUrl.includes(`/${raw}.html`)));
+        return hit ? hit.id : '';
+      };
+      const salePid = resolvePid(qs.get('sale'));
+      const rentPid = resolvePid(qs.get('rent'));
       const rentUnit = qs.get('unit') || '';
-      const pid = qs.get('project');
-      if (salePid && DATA.projects.some((p) => p.id === salePid)) {
+      const pid = resolvePid(qs.get('project'));
+      if (salePid) {
         focusProjectOnMap(salePid);
         openSaleModal(salePid, rentUnit);
-      } else if (rentPid && DATA.projects.some((p) => p.id === rentPid)) {
+      } else if (rentPid) {
         const rp = DATA.projects.find((p) => p.id === rentPid);
         focusProjectOnMap(rentPid);
         const rUrl = `./rentals.html?id=${encodeURIComponent(rentPid)}${rentUnit ? `&unit=${encodeURIComponent(rentUnit)}` : ''}&embed=1`;
         openEmbeddedBrochure(rp, rUrl);
-      } else if (pid && DATA.projects.some((p) => p.id === pid)) {
+      } else if (pid) {
         focusProjectOnMap(pid);
         openProjectModal(pid);
       }
@@ -12477,7 +12482,7 @@ window.GS_I18N = {
       listEl.innerHTML = list.map((p) => {
         const sUnits = window.GS_SALES.getActiveByProject(p.id);
         const firstPhoto = (sUnits[0] && sUnits[0].photos && sUnits[0].photos[0] && sUnits[0].photos[0].src) || (p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=60`;
         const prices = sUnits.map((u) => u.priceVnd).filter(Boolean).sort((a, b) => a - b);
         const priceMain = sUnits.length === 1
           ? fmtSaleVndMap(prices[0], false)
@@ -12550,7 +12555,7 @@ window.GS_I18N = {
       listEl.innerHTML = list.map((p) => {
         const units = window.GS_RENTALS.getActiveByProject(p.id);
         const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=60`;
         const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
         let rentMain = '';
         let rentSub = '';
@@ -12711,7 +12716,7 @@ window.GS_I18N = {
       } else if (isSaleMode && window.GS_SALES) {
         const sUnits = window.GS_SALES.getActiveByProject(target.id);
         const firstPhoto = (sUnits[0] && sUnits[0].photos && sUnits[0].photos[0] && sUnits[0].photos[0].src) || (target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=60`;
         const prices = sUnits.map((u) => u.priceVnd).filter(Boolean).sort((a, b) => a - b);
         const salePriceTxt = prices.length ? `${fmtSaleVndMap(prices[0], false)}${sUnits.length > 1 ? '+' : ''}` : '';
         const goTxt = state.lang === 'vi' ? '💎 Xem bán ›' : state.lang === 'en' ? '💎 For Sale ›' : '💎 看實屋 ›';
@@ -12729,7 +12734,7 @@ window.GS_I18N = {
       } else if (isRentMode && window.GS_RENTALS) {
         const units = window.GS_RENTALS.getActiveByProject(target.id);
         const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=60`;
         const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
         const rentPriceTxt = wans.length ? `${fmtRentWanMap(wans[0], true)}${units.length > 1 ? '+' : ''}` : '';
         const goTxt = state.lang === 'vi' ? '🔑 Xem thuê ›' : state.lang === 'en' ? '🔑 Rentals ›' : (state.lang === 'cn' ? '🔑 看实屋 ›' : '🔑 看實屋 ›');
@@ -12993,7 +12998,7 @@ window.GS_I18N = {
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=59`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=60`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -13842,8 +13847,8 @@ window.GS_I18N = {
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=59${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=59${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=60${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=60${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -13903,7 +13908,7 @@ window.GS_I18N = {
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=59`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=60`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });

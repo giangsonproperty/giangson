@@ -519,19 +519,24 @@
           }
         }
       }
-      const salePid = qs.get('sale');
-      const rentPid = qs.get('rent');
+      const resolvePid = (raw) => {
+        if (!raw) return '';
+        const hit = DATA.projects.find((p) => p.id === raw || (p.detailPageUrl && p.detailPageUrl.includes(`/${raw}.html`)));
+        return hit ? hit.id : '';
+      };
+      const salePid = resolvePid(qs.get('sale'));
+      const rentPid = resolvePid(qs.get('rent'));
       const rentUnit = qs.get('unit') || '';
-      const pid = qs.get('project');
-      if (salePid && DATA.projects.some((p) => p.id === salePid)) {
+      const pid = resolvePid(qs.get('project'));
+      if (salePid) {
         focusProjectOnMap(salePid);
         openSaleModal(salePid, rentUnit);
-      } else if (rentPid && DATA.projects.some((p) => p.id === rentPid)) {
+      } else if (rentPid) {
         const rp = DATA.projects.find((p) => p.id === rentPid);
         focusProjectOnMap(rentPid);
         const rUrl = `./rentals.html?id=${encodeURIComponent(rentPid)}${rentUnit ? `&unit=${encodeURIComponent(rentUnit)}` : ''}&embed=1`;
         openEmbeddedBrochure(rp, rUrl);
-      } else if (pid && DATA.projects.some((p) => p.id === pid)) {
+      } else if (pid) {
         focusProjectOnMap(pid);
         openProjectModal(pid);
       }
@@ -1289,7 +1294,7 @@
       listEl.innerHTML = list.map((p) => {
         const sUnits = window.GS_SALES.getActiveByProject(p.id);
         const firstPhoto = (sUnits[0] && sUnits[0].photos && sUnits[0].photos[0] && sUnits[0].photos[0].src) || (p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=60`;
         const prices = sUnits.map((u) => u.priceVnd).filter(Boolean).sort((a, b) => a - b);
         const priceMain = sUnits.length === 1
           ? fmtSaleVndMap(prices[0], false)
@@ -1362,7 +1367,7 @@
       listEl.innerHTML = list.map((p) => {
         const units = window.GS_RENTALS.getActiveByProject(p.id);
         const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (p.images && p.images[0] ? p.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=60`;
         const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
         let rentMain = '';
         let rentSub = '';
@@ -1523,7 +1528,7 @@
       } else if (isSaleMode && window.GS_SALES) {
         const sUnits = window.GS_SALES.getActiveByProject(target.id);
         const firstPhoto = (sUnits[0] && sUnits[0].photos && sUnits[0].photos[0] && sUnits[0].photos[0].src) || (target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=60`;
         const prices = sUnits.map((u) => u.priceVnd).filter(Boolean).sort((a, b) => a - b);
         const salePriceTxt = prices.length ? `${fmtSaleVndMap(prices[0], false)}${sUnits.length > 1 ? '+' : ''}` : '';
         const goTxt = state.lang === 'vi' ? '💎 Xem bán ›' : state.lang === 'en' ? '💎 For Sale ›' : '💎 看實屋 ›';
@@ -1541,7 +1546,7 @@
       } else if (isRentMode && window.GS_RENTALS) {
         const units = window.GS_RENTALS.getActiveByProject(target.id);
         const firstPhoto = (units[0] && units[0].photos && units[0].photos[0] && units[0].photos[0].src) || (target.images && target.images[0] ? target.images[0].src : './assets/icons/og-cover.jpg');
-        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=59`;
+        const cover = firstPhoto.includes('?') ? firstPhoto : `${firstPhoto}?v=60`;
         const wans = units.map((u) => u.rentWan).filter(Boolean).sort((a, b) => a - b);
         const rentPriceTxt = wans.length ? `${fmtRentWanMap(wans[0], true)}${units.length > 1 ? '+' : ''}` : '';
         const goTxt = state.lang === 'vi' ? '🔑 Xem thuê ›' : state.lang === 'en' ? '🔑 Rentals ›' : (state.lang === 'cn' ? '🔑 看实屋 ›' : '🔑 看實屋 ›');
@@ -1805,7 +1810,7 @@
     const roiLabel = state.lang === 'vi' ? 'ROI' : state.lang === 'en' ? 'ROI' : (state.lang === 'cn' ? '投报' : '投報');
     const baseEmbed = url.includes('embed=1') ? url : `${url}${url.includes('?') ? '&' : '?'}embed=1`;
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=59`;
+    const safeUrl = `${baseEmbed}&lang=${state.lang}&xl=${xlFlag}&v=60`;
 
     $('#modal-body').innerHTML = `
       <div class="modal-backbar">
@@ -2654,8 +2659,8 @@
     const cleanHash = hash ? (hash.startsWith('#') ? hash : `#${hash}`) : '';
     const targetUrl = getEbookUrl(eb);
     const xlFlag = isLargeFontActive() ? '1' : '0';
-    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=59${cleanHash}`;
-    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=59${cleanHash}`;
+    const embedUrl = `${targetUrl}?embed=1&xl=${xlFlag}&v=60${cleanHash}`;
+    const standaloneUrl = `${targetUrl}?openExternalBrowser=1&v=60${cleanHash}`;
     document.title = `${Ltext(eb.title)}｜${Ltext(DATA.brand.name)}`;
 
     $('#modal-body').innerHTML = `
@@ -2715,7 +2720,7 @@
           if (!eb) return;
           const base = window.location.href.split('?')[0].split('#')[0].replace(/index\.html$/i, '');
           const cleanBase = base.endsWith('/') ? base : `${base}/`;
-          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=59`;
+          const shareUrl = `${cleanBase}${getEbookUrl(eb).replace(/^\.\//, '')}?openExternalBrowser=1&v=60`;
           copyText(shareUrl, t('guide.ebookCopied'));
         });
       });
